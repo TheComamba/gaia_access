@@ -221,7 +221,7 @@ impl<S: Schema, T: Table, C: Column> GaiaQueryBuilder<S, T, C> {
             .query("request", "doQuery")
             .query("lang", "ADQL")
             .query("format", "json")
-            .query("query", &self.query_string())
+            .query("query", self.query_string())
             .call()?;
         let text = response.body_mut().read_to_string()?;
         let response: GaiaResponse = serde_json::from_str(&text)?;

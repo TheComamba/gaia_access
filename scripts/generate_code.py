@@ -1,6 +1,9 @@
 import copy
+import html
 import os
+import re
 import shutil
+import sys
 import chardet
 import requests
 from xml.etree import ElementTree as ET
@@ -94,6 +97,23 @@ pub fn collect_known(map: &mut std::collections::HashMap<String, Vec<String>>) {
 class GaiaError(Exception):
     pass
 
+def looks_like_html(content):
+    start = content.lstrip()[:100].lower()
+    return start.startswith(b"<!doctype html") or start.startswith(b"<html")
+
+def summarize_html(text):
+    """Extracts the title and paragraphs of an HTML page as a short human-readable message."""
+    parts = []
+    title = re.search(r"<title[^>]*>(.*?)</title>", text, re.IGNORECASE | re.DOTALL)
+    if title:
+        parts.append(title.group(1))
+    parts += re.findall(r"<p[^>]*>(.*?)</p>", text, re.IGNORECASE | re.DOTALL)
+    parts = [html.unescape(re.sub(r"<[^>]+>|\s+", " ", p)).strip() for p in parts]
+    parts = [p for p in parts if p]
+    if not parts:
+        return "(no readable message found)"
+    return " - ".join(parts)[:500]
+
 def check_and_download_file():
     os.makedirs("dev_data", exist_ok=True)
 
@@ -102,7 +122,17 @@ def check_and_download_file():
     response = requests.get(url)
 
     if response.status_code != 200:
-        raise GaiaError("Failed to download file")
+        raise GaiaError(
+            f"Failed to download {url}: HTTP {response.status_code} {response.reason}"
+        )
+
+    content_type = response.headers.get("Content-Type", "")
+    if "xml" not in content_type.lower() or looks_like_html(response.content):
+        raise GaiaError(
+            f"Expected XML from {url}, but received '{content_type or 'unknown content type'}'. "
+            "The Gaia archive is probably unavailable.\n"
+            f"\n\nServer message: {summarize_html(response.text)}"
+        )
 
     with open(FILE_PATH, 'wb') as file:
         file.write(response.content)
@@ -253,7 +283,7 @@ def update_cargo_toml(schema):
         table_features = get_all_table_features(schema, schema_name)
         new_lines.append(f"{schema_name} = {table_features}\n")
         for table_feature in table_features:
-            new_lines.append(f"{table_feature} = []\n")
+            new_lines.append(f"{table_feature} = [\"dep:strum\"]\n")
 
     lines[begin_index:end_index] = new_lines
 
@@ -288,4 +318,5 @@ if __name__ == "__main__":
         schemas = read_xml_file()
         generate_code(schemas)
     except GaiaError as e:
-        print(f"An error occurred: {e}")
+        print(f"An error occurred: {e}", file=sys.stderr)
+        sys.exit(1)
