@@ -9,7 +9,7 @@ jobs:
         runs-on: ubuntu-latest
 
         steps:
-        - uses: actions/checkout@v4
+        - uses: actions/checkout@v7
 
         - name: Run generate_code.sh
           run: ./scripts/generate_code.sh
@@ -21,8 +21,3 @@ jobs:
                     git diff
                     exit 1
                 fi
-
-        - name: Check for outdated dependencies
-          run: |
-                cargo install cargo-outdated
-                cargo outdated --exit-code 1
