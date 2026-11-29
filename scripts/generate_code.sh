@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 
 # Check if python is available
 if command -v python &> /dev/null

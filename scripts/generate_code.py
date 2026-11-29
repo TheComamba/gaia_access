@@ -3,6 +3,7 @@ import html
 import os
 import re
 import shutil
+import sys
 import chardet
 import requests
 from xml.etree import ElementTree as ET
@@ -317,4 +318,5 @@ if __name__ == "__main__":
         schemas = read_xml_file()
         generate_code(schemas)
     except GaiaError as e:
-        print(f"An error occurred: {e}")
+        print(f"An error occurred: {e}", file=sys.stderr)
+        sys.exit(1)
