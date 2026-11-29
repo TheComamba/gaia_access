@@ -253,7 +253,7 @@ def update_cargo_toml(schema):
         table_features = get_all_table_features(schema, schema_name)
         new_lines.append(f"{schema_name} = {table_features}\n")
         for table_feature in table_features:
-            new_lines.append(f"{table_feature} = []\n")
+            new_lines.append(f"{table_feature} = [\"dep:strum\"]\n")
 
     lines[begin_index:end_index] = new_lines
 
