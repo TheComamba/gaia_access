@@ -185,8 +185,7 @@ selection, conditions and decoding.
 - Paging by `source_id`, tried by hand on one of the truncated magnitude steps, returned all 71,974 stars in two
   requests without duplicates. The requests took 16 s and 7 s.
 
-Not covered: array types in the generator, the iterator itself including repeated and null keys, and how the
-archive writes `NaN` in JSON.
+Not covered: array types in the generator, and the iterator itself including repeated and null keys.
 
 ## Considered and rejected
 

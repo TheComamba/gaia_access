@@ -50,6 +50,16 @@ the steps refer to it and do not repeat it.
   `type` does not.
 - JSON responses are `{"metadata": […], "data": [[…], …]}`. Booleans are bare `true` and `false`, arrays are
   nested JSON arrays, and missing values are `null`. `ucd` and `description` can be null in the metadata.
+- JSON responses are not always valid JSON, because non-finite numbers are bare tokens:
+  - A `NaN` in an array is a bare `NaN`, for both `float` and `double`. This is common: `SELECT TOP 200
+    fund_freq1_harmonic_ampl_g FROM gaiadr3.vari_cepheid` returns `[[0.18879923, …, NaN, NaN]]`.
+  - A scalar `NaN` is `null`, so it cannot be told apart from a missing value. Seen only with
+    `CAST('NaN' AS REAL)` and `DOUBLE PRECISION`; no stored scalar `NaN` was found in a dozen columns.
+  - A scalar infinity is a bare `Infinity` or `-Infinity`. Also seen only with `CAST` and `POWER(10.0, 400)`,
+    not in stored data. Infinities in arrays were not seen.
+- Elements of `long` arrays are strings (`["2206764715068082305", …]`), while scalar `long` values are numbers.
+  Elements of all other numeric and boolean arrays are bare, those of text arrays are strings.
+- An array column can be `null` although the query says `IS NOT NULL`. A `null` inside an array was not seen.
 - ADQL compares booleans as `has_rvs = 'true'`. A bare `true` is rejected.
 - A rejected query returns HTTP 400 with a VOTable whose `<INFO name="QUERY_STATUS" value="ERROR">` holds the
   explanation. An overloaded archive returns HTTP 503 with an HTML page whose `<b>Message: </b>` holds it.
@@ -82,4 +92,6 @@ the steps refer to it and do not repeat it.
 
 ## Lessons Learned
 
-None yet.
+- `serde_json` rejects bare `NaN` and `Infinity`, and with them the whole response. They have to be handled
+  before or during parsing, without touching the same words inside text values.
+- The archive often answers HTTP 503 for minutes at a time. Repeating the query after about 20 s usually works.

@@ -12,14 +12,7 @@ Use one commit for the core types and one for the generator with its output. Rev
 
 ## Steps
 
-### 1. Check how the archive writes NaN — open
-
-A `NaN` in a float column may arrive as `null`, as a string or as bare `NaN`. The last is not valid JSON, so
-`serde_json` would reject the whole response. Find this out first, because it affects how decoding is written. Find
-a column that contains a `NaN` and look at the raw response, for example with `curl`. Record the result under
-Context in [README.md](README.md).
-
-Verify: the raw form is recorded, or the lack of such a column is.
+### 1. Check how the archive writes NaN — closed
 
 ### 2. Write the core types — open
 
@@ -29,8 +22,8 @@ Replace the old API with the types that describe and decode a query, without any
   which can be nested.
 - `Condition<T>` and the condition methods on columns.
 - `Query<T, S>` with `select`, `filter`, `top` and `to_adql`.
-- Decoding of a JSON response into rows. Integers are range-checked. If the archive does not write `NaN` as `null`,
-  it is decoded as `NaN`.
+- Decoding of a JSON response into rows. Integers are range-checked. Bare `NaN` and infinities are
+  decoded as such, and `long` array elements from strings (see Context in [README.md](README.md)).
 - `Error` as in the proposal, with `Display` and `std::error::Error`.
 
 Delete `src/condition.rs`, `src/query.rs`, `src/result.rs`, `src/traits.rs` and `src/test_completeness.rs` as far
