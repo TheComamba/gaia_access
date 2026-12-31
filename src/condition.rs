@@ -1,127 +1,193 @@
-//! Contains the definition of the GaiaCondition enum that allows filtering query results.
+use std::{fmt, marker::PhantomData};
 
-use std::fmt;
-
-use crate::traits::Column;
-
-/// The GaiaCondition enum can be used in the QueryBuilder to conditionally filter results.
-pub enum GaiaCondition<C: Column> {
-    /// Between(column, lower, upper) is rendered as "column BETWEEN lower AND upper" in ADQL.
-    Between(C, f64, f64),
-    /// GreaterThan(column, threshold) is rendered as "column > threshold" in ADQL.
-    GreaterThan(C, f64),
-    /// GreaterThanOrEqual(column, threshold) is rendered as "column >= threshold" in ADQL.
-    GreaterThanOrEqual(C, f64),
-    /// LessThan(column, threshold) is rendered as "column < threshold" in ADQL.
-    LessThan(C, f64),
-    /// LessThanOrEqual(column, threshold) is rendered as "column <= threshold" in ADQL.
-    LessThanOrEqual(C, f64),
+/// A condition on the rows of the table `T`.
+///
+/// Conditions are created by the methods of [`Column`](crate::Column), such as [`lt`](crate::Column::lt), and
+/// combined with [`and`](Condition::and) and [`or`](Condition::or). What is combined first stays together, so
+/// `a.or(b).and(c)` means `(a OR b) AND c`.
+///
+/// ```
+/// # mod gaia_source {
+/// #     pub struct Table;
+/// #     impl gaia_access::Table for Table {
+/// #         const NAME: &'static str = "gaiadr3.gaia_source";
+/// #     }
+/// #     pub const PARALLAX: gaia_access::Column<Table, f64> = gaia_access::Column::new("parallax");
+/// #     pub const HAS_RVS: gaia_access::Column<Table, bool> = gaia_access::Column::new("has_rvs");
+/// # }
+/// use gaia_source as gs;
+///
+/// let close_or_with_spectrum = gs::PARALLAX.gt(100.0).or(gs::HAS_RVS.eq(true));
+/// ```
+#[must_use = "a condition does nothing until it is passed to Query::filter"]
+pub struct Condition<T> {
+    expression: Expression,
+    /// See the marker of [`Column`](crate::Column).
+    marker: PhantomData<fn() -> T>,
 }
 
-impl<C: Column> fmt::Display for GaiaCondition<C> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let str = match self {
-            GaiaCondition::Between(column, value1, value2) => {
-                format!("{} BETWEEN {} AND {}", column.to_string(), value1, value2)
-            }
-            GaiaCondition::GreaterThan(column, value) => {
-                format!("{} > {}", column.to_string(), value)
-            }
-            GaiaCondition::GreaterThanOrEqual(column, value) => {
-                format!("{} >= {}", column.to_string(), value)
-            }
-            GaiaCondition::LessThan(column, value) => format!("{} < {}", column.to_string(), value),
-            GaiaCondition::LessThanOrEqual(column, value) => {
-                format!("{} <= {}", column.to_string(), value)
-            }
+#[derive(Clone, Debug)]
+enum Expression {
+    Comparison(String),
+    /// A comparison that cannot be rendered, with the reason.
+    Invalid(String),
+    /// Conditions of the same kind are kept in one flat list, so that long chains do not nest deeply.
+    And(Vec<Expression>),
+    Or(Vec<Expression>),
+}
+
+impl<T> Condition<T> {
+    pub(crate) fn new(adql: String) -> Self {
+        Self::from_expression(Expression::Comparison(adql))
+    }
+
+    pub(crate) fn invalid(message: String) -> Self {
+        Self::from_expression(Expression::Invalid(message))
+    }
+
+    fn from_expression(expression: Expression) -> Self {
+        Condition {
+            expression,
+            marker: PhantomData,
+        }
+    }
+
+    /// Both this condition and `other` are fulfilled.
+    pub fn and(self, other: Condition<T>) -> Self {
+        let mut terms = match self.expression {
+            Expression::And(terms) => terms,
+            single => vec![single],
         };
-        write!(f, "({})", str)
+        match other.expression {
+            Expression::And(others) => terms.extend(others),
+            single => terms.push(single),
+        }
+        Self::from_expression(Expression::And(terms))
+    }
+
+    /// This condition, `other`, or both are fulfilled.
+    pub fn or(self, other: Condition<T>) -> Self {
+        let mut terms = match self.expression {
+            Expression::Or(terms) => terms,
+            single => vec![single],
+        };
+        match other.expression {
+            Expression::Or(others) => terms.extend(others),
+            single => terms.push(single),
+        }
+        Self::from_expression(Expression::Or(terms))
+    }
+
+    /// Appends the condition in ADQL, in parentheses. The error says why that is not possible.
+    pub(crate) fn render(&self, adql: &mut String) -> Result<(), String> {
+        self.expression.render(adql)
+    }
+}
+
+impl Expression {
+    fn render(&self, adql: &mut String) -> Result<(), String> {
+        let (terms, operator) = match self {
+            Expression::Comparison(comparison) => {
+                adql.push('(');
+                adql.push_str(comparison);
+                adql.push(')');
+                return Ok(());
+            }
+            Expression::Invalid(message) => return Err(message.clone()),
+            Expression::And(terms) => (terms, " AND "),
+            Expression::Or(terms) => (terms, " OR "),
+        };
+        adql.push('(');
+        for (index, term) in terms.iter().enumerate() {
+            if index > 0 {
+                adql.push_str(operator);
+            }
+            term.render(adql)?;
+        }
+        adql.push(')');
+        Ok(())
+    }
+}
+
+// Derived implementations would require the same traits of T.
+impl<T> Clone for Condition<T> {
+    fn clone(&self) -> Self {
+        Self::from_expression(self.expression.clone())
+    }
+}
+
+impl<T> fmt::Debug for Condition<T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_tuple("Condition").field(&self.expression).finish()
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{
-        data::gaiadr3::{gaia_source::*, gaiadr3},
-        query::GaiaQueryBuilder,
-        result::get_float,
-    };
+    use crate::test_table::*;
 
-    const NUMBER_OF_COLUMNS: usize = 20;
-
-    #[test]
-    fn request_between_condition() {
-        let col = Col::ecl_lon;
-        let cond = GaiaCondition::Between(col, 10.0, 20.0);
-        let result = GaiaQueryBuilder::new(gaiadr3, gaia_source)
-            .top(NUMBER_OF_COLUMNS)
-            .select(vec![col])
-            .where_clause(cond)
-            .do_query()
-            .unwrap();
-        assert_eq!(result.columns[0], col);
-        let ecl_lon = get_float(result.data[0].get(&col).unwrap()).unwrap();
-        assert!(ecl_lon > 10.0 && ecl_lon < 20.0);
+    fn render(condition: &Condition<TestTable>) -> Result<String, String> {
+        let mut adql = String::new();
+        condition.render(&mut adql).map(|()| adql)
     }
 
     #[test]
-    fn request_greater_than_condition() {
-        let col = Col::ecl_lon;
-        let cond = GaiaCondition::GreaterThan(col, 10.0);
-        let result = GaiaQueryBuilder::new(gaiadr3, gaia_source)
-            .top(NUMBER_OF_COLUMNS)
-            .select(vec![col])
-            .where_clause(cond)
-            .do_query()
-            .unwrap();
-        assert_eq!(result.columns[0], col);
-        let ecl_lon = get_float(result.data[0].get(&col).unwrap()).unwrap();
-        assert!(ecl_lon > 10.0);
+    fn chains_of_the_same_kind_are_flat_on_both_sides() {
+        let [a, b, c, d] = [1, 2, 3, 4].map(|value| INT.eq(value));
+        let and = (a.clone().and(b.clone())).and(c.clone().and(d.clone()));
+        assert_eq!(
+            render(&and).unwrap(),
+            "((int = 1) AND (int = 2) AND (int = 3) AND (int = 4))"
+        );
+        let or = (a.or(b)).or(c.or(d));
+        assert_eq!(
+            render(&or).unwrap(),
+            "((int = 1) OR (int = 2) OR (int = 3) OR (int = 4))"
+        );
     }
 
     #[test]
-    fn request_greater_than_or_equal_condition() {
-        let col = Col::ecl_lon;
-        let cond = GaiaCondition::GreaterThanOrEqual(col, 10.0);
-        let result = GaiaQueryBuilder::new(gaiadr3, gaia_source)
-            .top(NUMBER_OF_COLUMNS)
-            .select(vec![col])
-            .where_clause(cond)
-            .do_query()
-            .unwrap();
-        assert_eq!(result.columns[0], col);
-        let ecl_lon = get_float(result.data[0].get(&col).unwrap()).unwrap();
-        assert!(ecl_lon >= 10.0);
+    fn long_chains_do_not_overflow_the_stack() {
+        let count = 100_000;
+        let condition = (1..count).fold(INT.eq(0), |chain, value| chain.or(INT.eq(value)));
+        let adql = render(&condition.clone()).unwrap();
+        assert_eq!(adql.matches("int = ").count(), count as usize);
+        assert_eq!(adql.matches('(').count(), count as usize + 1);
     }
 
     #[test]
-    fn request_less_than_condition() {
-        let col = Col::ecl_lon;
-        let cond = GaiaCondition::LessThan(col, 10.0);
-        let result = GaiaQueryBuilder::new(gaiadr3, gaia_source)
-            .top(NUMBER_OF_COLUMNS)
-            .select(vec![col])
-            .where_clause(cond)
-            .do_query()
-            .unwrap();
-        assert_eq!(result.columns[0], col);
-        let ecl_lon = get_float(result.data[0].get(&col).unwrap()).unwrap();
-        assert!(ecl_lon < 10.0);
+    fn one_invalid_part_makes_the_whole_condition_invalid() {
+        let valid = || INT.eq(1);
+        let invalid = || DOUBLE.lt(f64::NAN);
+        for condition in [
+            invalid(),
+            valid().and(invalid()),
+            invalid().and(valid()),
+            valid().or(invalid()),
+            invalid().or(valid()),
+            valid().or(valid().and(invalid())),
+        ] {
+            assert_eq!(
+                render(&condition),
+                Err("column double: NaN cannot be compared with".to_string())
+            );
+        }
     }
 
     #[test]
-    fn request_less_than_or_equal_condition() {
-        let col = Col::ecl_lon;
-        let cond = GaiaCondition::LessThanOrEqual(col, 10.0);
-        let result = GaiaQueryBuilder::new(gaiadr3, gaia_source)
-            .top(NUMBER_OF_COLUMNS)
-            .select(vec![col])
-            .where_clause(cond)
-            .do_query()
-            .unwrap();
-        assert_eq!(result.columns[0], col);
-        let ecl_lon = get_float(result.data[0].get(&col).unwrap()).unwrap();
-        assert!(ecl_lon <= 10.0);
+    fn the_first_invalid_part_is_reported() {
+        let condition = DOUBLE.lt(f64::NAN).and(FLOAT.lt(f32::INFINITY));
+        assert!(render(&condition).unwrap_err().contains("column double"));
+    }
+
+    #[test]
+    fn debug_shows_the_comparison() {
+        let shown = format!("{:?}", INT.eq(1).or(TEXT.is_null()));
+        assert!(shown.starts_with("Condition(Or("), "{shown}");
+        assert!(
+            shown.contains("int = 1") && shown.contains("text IS NULL"),
+            "{shown}"
+        );
     }
 }
