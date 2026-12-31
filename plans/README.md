@@ -20,6 +20,8 @@ the steps refer to it and do not repeat it.
 3. [Port `astro_utils`](3-astro-utils-port.md)
 4. [Documentation and release 0.3.0](4-docs-and-release.md)
 
+Ideas for later releases are collected in [future-ideas.md](future-ideas.md). They are not part of this work.
+
 ## Context
 
 **Core types**

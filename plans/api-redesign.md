@@ -199,8 +199,7 @@ Not covered: array types in the generator, and the iterator itself including rep
 
 ## Can follow later without a breaking change
 
-Typed joins (more relevant in DR4, which spreads data over more tables), `ORDER BY`, sky-region searches, and
-logging in to the archive, which may raise the row limit (not checked).
+See [future-ideas.md](future-ideas.md).
 
 ## Decided
 
