@@ -64,6 +64,8 @@ impl Response {
 }
 
 /// A single value as sent by the archive.
+///
+/// This is only public because it appears in hidden methods of public traits. Its module is private.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Cell {
     Null,

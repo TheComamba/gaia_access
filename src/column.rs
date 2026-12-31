@@ -37,6 +37,8 @@ use crate::{Comparable, Condition, Ordered, Table, Value};
 /// ```
 pub struct Column<T, V> {
     name: &'static str,
+    /// Uses the type parameters, which exist only for type checking. The `fn() ->` states that a column does not own a
+    /// `T` or `V`, so it is `Send` and `Sync` regardless of them.
     marker: PhantomData<fn() -> (T, V)>,
 }
 
@@ -44,7 +46,7 @@ impl<T: Table, V: Value> Column<T, V> {
     /// Describes a column by its name as written in ADQL. Names that are reserved words need double quotes, for
     /// example `"\"size\""`.
     ///
-    /// The generated modules contain all columns of the archive, so this is only needed for other tables.
+    /// The generated modules contain all columns of the archive, so this is only required for other tables.
     pub const fn new(name: &'static str) -> Self {
         Column {
             name,

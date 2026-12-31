@@ -24,6 +24,7 @@ pub trait Comparable: Value {
 /// A [`Value`] that conditions can compare by size: numbers and text.
 pub trait Ordered: Comparable {}
 
+/// Other crates cannot name the traits in here, and so cannot implement the public traits that require them.
 pub(crate) mod sealed {
     use super::Cell;
 
@@ -101,7 +102,7 @@ impl sealed::Value for f64 {
 }
 
 impl sealed::Value for f32 {
-    /// The archive writes a `float` with as many digits as needed to identify it, so narrowing gives the original.
+    /// The archive writes a `float` with as many digits as required to identify it, so narrowing gives the original.
     fn decode(cell: Cell) -> Result<Self, String> {
         let wide = <f64 as sealed::Value>::decode(cell)?;
         let value = wide as f32;

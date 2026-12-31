@@ -22,6 +22,7 @@ use std::{fmt, marker::PhantomData};
 #[must_use = "a condition does nothing until it is passed to Query::filter"]
 pub struct Condition<T> {
     expression: Expression,
+    /// See the marker of [`Column`](crate::Column).
     marker: PhantomData<fn() -> T>,
 }
 
@@ -108,6 +109,7 @@ impl Expression {
     }
 }
 
+// Derived implementations would require the same traits of T.
 impl<T> Clone for Condition<T> {
     fn clone(&self) -> Self {
         Self::from_expression(self.expression.clone())

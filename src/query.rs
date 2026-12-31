@@ -33,6 +33,7 @@ pub struct Query<T, S = ()> {
     selection: S,
     conditions: Vec<Condition<T>>,
     top: Option<usize>,
+    /// See the marker of [`Column`](crate::Column).
     marker: PhantomData<fn() -> T>,
 }
 
@@ -165,6 +166,7 @@ impl<T: Table, S: Selection<T>> Query<T, S> {
     }
 }
 
+// Derived implementations would require the same traits of T.
 impl<T, S: Clone> Clone for Query<T, S> {
     fn clone(&self) -> Self {
         Query {

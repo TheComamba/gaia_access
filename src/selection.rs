@@ -22,6 +22,7 @@ pub trait Selection<T: Table>: sealed::Selection {
     fn decode(&self, cells: &mut dyn Iterator<Item = Cell>) -> Result<Self::Row, Error>;
 }
 
+/// Other crates cannot name the traits in here, and so cannot implement the public traits that require them.
 mod sealed {
     pub trait Selection {}
 }
