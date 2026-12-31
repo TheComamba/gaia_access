@@ -31,3 +31,14 @@ jobs:
       - uses: clechasseur/rs-cargo@v5.1.3
         with:
           command: clippy
+
+  testGenerator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: run tests of the code generator
+        run: |
+          python3 -m venv venv
+          venv/bin/pip install requests
+          venv/bin/python -m unittest discover -s scripts

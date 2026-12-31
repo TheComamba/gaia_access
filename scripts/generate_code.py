@@ -56,7 +56,7 @@ class GaiaError(Exception):
 def summarize_html(text):
     """Extracts the title and paragraphs of an HTML page as a short human-readable message."""
     parts = re.findall(r"<(title|p)\b[^>]*>(.*?)</\1>", text, re.IGNORECASE | re.DOTALL)
-    parts = [html.unescape(re.sub(r"<[^>]+>|\s+", " ", part)).strip() for _, part in parts]
+    parts = [html.unescape(re.sub(r"(?:<[^>]+>|\s)+", " ", part)).strip() for _, part in parts]
     return " - ".join(part for part in parts if part)[:500] or "(no readable message found)"
 
 

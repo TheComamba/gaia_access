@@ -130,4 +130,18 @@ mod tests {
         check::<Error>();
         check::<HttpError>();
     }
+
+    #[test]
+    fn sources_do_not_repeat_the_message() {
+        use std::error::Error as _;
+
+        let io = std::io::Error::other("connection reset");
+        let error = Error::Http(HttpError(ureq::Error::Io(io)));
+        assert!(error.to_string().contains("connection reset"));
+        // Error reports print the message of an error followed by those of its sources.
+        let source = error.source().map(ToString::to_string);
+        assert!(!source.is_some_and(|source| error.to_string().contains(&source)));
+
+        assert!(Error::InvalidQuery("NaN".into()).source().is_none());
+    }
 }

@@ -406,4 +406,67 @@ mod tests {
         let rows = Response::parse(json).unwrap().into_rows(&LONG).unwrap();
         assert!(rows.is_empty());
     }
+
+    #[test]
+    fn rows_keep_their_order() {
+        let json = r#"{"metadata": [{}, {}], "data": [[2, "b"], [1, null], [3, "a"]]}"#;
+        let rows = Response::parse(json).unwrap();
+        assert_eq!(
+            rows.into_rows(&(INT.required(), TEXT)).unwrap(),
+            [
+                (2, Some("b".to_string())),
+                (1, None),
+                (3, Some("a".to_string()))
+            ]
+        );
+    }
+
+    #[test]
+    fn one_bad_row_fails_the_whole_result() {
+        let rows = |data: &str| {
+            let json = format!(r#"{{"metadata": [{{}}], "data": {data}}}"#);
+            Response::parse(&json)?.into_rows(&INT)
+        };
+        assert!(matches!(rows("[[1], [true]]"), Err(Error::Decode { .. })));
+        match rows("[[1], [2, 3]]") {
+            Err(Error::InvalidResponse(message)) => {
+                assert_eq!(message, "a row has 2 columns instead of 1")
+            }
+            other => panic!("{other:?}"),
+        }
+    }
+
+    #[test]
+    fn the_table_must_have_the_selected_columns() {
+        let json = r#"{"metadata": [{}, {}], "data": []}"#;
+        let error = Response::parse(json).unwrap().into_rows(&INT).unwrap_err();
+        assert_eq!(
+            error.to_string(),
+            "cannot read the archive's answer: the table has 2 columns instead of 1"
+        );
+    }
+
+    #[test]
+    fn only_bare_words_are_marked() {
+        let cases = [
+            ("[NaN]", r#"[{"NaN":null}]"#),
+            ("[-Infinity,-1]", r#"[{"-Infinity":null},-1]"#),
+            (r#"["é NaN",NaN,"ü"]"#, r#"["é NaN",{"NaN":null},"ü"]"#),
+            (r#"["\\",Infinity]"#, r#"["\\",{"Infinity":null}]"#),
+            (r#"["\"",Infinity]"#, r#"["\"",{"Infinity":null}]"#),
+            ("[null, 1e-5]", "[null, 1e-5]"),
+            ("", ""),
+        ];
+        for (json, expected) in cases {
+            assert_eq!(mark_non_finite(json), expected);
+        }
+    }
+
+    #[test]
+    fn objects_are_not_values() {
+        for value in ["{}", r#"{"NaN": 1}"#, r#"{"NaN": null, "a": null}"#, "nan"] {
+            let error = decode(DOUBLE, &format!("[{value}]")).unwrap_err();
+            assert!(matches!(error, Error::InvalidResponse(_)), "{error:?}");
+        }
+    }
 }

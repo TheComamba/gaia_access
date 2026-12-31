@@ -100,3 +100,103 @@ impl_tuple!(A 0, B 1, C 2, D 3, E 4, F 5, G 6, H 7, I 8, J 9, K 10, L 11, M 12);
 impl_tuple!(A 0, B 1, C 2, D 3, E 4, F 5, G 6, H 7, I 8, J 9, K 10, L 11, M 12, N 13);
 impl_tuple!(A 0, B 1, C 2, D 3, E 4, F 5, G 6, H 7, I 8, J 9, K 10, L 11, M 12, N 13, O 14);
 impl_tuple!(A 0, B 1, C 2, D 3, E 4, F 5, G 6, H 7, I 8, J 9, K 10, L 11, M 12, N 13, O 14, P 15);
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_table::*;
+
+    fn names<S: Selection<TestTable>>(selection: &S) -> Vec<&'static str> {
+        let mut names = Vec::new();
+        selection.columns(&mut names);
+        names
+    }
+
+    fn decode<S: Selection<TestTable>>(selection: &S, cells: Vec<Cell>) -> Result<S::Row, Error> {
+        selection.decode(&mut cells.into_iter())
+    }
+
+    /// Takes a selection of 1 to 16 columns and compares it with the numbers from 0 on, so that a swapped, repeated or
+    /// missing element of any tuple is noticed.
+    macro_rules! assert_tuple {
+        ($($index:literal),*) => {{
+            let selection = ($(Column::<TestTable, i32>::new(stringify!($index)),)*);
+            assert_eq!(names(&selection), [$(stringify!($index)),*]);
+            let cells = vec![$(Cell::Integer($index)),*];
+            assert_eq!(decode(&selection, cells).unwrap(), ($(Some($index),)*));
+        }};
+    }
+
+    #[test]
+    fn tuples_of_every_size_keep_their_order() {
+        assert_tuple!(0);
+        assert_tuple!(0, 1);
+        assert_tuple!(0, 1, 2);
+        assert_tuple!(0, 1, 2, 3);
+        assert_tuple!(0, 1, 2, 3, 4);
+        assert_tuple!(0, 1, 2, 3, 4, 5);
+        assert_tuple!(0, 1, 2, 3, 4, 5, 6);
+        assert_tuple!(0, 1, 2, 3, 4, 5, 6, 7);
+        assert_tuple!(0, 1, 2, 3, 4, 5, 6, 7, 8);
+        assert_tuple!(0, 1, 2, 3, 4, 5, 6, 7, 8, 9);
+        assert_tuple!(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+        assert_tuple!(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11);
+        // Comparing and printing tuples is only possible with up to 12 elements.
+    }
+
+    #[test]
+    fn large_tuples_keep_their_order() {
+        macro_rules! assert_large_tuple {
+            ($($index:tt),*) => {{
+                let selection = ($(Column::<TestTable, i32>::new(stringify!($index)).required(),)*);
+                assert_eq!(names(&selection), [$(stringify!($index)),*]);
+                let row = decode(&selection, vec![$(Cell::Integer($index)),*]);
+                let Ok(row) = row else { panic!("the row was not decoded") };
+                $(assert_eq!(row.$index, $index);)*
+            }};
+        }
+        assert_large_tuple!(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12);
+        assert_large_tuple!(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13);
+        assert_large_tuple!(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14);
+        assert_large_tuple!(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15);
+    }
+
+    #[test]
+    fn nested_tuples_give_nested_rows() {
+        let selection = ((INT, TEXT.required()), LONG, ((BOOLEAN,),));
+        assert_eq!(names(&selection), ["int", "text", "long", "boolean"]);
+        let cells = vec![
+            Cell::Integer(1),
+            Cell::Text("a".into()),
+            Cell::Null,
+            Cell::Bool(true),
+        ];
+        assert_eq!(
+            decode(&selection, cells).unwrap(),
+            ((Some(1), "a".to_string()), None, ((Some(true),),))
+        );
+    }
+
+    #[test]
+    fn a_missing_value_is_an_error_that_names_the_column() {
+        let error = decode(&(INT, LONG), vec![Cell::Integer(1)]).unwrap_err();
+        assert_eq!(
+            error.to_string(),
+            "cannot read a value of column long: the value is missing in the row"
+        );
+        assert!(decode(&INT.required(), vec![]).is_err());
+    }
+
+    #[test]
+    fn a_required_column_reports_nulls_and_wrong_types_differently() {
+        let error = |cell| decode(&INT.required(), vec![cell]).unwrap_err().to_string();
+        assert_eq!(
+            error(Cell::Null),
+            "cannot read a value of column int: the value is null, but the column is required"
+        );
+        assert_eq!(
+            error(Cell::Bool(true)),
+            "cannot read a value of column int: expected an integer, found true"
+        );
+    }
+}

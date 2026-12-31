@@ -320,4 +320,50 @@ mod tests {
         }
         assert!(brightest(LONG, FLOAT).to_adql().is_ok());
     }
+
+    #[test]
+    fn the_order_of_the_calls_does_not_matter() {
+        let expected = "SELECT TOP 5 long FROM test.table WHERE (int = 1)";
+        let queries = [
+            query().select(LONG).filter(INT.eq(1)).top(5),
+            query().top(5).filter(INT.eq(1)).select(LONG),
+        ];
+        for query in queries {
+            assert_eq!(query.to_adql().unwrap(), expected);
+        }
+    }
+
+    #[test]
+    fn the_last_call_of_top_counts() {
+        let adql = |query: Query<TestTable, _>| query.select(LONG).to_adql().unwrap();
+        assert_eq!(
+            adql(query().top(5).top(9)),
+            "SELECT TOP 9 long FROM test.table"
+        );
+        assert_eq!(adql(query().top(0)), "SELECT TOP 0 long FROM test.table");
+    }
+
+    #[test]
+    fn copies_are_equal_and_independent() {
+        let original = query().select(LONG).filter(INT.eq(1)).top(5);
+        let adql = original.to_adql().unwrap();
+        let copy = original.clone();
+        assert_eq!(copy.to_adql().unwrap(), adql);
+        assert_ne!(copy.top(6).filter(INT.eq(2)).to_adql().unwrap(), adql);
+        assert_eq!(original.to_adql().unwrap(), adql);
+    }
+
+    #[test]
+    fn default_is_an_empty_query() {
+        let adql = Query::<TestTable>::default().select(LONG).to_adql();
+        assert_eq!(adql.unwrap(), "SELECT long FROM test.table");
+    }
+
+    #[test]
+    fn debug_shows_all_parts() {
+        let shown = format!("{:?}", query().select(LONG).filter(INT.eq(1)).top(5));
+        for part in ["Column(\"long\")", "int = 1", "Some(5)"] {
+            assert!(shown.contains(part), "{shown}");
+        }
+    }
 }

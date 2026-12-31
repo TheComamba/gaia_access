@@ -163,3 +163,89 @@ impl<T, V> fmt::Debug for Required<T, V> {
         f.debug_tuple("Required").field(&self.column.name).finish()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_table::*;
+
+    #[track_caller]
+    fn assert_adql(condition: Condition<TestTable>, expected: &str) {
+        let mut adql = String::new();
+        condition.render(&mut adql).unwrap();
+        assert_eq!(adql, expected);
+    }
+
+    #[track_caller]
+    fn assert_invalid(condition: Condition<TestTable>, expected: &str) {
+        assert_eq!(condition.render(&mut String::new()).unwrap_err(), expected);
+    }
+
+    #[test]
+    fn text_can_be_compared_by_size() {
+        assert_adql(TEXT.ne("b"), "(text <> 'b')");
+        assert_adql(TEXT.lt("b"), "(text < 'b')");
+        assert_adql(TEXT.le("b"), "(text <= 'b')");
+        assert_adql(TEXT.gt("b"), "(text > 'b')");
+        assert_adql(TEXT.ge("b"), "(text >= 'b')");
+        assert_adql(TEXT.between("a'", "b"), "(text BETWEEN 'a''' AND 'b')");
+    }
+
+    #[test]
+    fn text_does_not_have_to_be_static() {
+        let name = String::from("Gaia DR3 1");
+        let condition = TEXT.eq(&name);
+        drop(name);
+        assert_adql(condition, "(text = 'Gaia DR3 1')");
+    }
+
+    #[test]
+    fn reserved_names_keep_their_quotes() {
+        assert_eq!(SIZE.name(), "\"size\"");
+        assert_adql(SIZE.eq(1), "(\"size\" = 1)");
+        assert_adql(SIZE.between(1, 2), "(\"size\" BETWEEN 1 AND 2)");
+        assert_adql(SIZE.is_null(), "(\"size\" IS NULL)");
+    }
+
+    #[test]
+    fn every_kind_of_column_can_be_checked_for_null() {
+        assert_adql(BOOLEAN.is_null(), "(boolean IS NULL)");
+        assert_adql(TEXTS.is_not_null(), "(texts IS NOT NULL)");
+    }
+
+    #[test]
+    fn between_needs_two_finite_limits() {
+        assert_adql(DOUBLE.between(-1.0, 1.0), "(double BETWEEN -1.0 AND 1.0)");
+        let message = "column float: inf cannot be compared with";
+        assert_invalid(FLOAT.between(f32::INFINITY, 1.0), message);
+        assert_invalid(FLOAT.between(1.0, f32::INFINITY), message);
+        assert_invalid(FLOAT.between(f32::INFINITY, f32::NAN), message);
+    }
+
+    #[test]
+    fn columns_do_not_need_anything_from_their_table() {
+        /// Neither `Send`, `Sync`, `Clone` nor `Debug`.
+        struct Plain(#[allow(dead_code)] *const u8);
+        impl Table for Plain {
+            const NAME: &'static str = "plain";
+        }
+        fn check<X: Copy + fmt::Debug + Send + Sync + 'static>(_: X) {}
+        // The names and the conversion are const, so that users can declare constants of both kinds.
+        const COLUMN: Column<Plain, String> = Column::new("a");
+        const REQUIRED: Required<Plain, String> = COLUMN.required();
+        const NAME: &str = COLUMN.name();
+        check(COLUMN);
+        check(REQUIRED);
+        assert_eq!(NAME, "a");
+
+        fn check_condition<X: Clone + fmt::Debug + Send + Sync + 'static>(_: X) {}
+        check_condition(COLUMN.is_null());
+        check_condition(crate::Query::<Plain>::new().select(COLUMN));
+    }
+
+    #[test]
+    fn debug_shows_the_name() {
+        assert_eq!(format!("{LONG:?}"), "Column(\"long\")");
+        assert_eq!(format!("{:?}", LONG.required()), "Required(\"long\")");
+    }
+}

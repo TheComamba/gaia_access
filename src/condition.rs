@@ -121,3 +121,73 @@ impl<T> fmt::Debug for Condition<T> {
         f.debug_tuple("Condition").field(&self.expression).finish()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_table::*;
+
+    fn render(condition: &Condition<TestTable>) -> Result<String, String> {
+        let mut adql = String::new();
+        condition.render(&mut adql).map(|()| adql)
+    }
+
+    #[test]
+    fn chains_of_the_same_kind_are_flat_on_both_sides() {
+        let [a, b, c, d] = [1, 2, 3, 4].map(|value| INT.eq(value));
+        let and = (a.clone().and(b.clone())).and(c.clone().and(d.clone()));
+        assert_eq!(
+            render(&and).unwrap(),
+            "((int = 1) AND (int = 2) AND (int = 3) AND (int = 4))"
+        );
+        let or = (a.or(b)).or(c.or(d));
+        assert_eq!(
+            render(&or).unwrap(),
+            "((int = 1) OR (int = 2) OR (int = 3) OR (int = 4))"
+        );
+    }
+
+    #[test]
+    fn long_chains_do_not_overflow_the_stack() {
+        let count = 100_000;
+        let condition = (1..count).fold(INT.eq(0), |chain, value| chain.or(INT.eq(value)));
+        let adql = render(&condition.clone()).unwrap();
+        assert_eq!(adql.matches("int = ").count(), count as usize);
+        assert_eq!(adql.matches('(').count(), count as usize + 1);
+    }
+
+    #[test]
+    fn one_invalid_part_makes_the_whole_condition_invalid() {
+        let valid = || INT.eq(1);
+        let invalid = || DOUBLE.lt(f64::NAN);
+        for condition in [
+            invalid(),
+            valid().and(invalid()),
+            invalid().and(valid()),
+            valid().or(invalid()),
+            invalid().or(valid()),
+            valid().or(valid().and(invalid())),
+        ] {
+            assert_eq!(
+                render(&condition),
+                Err("column double: NaN cannot be compared with".to_string())
+            );
+        }
+    }
+
+    #[test]
+    fn the_first_invalid_part_is_reported() {
+        let condition = DOUBLE.lt(f64::NAN).and(FLOAT.lt(f32::INFINITY));
+        assert!(render(&condition).unwrap_err().contains("column double"));
+    }
+
+    #[test]
+    fn debug_shows_the_comparison() {
+        let shown = format!("{:?}", INT.eq(1).or(TEXT.is_null()));
+        assert!(shown.starts_with("Condition(Or("), "{shown}");
+        assert!(
+            shown.contains("int = 1") && shown.contains("text IS NULL"),
+            "{shown}"
+        );
+    }
+}

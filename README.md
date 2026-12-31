@@ -74,6 +74,8 @@ The same is true for the list of features in `Cargo.toml`.
 
 Because the crate offers no default functionality, a mere `cargo test` will fail. You have to run `cargo test --all-features`, which is exactly what the `test.sh` script does.
 
+The Python script has its own tests, which run offline. After `generate_code.sh` has created the virtual environment, run them with `venv/bin/python -m unittest discover -s scripts`.
+
 ## License
 
 This software is distributed under the [MIT](https://choosealicense.com/licenses/mit/) license. In a nutshell this means that all code is made public, and you are free to use it without any charge.
