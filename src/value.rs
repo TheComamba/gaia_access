@@ -4,6 +4,11 @@ use crate::response::Cell;
 ///
 /// These are `i64`, `i32`, `i16`, `u8`, `f64`, `f32`, `bool`, `String`, and a `Vec` of any of them. The trait is
 /// sealed, so it cannot be implemented for other types.
+///
+/// # NaN
+///
+/// Arrays of `f64` and `f32` can contain `NaN`, and in some columns often do. A column that is not an array appears to
+/// be null instead: the archive sends a computed scalar `NaN` as null, so it cannot be told apart from a missing value.
 pub trait Value: sealed::Value {}
 
 /// A [`Value`] that conditions can compare for equality: everything except arrays.

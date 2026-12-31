@@ -1,4 +1,13 @@
 //! Reads the JSON answers of the archive.
+//!
+//! How the archive writes numbers that are not finite, as observed in December 2026:
+//!
+//! - `NaN` in an array is a bare `NaN`, which is not valid JSON. This is common, for example in
+//!   `fund_freq1_harmonic_ampl_g` of `gaiadr3.vari_cepheid`.
+//! - A scalar `NaN` is `null`. This was only seen with `CAST('NaN' AS REAL)` and `CAST('NaN' AS DOUBLE PRECISION)`,
+//!   because no stored scalar `NaN` was found.
+//! - A scalar infinity is a bare `Infinity` or `-Infinity`. This was only seen with computed values as well.
+//! - Infinities and nulls within arrays were not seen. The former are decoded, the latter are an error.
 
 // Sending queries is not implemented yet, so only the tests use this.
 #![cfg_attr(not(test), expect(dead_code))]
