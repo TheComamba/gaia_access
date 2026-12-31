@@ -5,9 +5,29 @@
 //!
 //! Every column of the archive is a typed constant, a [`Column`]. A [`Query`] selects columns and filters rows by
 //! [`Condition`]s on them. The types of the columns determine the type of the resulting rows.
+//!
+//! Every schema of the archive is a module behind a feature of the same name, which contains a module for each table.
+//!
+//! ```
+//! # #[cfg(feature = "gaiadr3")]
+//! # {
+//! use gaia_access::gaiadr3::gaia_source as gs;
+//!
+//! let query = gs::query()
+//!     .select((gs::DESIGNATION.required(), gs::TEFF_GSPPHOT))
+//!     .filter(gs::PHOT_G_MEAN_MAG.lt(5.0))
+//!     .top(3);
+//! assert_eq!(
+//!     query.to_adql()?,
+//!     "SELECT TOP 3 designation, teff_gspphot FROM gaiadr3.gaia_source WHERE (phot_g_mean_mag < 5.0)"
+//! );
+//! # }
+//! # Ok::<(), gaia_access::Error>(())
+//! ```
 
 mod column;
 mod condition;
+mod data;
 mod error;
 mod query;
 mod response;
@@ -20,6 +40,9 @@ mod test_table;
 
 pub use column::{Column, Required};
 pub use condition::Condition;
+// Without any feature, there are no tables to export.
+#[allow(unused_imports)]
+pub use data::*;
 pub use error::{Error, HttpError};
 pub use query::Query;
 pub use selection::Selection;

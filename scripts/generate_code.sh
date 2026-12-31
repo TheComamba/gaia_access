@@ -21,8 +21,8 @@ $PYTHON_CMD -m venv venv
 # Activate the virtual environment
 source venv/bin/activate
 
-# Install necessary modules
-pip install requests chardet
+# Install the necessary module
+pip install requests
 
 # Execute the script
 $PYTHON_CMD scripts/generate_code.py

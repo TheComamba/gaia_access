@@ -26,19 +26,6 @@ the steps refer to it and do not repeat it.
 
 - Everything is re-exported at the crate root from private modules: `Table`, `Column`, `Required`, `Value`,
   `Comparable`, `Ordered`, `Selection`, `Condition`, `Query`, `Error`, `HttpError`.
-- A generated table module needs this, with fully qualified paths because `Table` is also the marker's name:
-
-  ```rust
-  pub struct Table;
-  impl crate::Table for Table {
-      const NAME: &'static str = "gaiadr3.gaia_source";
-  }
-  pub fn query() -> crate::Query<Table> { crate::Query::new() }
-  pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
-  ```
-
-  `Column::new` takes the name as written in ADQL, so with double quotes where the archive lists them:
-  `Column::new("\"size\"")`. The marker needs no derives.
 - [response.rs](../src/response.rs) is only used by its tests until PR 2 and has an `expect(dead_code)`, which
   has to be removed there. `Response::parse(json)?.into_rows(&selection)` gives the rows. The column names in the
   metadata are not read yet.
@@ -46,21 +33,27 @@ the steps refer to it and do not repeat it.
 
 **Generated code**
 
-- [scripts/generate_code.py](../scripts/generate_code.py) downloads the archive's table list and generates
-  everything in `src/data/`, plus the features between `# begin generated` and `# end generated` in
-  [Cargo.toml](../Cargo.toml). [scripts/generate_code.sh](../scripts/generate_code.sh) wraps it: it sets up a
-  Python venv, runs the script and then `cargo fmt`.
-- `src/data/` is still in the old design and not part of the crate: `src/lib.rs` has no `mod data`. The features
-  therefore have no effect.
+- [scripts/generate_code.py](../scripts/generate_code.py) joins the archive's `tables.xml` (names, descriptions,
+  units) with `tap_schema.columns` (types) and generates everything in `src/data/`, plus the features between
+  `# begin generated` and `# end generated` in [Cargo.toml](../Cargo.toml).
+  [scripts/generate_code.sh](../scripts/generate_code.sh) wraps it: it sets up a Python venv, runs the script and
+  then `cargo fmt`.
+- It writes nothing before all data is downloaded and checked. It stops on columns that are in only one source, on
+  unknown types, and on names that are not valid or not unique in Rust. HTTP 503 and connection failures are retried
+  for about ten minutes.
+- All 12,073 columns of 368 tables are generated, one file per table: `src/data/<schema>/<table>.rs` with the marker
+  `Table`, `query()` and one constant per column. Everything is sorted by name, so the order in which the archive
+  answers does not matter.
+- `mod data` is private, and `src/lib.rs` re-exports its schemas: `gaia_access::gaiadr3::gaia_source::RA`.
+- Descriptions are shown literally, without interpreting their LaTeX or HTML. Only URLs and lists are formatted.
 - [check_for_updates.yml](../.github/workflows/check_for_updates.yml) runs the generator weekly and fails if
   that changes any file, so the committed output must always match the generator.
 
 **Features**
 
-- The crate has 380 features. crates.io
-  [limits new versions to 300](https://doc.rust-lang.org/cargo/reference/features.html).
-- The new design has 10, one per schema with tables: `external`, `gaiadr1`, `gaiadr2`, `gaiadr3`, `gaiadr4`,
-  `gaiaedr3`, `gaiafpr`, `public`, `tap_config`, `tap_schema`. `job_upload` and `tap_upload` have no tables.
+- There are 10, one per schema with tables: `external`, `gaiadr1`, `gaiadr2`, `gaiadr3`, `gaiadr4`, `gaiaedr3`,
+  `gaiafpr`, `public`, `tap_config`, `tap_schema`. `job_upload` and `tap_upload` have no tables and are skipped.
+- crates.io [limits new versions to 300](https://doc.rust-lang.org/cargo/reference/features.html).
 
 **The archive**
 
@@ -127,3 +120,6 @@ the steps refer to it and do not repeat it.
   methods of `Selection` and `Comparable` are therefore `#[doc(hidden)]` in the public traits.
 - Stable `rustdoc` does not check the error codes of `compile_fail` tests. Check them with
   `RUSTC_BOOTSTRAP=1 cargo test --doc`.
+- Descriptions from the archive contain indented lines, brackets, HTML and bare URLs. Unescaped, rustdoc warns about
+  them or runs them as code examples, so `escape_markdown` in the generator has to cover any new text.
+- `cargo clippy` and `cargo test` only see the generated modules with `--all-features`.
