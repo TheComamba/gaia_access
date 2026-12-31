@@ -1,6 +1,6 @@
 # API redesign for 0.3.0
 
-Status: decided, not implemented. The steps are in the numbered files, listed in [README.md](README.md).
+Status: decided, partly implemented. The steps are in the numbered files, listed in [README.md](README.md).
 
 ## Summary
 
@@ -160,6 +160,7 @@ pub enum Error {
     Http(HttpError),                           // opaque, hides ureq
     Service { status: u16, message: String },  // the archive's own explanation
     Truncated { limit: usize },                // 50,000 rows reached
+    InvalidResponse(String),                   // not the expected JSON structure
     Decode { column: String, message: String },
 }
 ```

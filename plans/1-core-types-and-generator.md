@@ -14,29 +14,7 @@ Use one commit for the core types and one for the generator with its output. Rev
 
 ### 1. Check how the archive writes NaN — closed
 
-### 2. Write the core types — open
-
-Replace the old API with the types that describe and decode a query, without any network code:
-
-- The `Table` trait, `Column<T, V>`, `.required()`, and selections of a single column or a tuple of up to 16,
-  which can be nested.
-- `Condition<T>` and the condition methods on columns.
-- `Query<T, S>` with `select`, `filter`, `top` and `to_adql`.
-- Decoding of a JSON response into rows. Integers are range-checked. Bare `NaN` and infinities are
-  decoded as such, and `long` array elements from strings (see Context in [README.md](README.md)).
-- `Error` as in the proposal, with `Display` and `std::error::Error`.
-
-Delete `src/condition.rs`, `src/query.rs`, `src/result.rs`, `src/traits.rs` and `src/test_completeness.rs` as far
-as they are not reused. Take `mod data` and the crate-level example out of `src/lib.rs`: the generated code does
-not fit the new types until the generator is rewritten in the next step.
-
-Verify with a small table defined in the tests:
-
-- ADQL rendering, including `AND`/`OR` nesting, quotes in text, booleans, and a rejected `NaN`.
-- Decoding of every value type, arrays, nulls, `NaN` in the form the archive sends it, and `54084976970554113` as an
-  exact `i64`.
-- Errors for a null in a required column, an out-of-range integer and a wrong type, each naming the column.
-- `compile_fail` doctests for a column of another table and for a value of the wrong type.
+### 2. Write the core types — closed
 
 ### 3. Rewrite the generator — open
 

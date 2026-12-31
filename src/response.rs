@@ -1,0 +1,398 @@
+//! Reads the JSON answers of the archive.
+
+// Sending queries is not implemented yet, so only the tests use this.
+#![cfg_attr(not(test), expect(dead_code))]
+
+use std::{borrow::Cow, fmt};
+
+use serde::{
+    Deserialize, Deserializer,
+    de::{IgnoredAny, MapAccess, SeqAccess, Visitor},
+};
+
+use crate::{Error, Selection, Table};
+
+/// The answer to a successful query.
+#[derive(Debug, Deserialize)]
+pub(crate) struct Response {
+    /// One entry per column.
+    metadata: Vec<IgnoredAny>,
+    data: Vec<Vec<Cell>>,
+}
+
+impl Response {
+    pub(crate) fn parse(json: &str) -> Result<Self, Error> {
+        serde_json::from_str(&mark_non_finite(json))
+            .map_err(|error| Error::InvalidResponse(error.to_string()))
+    }
+
+    /// Converts the data into the rows that the selection describes.
+    pub(crate) fn into_rows<T: Table, S: Selection<T>>(
+        self,
+        selection: &S,
+    ) -> Result<Vec<S::Row>, Error> {
+        let mut columns = Vec::new();
+        selection.columns(&mut columns);
+        let check_width = |what: &str, width: usize| {
+            if width == columns.len() {
+                Ok(())
+            } else {
+                Err(Error::InvalidResponse(format!(
+                    "{what} has {width} columns instead of {}",
+                    columns.len()
+                )))
+            }
+        };
+        check_width("the table", self.metadata.len())?;
+        self.data
+            .into_iter()
+            .map(|cells| {
+                check_width("a row", cells.len())?;
+                selection.decode(&mut cells.into_iter())
+            })
+            .collect()
+    }
+}
+
+/// A single value as sent by the archive.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Cell {
+    Null,
+    Bool(bool),
+    /// Holds every integer that serde_json reads without loss.
+    Integer(i128),
+    Float(f64),
+    Text(String),
+    Array(Vec<Cell>),
+}
+
+impl Cell {
+    /// Describes the difference between this cell and the expected type.
+    pub(crate) fn is_not(&self, expected: &str) -> String {
+        let found = match self {
+            Cell::Null => "null".to_string(),
+            Cell::Bool(value) => value.to_string(),
+            Cell::Integer(value) => value.to_string(),
+            Cell::Float(value) => format!("{value:?}"),
+            Cell::Text(value) => format!("the text {value:?}"),
+            Cell::Array(_) => "an array".to_string(),
+        };
+        format!("expected {expected}, found {found}")
+    }
+}
+
+impl<'de> Deserialize<'de> for Cell {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        deserializer.deserialize_any(CellVisitor)
+    }
+}
+
+struct CellVisitor;
+
+impl<'de> Visitor<'de> for CellVisitor {
+    type Value = Cell;
+
+    fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("a value or an array")
+    }
+
+    fn visit_unit<E>(self) -> Result<Cell, E> {
+        Ok(Cell::Null)
+    }
+
+    fn visit_bool<E>(self, value: bool) -> Result<Cell, E> {
+        Ok(Cell::Bool(value))
+    }
+
+    fn visit_i64<E>(self, value: i64) -> Result<Cell, E> {
+        Ok(Cell::Integer(value.into()))
+    }
+
+    fn visit_u64<E>(self, value: u64) -> Result<Cell, E> {
+        Ok(Cell::Integer(value.into()))
+    }
+
+    fn visit_f64<E>(self, value: f64) -> Result<Cell, E> {
+        Ok(Cell::Float(value))
+    }
+
+    fn visit_str<E>(self, value: &str) -> Result<Cell, E> {
+        Ok(Cell::Text(value.to_string()))
+    }
+
+    fn visit_string<E>(self, value: String) -> Result<Cell, E> {
+        Ok(Cell::Text(value))
+    }
+
+    fn visit_seq<A: SeqAccess<'de>>(self, mut elements: A) -> Result<Cell, A::Error> {
+        let mut cells = Vec::new();
+        while let Some(cell) = elements.next_element()? {
+            cells.push(cell);
+        }
+        Ok(Cell::Array(cells))
+    }
+
+    /// Reads what [`mark_non_finite`] writes. The archive itself sends no objects as values.
+    fn visit_map<A: MapAccess<'de>>(self, mut entries: A) -> Result<Cell, A::Error> {
+        let value = match entries.next_entry::<String, ()>()? {
+            Some((key, ())) => match key.as_str() {
+                "NaN" => Some(f64::NAN),
+                "Infinity" => Some(f64::INFINITY),
+                "-Infinity" => Some(f64::NEG_INFINITY),
+                _ => None,
+            },
+            None => None,
+        };
+        value
+            .map(Cell::Float)
+            .ok_or_else(|| serde::de::Error::custom("unexpected object as a value"))
+    }
+}
+
+/// The archive writes numbers that are not finite as bare words, which is not valid JSON. This replaces each of
+/// them by an object, for example `{"NaN":null}`. The same words inside strings stay as they are.
+fn mark_non_finite(json: &str) -> Cow<'_, str> {
+    let bytes = json.as_bytes();
+    let mut marked = String::new();
+    let mut copied = 0;
+    let mut in_string = false;
+    let mut position = 0;
+    while position < bytes.len() {
+        match bytes[position] {
+            b'\\' if in_string => position += 1,
+            b'"' => in_string = !in_string,
+            b'N' | b'I' | b'-' if !in_string => {
+                let word = ["NaN", "Infinity", "-Infinity"]
+                    .into_iter()
+                    .find(|word| bytes[position..].starts_with(word.as_bytes()));
+                if let Some(word) = word {
+                    marked.push_str(&json[copied..position]);
+                    marked.push_str(&format!("{{\"{word}\":null}}"));
+                    position += word.len();
+                    copied = position;
+                    continue;
+                }
+            }
+            _ => {}
+        }
+        position += 1;
+    }
+    if copied == 0 {
+        return Cow::Borrowed(json);
+    }
+    marked.push_str(&json[copied..]);
+    Cow::Owned(marked)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_table::*;
+
+    /// Decodes a response with a single row.
+    fn decode<S: Selection<TestTable>>(selection: S, row: &str) -> Result<S::Row, Error> {
+        let mut columns = Vec::new();
+        selection.columns(&mut columns);
+        // Copied from a response of the archive, except for the name.
+        let metadata = vec![
+            r#"{"name": "x", "datatype": "double", "xtype": null, "arraysize": null,
+                "description": null, "unit": "deg", "ucd": null, "utype": null}"#;
+            columns.len()
+        ];
+        let json = format!(
+            r#"{{"metadata": [{}], "data": [{row}]}}"#,
+            metadata.join(", ")
+        );
+        let mut rows = Response::parse(&json)?.into_rows(&selection)?;
+        assert_eq!(rows.len(), 1);
+        Ok(rows.remove(0))
+    }
+
+    /// Asserts that decoding fails with an error that names the column and contains the message.
+    #[track_caller]
+    fn assert_decode_error<S: Selection<TestTable>>(
+        selection: S,
+        row: &str,
+        expected_column: &str,
+        expected_message: &str,
+    ) {
+        match decode(selection, row) {
+            Err(Error::Decode { column, message }) => {
+                assert_eq!(column, expected_column);
+                assert!(message.contains(expected_message), "{message}");
+            }
+            Err(other) => panic!("{other:?}"),
+            Ok(_) => panic!("{row} was decoded"),
+        }
+    }
+
+    #[test]
+    fn every_scalar_type_is_decoded() {
+        let row = decode(
+            ((LONG, INT, SHORT, BYTE), (DOUBLE, FLOAT, BOOLEAN, TEXT)),
+            r#"[54084976970554113, -2147483648, -32768, 255, 45.00432028915398, 5.1, true, "Gaia \"DR3\" é"]"#,
+        );
+        assert_eq!(
+            row.unwrap(),
+            (
+                (
+                    Some(54084976970554113),
+                    Some(i32::MIN),
+                    Some(i16::MIN),
+                    Some(255)
+                ),
+                (
+                    Some(45.00432028915398),
+                    Some(5.1),
+                    Some(true),
+                    Some("Gaia \"DR3\" é".to_string())
+                )
+            )
+        );
+    }
+
+    #[test]
+    fn every_array_type_is_decoded() {
+        let row = decode(
+            (
+                (LONGS, INTS, SHORTS, BYTES),
+                (DOUBLES, FLOATS, BOOLEANS, TEXTS),
+            ),
+            r#"[["2206764715068082305", 5], [1, -2], [3], [], [0.1, 2], [5.1], [true, false], ["SB1", "Orbital"]]"#,
+        );
+        assert_eq!(
+            row.unwrap(),
+            (
+                (
+                    Some(vec![2206764715068082305, 5]),
+                    Some(vec![1, -2]),
+                    Some(vec![3]),
+                    Some(vec![])
+                ),
+                (
+                    Some(vec![0.1, 2.0]),
+                    Some(vec![5.1]),
+                    Some(vec![true, false]),
+                    Some(vec!["SB1".to_string(), "Orbital".to_string()])
+                )
+            )
+        );
+    }
+
+    #[test]
+    fn required_columns_are_not_optional() {
+        let row: (i64, Option<f64>) = decode((LONG.required(), DOUBLE), "[1, null]").unwrap();
+        assert_eq!(row, (1, None));
+    }
+
+    #[test]
+    fn nulls_are_none() {
+        assert_eq!(
+            decode((LONG, FLOAT, TEXT, FLOATS), "[null, null, null, null]").unwrap(),
+            (None, None, None, None)
+        );
+    }
+
+    #[test]
+    fn extreme_integers_are_exact() {
+        let row = decode(
+            (LONG, LONG, LONGS),
+            r#"[9223372036854775807, -9223372036854775808, ["-9223372036854775808"]]"#,
+        );
+        assert_eq!(
+            row.unwrap(),
+            (Some(i64::MAX), Some(i64::MIN), Some(vec![i64::MIN]))
+        );
+    }
+
+    #[test]
+    fn numbers_that_are_not_finite_are_decoded() {
+        let (double, float, floats, doubles) = decode(
+            (DOUBLE, FLOAT, FLOATS, DOUBLES),
+            "[NaN, -Infinity, [0.18879923, NaN,NaN], [Infinity,-Infinity, -1.5]]",
+        )
+        .unwrap();
+        assert!(double.unwrap().is_nan());
+        assert_eq!(float, Some(f32::NEG_INFINITY));
+        let floats = floats.unwrap();
+        assert_eq!(floats[0], 0.18879923);
+        assert!(floats[1].is_nan() && floats[2].is_nan());
+        assert_eq!(doubles.unwrap(), [f64::INFINITY, f64::NEG_INFINITY, -1.5]);
+    }
+
+    #[test]
+    fn text_keeps_the_names_of_numbers() {
+        let row = decode(
+            (TEXT, TEXT, DOUBLE, TEXTS),
+            r#"["NaN", "a \" NaN, -Infinity \\", NaN, ["Infinity", "\\\"NaN"]]"#,
+        )
+        .unwrap();
+        assert_eq!(row.0.unwrap(), "NaN");
+        assert_eq!(row.1.unwrap(), "a \" NaN, -Infinity \\");
+        assert!(row.2.unwrap().is_nan());
+        assert_eq!(row.3.unwrap(), ["Infinity", "\\\"NaN"]);
+    }
+
+    #[test]
+    fn valid_json_is_not_copied() {
+        let json = r#"{"data": [["NaN", -1.5]]}"#;
+        assert!(matches!(mark_non_finite(json), Cow::Borrowed(_)));
+    }
+
+    #[test]
+    fn null_in_a_required_column_is_an_error() {
+        assert_decode_error((LONG, TEXT.required()), "[1, null]", "text", "null");
+    }
+
+    #[test]
+    fn numbers_out_of_range_are_errors() {
+        assert_decode_error(BYTE, "[256]", "byte", "256 is out of range for u8");
+        assert_decode_error(BYTE, "[-1]", "byte", "out of range");
+        assert_decode_error(SHORT, "[32768]", "short", "out of range");
+        assert_decode_error(INT, "[2147483648]", "int", "out of range");
+        assert_decode_error(LONG, "[9223372036854775808]", "long", "out of range");
+        assert_decode_error(FLOAT, "[1e300]", "float", "out of range");
+        assert_decode_error(LONGS, r#"[["9223372036854775808"]]"#, "longs", "element 0");
+        assert_decode_error(SHORTS, "[[1, 32768]]", "shorts", "element 1");
+    }
+
+    #[test]
+    fn wrong_types_are_errors() {
+        assert_decode_error(LONG, r#"["5"]"#, "long", "expected an integer");
+        assert_decode_error(LONG, "[5.0]", "long", "expected an integer");
+        assert_decode_error(LONG, "[NaN]", "long", "expected an integer");
+        assert_decode_error(LONGS, "[[1, Infinity]]", "longs", "expected an integer");
+        assert_decode_error(INTS, r#"[["5"]]"#, "ints", "expected an integer");
+        assert_decode_error(DOUBLE, r#"["NaN"]"#, "double", "expected a number");
+        assert_decode_error(DOUBLES, r#"[["5.0"]]"#, "doubles", "expected a number");
+        assert_decode_error(BOOLEAN, "[1]", "boolean", "expected a boolean");
+        assert_decode_error(TEXT, "[true]", "text", "expected text");
+        assert_decode_error(FLOATS, "[5.0]", "floats", "expected an array");
+        assert_decode_error(FLOAT, "[[5.0]]", "float", "expected a number");
+        assert_decode_error(FLOATS, "[[1.0, null]]", "floats", "element 1");
+    }
+
+    #[test]
+    fn unexpected_structures_are_errors() {
+        for json in [
+            "",
+            "<html>",
+            r#"{"metadata": []}"#,
+            r#"{"metadata": [{"name": "long"}], "data": [[1]"#,
+            r#"{"metadata": [{"name": "long"}], "data": [[{"a": null}]]}"#,
+            r#"{"metadata": [{"name": "long"}], "data": [[1, 2]]}"#,
+            r#"{"metadata": [{"name": "long"}], "data": [[]]}"#,
+            r#"{"metadata": [], "data": []}"#,
+        ] {
+            let rows = Response::parse(json).and_then(|response| response.into_rows(&LONG));
+            assert!(matches!(rows, Err(Error::InvalidResponse(_))), "{json}");
+        }
+    }
+
+    #[test]
+    fn an_empty_result_has_no_rows() {
+        let json = r#"{"metadata": [{"name": "long"}], "data": []}"#;
+        let rows = Response::parse(json).unwrap().into_rows(&LONG).unwrap();
+        assert!(rows.is_empty());
+    }
+}

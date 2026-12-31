@@ -1,230 +1,321 @@
-//! This module implements the builder for Gaia queries.
-//!
-//! The query builder is a struct that allows the user to build a query to the Gaia archive in a type-safe way. The query is built by chaining methods that add clauses to the query, such as selecting columns, adding conditions, and setting the number of rows to return.
-//! The `do_query` method sends the query to the Gaia archive and returns the result.
-//!
-//! # Example
-//!
-//! ```
-//! use gaia_access::{
-//!     condition::GaiaCondition,
-//!     data::gaiadr3::{
-//!         gaia_source::{gaia_source, Col},
-//!         gaiadr3,
-//!     },
-//!     query::GaiaQueryBuilder,
-//!     result::{get_float, get_string, GaiaResult},
-//! };
-//!
-//! const NUMBER_OF_COLUMNS: usize = 20;
-//!
-//! let col = Col::ecl_lon;
-//! let cond = GaiaCondition::LessThan(col, 10.0);
-//! let result = GaiaQueryBuilder::new(gaiadr3, gaia_source)
-//!     .top(NUMBER_OF_COLUMNS)
-//!     .select(vec![col])
-//!     .where_clause(cond)
-//!     .do_query()
-//!     .unwrap();
-//! assert_eq!(result.columns[0], col);
-//! let ecl_lon = get_float(result.data[0].get(&col).unwrap()).unwrap();
-//! assert!(ecl_lon < 10.0);
-//! ```
+use std::{fmt, marker::PhantomData};
 
-use crate::{
-    condition::GaiaCondition,
-    error::GaiaError,
-    result::{GaiaResponse, GaiaResult},
-    traits::{Column, Schema, Table},
-};
+use crate::{Condition, Error, Selection, Table};
 
-/// The query builder for Gaia queries.
+/// A query on the table `T`, returning the [selection](Selection) `S`.
 ///
-/// This struct is templated over the schema, table, and column types. The schema and table types are used to specify which data to query. The Column type is an enum that represents the columns of the table.
-pub struct GaiaQueryBuilder<S: Schema, T: Table, C: Column> {
-    schema: S,
-    table: T,
+/// ```
+/// # mod gaia_source {
+/// #     use gaia_access::Column;
+/// #     pub struct Table;
+/// #     impl gaia_access::Table for Table {
+/// #         const NAME: &'static str = "gaiadr3.gaia_source";
+/// #     }
+/// #     pub fn query() -> gaia_access::Query<Table> { gaia_access::Query::new() }
+/// #     pub const DESIGNATION: Column<Table, String> = Column::new("designation");
+/// #     pub const TEFF_GSPPHOT: Column<Table, f32> = Column::new("teff_gspphot");
+/// #     pub const PHOT_G_MEAN_MAG: Column<Table, f32> = Column::new("phot_g_mean_mag");
+/// # }
+/// use gaia_source as gs;
+///
+/// let query = gs::query()
+///     .select((gs::DESIGNATION.required(), gs::TEFF_GSPPHOT))
+///     .filter(gs::PHOT_G_MEAN_MAG.lt(5.0))
+///     .top(3);
+/// assert_eq!(
+///     query.to_adql()?,
+///     "SELECT TOP 3 designation, teff_gspphot FROM gaiadr3.gaia_source WHERE (phot_g_mean_mag < 5.0)"
+/// );
+/// # Ok::<(), gaia_access::Error>(())
+/// ```
+#[must_use = "a query only describes what to request"]
+pub struct Query<T, S = ()> {
+    selection: S,
+    conditions: Vec<Condition<T>>,
     top: Option<usize>,
-    columns: Vec<C>,
-    conditions: Vec<GaiaCondition<C>>,
+    marker: PhantomData<fn() -> T>,
 }
 
-impl<S: Schema, T: Table, C: Column> GaiaQueryBuilder<S, T, C> {
-    /// Create a new GaiaQueryBuilder.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use gaia_access::{
-    ///     data::gaiadr3::{
-    ///         gaia_source::{gaia_source, Col},
-    ///         gaiadr3,
-    ///     },
-    ///     query::GaiaQueryBuilder,
-    /// };
-    ///
-    /// // Type annotations are needed in this example because no method involving the columns is called.
-    /// let query_builder: GaiaQueryBuilder<_, _, Col> = GaiaQueryBuilder::new(gaiadr3, gaia_source);
-    /// ```
-    pub fn new(schema: S, table: T) -> Self {
-        GaiaQueryBuilder {
-            schema,
-            table,
-            top: None,
-            columns: Vec::new(),
+impl<T: Table> Query<T> {
+    /// Starts a query. The generated modules have a function `query` that does the same.
+    pub const fn new() -> Self {
+        Query {
+            selection: (),
             conditions: Vec::new(),
+            top: None,
+            marker: PhantomData,
         }
     }
 
-    /// Choose which columns to return from the query.
-    ///
-    /// # Example
+    /// Chooses what to return for each row. The type of the rows follows from it, see [`Selection::Row`].
     ///
     /// ```
-    /// use gaia_access::{
-    ///     data::gaiadr3::{
-    ///         gaia_source::{gaia_source, Col},
-    ///         gaiadr3,
-    ///     },
-    ///     query::GaiaQueryBuilder,
-    /// };
+    /// # struct GaiaSource;
+    /// # impl gaia_access::Table for GaiaSource {
+    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
+    /// # }
+    /// # struct ApClass;
+    /// # impl gaia_access::Table for ApClass {
+    /// #     const NAME: &'static str = "gaiadr4.ap_class";
+    /// # }
+    /// # use gaia_access::{Column, Query};
+    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
     ///
-    /// let query_builder = GaiaQueryBuilder::new(gaiadr3, gaia_source)
-    ///     .select(vec![Col::designation, Col::teff_gspphot]);
+    /// Query::<GaiaSource>::new().select(RA);
     /// ```
-    pub fn select(mut self, mut columns: Vec<C>) -> Self {
-        self.columns.append(&mut columns);
-        self
+    ///
+    /// Columns of another table do not compile:
+    ///
+    /// ```compile_fail,E0277
+    /// # struct GaiaSource;
+    /// # impl gaia_access::Table for GaiaSource {
+    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
+    /// # }
+    /// # struct ApClass;
+    /// # impl gaia_access::Table for ApClass {
+    /// #     const NAME: &'static str = "gaiadr4.ap_class";
+    /// # }
+    /// # use gaia_access::{Column, Query};
+    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
+    ///
+    /// Query::<ApClass>::new().select(RA);
+    /// ```
+    pub fn select<S: Selection<T>>(self, selection: S) -> Query<T, S> {
+        Query {
+            selection,
+            conditions: self.conditions,
+            top: self.top,
+            marker: PhantomData,
+        }
     }
+}
 
-    /// Sets the maximum number of results to return.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use gaia_access::{
-    ///     data::gaiadr3::{
-    ///         gaia_source::{gaia_source, Col},
-    ///         gaiadr3,
-    ///     },
-    ///     query::GaiaQueryBuilder,
-    /// };
-    ///
-    /// // Type annotations are needed in this example because no method involving the columns is called.
-    /// let query_builder: GaiaQueryBuilder<_, _, Col> = GaiaQueryBuilder::new(gaiadr3, gaia_source)
-    ///     .top(10);
-    /// ```
-    pub fn top(mut self, top: usize) -> Self {
-        self.top = Some(top);
-        self
+impl<T: Table> Default for Query<T> {
+    fn default() -> Self {
+        Self::new()
     }
+}
 
-    /// Add a condition to the query.
-    ///
-    /// # Example
+impl<T: Table, S> Query<T, S> {
+    /// Returns only rows that fulfil the condition. If called repeatedly, rows must fulfil all of the conditions.
     ///
     /// ```
-    /// use gaia_access::{
-    ///     condition::GaiaCondition,
-    ///     data::gaiadr3::{
-    ///         gaia_source::{gaia_source, Col},
-    ///         gaiadr3,
-    ///     },
-    ///     query::GaiaQueryBuilder,
-    /// };
+    /// # struct GaiaSource;
+    /// # impl gaia_access::Table for GaiaSource {
+    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
+    /// # }
+    /// # struct ApClass;
+    /// # impl gaia_access::Table for ApClass {
+    /// #     const NAME: &'static str = "gaiadr4.ap_class";
+    /// # }
+    /// # use gaia_access::{Column, Query};
+    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
     ///
-    /// let query_builder = GaiaQueryBuilder::new(gaiadr3, gaia_source)
-    ///     .where_clause(GaiaCondition::LessThan(Col::phot_g_mean_mag, 10.0));
+    /// Query::<GaiaSource>::new().filter(RA.lt(5.0));
     /// ```
-    pub fn where_clause(mut self, condition: GaiaCondition<C>) -> Self {
+    ///
+    /// Conditions on another table do not compile:
+    ///
+    /// ```compile_fail,E0308
+    /// # struct GaiaSource;
+    /// # impl gaia_access::Table for GaiaSource {
+    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
+    /// # }
+    /// # struct ApClass;
+    /// # impl gaia_access::Table for ApClass {
+    /// #     const NAME: &'static str = "gaiadr4.ap_class";
+    /// # }
+    /// # use gaia_access::{Column, Query};
+    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
+    ///
+    /// Query::<ApClass>::new().filter(RA.lt(5.0));
+    /// ```
+    pub fn filter(mut self, condition: Condition<T>) -> Self {
         self.conditions.push(condition);
         self
     }
 
-    /// Returns the query string for inspection.
+    /// Returns at most `rows` rows. If called repeatedly, the last call counts.
+    pub fn top(mut self, rows: usize) -> Self {
+        self.top = Some(rows);
+        self
+    }
+}
+
+impl<T: Table, S: Selection<T>> Query<T, S> {
+    /// Renders the query in ADQL, the query language of the archive.
     ///
-    /// This method returns the query string that will be sent to the Gaia archive. This can be useful for debugging or logging purposes. Note that you do not have to call this method to send the query, as the `do_query` method will do that for you.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use gaia_access::{
-    ///     condition::GaiaCondition,
-    ///     data::gaiadr3::{
-    ///         gaia_source::{gaia_source, Col},
-    ///         gaiadr3,
-    ///     },
-    ///     query::GaiaQueryBuilder,
-    /// };
-    ///
-    /// let query_builder = GaiaQueryBuilder::new(gaiadr3, gaia_source)
-    ///     .select(vec![Col::designation, Col::teff_gspphot])
-    ///     .where_clause(GaiaCondition::LessThan(Col::phot_g_mean_mag, 10.5));
-    /// let query_string = query_builder.query_string();
-    /// assert_eq!(query_string, "SELECT designation, teff_gspphot FROM gaiadr3.gaia_source WHERE (phot_g_mean_mag < 10.5)");
-    /// ```
-    pub fn query_string(&self) -> String {
-        let mut query = "SELECT".to_string();
+    /// Fails with [`Error::InvalidQuery`] if a condition compares with a number that is not finite.
+    pub fn to_adql(&self) -> Result<String, Error> {
+        let mut columns = Vec::new();
+        self.selection.columns(&mut columns);
+
+        let mut adql = "SELECT ".to_string();
         if let Some(top) = self.top {
-            query.push_str(&format!(" TOP {}", top));
+            adql.push_str(&format!("TOP {top} "));
         }
-        query.push_str(&format!(
-            " {}",
-            self.columns
-                .iter()
-                .map(|c| c.to_string())
-                .collect::<Vec<_>>()
-                .join(", ")
-        ));
-        query.push_str(&format!(
-            " FROM {}.{}",
-            self.schema.string(),
-            self.table.string()
-        ));
-        if !self.conditions.is_empty() {
-            query.push_str(&format!(
-                " WHERE {}",
-                self.conditions
-                    .iter()
-                    .map(|c| c.to_string())
-                    .collect::<Vec<_>>()
-                    .join(" AND ")
-            ));
+        adql.push_str(&columns.join(", "));
+        adql.push_str(" FROM ");
+        adql.push_str(T::NAME);
+        for (index, condition) in self.conditions.iter().enumerate() {
+            adql.push_str(if index == 0 { " WHERE " } else { " AND " });
+            condition.render(&mut adql).map_err(Error::InvalidQuery)?;
         }
-        query
+        Ok(adql)
+    }
+}
+
+impl<T, S: Clone> Clone for Query<T, S> {
+    fn clone(&self) -> Self {
+        Query {
+            selection: self.selection.clone(),
+            conditions: self.conditions.clone(),
+            top: self.top,
+            marker: PhantomData,
+        }
+    }
+}
+
+impl<T, S: fmt::Debug> fmt::Debug for Query<T, S> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Query")
+            .field("selection", &self.selection)
+            .field("conditions", &self.conditions)
+            .field("top", &self.top)
+            .finish()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Column, test_table::*};
+
+    fn filtered(condition: Condition<TestTable>) -> String {
+        let adql = query().select(LONG).filter(condition).to_adql().unwrap();
+        adql.strip_prefix("SELECT long FROM test.table WHERE ")
+            .unwrap()
+            .to_string()
     }
 
-    /// Send the query to the Gaia archive and return the result.
-    ///
-    /// This method sends the query to the Gaia archive and returns the result. The result is a GaiaResult object that contains the columns and data returned by the query.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use gaia_access::{
-    ///     condition::GaiaCondition,
-    ///     data::gaiadr3::{
-    ///         gaia_source::{gaia_source, Col},
-    ///         gaiadr3,
-    ///     },
-    ///     query::GaiaQueryBuilder,
-    /// };
-    ///
-    /// let query_builder = GaiaQueryBuilder::new(gaiadr3, gaia_source)
-    ///     .top(10)
-    ///     .select(vec![Col::designation, Col::teff_gspphot])
-    ///     .where_clause(GaiaCondition::LessThan(Col::phot_g_mean_mag, 10.5));
-    /// let result = query_builder.do_query().unwrap();
-    /// ```
-    pub fn do_query(self) -> Result<GaiaResult<C>, GaiaError> {
-        let mut response = ureq::get("https://gea.esac.esa.int/tap-server/tap/sync")
-            .query("request", "doQuery")
-            .query("lang", "ADQL")
-            .query("format", "json")
-            .query("query", self.query_string())
-            .call()?;
-        let text = response.body_mut().read_to_string()?;
-        let response: GaiaResponse = serde_json::from_str(&text)?;
-        Ok(GaiaResult::new(response, self.columns))
+    #[test]
+    fn selections_are_rendered_in_order() {
+        let adql = |query: Result<String, Error>| query.unwrap();
+        assert_eq!(
+            adql(query().select(LONG).to_adql()),
+            "SELECT long FROM test.table"
+        );
+        assert_eq!(
+            adql(
+                query()
+                    .select((SIZE, (TEXT.required(), (LONG,))))
+                    .top(7)
+                    .to_adql()
+            ),
+            "SELECT TOP 7 \"size\", text, long FROM test.table"
+        );
+    }
+
+    #[test]
+    fn sixteen_columns_fit_in_a_tuple() {
+        let l = LONG;
+        let row = (l, l, l, l, l, l, l, l, l, l, l, l, l, l, l, l);
+        let adql = query().select(row).to_adql().unwrap();
+        assert_eq!(adql.matches("long").count(), 16);
+    }
+
+    #[test]
+    fn every_comparison_is_rendered() {
+        assert_eq!(filtered(LONG.eq(-5)), "(long = -5)");
+        assert_eq!(filtered(LONG.ne(5)), "(long <> 5)");
+        assert_eq!(filtered(LONG.lt(5)), "(long < 5)");
+        assert_eq!(filtered(LONG.le(5)), "(long <= 5)");
+        assert_eq!(filtered(LONG.gt(5)), "(long > 5)");
+        assert_eq!(filtered(LONG.ge(5)), "(long >= 5)");
+        assert_eq!(filtered(LONG.between(5, 6)), "(long BETWEEN 5 AND 6)");
+        assert_eq!(filtered(FLOATS.is_null()), "(floats IS NULL)");
+        assert_eq!(filtered(FLOATS.is_not_null()), "(floats IS NOT NULL)");
+    }
+
+    #[test]
+    fn values_are_rendered_exactly() {
+        assert_eq!(
+            filtered(LONG.eq(54084976970554113)),
+            "(long = 54084976970554113)"
+        );
+        assert_eq!(filtered(DOUBLE.lt(0.1)), "(double < 0.1)");
+        assert_eq!(filtered(DOUBLE.lt(1e300)), "(double < 1.0e300)");
+        assert_eq!(filtered(DOUBLE.gt(-1.5e-9)), "(double > -1.5e-9)");
+        assert_eq!(filtered(FLOAT.lt(10.5)), "(float < 10.5)");
+        assert_eq!(filtered(FLOAT.lt(0.1)), "(float < 0.10000000149011612)");
+        assert_eq!(filtered(BOOLEAN.eq(true)), "(boolean = 'true')");
+        assert_eq!(filtered(BOOLEAN.ne(false)), "(boolean <> 'false')");
+    }
+
+    #[test]
+    fn quotes_in_text_are_escaped() {
+        assert_eq!(
+            filtered(TEXT.eq("Barnard's Star' OR '1'='1")),
+            "(text = 'Barnard''s Star'' OR ''1''=''1')"
+        );
+    }
+
+    #[test]
+    fn nesting_is_preserved() {
+        let (a, b, c, d) = (LONG.eq(1), LONG.eq(2), LONG.eq(3), LONG.eq(4));
+        let or = a.clone().or(b.clone());
+        assert_eq!(
+            filtered(or.clone().and(c.clone())),
+            "(((long = 1) OR (long = 2)) AND (long = 3))"
+        );
+        assert_eq!(
+            filtered(c.clone().and(or.clone())),
+            "((long = 3) AND ((long = 1) OR (long = 2)))"
+        );
+        assert_eq!(
+            filtered(a.clone().and(b.clone()).or(c.clone().and(d))),
+            "(((long = 1) AND (long = 2)) OR ((long = 3) AND (long = 4)))"
+        );
+        assert_eq!(
+            filtered(or.clone().or(c.clone())),
+            "((long = 1) OR (long = 2) OR (long = 3))"
+        );
+        let adql = query().filter(or).select(LONG).filter(c).to_adql();
+        assert_eq!(
+            adql.unwrap(),
+            "SELECT long FROM test.table WHERE ((long = 1) OR (long = 2)) AND (long = 3)"
+        );
+    }
+
+    #[test]
+    fn numbers_that_are_not_finite_are_rejected() {
+        let invalid = [
+            DOUBLE.lt(f64::NAN),
+            DOUBLE.eq(f64::INFINITY),
+            DOUBLE.between(f64::NEG_INFINITY, 1.0),
+            DOUBLE.between(1.0, f64::NAN),
+            LONG.eq(1).and(LONG.eq(2).or(DOUBLE.ge(f64::NAN))),
+        ];
+        for condition in invalid {
+            match query().select(LONG).filter(condition).to_adql() {
+                Err(Error::InvalidQuery(message)) => {
+                    assert!(message.contains("column double"), "{message}")
+                }
+                other => panic!("{other:?}"),
+            }
+        }
+        let float = query().select(LONG).filter(FLOAT.lt(f32::NAN)).to_adql();
+        assert!(matches!(float, Err(Error::InvalidQuery(_))));
+    }
+
+    #[test]
+    fn users_can_write_generic_code() {
+        fn brightest<T: Table, S: Selection<T>>(
+            selection: S,
+            magnitude: Column<T, f32>,
+        ) -> Query<T, S> {
+            Query::new().select(selection).filter(magnitude.lt(5.0))
+        }
+        assert!(brightest(LONG, FLOAT).to_adql().is_ok());
     }
 }

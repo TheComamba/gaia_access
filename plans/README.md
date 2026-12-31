@@ -22,13 +22,36 @@ the steps refer to it and do not repeat it.
 
 ## Context
 
+**Core types**
+
+- Everything is re-exported at the crate root from private modules: `Table`, `Column`, `Required`, `Value`,
+  `Comparable`, `Ordered`, `Selection`, `Condition`, `Query`, `Error`, `HttpError`.
+- A generated table module needs this, with fully qualified paths because `Table` is also the marker's name:
+
+  ```rust
+  pub struct Table;
+  impl crate::Table for Table {
+      const NAME: &'static str = "gaiadr3.gaia_source";
+  }
+  pub fn query() -> crate::Query<Table> { crate::Query::new() }
+  pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+  ```
+
+  `Column::new` takes the name as written in ADQL, so with double quotes where the archive lists them:
+  `Column::new("\"size\"")`. The marker needs no derives.
+- [response.rs](../src/response.rs) is only used by its tests until PR 2 and has an `expect(dead_code)`, which
+  has to be removed there. `Response::parse(json)?.into_rows(&selection)` gives the rows. The column names in the
+  metadata are not read yet.
+- `Error::Http`, `Error::Service` and `Error::Truncated` exist, but nothing creates them yet.
+
 **Generated code**
 
 - [scripts/generate_code.py](../scripts/generate_code.py) downloads the archive's table list and generates
   everything in `src/data/`, plus the features between `# begin generated` and `# end generated` in
   [Cargo.toml](../Cargo.toml). [scripts/generate_code.sh](../scripts/generate_code.sh) wraps it: it sets up a
   Python venv, runs the script and then `cargo fmt`.
-- The generated code for all 120 DR4 tables is committed in `src/data/gaiadr4/`, still in the old design.
+- `src/data/` is still in the old design and not part of the crate: `src/lib.rs` has no `mod data`. The features
+  therefore have no effect.
 - [check_for_updates.yml](../.github/workflows/check_for_updates.yml) runs the generator weekly and fails if
   that changes any file, so the committed output must always match the generator.
 
@@ -60,6 +83,10 @@ the steps refer to it and do not repeat it.
 - Elements of `long` arrays are strings (`["2206764715068082305", …]`), while scalar `long` values are numbers.
   Elements of all other numeric and boolean arrays are bare, those of text arrays are strings.
 - An array column can be `null` although the query says `IS NOT NULL`. A `null` inside an array was not seen.
+- The archive compares `float` columns as `double`. `phot_g_mean_mag = 2.5482864` misses the row for which it
+  sends that value, `= 2.5482864379882812` finds it.
+- `BETWEEN … AND 1e300` is rejected, because `1e300` is taken for a column name. `1.0e300` is accepted.
+- Selecting the same column twice returns it twice.
 - ADQL compares booleans as `has_rvs = 'true'`. A bare `true` is rejected.
 - A rejected query returns HTTP 400 with a VOTable whose `<INFO name="QUERY_STATUS" value="ERROR">` holds the
   explanation. An overloaded archive returns HTTP 503 with an HTML page whose `<b>Message: </b>` holds it.
@@ -95,3 +122,8 @@ the steps refer to it and do not repeat it.
 - `serde_json` rejects bare `NaN` and `Infinity`, and with them the whole response. They have to be handled
   before or during parsing, without touching the same words inside text values.
 - The archive often answers HTTP 503 for minutes at a time. Repeating the query after about 20 s usually works.
+- `serde_json` needs its feature `float_roundtrip`, otherwise the last digit of a decoded number can be wrong.
+- Methods of a sealed trait cannot return an associated type of the public trait that extends it. The internal
+  methods of `Selection` and `Comparable` are therefore `#[doc(hidden)]` in the public traits.
+- Stable `rustdoc` does not check the error codes of `compile_fail` tests. Check them with
+  `RUSTC_BOOTSTRAP=1 cargo test --doc`.
