@@ -1,4 +1,4 @@
-use std::fmt;
+use std::{fmt, time::Duration};
 
 /// Everything that can go wrong when querying the archive.
 #[derive(Debug)]
@@ -6,13 +6,15 @@ use std::fmt;
 pub enum Error {
     /// The query cannot be expressed in ADQL, for example because a threshold is `NaN`. It was not sent.
     InvalidQuery(String),
-    /// The archive could not be reached, or the connection failed.
+    /// The archive could not be reached, the connection failed, or the answer exceeded a limit of the
+    /// [`Client`](crate::Client): its [timeout](crate::Client::timeout) or its
+    /// [maximum size](crate::Client::max_response_size).
     Http(HttpError),
     /// The archive answered with an error.
     Service {
         /// The HTTP status code.
         status: u16,
-        /// The archive's own explanation.
+        /// The archive's own explanation. If there is none, the text of its answer.
         message: String,
     },
     /// The result is incomplete, because it reached the largest number of rows the archive returns.
@@ -70,17 +72,52 @@ impl std::error::Error for Error {
 ///
 /// The type is opaque, so that the HTTP crate can change without breaking users of this crate.
 #[derive(Debug)]
-pub struct HttpError(ureq::Error);
+pub struct HttpError(Failure);
+
+#[derive(Debug)]
+enum Failure {
+    ConnectTimeout,
+    Timeout(Duration),
+    TooLarge(u64),
+    Other(ureq::Error),
+}
+
+impl HttpError {
+    /// `timeout` is the one of the whole request.
+    pub(crate) fn new(error: ureq::Error, timeout: Duration) -> Self {
+        // ureq's own messages for these are hard to understand without knowing its settings.
+        HttpError(match error {
+            ureq::Error::Timeout(ureq::Timeout::Connect) => Failure::ConnectTimeout,
+            ureq::Error::Timeout(_) => Failure::Timeout(timeout),
+            ureq::Error::BodyExceedsLimit(limit) => Failure::TooLarge(limit),
+            other => Failure::Other(other),
+        })
+    }
+}
 
 impl fmt::Display for HttpError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
+        match &self.0 {
+            Failure::ConnectTimeout => f.write_str("connecting took too long"),
+            Failure::Timeout(timeout) => write!(
+                f,
+                "there was no complete answer within the client's timeout of {timeout:?}"
+            ),
+            Failure::TooLarge(limit) => write!(
+                f,
+                "the answer is larger than the client's maximum response size of {limit} bytes"
+            ),
+            Failure::Other(error) => error.fmt(f),
+        }
     }
 }
 
 impl std::error::Error for HttpError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        self.0.source()
+        match &self.0 {
+            Failure::Other(error) => error.source(),
+            _ => None,
+        }
     }
 }
 
@@ -88,13 +125,30 @@ impl std::error::Error for HttpError {
 mod tests {
     use super::*;
 
+    fn http(error: ureq::Error) -> Error {
+        Error::Http(HttpError::new(error, Duration::from_secs(60)))
+    }
+
     #[test]
     fn errors_describe_themselves() {
         let cases = [
             (Error::InvalidQuery("NaN".into()), "invalid query: NaN"),
             (
-                Error::Http(HttpError(ureq::Error::HostNotFound)),
+                http(ureq::Error::HostNotFound),
                 "the request to the archive failed: host not found",
+            ),
+            (
+                http(ureq::Error::Timeout(ureq::Timeout::Connect)),
+                "the request to the archive failed: connecting took too long",
+            ),
+            (
+                http(ureq::Error::Timeout(ureq::Timeout::Global)),
+                "the request to the archive failed: there was no complete answer within the client's timeout of 60s",
+            ),
+            (
+                http(ureq::Error::BodyExceedsLimit(5)),
+                "the request to the archive failed: the answer is larger than the client's maximum response size of \
+                 5 bytes",
             ),
             (
                 Error::Service {
@@ -136,7 +190,7 @@ mod tests {
         use std::error::Error as _;
 
         let io = std::io::Error::other("connection reset");
-        let error = Error::Http(HttpError(ureq::Error::Io(io)));
+        let error = http(ureq::Error::Io(io));
         assert!(error.to_string().contains("connection reset"));
         // Error reports print the message of an error followed by those of its sources.
         let source = error.source().map(ToString::to_string);

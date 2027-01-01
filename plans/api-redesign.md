@@ -117,8 +117,10 @@ pub mod gaia_source {
 - `Query` only describes a query. `to_adql()` shows it, and `fetch()` sends it with default settings.
 - `Client` holds endpoint, timeout and size limit: `client.fetch(&query)`. Requests use POST, so long queries
   do not run into URL limits.
-- `client.fetch_adql("…")` takes any ADQL and returns untyped values. It covers joins, sky regions and
-  aggregates until the builder does.
+- `client.fetch_adql("…")` takes any ADQL and returns column names and untyped values. It covers joins, sky regions and
+  aggregates until the builder does. It does not interpret the query, so 50,000 rows are always reported as
+  truncated, even with `TOP 50000`.
+- A timeout and an answer above the size limit are `Error::Http`, with a message of their own.
 - The crate stays blocking.
 
 ### More than 50,000 rows

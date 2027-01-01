@@ -1,6 +1,6 @@
 use std::{fmt, marker::PhantomData};
 
-use crate::{Condition, Error, Selection, Table};
+use crate::{Client, Condition, Error, Selection, Table};
 
 /// A query on the table `T`, returning the [selection](Selection) `S`.
 ///
@@ -30,9 +30,9 @@ use crate::{Condition, Error, Selection, Table};
 /// ```
 #[must_use = "a query only describes what to request"]
 pub struct Query<T, S = ()> {
-    selection: S,
+    pub(crate) selection: S,
     conditions: Vec<Condition<T>>,
-    top: Option<usize>,
+    pub(crate) top: Option<usize>,
     /// See the marker of [`Column`](crate::Column).
     marker: PhantomData<fn() -> T>,
 }
@@ -163,6 +163,38 @@ impl<T: Table, S: Selection<T>> Query<T, S> {
             condition.render(&mut adql).map_err(Error::InvalidQuery)?;
         }
         Ok(adql)
+    }
+
+    /// Sends the query to the archive and returns all rows of the result.
+    ///
+    /// This is a shortcut for [`Client::fetch`] with default settings. See there for the limit of 50,000 rows.
+    ///
+    /// ```no_run
+    /// # struct GaiaSource;
+    /// # impl gaia_access::Table for GaiaSource {
+    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
+    /// # }
+    /// # use gaia_access::{Column, Query};
+    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
+    ///
+    /// for ra in Query::<GaiaSource>::new().select(RA.required()).top(3).fetch()? {
+    ///     println!("{ra}");
+    /// }
+    /// # Ok::<(), gaia_access::Error>(())
+    /// ```
+    ///
+    /// A query without a selection cannot be sent:
+    ///
+    /// ```compile_fail,E0599
+    /// # struct GaiaSource;
+    /// # impl gaia_access::Table for GaiaSource {
+    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
+    /// # }
+    /// # use gaia_access::Query;
+    /// Query::<GaiaSource>::new().fetch();
+    /// ```
+    pub fn fetch(&self) -> Result<Vec<S::Row>, Error> {
+        Client::new().fetch(self)
     }
 }
 

@@ -28,11 +28,13 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
 **Core types**
 
 - Everything is re-exported at the crate root from private modules: `Table`, `Column`, `Required`, `Value`,
-  `Comparable`, `Ordered`, `Selection`, `Condition`, `Query`, `Error`, `HttpError`.
-- [response.rs](../src/response.rs) is only used by its tests until PR 2 and has an `expect(dead_code)`, which
-  has to be removed there. `Response::parse(json)?.into_rows(&selection)` gives the rows. The column names in the
-  metadata are not read yet.
-- `Error::Http`, `Error::Service` and `Error::Truncated` exist, but nothing creates them yet.
+  `Comparable`, `Ordered`, `Selection`, `Condition`, `Query`, `Client`, `UntypedRows`, `UntypedValue`, `Error`,
+  `HttpError`.
+- [client.rs](../src/client.rs) is the only file that sends requests. `Client::send(adql)` sends one and returns the
+  parsed `Response`, without checking for truncation. `check_complete` does that, and its callers decide when.
+- `Response::into_rows(&selection)` and `Response::into_untyped_rows()` in [response.rs](../src/response.rs) decode it.
+- A timeout and an answer above the size limit are an `Error::Http`. Its type `HttpError` is opaque, so only the message
+  tells them apart.
 
 **Generated code**
 
@@ -67,8 +69,12 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
   - Any other value on `char` is plain text.
 - The column names `size`, `key` and `value` contain double quotes in both sources and need them in ADQL.
   `type` does not.
+- `tap/capabilities` publishes the limit of 50,000 rows as `outputLimit`.
 - JSON responses are `{"metadata": […], "data": [[…], …]}`. Booleans are bare `true` and `false`, arrays are
   nested JSON arrays, and missing values are `null`. `ucd` and `description` can be null in the metadata.
+- The metadata has `datatype` and `arraysize` like `tap_schema.columns`, so an array of `long` has the type `long`.
+  Expressions without an alias have names such as `COUNT_ALL`, `MAX` and `+`.
+- The `SUM` of a `long` column is a `double` and not exact: `9007199254740993` becomes `9.007199254740992E15`.
 - JSON responses are not always valid JSON, because non-finite numbers are bare tokens:
   - A `NaN` in an array is a bare `NaN`, for both `float` and `double`. This is common: `SELECT TOP 200
     fund_freq1_harmonic_ampl_g FROM gaiadr3.vari_cepheid` returns `[[0.18879923, …, NaN, NaN]]`.
@@ -85,7 +91,8 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
 - Selecting the same column twice returns it twice.
 - ADQL compares booleans as `has_rvs = 'true'`. A bare `true` is rejected.
 - A rejected query returns HTTP 400 with a VOTable whose `<INFO name="QUERY_STATUS" value="ERROR">` holds the
-  explanation. An overloaded archive returns HTTP 503 with an HTML page whose `<b>Message: </b>` holds it.
+  explanation, after repeating the whole query. A query that fails while running returns HTTP 500 in the same form. An
+  overloaded archive returns HTTP 503 with an HTML page whose `<b>Message: </b>` holds it.
 - Results stop at 50,000 rows without notice.
 
 **Users of this crate**
@@ -96,6 +103,8 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
 
 **Tests and release**
 
+- [test_server.rs](../src/test_server.rs) is a local HTTP server for unit tests. It gives prepared answers, one per
+  request, and records the requests. [tests/live.rs](../tests/live.rs) holds the live tests.
 - [scripts/test.sh](../scripts/test.sh) runs all tests with all features, including ignored ones. CI does not use it.
 - [tests.yml](../.github/workflows/tests.yml) runs the offline tests on three operating systems. Its separate job
   `liveTests` runs only the ignored tests and may fail without failing the workflow, so look at its result yourself.
@@ -119,6 +128,10 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
 - `serde_json` rejects bare `NaN` and `Infinity`, and with them the whole response. They have to be handled
   before or during parsing, without touching the same words inside text values.
 - The archive often answers HTTP 503 for minutes at a time. Repeating the query after about 20 s usually works.
+- ureq follows most redirects of a POST as a GET without the body, so the query would be lost. The archive answers a
+  GET without parameters with HTTP 200. `Client` therefore reports redirects as errors.
+- `cargo test` does not notice that `Cargo.toml` allows a dependency version that is too old. Check the lowest one with
+  `cargo update -p <name> --precise <version>`.
 - `serde_json` needs its feature `float_roundtrip`, otherwise the last digit of a decoded number can be wrong.
 - Methods of a sealed trait cannot return an associated type of the public trait that extends it. The internal
   methods of `Selection` and `Comparable` are therefore `#[doc(hidden)]` in the public traits.

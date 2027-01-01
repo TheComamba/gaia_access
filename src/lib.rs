@@ -25,19 +25,25 @@
 //! # Ok::<(), gaia_access::Error>(())
 //! ```
 
+mod client;
 mod column;
 mod condition;
 mod data;
 mod error;
+mod explanation;
 mod query;
 mod response;
 mod selection;
 mod table;
+mod untyped;
 mod value;
 
 #[cfg(test)]
+mod test_server;
+#[cfg(test)]
 mod test_table;
 
+pub use client::Client;
 pub use column::{Column, Required};
 pub use condition::Condition;
 // Without any feature, there are no tables to export.
@@ -47,4 +53,5 @@ pub use error::{Error, HttpError};
 pub use query::Query;
 pub use selection::Selection;
 pub use table::Table;
+pub use untyped::{UntypedRows, UntypedValue};
 pub use value::{Comparable, Ordered, Value};
