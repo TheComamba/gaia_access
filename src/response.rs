@@ -9,30 +9,39 @@
 //! - A scalar infinity is a bare `Infinity` or `-Infinity`. This was only seen with computed values as well.
 //! - Infinities and nulls within arrays were not seen. The former are decoded, the latter are an error.
 
-// Sending queries is not implemented yet, so only the tests use this.
-#![cfg_attr(not(test), expect(dead_code))]
-
 use std::{borrow::Cow, fmt};
 
 use serde::{
     Deserialize, Deserializer,
-    de::{IgnoredAny, MapAccess, SeqAccess, Visitor},
+    de::{MapAccess, SeqAccess, Visitor},
 };
 
-use crate::{Error, Selection, Table};
+use crate::{Error, Selection, Table, UntypedRows, UntypedValue};
 
 /// The answer to a successful query.
 #[derive(Debug, Deserialize)]
 pub(crate) struct Response {
     /// One entry per column.
-    metadata: Vec<IgnoredAny>,
+    metadata: Vec<Metadata>,
     data: Vec<Vec<Cell>>,
+}
+
+/// What the archive says about a column. Only untyped rows need it, so only they require it.
+#[derive(Debug, Deserialize)]
+struct Metadata {
+    name: Option<String>,
+    /// The type of a single value. The column can still be an array.
+    datatype: Option<String>,
 }
 
 impl Response {
     pub(crate) fn parse(json: &str) -> Result<Self, Error> {
         serde_json::from_str(&mark_non_finite(json))
             .map_err(|error| Error::InvalidResponse(error.to_string()))
+    }
+
+    pub(crate) fn row_count(&self) -> usize {
+        self.data.len()
     }
 
     /// Converts the data into the rows that the selection describes.
@@ -42,24 +51,56 @@ impl Response {
     ) -> Result<Vec<S::Row>, Error> {
         let mut columns = Vec::new();
         selection.columns(&mut columns);
-        let check_width = |what: &str, width: usize| {
-            if width == columns.len() {
-                Ok(())
-            } else {
-                Err(Error::InvalidResponse(format!(
-                    "{what} has {width} columns instead of {}",
-                    columns.len()
-                )))
-            }
-        };
-        check_width("the table", self.metadata.len())?;
+        check_width("the table", self.metadata.len(), columns.len())?;
         self.data
             .into_iter()
             .map(|cells| {
-                check_width("a row", cells.len())?;
+                check_width("a row", cells.len(), columns.len())?;
                 selection.decode(&mut cells.into_iter())
             })
             .collect()
+    }
+
+    /// Converts the data as the metadata describes it.
+    pub(crate) fn into_untyped_rows(self) -> Result<UntypedRows, Error> {
+        let mut columns = Vec::new();
+        let mut datatypes = Vec::new();
+        for column in self.metadata {
+            let (Some(name), Some(datatype)) = (column.name, column.datatype) else {
+                let message = "a column has no name or no type".to_string();
+                return Err(Error::InvalidResponse(message));
+            };
+            columns.push(name);
+            datatypes.push(datatype);
+        }
+        let rows = self
+            .data
+            .into_iter()
+            .map(|cells| {
+                check_width("a row", cells.len(), columns.len())?;
+                cells
+                    .into_iter()
+                    .zip(columns.iter().zip(&datatypes))
+                    .map(|(cell, (name, datatype))| {
+                        UntypedValue::from_cell(cell, datatype).map_err(|message| Error::Decode {
+                            column: name.clone(),
+                            message,
+                        })
+                    })
+                    .collect()
+            })
+            .collect::<Result<_, _>>()?;
+        Ok(UntypedRows { columns, rows })
+    }
+}
+
+fn check_width(what: &str, width: usize, expected: usize) -> Result<(), Error> {
+    if width == expected {
+        Ok(())
+    } else {
+        Err(Error::InvalidResponse(format!(
+            "{what} has {width} columns instead of {expected}"
+        )))
     }
 }
 
@@ -168,30 +209,31 @@ fn mark_non_finite(json: &str) -> Cow<'_, str> {
     let mut copied = 0;
     let mut in_string = false;
     let mut position = 0;
-    while position < bytes.len() {
-        match bytes[position] {
-            b'\\' if in_string => position += 1,
+    while let Some(byte) = bytes.get(position) {
+        match byte {
+            b'\\' if in_string => position = position.saturating_add(1),
             b'"' => in_string = !in_string,
             b'N' | b'I' | b'-' if !in_string => {
+                let rest = bytes.get(position..).unwrap_or_default();
                 let word = ["NaN", "Infinity", "-Infinity"]
                     .into_iter()
-                    .find(|word| bytes[position..].starts_with(word.as_bytes()));
-                if let Some(word) = word {
-                    marked.push_str(&json[copied..position]);
+                    .find(|word| rest.starts_with(word.as_bytes()));
+                if let (Some(word), Some(before)) = (word, json.get(copied..position)) {
+                    marked.push_str(before);
                     marked.push_str(&format!("{{\"{word}\":null}}"));
-                    position += word.len();
+                    position = position.saturating_add(word.len());
                     copied = position;
                     continue;
                 }
             }
             _ => {}
         }
-        position += 1;
+        position = position.saturating_add(1);
     }
     if copied == 0 {
         return Cow::Borrowed(json);
     }
-    marked.push_str(&json[copied..]);
+    marked.push_str(json.get(copied..).unwrap_or_default());
     Cow::Owned(marked)
 }
 

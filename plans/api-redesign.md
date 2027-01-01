@@ -1,6 +1,7 @@
 # API redesign for 0.3.0
 
-Status: decided, partly implemented. The steps are in the numbered files, listed in [README.md](README.md).
+Status: decided and implemented, except for the port of `astro_utils`, the documentation and the release. The steps are
+in the numbered files, listed in [README.md](README.md).
 
 ## Summary
 
@@ -117,8 +118,11 @@ pub mod gaia_source {
 - `Query` only describes a query. `to_adql()` shows it, and `fetch()` sends it with default settings.
 - `Client` holds endpoint, timeout and size limit: `client.fetch(&query)`. Requests use POST, so long queries
   do not run into URL limits.
-- `client.fetch_adql("…")` takes any ADQL and returns untyped values. It covers joins, sky regions and
-  aggregates until the builder does.
+- `client.fetch_adql("…")` takes any ADQL and returns column names and untyped values. It covers joins, sky regions and
+  aggregates until the builder does. It does not interpret the query, so 50,000 rows are always reported as
+  truncated, even with `TOP 50000`.
+- A timeout and an answer above the size limit are `Error::Http`. `HttpError::is_timeout()` and `is_too_large()` tell
+  them apart, because repeating the request only helps with the former.
 - The crate stays blocking.
 
 ### More than 50,000 rows
@@ -132,16 +136,23 @@ for batch in query.fetch_batched(gs::SOURCE_ID) {
 }
 ```
 
-- It returns an iterator of `Result<Vec<Row>, Error>`. Each step sends one request, so memory use stays bounded
-  and the caller can show progress or stop early.
+- It returns `Batches`, an iterator of `Result<Vec<Row>, Error>` that owns copies of the client and the query. Each
+  batch is a request of its own, so memory use stays bounded and the caller can show progress or stop early.
 - Each request sorts by the key and continues after the last key seen (`WHERE source_id > … ORDER BY source_id`).
-  The key is added to the request if it was not selected, but does not appear in the rows.
-- After an error, calling `next()` again repeats the same batch. The archive often answers HTTP 503 when busy, and
-  a long download should not have to start over.
+  The key is always added to the request, even if it is selected as well, but does not appear in the rows.
+- After an error that can go away, calling `next()` again repeats the same batch. The archive often answers HTTP 503
+  when busy, and a long download should not have to start over. Callers have to limit their retries.
+- An error that does not go away, such as a rejected query, is returned once and ends the iterator. Otherwise, a loop
+  that skips errors would never end. Setting another `batch_size` lets it go on.
 - `.top(n)` limits the total over all batches.
+- `.batch_size(n)` on the iterator requests fewer rows at a time, for very wide rows. An impossible size is an
+  `Error::InvalidQuery` when the iterator is used, because the crate must not panic.
 - The key does not have to be unique. If a batch is full, the rows sharing its last key are held back and
-  requested again with the next batch. If a single key fills a whole batch, the result is `Error::Truncated`.
-- Rows whose key is null are requested separately at the end, so they are not lost.
+  requested again with the next batch, unless `top` ends there. If a single key fills a whole batch, the result is
+  `Error::Truncated`.
+- Rows whose key is null are requested separately at the end, so they are not lost. If they fill a whole batch, the
+  result is `Error::Truncated` as well.
+- Batches are never empty. An answer that is not sorted or has other rows than requested is an `Error::InvalidResponse`.
 
 **Why the user names the key:** the archive does not reliably publish which column identifies a row. Its
 `primary` flag is also set on columns such as `unreliable_astrometry`.
@@ -183,10 +194,9 @@ selection, conditions and decoding.
 - Selecting a DR4 column from a DR3 table, or comparing a text column with a number, does not compile.
 - A `source_id` of `54084976970554113` survives decoding exactly.
 - `f32` values survive the path from JSON text over `f64` to `f32` unchanged (4.3 million sampled values).
-- Paging by `source_id`, tried by hand on one of the truncated magnitude steps, returned all 71,974 stars in two
-  requests without duplicates. The requests took 16 s and 7 s.
 
-Not covered: array types in the generator, and the iterator itself including repeated and null keys.
+With the finished crate, `fetch_batched` returned all 174,390 stars of DR4 brighter than magnitude 9, as many as
+`COUNT(*)` reports and without duplicates. Each of the four batches took 19 to 27 s.
 
 ## Considered and rejected
 

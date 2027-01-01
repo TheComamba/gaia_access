@@ -66,6 +66,27 @@ impl<T: Table, V: Value> Selection<T> for Required<T, V> {
     }
 }
 
+/// Selects the key of a [batch](crate::Batches) in addition to what the user selects.
+pub(crate) struct Keyed<'a, T, S> {
+    pub(crate) selection: &'a S,
+    pub(crate) key: Column<T, i64>,
+}
+
+impl<T: Table, S: sealed::Selection> sealed::Selection for Keyed<'_, T, S> {}
+
+impl<T: Table, S: Selection<T>> Selection<T> for Keyed<'_, T, S> {
+    type Row = (S::Row, Option<i64>);
+
+    fn columns(&self, names: &mut Vec<&'static str>) {
+        self.selection.columns(names);
+        self.key.columns(names);
+    }
+
+    fn decode(&self, cells: &mut dyn Iterator<Item = Cell>) -> Result<Self::Row, Error> {
+        Ok((self.selection.decode(cells)?, self.key.decode(cells)?))
+    }
+}
+
 macro_rules! impl_tuple {
     ($($name:ident $index:tt),*) => {
         impl<$($name: sealed::Selection),*> sealed::Selection for ($($name,)*) {}

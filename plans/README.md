@@ -21,17 +21,22 @@ the steps refer to it and do not repeat it.
 4. [Documentation and release 0.3.0](4-docs-and-release.md)
 
 Ideas for later releases are collected in [future-ideas.md](future-ideas.md). They are not part of this work.
+Flaws found along the way but not fixed are listed in [known_flaws.md](known_flaws.md).
 
 ## Context
 
 **Core types**
 
 - Everything is re-exported at the crate root from private modules: `Table`, `Column`, `Required`, `Value`,
-  `Comparable`, `Ordered`, `Selection`, `Condition`, `Query`, `Error`, `HttpError`.
-- [response.rs](../src/response.rs) is only used by its tests until PR 2 and has an `expect(dead_code)`, which
-  has to be removed there. `Response::parse(json)?.into_rows(&selection)` gives the rows. The column names in the
-  metadata are not read yet.
-- `Error::Http`, `Error::Service` and `Error::Truncated` exist, but nothing creates them yet.
+  `Comparable`, `Ordered`, `Integer`, `Selection`, `Condition`, `Query`, `Client`, `Batches`, `UntypedRows`,
+  `UntypedValue`, `Error`, `HttpError`.
+- [client.rs](../src/client.rs) is the only file that sends requests. `Client::send(adql)` sends one and returns the
+  parsed `Response`, without checking for truncation. `check_complete` does that, and its callers decide when.
+- `Response::into_rows(&selection)` and `Response::into_untyped_rows()` in [response.rs](../src/response.rs) decode it.
+- [batches.rs](../src/batches.rs) holds `Batches`, the iterator of `fetch_batched`. Its state changes only when
+  a request succeeds.
+- A timeout and an answer above the size limit are an `Error::Http`. Its type `HttpError` is opaque, but
+  `is_timeout()` and `is_too_large()` tell them apart.
 
 **Generated code**
 
@@ -66,8 +71,12 @@ Ideas for later releases are collected in [future-ideas.md](future-ideas.md). Th
   - Any other value on `char` is plain text.
 - The column names `size`, `key` and `value` contain double quotes in both sources and need them in ADQL.
   `type` does not.
+- `tap/capabilities` publishes the limit of 50,000 rows as `outputLimit`.
 - JSON responses are `{"metadata": […], "data": [[…], …]}`. Booleans are bare `true` and `false`, arrays are
   nested JSON arrays, and missing values are `null`. `ucd` and `description` can be null in the metadata.
+- The metadata has `datatype` and `arraysize` like `tap_schema.columns`, so an array of `long` has the type `long`.
+  Expressions without an alias have names such as `COUNT_ALL`, `MAX` and `+`.
+- The `SUM` of a `long` column is a `double` and not exact: `9007199254740993` becomes `9.007199254740992E15`.
 - JSON responses are not always valid JSON, because non-finite numbers are bare tokens:
   - A `NaN` in an array is a bare `NaN`, for both `float` and `double`. This is common: `SELECT TOP 200
     fund_freq1_harmonic_ampl_g FROM gaiadr3.vari_cepheid` returns `[[0.18879923, …, NaN, NaN]]`.
@@ -81,10 +90,14 @@ Ideas for later releases are collected in [future-ideas.md](future-ideas.md). Th
 - The archive compares `float` columns as `double`. `phot_g_mean_mag = 2.5482864` misses the row for which it
   sends that value, `= 2.5482864379882812` finds it.
 - `BETWEEN … AND 1e300` is rejected, because `1e300` is taken for a column name. `1.0e300` is accepted.
-- Selecting the same column twice returns it twice.
+- Selecting the same column twice returns it twice, also with `ORDER BY` on it. Quoted names work in `ORDER BY`.
+- Asking for the rows of `gaia_source` whose `source_id` is null, of which there are none, took 1 to 15 s, in DR3
+  and DR4 and with more or less selective other conditions. Trivial queries such as `SELECT TOP 1 source_id` took as
+  long.
 - ADQL compares booleans as `has_rvs = 'true'`. A bare `true` is rejected.
 - A rejected query returns HTTP 400 with a VOTable whose `<INFO name="QUERY_STATUS" value="ERROR">` holds the
-  explanation. An overloaded archive returns HTTP 503 with an HTML page whose `<b>Message: </b>` holds it.
+  explanation, after repeating the whole query. A query that fails while running returns HTTP 500 in the same form. An
+  overloaded archive returns HTTP 503 with an HTML page whose `<b>Message: </b>` holds it.
 - Results stop at 50,000 rows without notice.
 
 **Users of this crate**
@@ -95,8 +108,12 @@ Ideas for later releases are collected in [future-ideas.md](future-ideas.md). Th
 
 **Tests and release**
 
-- [scripts/test.sh](../scripts/test.sh) runs all tests with all features, including ignored ones. CI runs it on
-  three operating systems.
+- [test_server.rs](../src/test_server.rs) is a local HTTP server for unit tests. It gives prepared answers, one per
+  request, or computes them from the ADQL, and records the requests. [tests/live.rs](../tests/live.rs) holds all live
+  tests. Unit tests ignore the proxy of the environment, so live tests do not belong there.
+- [scripts/test.sh](../scripts/test.sh) runs all tests with all features, including ignored ones. CI does not use it.
+- [tests.yml](../.github/workflows/tests.yml) runs the offline tests on three operating systems. Its separate job
+  `liveTests` runs only the ignored tests and may fail without failing the workflow, so look at its result yourself.
 - [scripts/publish.sh](../scripts/publish.sh) calls `cargo release` without a level, which publishes the
   version exactly as it is in `Cargo.toml`, including a `-pre` suffix. It also pushes the current branch and
   a `v<version>` tag, and refuses to run with uncommitted or untracked files.
@@ -117,6 +134,10 @@ Ideas for later releases are collected in [future-ideas.md](future-ideas.md). Th
 - `serde_json` rejects bare `NaN` and `Infinity`, and with them the whole response. They have to be handled
   before or during parsing, without touching the same words inside text values.
 - The archive often answers HTTP 503 for minutes at a time. Repeating the query after about 20 s usually works.
+- ureq follows most redirects of a POST as a GET without the body, so the query would be lost. The archive answers a
+  GET without parameters with HTTP 200. `Client` therefore reports redirects as errors.
+- `cargo test` does not notice that `Cargo.toml` allows a dependency version that is too old. Check the lowest one with
+  `cargo update -p <name> --precise <version>`.
 - `serde_json` needs its feature `float_roundtrip`, otherwise the last digit of a decoded number can be wrong.
 - Methods of a sealed trait cannot return an associated type of the public trait that extends it. The internal
   methods of `Selection` and `Comparable` are therefore `#[doc(hidden)]` in the public traits.
@@ -124,4 +145,9 @@ Ideas for later releases are collected in [future-ideas.md](future-ideas.md). Th
   `RUSTC_BOOTSTRAP=1 cargo test --doc`.
 - Descriptions from the archive contain indented lines, brackets, HTML and bare URLs. Unescaped, rustdoc warns about
   them or runs them as code examples, so `escape_markdown` in the generator has to cover any new text.
+- To prove that tests need no network, build them first, then run
+  `unshare -rn sh -c 'ip link set lo up && cargo test --offline --all-features'`. Without the `ip` command, tests
+  cannot reach a local server either.
+- `Batches` repeats temporary errors forever. Tests must not `collect` or `count` its results without a limit, or a bug makes them
+  hang instead of fail.
 - `cargo clippy` and `cargo test` only see the generated modules with `--all-features`.

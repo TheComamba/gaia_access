@@ -5,7 +5,7 @@ Ideas for after 0.3.0. Nothing here is decided, and every idea can still be dism
 ## Features
 
 All of these are expected to fit in without a breaking change, but only a prototype can prove it. Until then,
-`fetch_adql` covers everything except logging in, with untyped results and at most 50,000 rows.
+`fetch_adql` covers everything except logging in, with untyped results and fewer than 50,000 rows.
 
 - **`ORDER BY`.** Without it, `.top(n)` returns arbitrary matching rows, so "the 100 brightest stars" cannot be
   expressed.

@@ -1,0 +1,9 @@
+# Clippy has no lint of its own for these. src/lib.rs denies them outside of tests.
+disallowed-macros = [
+    { path = "std::assert", reason = "it panics, return an error instead" },
+    { path = "std::assert_eq", reason = "it panics, return an error instead" },
+    { path = "std::assert_ne", reason = "it panics, return an error instead" },
+    { path = "std::debug_assert", reason = "it panics, return an error instead" },
+    { path = "std::debug_assert_eq", reason = "it panics, return an error instead" },
+    { path = "std::debug_assert_ne", reason = "it panics, return an error instead" },
+]
