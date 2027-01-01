@@ -1,6 +1,6 @@
 use std::{fmt, marker::PhantomData};
 
-use crate::{Client, Condition, Error, Selection, Table};
+use crate::{Batches, Client, Column, Condition, Error, Integer, Selection, Table};
 
 /// A query on the table `T`, returning the [selection](Selection) `S`.
 ///
@@ -167,7 +167,8 @@ impl<T: Table, S: Selection<T>> Query<T, S> {
 
     /// Sends the query to the archive and returns all rows of the result.
     ///
-    /// This is a shortcut for [`Client::fetch`] with default settings. See there for the limit of 50,000 rows.
+    /// This is a shortcut for [`Client::fetch`] with default settings. A result that reaches the archive's
+    /// limit of 50,000 rows is an error, see there. Use [`fetch_batched`](Query::fetch_batched) for larger results.
     ///
     /// ```no_run
     /// # struct GaiaSource;
@@ -195,6 +196,53 @@ impl<T: Table, S: Selection<T>> Query<T, S> {
     /// ```
     pub fn fetch(&self) -> Result<Vec<S::Row>, Error> {
         Client::new().fetch(self)
+    }
+
+    /// Downloads results of any size, in batches of up to 50,000 rows.
+    ///
+    /// This is a shortcut for [`Client::fetch_batched`] with default settings. See there for the choice of the key.
+    ///
+    /// ```no_run
+    /// # mod gaia_source {
+    /// #     use gaia_access::Column;
+    /// #     pub struct Table;
+    /// #     impl gaia_access::Table for Table {
+    /// #         const NAME: &'static str = "gaiadr3.gaia_source";
+    /// #     }
+    /// #     pub fn query() -> gaia_access::Query<Table> { gaia_access::Query::new() }
+    /// #     pub const SOURCE_ID: Column<Table, i64> = Column::new("source_id");
+    /// #     pub const RA: Column<Table, f64> = Column::new("ra");
+    /// #     pub const PHOT_G_MEAN_MAG: Column<Table, f32> = Column::new("phot_g_mean_mag");
+    /// # }
+    /// use gaia_source as gs;
+    ///
+    /// let query = gs::query()
+    ///     .select(gs::RA.required())
+    ///     .filter(gs::PHOT_G_MEAN_MAG.lt(11.0));
+    /// for batch in query.fetch_batched(gs::SOURCE_ID) {
+    ///     for ra in batch? {
+    ///         println!("{ra}");
+    ///     }
+    /// }
+    /// # Ok::<(), gaia_access::Error>(())
+    /// ```
+    pub fn fetch_batched<V: Integer>(&self, key: Column<T, V>) -> Batches<T, S>
+    where
+        S: Clone,
+    {
+        Client::new().fetch_batched(self, key)
+    }
+
+    /// A query for some of the rows of this one, possibly with another selection.
+    pub(crate) fn part<P>(&self, selection: P, condition: Condition<T>, top: usize) -> Query<T, P> {
+        let mut conditions = self.conditions.clone();
+        conditions.push(condition);
+        Query {
+            selection,
+            conditions,
+            top: Some(top),
+            marker: PhantomData,
+        }
     }
 }
 

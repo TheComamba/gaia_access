@@ -18,6 +18,9 @@ pub enum Error {
         message: String,
     },
     /// The result is incomplete, because it reached the largest number of rows the archive returns.
+    ///
+    /// Use [`Client::fetch_batched`](crate::Client::fetch_batched) for larger results. If the error comes from there,
+    /// too many rows have the same key or none: use another key.
     Truncated {
         /// The number of rows at which the archive stops.
         limit: usize,
@@ -46,7 +49,8 @@ impl fmt::Display for Error {
             }
             Error::Truncated { limit } => write!(
                 f,
-                "the result is incomplete, because the archive returns at most {limit} rows"
+                "the result is incomplete, because the archive returns at most {limit} rows per request \
+                 (fetch_batched returns more, unless that many rows have the same key or none)"
             ),
             Error::InvalidResponse(message) => {
                 write!(f, "cannot read the archive's answer: {message}")
@@ -159,7 +163,8 @@ mod tests {
             ),
             (
                 Error::Truncated { limit: 50_000 },
-                "the result is incomplete, because the archive returns at most 50000 rows",
+                "the result is incomplete, because the archive returns at most 50000 rows per request (fetch_batched \
+                 returns more, unless that many rows have the same key or none)",
             ),
             (
                 Error::InvalidResponse("no data".into()),

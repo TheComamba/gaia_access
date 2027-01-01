@@ -24,6 +24,14 @@ pub trait Comparable: Value {
 /// A [`Value`] that conditions can compare by size: numbers and text.
 pub trait Ordered: Comparable {}
 
+/// A [`Value`] that can be the key of a [download in batches](crate::Client::fetch_batched): `i64`, `i32`, `i16` and
+/// `u8`.
+#[diagnostic::on_unimplemented(
+    message = "a column of type `{Self}` cannot be the key of a download in batches",
+    note = "use a column of integers, such as `source_id`"
+)]
+pub trait Integer: Ordered {}
+
 /// Other crates cannot name the traits in here, and so cannot implement the public traits that require them.
 pub(crate) mod sealed {
     use super::Cell;
@@ -66,6 +74,8 @@ macro_rules! impl_integer {
         }
 
         impl Ordered for $type {}
+
+        impl Integer for $type {}
     )*};
 }
 

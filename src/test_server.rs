@@ -2,6 +2,7 @@
 
 use std::{
     io::{self, BufRead, BufReader, Read, Write},
+    iter,
     net::{SocketAddr, TcpListener, TcpStream},
     sync::{Arc, Mutex},
     thread,
@@ -10,25 +11,36 @@ use std::{
 
 use crate::Client;
 
-/// Gives prepared answers, one per connection and in order. Further requests are refused, so a test with too many
-/// requests fails instead of waiting.
+/// Answers one request per connection and records it.
 pub(crate) struct Server {
     address: SocketAddr,
     requests: Arc<Mutex<Vec<Request>>>,
 }
 
 impl Server {
+    /// Gives prepared answers in order. Further requests are refused, so a test with too many requests fails instead of
+    /// waiting.
     pub(crate) fn start(answers: impl IntoIterator<Item = Answer>) -> Self {
+        let answers: Vec<_> = answers.into_iter().collect();
+        Self::run(answers.into_iter().map(|answer| move |_: &str| answer))
+    }
+
+    /// Computes the answer to any number of requests from their ADQL.
+    pub(crate) fn evaluating(answer: impl Fn(&str) -> Answer + Clone + Send + 'static) -> Self {
+        Self::run(iter::repeat(answer))
+    }
+
+    fn run(answers: impl Iterator<Item = impl FnOnce(&str) -> Answer> + Send + 'static) -> Self {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let address = listener.local_addr().unwrap();
         let requests = Arc::new(Mutex::new(Vec::new()));
         let recorded = requests.clone();
-        let answers: Vec<_> = answers.into_iter().collect();
         // Nothing waits for the thread: it ends with the last answer, or with the process if a test sends less.
         thread::spawn(move || {
             for answer in answers {
                 let (stream, _) = listener.accept().unwrap();
                 let request = Request::read(&stream).unwrap();
+                let answer = answer(request.adql());
                 recorded.lock().unwrap().push(request);
                 // The client hangs up early in some tests.
                 let _ = answer.send(stream);
@@ -61,6 +73,12 @@ pub(crate) struct Request {
 }
 
 impl Request {
+    /// The query, or an empty text if there is none.
+    pub(crate) fn adql(&self) -> &str {
+        let query = self.form.iter().find(|(name, _)| name == "QUERY");
+        query.map_or("", |(_, adql)| adql)
+    }
+
     fn read(stream: &TcpStream) -> io::Result<Self> {
         let mut reader = BufReader::new(stream);
         let mut line = String::new();
@@ -150,6 +168,15 @@ impl Answer {
         Self::new(
             200,
             format!(r#"{{"metadata": [{metadata}], "data": [{data}]}}"#),
+        )
+    }
+
+    /// A successful answer with the given number of columns. The rows are JSON.
+    pub(crate) fn table(columns: usize, rows: &str) -> Self {
+        let metadata = vec!["{}"; columns].join(",");
+        Self::new(
+            200,
+            format!(r#"{{"metadata": [{metadata}], "data": [{rows}]}}"#),
         )
     }
 

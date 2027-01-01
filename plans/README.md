@@ -28,11 +28,13 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
 **Core types**
 
 - Everything is re-exported at the crate root from private modules: `Table`, `Column`, `Required`, `Value`,
-  `Comparable`, `Ordered`, `Selection`, `Condition`, `Query`, `Client`, `UntypedRows`, `UntypedValue`, `Error`,
-  `HttpError`.
+  `Comparable`, `Ordered`, `Integer`, `Selection`, `Condition`, `Query`, `Client`, `Batches`, `UntypedRows`,
+  `UntypedValue`, `Error`, `HttpError`.
 - [client.rs](../src/client.rs) is the only file that sends requests. `Client::send(adql)` sends one and returns the
   parsed `Response`, without checking for truncation. `check_complete` does that, and its callers decide when.
 - `Response::into_rows(&selection)` and `Response::into_untyped_rows()` in [response.rs](../src/response.rs) decode it.
+- [batches.rs](../src/batches.rs) holds `Batches`, the iterator of `fetch_batched`. The size of a batch can only be
+  changed in the crate's own tests. Its state changes only when a request succeeds.
 - A timeout and an answer above the size limit are an `Error::Http`. Its type `HttpError` is opaque, so only the message
   tells them apart.
 
@@ -88,7 +90,10 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
 - The archive compares `float` columns as `double`. `phot_g_mean_mag = 2.5482864` misses the row for which it
   sends that value, `= 2.5482864379882812` finds it.
 - `BETWEEN … AND 1e300` is rejected, because `1e300` is taken for a column name. `1.0e300` is accepted.
-- Selecting the same column twice returns it twice.
+- Selecting the same column twice returns it twice, also with `ORDER BY` on it. Quoted names work in `ORDER BY`.
+- Asking for the rows of `gaia_source` whose `source_id` is null, of which there are none, took 1 to 15 s, in DR3
+  and DR4 and with more or less selective other conditions. Trivial queries such as `SELECT TOP 1 source_id` took as
+  long.
 - ADQL compares booleans as `has_rvs = 'true'`. A bare `true` is rejected.
 - A rejected query returns HTTP 400 with a VOTable whose `<INFO name="QUERY_STATUS" value="ERROR">` holds the
   explanation, after repeating the whole query. A query that fails while running returns HTTP 500 in the same form. An
@@ -104,7 +109,8 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
 **Tests and release**
 
 - [test_server.rs](../src/test_server.rs) is a local HTTP server for unit tests. It gives prepared answers, one per
-  request, and records the requests. [tests/live.rs](../tests/live.rs) holds the live tests.
+  request, or computes them from the ADQL, and records the requests. [tests/live.rs](../tests/live.rs) holds the live
+  tests, except the one for small batches in [batches.rs](../src/batches.rs).
 - [scripts/test.sh](../scripts/test.sh) runs all tests with all features, including ignored ones. CI does not use it.
 - [tests.yml](../.github/workflows/tests.yml) runs the offline tests on three operating systems. Its separate job
   `liveTests` runs only the ignored tests and may fail without failing the workflow, so look at its result yourself.
@@ -142,4 +148,6 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
 - To prove that tests need no network, build them first, then run
   `unshare -rn sh -c 'ip link set lo up && cargo test --offline --all-features'`. Without the `ip` command, tests
   cannot reach a local server either.
+- `Batches` repeats errors forever. Tests must not `collect` or `count` its results without a limit, or a bug makes them
+  hang instead of fail.
 - `cargo clippy` and `cargo test` only see the generated modules with `--all-features`.

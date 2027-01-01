@@ -3,7 +3,7 @@ use std::{io::Read, time::Duration};
 use ureq::http::header::LOCATION;
 
 use crate::{
-    Error, HttpError, Query, Selection, Table, UntypedRows,
+    Batches, Column, Error, HttpError, Integer, Query, Selection, Table, UntypedRows,
     explanation::{explanation, summary},
     response::Response,
 };
@@ -21,7 +21,7 @@ const MAX_RESPONSE_SIZE: usize = 500_000_000;
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(30);
 
 /// The archive cuts off every result at this number of rows and does not say so.
-const ROW_LIMIT: usize = 50_000;
+pub(crate) const ROW_LIMIT: usize = 50_000;
 
 /// Sends queries to the archive, with settings that can be changed.
 ///
@@ -106,7 +106,8 @@ impl Client {
     ///
     /// The archive returns at most 50,000 rows and does not report that it left some out. A result with that many rows
     /// is therefore an [`Error::Truncated`], unless the query asks for at most 50,000 with [`top`](Query::top). This
-    /// includes the rare result that has exactly 50,000 rows and is complete.
+    /// includes the rare result that has exactly 50,000 rows and is complete. Use
+    /// [`fetch_batched`](Client::fetch_batched) for larger results.
     pub fn fetch<T: Table, S: Selection<T>>(
         &self,
         query: &Query<T, S>,
@@ -116,6 +117,68 @@ impl Client {
             check_complete(&response)?;
         }
         response.into_rows(&query.selection)
+    }
+
+    /// Downloads results of any size, in batches of up to 50,000 rows.
+    ///
+    /// The iterator sends a request for each batch, so memory use stays bounded, and the download can be stopped at
+    /// any time. It can also go on after an error, see [`Batches`].
+    ///
+    /// ```no_run
+    /// # mod gaia_source {
+    /// #     use gaia_access::Column;
+    /// #     pub struct Table;
+    /// #     impl gaia_access::Table for Table {
+    /// #         const NAME: &'static str = "gaiadr3.gaia_source";
+    /// #     }
+    /// #     pub fn query() -> gaia_access::Query<Table> { gaia_access::Query::new() }
+    /// #     pub const SOURCE_ID: Column<Table, i64> = Column::new("source_id");
+    /// #     pub const RA: Column<Table, f64> = Column::new("ra");
+    /// #     pub const PHOT_G_MEAN_MAG: Column<Table, f32> = Column::new("phot_g_mean_mag");
+    /// # }
+    /// use gaia_access::Client;
+    /// use gaia_source as gs;
+    ///
+    /// let client = Client::new();
+    /// let query = gs::query()
+    ///     .select((gs::SOURCE_ID.required(), gs::RA.required()))
+    ///     .filter(gs::PHOT_G_MEAN_MAG.lt(11.0));
+    /// for batch in client.fetch_batched(&query, gs::SOURCE_ID) {
+    ///     for (source_id, ra) in batch? {
+    ///         println!("{source_id}: {ra}");
+    ///     }
+    /// }
+    /// # Ok::<(), gaia_access::Error>(())
+    /// ```
+    ///
+    /// # The key
+    ///
+    /// Every request sorts the rows by the column `key` and continues after the last one. The key does not have to be
+    /// selected. Values can repeat or be null, but if 50,000 rows or more share a value, or have none, the result is
+    /// an [`Error::Truncated`]. The best key is a column that identifies a row, such as `source_id`. A column without
+    /// an index in the archive can make every request slow.
+    ///
+    /// [`top`](Query::top) limits the total number of rows. The returned rows are those with the smallest keys.
+    ///
+    /// Only columns of [integers](Integer) can be the key:
+    ///
+    /// ```compile_fail,E0277
+    /// # use gaia_access::{Client, Column, Query};
+    /// # struct GaiaSource;
+    /// # impl gaia_access::Table for GaiaSource {
+    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
+    /// # }
+    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
+    ///
+    /// let query = Query::<GaiaSource>::new().select(RA);
+    /// Client::new().fetch_batched(&query, RA);
+    /// ```
+    pub fn fetch_batched<T: Table, S: Selection<T> + Clone, V: Integer>(
+        &self,
+        query: &Query<T, S>,
+        key: Column<T, V>,
+    ) -> Batches<T, S> {
+        Batches::new(self.clone(), query.clone(), key.name())
     }
 
     /// Sends a query written in ADQL. This is for everything that [`Query`] cannot express, such as joins, sky regions
@@ -136,7 +199,8 @@ impl Client {
     ///
     /// The archive returns at most 50,000 rows and does not report that it left some out. A result with that many rows
     /// is always an [`Error::Truncated`], even if the query contains `TOP 50000`, because this method does not
-    /// interpret the query. Ask for at most `TOP 49999`.
+    /// interpret the query. Ask for at most `TOP 49999`. If [`Query`] can express the query, use
+    /// [`fetch_batched`](Client::fetch_batched) for larger results.
     pub fn fetch_adql(&self, adql: &str) -> Result<UntypedRows, Error> {
         let response = self.send(adql)?;
         check_complete(&response)?;
@@ -144,7 +208,7 @@ impl Client {
     }
 
     /// Sends a single request. The result can be truncated.
-    fn send(&self, adql: &str) -> Result<Response, Error> {
+    pub(crate) fn send(&self, adql: &str) -> Result<Response, Error> {
         let http_error = |error| Error::Http(HttpError::new(error, self.timeout));
         let mut response = ureq::post(&self.endpoint)
             .config()

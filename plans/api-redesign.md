@@ -1,6 +1,7 @@
 # API redesign for 0.3.0
 
-Status: decided, partly implemented. The steps are in the numbered files, listed in [README.md](README.md).
+Status: decided and implemented, except for the port of `astro_utils`, the documentation and the release. The steps are
+in the numbered files, listed in [README.md](README.md).
 
 ## Summary
 
@@ -134,16 +135,20 @@ for batch in query.fetch_batched(gs::SOURCE_ID) {
 }
 ```
 
-- It returns an iterator of `Result<Vec<Row>, Error>`. Each step sends one request, so memory use stays bounded
-  and the caller can show progress or stop early.
+- It returns `Batches`, an iterator of `Result<Vec<Row>, Error>` that owns copies of the client and the query. Each
+  batch is a request of its own, so memory use stays bounded and the caller can show progress or stop early.
 - Each request sorts by the key and continues after the last key seen (`WHERE source_id > … ORDER BY source_id`).
-  The key is added to the request if it was not selected, but does not appear in the rows.
+  The key is always added to the request, even if it is selected as well, but does not appear in the rows.
 - After an error, calling `next()` again repeats the same batch. The archive often answers HTTP 503 when busy, and
-  a long download should not have to start over.
+  a long download should not have to start over. Errors that do not go away repeat forever, so callers have to limit
+  their retries.
 - `.top(n)` limits the total over all batches.
 - The key does not have to be unique. If a batch is full, the rows sharing its last key are held back and
-  requested again with the next batch. If a single key fills a whole batch, the result is `Error::Truncated`.
-- Rows whose key is null are requested separately at the end, so they are not lost.
+  requested again with the next batch, unless `top` ends there. If a single key fills a whole batch, the result is
+  `Error::Truncated`.
+- Rows whose key is null are requested separately at the end, so they are not lost. If they fill a whole batch, the
+  result is `Error::Truncated` as well.
+- Batches are never empty. An answer that is not sorted or has other rows than requested is an `Error::InvalidResponse`.
 
 **Why the user names the key:** the archive does not reliably publish which column identifies a row. Its
 `primary` flag is also set on columns such as `unreliable_astrometry`.
@@ -185,10 +190,9 @@ selection, conditions and decoding.
 - Selecting a DR4 column from a DR3 table, or comparing a text column with a number, does not compile.
 - A `source_id` of `54084976970554113` survives decoding exactly.
 - `f32` values survive the path from JSON text over `f64` to `f32` unchanged (4.3 million sampled values).
-- Paging by `source_id`, tried by hand on one of the truncated magnitude steps, returned all 71,974 stars in two
-  requests without duplicates. The requests took 16 s and 7 s.
 
-Not covered: array types in the generator, and the iterator itself including repeated and null keys.
+With the finished crate, `fetch_batched` returned all 174,390 stars of DR4 brighter than magnitude 9, as many as
+`COUNT(*)` reports and without duplicates. Each of the four batches took 19 to 27 s.
 
 ## Considered and rejected
 

@@ -25,6 +25,7 @@
 //! # Ok::<(), gaia_access::Error>(())
 //! ```
 
+mod batches;
 mod client;
 mod column;
 mod condition;
@@ -43,6 +44,7 @@ mod test_server;
 #[cfg(test)]
 mod test_table;
 
+pub use batches::Batches;
 pub use client::Client;
 pub use column::{Column, Required};
 pub use condition::Condition;
@@ -54,4 +56,4 @@ pub use query::Query;
 pub use selection::Selection;
 pub use table::Table;
 pub use untyped::{UntypedRows, UntypedValue};
-pub use value::{Comparable, Ordered, Value};
+pub use value::{Comparable, Integer, Ordered, Value};
