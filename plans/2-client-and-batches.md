@@ -4,23 +4,11 @@ Read [README.md](README.md) and [api-redesign.md](api-redesign.md) first.
 
 Repository: `gaia_access`. Needs PR 1 merged.
 
-Adds everything that talks to the archive: single requests, free ADQL and downloads in batches. CI comes first, so that
-a busy archive cannot fail this PR.
+Adds everything that talks to the archive: single requests, free ADQL and downloads in batches.
 
 ## Steps
 
-### 1. Update CI — open
-
-In [tests.yml](../.github/workflows/tests.yml):
-
-- Run only the offline tests on the three operating systems, and the live tests in a separate job that is allowed
-  to fail. Keep `scripts/test.sh` running everything.
-- Pass `--all-features` to the clippy step, which otherwise skips the generated modules.
-
-Verify: `cargo clippy --all-features --all-targets` reports no warnings, and the offline tests pass without a
-network connection.
-
-The live tests are added in the following steps, so the separate job has nothing to run at first.
+### 1. Update CI — closed
 
 ### 2. Send queries — open
 

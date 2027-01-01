@@ -21,6 +21,7 @@ the steps refer to it and do not repeat it.
 4. [Documentation and release 0.3.0](4-docs-and-release.md)
 
 Ideas for later releases are collected in [future-ideas.md](future-ideas.md). They are not part of this work.
+Flaws found along the way but not fixed are listed in [known_flaws.md](known_flaws.md).
 
 ## Context
 
@@ -95,8 +96,9 @@ Ideas for later releases are collected in [future-ideas.md](future-ideas.md). Th
 
 **Tests and release**
 
-- [scripts/test.sh](../scripts/test.sh) runs all tests with all features, including ignored ones. CI runs it on
-  three operating systems.
+- [scripts/test.sh](../scripts/test.sh) runs all tests with all features, including ignored ones. CI does not use it.
+- [tests.yml](../.github/workflows/tests.yml) runs the offline tests on three operating systems. Its separate job
+  `liveTests` runs only the ignored tests and may fail without failing the workflow, so look at its result yourself.
 - [scripts/publish.sh](../scripts/publish.sh) calls `cargo release` without a level, which publishes the
   version exactly as it is in `Cargo.toml`, including a `-pre` suffix. It also pushes the current branch and
   a `v<version>` tag, and refuses to run with uncommitted or untracked files.
@@ -124,4 +126,7 @@ Ideas for later releases are collected in [future-ideas.md](future-ideas.md). Th
   `RUSTC_BOOTSTRAP=1 cargo test --doc`.
 - Descriptions from the archive contain indented lines, brackets, HTML and bare URLs. Unescaped, rustdoc warns about
   them or runs them as code examples, so `escape_markdown` in the generator has to cover any new text.
+- To prove that tests need no network, build them first, then run
+  `unshare -rn sh -c 'ip link set lo up && cargo test --offline --all-features'`. Without the `ip` command, tests
+  cannot reach a local server either.
 - `cargo clippy` and `cargo test` only see the generated modules with `--all-features`.
