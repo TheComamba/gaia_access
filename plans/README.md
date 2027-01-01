@@ -148,6 +148,6 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
 - To prove that tests need no network, build them first, then run
   `unshare -rn sh -c 'ip link set lo up && cargo test --offline --all-features'`. Without the `ip` command, tests
   cannot reach a local server either.
-- `Batches` repeats errors forever. Tests must not `collect` or `count` its results without a limit, or a bug makes them
+- `Batches` repeats temporary errors forever. Tests must not `collect` or `count` its results without a limit, or a bug makes them
   hang instead of fail.
 - `cargo clippy` and `cargo test` only see the generated modules with `--all-features`.

@@ -5,10 +5,14 @@
 //! - Other errors, such as an overloaded archive, are answered with an HTML page, with the explanation after
 //!   `<b>Message: </b>`.
 //!
-//! A server in front of the archive can answer with anything else, so nothing here relies on a valid document.
+//! A server in front of the archive can answer with anything else, so nothing here relies on a valid document. The
+//! client's timeout does not apply here, so nothing may search the rest of the document again and again.
 
 /// The longest [`summary`], in characters.
 const MAX_SUMMARY: usize = 500;
+
+/// The longest entity that is recognised, in bytes between `&` and `;`.
+const MAX_ENTITY: usize = 32;
 
 /// The explanation of an error, if the document has one of the known forms.
 pub(crate) fn explanation(document: &str) -> Option<String> {
@@ -17,14 +21,18 @@ pub(crate) fn explanation(document: &str) -> Option<String> {
         .filter(|message| !message.is_empty())
 }
 
-fn from_votable(document: &str) -> Option<String> {
-    document.match_indices("<INFO").find_map(|(start, _)| {
-        let (tag, content) = document[start..].split_once('>')?;
+fn from_votable(mut document: &str) -> Option<String> {
+    loop {
+        let (_, info) = document.split_once("<INFO")?;
+        let (tag, content) = info.split_once('>')?;
         let tag = tag.replace('\'', "\"");
         let is_error = tag.contains(r#"name="QUERY_STATUS""#) && tag.contains(r#"value="ERROR""#);
-        // The lines are kept, because the archive lists several problems in separate lines.
-        (is_error && !tag.ends_with('/')).then(|| text(content, "</INFO>").trim().to_string())
-    })
+        if is_error && !tag.ends_with('/') {
+            // The lines are kept, because the archive lists several problems in separate lines.
+            return Some(text(content, "</INFO>").trim().to_string());
+        }
+        document = content;
+    }
 }
 
 fn from_html(document: &str) -> Option<String> {
@@ -111,8 +119,8 @@ fn unescape(mut text: &str) -> String {
     while let Some(start) = text.find('&') {
         unescaped.push_str(&text[..start]);
         text = &text[start..];
-        let entity = text[1..].split_once(';');
-        match entity.and_then(|(name, rest)| Some((character(name)?, rest))) {
+        let end = text.bytes().take(MAX_ENTITY + 2).position(|b| b == b';');
+        match end.and_then(|end| Some((character(&text[1..end])?, &text[end + 1..]))) {
             Some((character, rest)) => {
                 unescaped.push(character);
                 text = rest;
@@ -201,6 +209,38 @@ mod tests {
         ] {
             assert_explanation(&info(content), expected);
         }
+    }
+
+    #[test]
+    fn the_time_to_read_a_document_does_not_explode() {
+        let size = 200_000;
+        let start = std::time::Instant::now();
+        for part in [
+            "& ",
+            "&",
+            "<INFO ",
+            "<INFO>",
+            "<",
+            "<a",
+            "<!--",
+            "<![CDATA[",
+        ] {
+            let document = part.repeat(size / part.len());
+            for document in [format!("{document}>"), document] {
+                let _ = (explanation(&document), summary(&document));
+            }
+        }
+        // Takes less than a second, or much longer if every part searches the rest of the document.
+        assert!(start.elapsed().as_secs() < 10, "{:?}", start.elapsed());
+    }
+
+    #[test]
+    fn the_explanation_can_follow_a_long_query() {
+        let query = "a &lt; 1 OR ".repeat(100_000);
+        let document =
+            format!(r#"<INFO name="QUERY_STATUS" value="ERROR">{query}: unknown</INFO>"#);
+        let message = explanation(&document).unwrap();
+        assert!(message.ends_with("a < 1 OR : unknown"));
     }
 
     #[test]

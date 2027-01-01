@@ -37,6 +37,22 @@ pub enum Error {
     },
 }
 
+impl Error {
+    /// Whether the same request with the same settings would fail again.
+    pub(crate) fn is_permanent(&self) -> bool {
+        match self {
+            Error::InvalidQuery(_) | Error::Truncated { .. } | Error::Decode { .. } => true,
+            Error::Http(error) => error.is_too_large(),
+            // Redirects and rejected requests, except for "Request Timeout" and "Too Many Requests".
+            Error::Service { status, .. } => {
+                (300..500).contains(status) && !matches!(status, 408 | 429)
+            }
+            // This can be the page of a proxy, or an answer that was cut off.
+            Error::InvalidResponse(_) => false,
+        }
+    }
+}
+
 impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
@@ -209,6 +225,40 @@ mod tests {
             let error = HttpError::new(error, Duration::from_secs(60));
             assert_eq!(error.is_timeout(), is_timeout, "{error}");
             assert_eq!(error.is_too_large(), is_too_large, "{error}");
+        }
+    }
+
+    #[test]
+    fn only_errors_that_can_go_away_are_temporary() {
+        let service = |status| Error::Service {
+            status,
+            message: String::new(),
+        };
+        for error in [
+            Error::InvalidQuery(String::new()),
+            Error::Truncated { limit: 5 },
+            Error::Decode {
+                column: String::new(),
+                message: String::new(),
+            },
+            http(ureq::Error::BodyExceedsLimit(5)),
+            service(301),
+            service(400),
+            service(404),
+        ] {
+            assert!(error.is_permanent(), "{error:?}");
+        }
+        for error in [
+            Error::InvalidResponse(String::new()),
+            http(ureq::Error::Timeout(ureq::Timeout::Global)),
+            http(ureq::Error::HostNotFound),
+            service(200),
+            service(408),
+            service(429),
+            service(500),
+            service(503),
+        ] {
+            assert!(!error.is_permanent(), "{error:?}");
         }
     }
 

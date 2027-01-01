@@ -140,9 +140,10 @@ for batch in query.fetch_batched(gs::SOURCE_ID) {
   batch is a request of its own, so memory use stays bounded and the caller can show progress or stop early.
 - Each request sorts by the key and continues after the last key seen (`WHERE source_id > … ORDER BY source_id`).
   The key is always added to the request, even if it is selected as well, but does not appear in the rows.
-- After an error, calling `next()` again repeats the same batch. The archive often answers HTTP 503 when busy, and
-  a long download should not have to start over. Errors that do not go away repeat forever, so callers have to limit
-  their retries.
+- After an error that can go away, calling `next()` again repeats the same batch. The archive often answers HTTP 503
+  when busy, and a long download should not have to start over. Callers have to limit their retries.
+- An error that does not go away, such as a rejected query, is returned once and ends the iterator. Otherwise, a loop
+  that skips errors would never end. Setting another `batch_size` lets it go on.
 - `.top(n)` limits the total over all batches.
 - `.batch_size(n)` on the iterator requests fewer rows at a time, for very wide rows.
 - The key does not have to be unique. If a batch is full, the rows sharing its last key are held back and

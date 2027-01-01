@@ -15,8 +15,8 @@ use crate::{Client, Column, Error, Query, Selection, Table, client::ROW_LIMIT, s
 ///
 /// # Errors
 ///
-/// After an error, the next step repeats the failed request. No rows are lost or returned twice, so a long download can
-/// go on when the archive was overloaded for a while:
+/// After an error that can go away, the next step repeats the failed request. No rows are lost or returned twice, so a
+/// long download can go on when the archive was overloaded for a while:
 ///
 /// ```no_run
 /// # mod gaia_source {
@@ -56,9 +56,18 @@ use crate::{Client, Column, Error, Query, Selection, Table, client::ROW_LIMIT, s
 /// # Ok::<(), gaia_access::Error>(())
 /// ```
 ///
-/// **An error does not end the iterator.** Many errors do not go away, for example [`Error::InvalidQuery`],
-/// [`Error::Truncated`] or a rejected query. The iterator then returns the same error forever, so a loop that just
-/// skips errors never ends. Stop at the first error, or limit the number of retries as above.
+/// An error that does not go away is returned once and ends the iterator. These are:
+///
+/// - [`Error::InvalidQuery`], [`Error::Truncated`] and [`Error::Decode`],
+/// - [`Error::Http`] if the answer [is too large](crate::HttpError::is_too_large),
+/// - [`Error::Service`] with a status from 300 to 499, such as a rejected query, except for 408 and 429.
+///
+/// The iterator then returns `None`, as it does after the last batch. So **do not skip errors**, for example with
+/// [`flatten`](Iterator::flatten): an incomplete download would look like a complete one. Calling
+/// [`batch_size`](Batches::batch_size) lets the iterator go on where it stopped, because another size can help.
+///
+/// **All other errors do not end the iterator**, even if they last, for example because there is no network. A loop
+/// that skips them may never end. Stop at the first error, or limit the number of retries as above.
 ///
 /// [`Error::Truncated`] means that the rows with the same key, or those with none, fill a whole batch, so that this key
 /// cannot divide them. Use another key, or leave out the latter with a filter on
@@ -74,6 +83,8 @@ pub struct Batches<T, S> {
     /// How many rows the query's `top` still allows.
     remaining: Option<usize>,
     next: Page,
+    /// An error occurred that repeating the request would not solve.
+    failed: bool,
 }
 
 /// The rows to request next. Only changes when a request succeeds.
@@ -97,6 +108,7 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
             key: Column::new(key),
             batch_size: ROW_LIMIT,
             next: Page::First,
+            failed: false,
         }
     }
 
@@ -109,7 +121,8 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
     /// The size has to be larger than the number of rows that share a key, or have none. Otherwise the result is an
     /// [`Error::Truncated`]. So even for a key without repeated values, it should be at least 2.
     ///
-    /// Changing it during a download only affects the following batches.
+    /// Changing it during a download only affects the following batches. If an error ended the download, it goes on with
+    /// the batch that failed.
     ///
     /// # Panics
     ///
@@ -120,6 +133,7 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
             "the size of a batch has to be between 1 and {ROW_LIMIT}, not {rows}"
         );
         self.batch_size = rows;
+        self.failed = false;
         self
     }
 
@@ -217,10 +231,14 @@ impl<T: Table, S: Selection<T>> Iterator for Batches<T, S> {
     type Item = Result<Vec<S::Row>, Error>;
 
     fn next(&mut self) -> Option<Self::Item> {
-        while self.next != Page::End {
+        while !self.failed && self.next != Page::End {
             match self.fetch_page() {
                 Ok(rows) if rows.is_empty() => {}
-                result => return Some(result),
+                Ok(rows) => return Some(Ok(rows)),
+                Err(error) => {
+                    self.failed = error.is_permanent();
+                    return Some(Err(error));
+                }
             }
         }
         None
@@ -239,6 +257,7 @@ impl<T, S: fmt::Debug> fmt::Debug for Batches<T, S> {
             .field("batch_size", &self.batch_size)
             .field("remaining", &self.remaining)
             .field("next", &self.next)
+            .field("failed", &self.failed)
             .finish()
     }
 }
@@ -430,16 +449,22 @@ mod tests {
             rows(&[(1, Some(1)), (2, Some(2)), (3, Some(2))]),
             rows(&[(2, Some(2)), (3, Some(2)), (4, Some(2))]),
             rows(&[(2, Some(2)), (3, Some(2)), (4, Some(2))]),
+            rows(&[]),
         ]);
         let query = query().select(INT.required());
         let client = server.client();
         let mut batches = client.fetch_batched(&query, LONG).batch_size(3);
         assert_eq!(batches.next().unwrap().unwrap(), [1]);
-        for _ in 0..2 {
-            let result = batches.next();
-            assert!(matches!(result, Some(Err(Error::Truncated { limit: 3 }))));
-        }
-        assert_requests(&server, &[FIRST, "3 long > 1", "3 long > 1"]);
+        let result = batches.next();
+        assert!(matches!(result, Some(Err(Error::Truncated { limit: 3 }))));
+        assert!(batches.next().is_none());
+        // Larger batches solve it, and nothing is lost.
+        let batches: Vec<_> = batches.batch_size(4).map(Result::unwrap).collect();
+        assert_eq!(batches, [[2, 3, 4]]);
+        assert_requests(
+            &server,
+            &[FIRST, "3 long > 1", "4 long > 1", "4 long IS NULL"],
+        );
     }
 
     #[test]
@@ -477,15 +502,41 @@ mod tests {
     }
 
     #[test]
-    fn every_error_repeats_the_same_batch() {
+    fn errors_that_do_not_go_away_end_the_iterator() {
+        for (answer, limit) in [
+            (Answer::new(400, "rejected"), 1000),
+            (Answer::new(302, ""), 1000),
+            // The value of a row cannot be read, then that of a key, then the answer is too large.
+            (Answer::table(2, "[null,3]"), 1000),
+            (Answer::table(2, "[3,false]"), 1000),
+            (rows(&[(3, Some(3))]), 5),
+        ] {
+            // Another request would succeed.
+            let server = Server::start([answer, rows(&[(1, Some(1))])]);
+            let query = query().select(INT.required());
+            let client = server.client().max_response_size(limit);
+            let mut batches = client.fetch_batched(&query, LONG).batch_size(3);
+            let error = batches.next().unwrap().unwrap_err();
+            for _ in 0..3 {
+                assert!(batches.next().is_none(), "{error}");
+            }
+            assert_requests(&server, &[FIRST]);
+        }
+        // This one is not even sent.
+        let query = query().select(INT).filter(DOUBLE.lt(f64::NAN));
+        assert_eq!(query.fetch_batched(LONG).take(20).count(), 1);
+    }
+
+    #[test]
+    fn temporary_errors_repeat_the_same_batch() {
         let server = Server::start([
             overloaded(),
             rows(&[(1, Some(1)), (2, Some(2)), (3, Some(3))]),
             overloaded(),
             Answer::nothing(),
-            // The value of a row cannot be read, then that of a key.
-            Answer::table(2, "[3,3],[null,4]"),
-            Answer::table(2, "[3,3],[4,false]"),
+            // Not JSON, then rows that were not requested.
+            Answer::new(200, "busy"),
+            rows(&[(2, Some(2)), (3, Some(3))]),
             rows(&[(3, Some(3)), (4, Some(4))]),
             overloaded(),
             rows(&[(5, None)]),
