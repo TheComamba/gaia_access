@@ -5,8 +5,8 @@ use crate::{Client, Column, Error, Query, Selection, Table, client::ROW_LIMIT, s
 /// Downloads the result of a query in several requests, and so returns more rows than the archive does at once.
 /// Created by [`Client::fetch_batched`] and [`Query::fetch_batched`].
 ///
-/// Each step of the iterator returns up to 50,000 rows. Most steps send one request, but a step sends another one when
-/// the answer has no rows, so a batch is never empty.
+/// Each step of the iterator returns up to 50,000 rows, or up to the [`batch_size`](Batches::batch_size). Most steps
+/// send one request, but a step sends another one when the answer has no rows, so a batch is never empty.
 ///
 /// The rows are sorted by the key column, and those whose key is null come last. Their order within the same key is
 /// arbitrary.
@@ -60,8 +60,8 @@ use crate::{Client, Column, Error, Query, Selection, Table, client::ROW_LIMIT, s
 /// [`Error::Truncated`] or a rejected query. The iterator then returns the same error forever, so a loop that just
 /// skips errors never ends. Stop at the first error, or limit the number of retries as above.
 ///
-/// [`Error::Truncated`] means that at least 50,000 rows have the same key, or that at least 50,000 have none, so that
-/// this key cannot divide them. Use another key, or leave out the latter with a filter on
+/// [`Error::Truncated`] means that the rows with the same key, or those with none, fill a whole batch, so that this key
+/// cannot divide them. Use another key, or leave out the latter with a filter on
 /// [`is_not_null`](Column::is_not_null).
 #[must_use = "an iterator sends nothing until it is used"]
 pub struct Batches<T, S> {
@@ -100,8 +100,25 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
         }
     }
 
-    #[cfg(test)]
-    fn batch_size(mut self, rows: usize) -> Self {
+    /// How many rows to request at a time. The default is 50,000, which is also the largest possible value: the archive
+    /// does not return more.
+    ///
+    /// Smaller batches help if the answers are larger than the
+    /// [maximum response size](Client::max_response_size), or take longer than the [timeout](Client::timeout).
+    ///
+    /// The size has to be larger than the number of rows that share a key, or have none. Otherwise the result is an
+    /// [`Error::Truncated`]. So even for a key without repeated values, it should be at least 2.
+    ///
+    /// Changing it during a download only affects the following batches.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `rows` is 0 or more than 50,000.
+    pub fn batch_size(mut self, rows: usize) -> Self {
+        assert!(
+            (1..=ROW_LIMIT).contains(&rows),
+            "the size of a batch has to be between 1 and {ROW_LIMIT}, not {rows}"
+        );
         self.batch_size = rows;
         self
     }
@@ -230,7 +247,6 @@ impl<T, S: fmt::Debug> fmt::Debug for Batches<T, S> {
 mod tests {
     use super::*;
     use crate::{
-        Condition,
         test_server::{Answer, Server},
         test_table::*,
     };
@@ -599,6 +615,20 @@ mod tests {
     }
 
     #[test]
+    fn impossible_batch_sizes_are_rejected() {
+        // Nothing is sent.
+        let resized = |rows| {
+            std::panic::catch_unwind(|| query().select(INT).fetch_batched(LONG).batch_size(rows))
+        };
+        for rows in [0, 50_001] {
+            assert!(resized(rows).is_err(), "{rows}");
+        }
+        for rows in [1, 50_000] {
+            assert!(resized(rows).is_ok(), "{rows}");
+        }
+    }
+
+    #[test]
     fn integers_of_every_size_can_be_the_key() {
         fn check<V: crate::Integer>(key: Column<TestTable, V>, name: &str) {
             let query = query().select(INT);
@@ -747,47 +777,5 @@ mod tests {
                 }
             }
         }
-    }
-
-    /// The other live tests are in `tests/live.rs`, where the size of the batches cannot be changed.
-    #[test]
-    #[ignore = "needs the archive"]
-    fn the_archive_returns_the_same_rows_in_batches_as_at_once() {
-        struct Columns;
-        impl Table for Columns {
-            const NAME: &'static str = "tap_schema.columns";
-        }
-        const TABLE_NAME: Column<Columns, String> = Column::new("table_name");
-        const COLUMN_NAME: Column<Columns, String> = Column::new("column_name");
-        const SIZE: Column<Columns, i32> = Column::new("\"size\"");
-
-        // The sizes repeat up to 50 times, and most of this table have none.
-        let condition: Condition<Columns> =
-            SIZE.is_not_null().or(TABLE_NAME.eq("gaiadr3.vari_cepheid"));
-        let query = Query::new()
-            .select((TABLE_NAME.required(), COLUMN_NAME.required(), SIZE))
-            .filter(condition);
-        let batches = query.fetch_batched(SIZE).batch_size(90);
-        let (mut count, mut failures) = (0, 0);
-        let mut found = Vec::new();
-        for batch in batches {
-            match batch {
-                Ok(rows) => {
-                    count += 1;
-                    found.extend(rows);
-                }
-                Err(Error::Service { status: 503, .. }) if failures < 10 => {
-                    failures += 1;
-                    std::thread::sleep(std::time::Duration::from_secs(20));
-                }
-                Err(error) => panic!("{error}"),
-            }
-        }
-        assert!(count > 3, "{count}");
-        assert!(found.iter().any(|(_, _, size)| size.is_none()));
-        let mut expected = query.fetch().unwrap();
-        found.sort();
-        expected.sort();
-        assert_eq!(found, expected);
     }
 }

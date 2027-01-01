@@ -22,7 +22,8 @@ pub enum Error {
     /// Use [`Client::fetch_batched`](crate::Client::fetch_batched) for larger results. If the error comes from there,
     /// too many rows have the same key or none: use another key.
     Truncated {
-        /// The number of rows at which the archive stops.
+        /// The number of rows at which the result stops: 50,000, or a smaller
+        /// [size of the batches](crate::Batches::batch_size).
         limit: usize,
     },
     /// The archive's answer does not have the expected structure.
@@ -96,6 +97,18 @@ impl HttpError {
             ureq::Error::BodyExceedsLimit(limit) => Failure::TooLarge(limit),
             other => Failure::Other(other),
         })
+    }
+
+    /// There was no complete answer within the [timeout](crate::Client::timeout), or connecting took too long.
+    /// Repeating the request can help, and so can a longer timeout or fewer rows per request.
+    pub fn is_timeout(&self) -> bool {
+        matches!(self.0, Failure::ConnectTimeout | Failure::Timeout(_))
+    }
+
+    /// The answer exceeds the [maximum size](crate::Client::max_response_size). Repeating the same request does not
+    /// help, but a higher limit or fewer rows per request do.
+    pub fn is_too_large(&self) -> bool {
+        matches!(self.0, Failure::TooLarge(_))
     }
 }
 
@@ -180,6 +193,22 @@ mod tests {
         ];
         for (error, expected) in cases {
             assert_eq!(error.to_string(), expected);
+        }
+    }
+
+    #[test]
+    fn the_limits_of_the_client_can_be_told_apart() {
+        use ureq::Timeout::*;
+
+        for (error, is_timeout, is_too_large) in [
+            (ureq::Error::Timeout(Connect), true, false),
+            (ureq::Error::Timeout(Global), true, false),
+            (ureq::Error::BodyExceedsLimit(5), false, true),
+            (ureq::Error::HostNotFound, false, false),
+        ] {
+            let error = HttpError::new(error, Duration::from_secs(60));
+            assert_eq!(error.is_timeout(), is_timeout, "{error}");
+            assert_eq!(error.is_too_large(), is_too_large, "{error}");
         }
     }
 

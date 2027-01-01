@@ -3,8 +3,10 @@
 
 #![cfg(feature = "gaiadr4")]
 
+use std::{thread::sleep, time::Duration};
+
 use gaia_access::{
-    Client, Error, UntypedValue,
+    Client, Column, Condition, Error, Query, Table, UntypedValue,
     gaiadr4::{gaia_source as gs, nss_multiplicity as nm},
 };
 
@@ -75,4 +77,45 @@ fn a_rejected_query_is_explained() {
         ),
         other => panic!("{other:?}"),
     }
+}
+
+#[test]
+#[ignore = "needs the archive"]
+fn the_archive_returns_the_same_rows_in_batches_as_at_once() {
+    struct Columns;
+    impl Table for Columns {
+        const NAME: &'static str = "tap_schema.columns";
+    }
+    const TABLE_NAME: Column<Columns, String> = Column::new("table_name");
+    const COLUMN_NAME: Column<Columns, String> = Column::new("column_name");
+    const SIZE: Column<Columns, i32> = Column::new("\"size\"");
+
+    // The sizes repeat up to 50 times, and most of this table have none.
+    let condition: Condition<Columns> =
+        SIZE.is_not_null().or(TABLE_NAME.eq("gaiadr3.vari_cepheid"));
+    let query = Query::new()
+        .select((TABLE_NAME.required(), COLUMN_NAME.required(), SIZE))
+        .filter(condition);
+    let batches = query.fetch_batched(SIZE).batch_size(90);
+    let (mut count, mut failures) = (0, 0);
+    let mut found = Vec::new();
+    for batch in batches {
+        match batch {
+            Ok(rows) => {
+                count += 1;
+                found.extend(rows);
+            }
+            Err(Error::Service { status: 503, .. }) if failures < 10 => {
+                failures += 1;
+                sleep(Duration::from_secs(20));
+            }
+            Err(error) => panic!("{error}"),
+        }
+    }
+    assert!(count > 3, "{count}");
+    assert!(found.iter().any(|(_, _, size)| size.is_none()));
+    let mut expected = query.fetch().unwrap();
+    found.sort();
+    expected.sort();
+    assert_eq!(found, expected);
 }

@@ -96,7 +96,7 @@ impl Client {
     /// This protects against running out of memory. The answer is held in memory as a whole, and takes several times
     /// its size while it is decoded. The default is enough for 50,000 rows with all columns of `gaia_source`, but not
     /// for as many rows with long arrays, such as spectra. Requesting fewer rows at a time is then often better than
-    /// a higher limit.
+    /// a higher limit, for example with [`Batches::batch_size`].
     pub fn max_response_size(mut self, bytes: usize) -> Self {
         self.max_response_size = bytes;
         self
@@ -119,7 +119,7 @@ impl Client {
         response.into_rows(&query.selection)
     }
 
-    /// Downloads results of any size, in batches of up to 50,000 rows.
+    /// Downloads results of any size, in batches of up to 50,000 rows. [`Batches::batch_size`] makes them smaller.
     ///
     /// The iterator sends a request for each batch, so memory use stays bounded, and the download can be stopped at
     /// any time. It can also go on after an error, see [`Batches`].
@@ -210,8 +210,11 @@ impl Client {
     /// Sends a single request. The result can be truncated.
     pub(crate) fn send(&self, adql: &str) -> Result<Response, Error> {
         let http_error = |error| Error::Http(HttpError::new(error, self.timeout));
-        let mut response = ureq::post(&self.endpoint)
-            .config()
+        let config = ureq::post(&self.endpoint).config();
+        // The unit tests only use a local server, which a proxy cannot reach.
+        #[cfg(test)]
+        let config = config.proxy(None);
+        let mut response = config
             .timeout_global(Some(self.timeout))
             .timeout_connect(Some(CONNECT_TIMEOUT))
             // The body of an error contains the explanation.

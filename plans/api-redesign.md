@@ -121,7 +121,8 @@ pub mod gaia_source {
 - `client.fetch_adql("…")` takes any ADQL and returns column names and untyped values. It covers joins, sky regions and
   aggregates until the builder does. It does not interpret the query, so 50,000 rows are always reported as
   truncated, even with `TOP 50000`.
-- A timeout and an answer above the size limit are `Error::Http`, with a message of their own.
+- A timeout and an answer above the size limit are `Error::Http`. `HttpError::is_timeout()` and `is_too_large()` tell
+  them apart, because repeating the request only helps with the former.
 - The crate stays blocking.
 
 ### More than 50,000 rows
@@ -143,6 +144,7 @@ for batch in query.fetch_batched(gs::SOURCE_ID) {
   a long download should not have to start over. Errors that do not go away repeat forever, so callers have to limit
   their retries.
 - `.top(n)` limits the total over all batches.
+- `.batch_size(n)` on the iterator requests fewer rows at a time, for very wide rows.
 - The key does not have to be unique. If a batch is full, the rows sharing its last key are held back and
   requested again with the next batch, unless `top` ends there. If a single key fills a whole batch, the result is
   `Error::Truncated`.

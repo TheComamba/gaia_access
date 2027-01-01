@@ -33,10 +33,10 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
 - [client.rs](../src/client.rs) is the only file that sends requests. `Client::send(adql)` sends one and returns the
   parsed `Response`, without checking for truncation. `check_complete` does that, and its callers decide when.
 - `Response::into_rows(&selection)` and `Response::into_untyped_rows()` in [response.rs](../src/response.rs) decode it.
-- [batches.rs](../src/batches.rs) holds `Batches`, the iterator of `fetch_batched`. The size of a batch can only be
-  changed in the crate's own tests. Its state changes only when a request succeeds.
-- A timeout and an answer above the size limit are an `Error::Http`. Its type `HttpError` is opaque, so only the message
-  tells them apart.
+- [batches.rs](../src/batches.rs) holds `Batches`, the iterator of `fetch_batched`. Its state changes only when
+  a request succeeds.
+- A timeout and an answer above the size limit are an `Error::Http`. Its type `HttpError` is opaque, but
+  `is_timeout()` and `is_too_large()` tell them apart.
 
 **Generated code**
 
@@ -109,8 +109,8 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
 **Tests and release**
 
 - [test_server.rs](../src/test_server.rs) is a local HTTP server for unit tests. It gives prepared answers, one per
-  request, or computes them from the ADQL, and records the requests. [tests/live.rs](../tests/live.rs) holds the live
-  tests, except the one for small batches in [batches.rs](../src/batches.rs).
+  request, or computes them from the ADQL, and records the requests. [tests/live.rs](../tests/live.rs) holds all live
+  tests. Unit tests ignore the proxy of the environment, so live tests do not belong there.
 - [scripts/test.sh](../scripts/test.sh) runs all tests with all features, including ignored ones. CI does not use it.
 - [tests.yml](../.github/workflows/tests.yml) runs the offline tests on three operating systems. Its separate job
   `liveTests` runs only the ignored tests and may fail without failing the workflow, so look at its result yourself.
