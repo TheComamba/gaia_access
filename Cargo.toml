@@ -19,6 +19,9 @@ serde = { version = "1.0", default-features = false, features = ["derive", "std"
 serde_json = { version = "1.0", default-features = false, features = ["std", "float_roundtrip"] } # Without float_roundtrip, the last digit of a number can be wrong
 ureq = { version = "3.6.1", features = ["rustls"]} # Older versions panic on a timeout of Duration::MAX
 
+[lints.clippy]
+disallowed_macros = "allow" # Tests need assertions. src/lib.rs denies them everywhere else
+
 [features]
 # begin generated
 external = []

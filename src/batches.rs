@@ -78,7 +78,7 @@ pub struct Batches<T, S> {
     query: Query<T, S>,
     /// Integers of every size are read as `i64`.
     key: Column<T, i64>,
-    /// The largest number of rows in a request.
+    /// The largest number of rows in a request. Only checked when it is used.
     batch_size: usize,
     /// How many rows the query's `top` still allows.
     remaining: Option<usize>,
@@ -124,14 +124,9 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
     /// Changing it during a download only affects the following batches. If an error ended the download, it goes on with
     /// the batch that failed.
     ///
-    /// # Panics
-    ///
-    /// Panics if `rows` is 0 or more than 50,000.
+    /// If `rows` is 0 or more than 50,000, nothing is sent, and the next step of the iterator is an
+    /// [`Error::InvalidQuery`].
     pub fn batch_size(mut self, rows: usize) -> Self {
-        assert!(
-            (1..=ROW_LIMIT).contains(&rows),
-            "the size of a batch has to be between 1 and {ROW_LIMIT}, not {rows}"
-        );
         self.batch_size = rows;
         self.failed = false;
         self
@@ -139,6 +134,12 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
 
     /// Sends one request and returns its rows, which can be none.
     fn fetch_page(&mut self) -> Result<Vec<S::Row>, Error> {
+        if !(1..=ROW_LIMIT).contains(&self.batch_size) {
+            return Err(Error::InvalidQuery(format!(
+                "the size of a batch has to be between 1 and {ROW_LIMIT}, not {}",
+                self.batch_size
+            )));
+        }
         let limit = self
             .remaining
             .map_or(self.batch_size, |rows| rows.min(self.batch_size));
@@ -194,7 +195,9 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
         };
 
         self.next = next;
-        self.remaining = self.remaining.map(|remaining| remaining - rows.len());
+        self.remaining = self
+            .remaining
+            .map(|remaining| remaining.saturating_sub(rows.len()));
         Ok(rows.into_iter().map(|(row, _)| row).collect())
     }
 
@@ -667,15 +670,22 @@ mod tests {
 
     #[test]
     fn impossible_batch_sizes_are_rejected() {
-        // Nothing is sent.
-        let resized = |rows| {
-            std::panic::catch_unwind(|| query().select(INT).fetch_batched(LONG).batch_size(rows))
-        };
-        for rows in [0, 50_001] {
-            assert!(resized(rows).is_err(), "{rows}");
-        }
-        for rows in [1, 50_000] {
-            assert!(resized(rows).is_ok(), "{rows}");
+        for size in [0, 50_001] {
+            let server = Server::start([rows(&[(1, Some(1))]), rows(&[])]);
+            let query = query().select(INT.required());
+            let mut batches = server.client().fetch_batched(&query, LONG).batch_size(size);
+            let error = batches.next().unwrap().unwrap_err();
+            assert_eq!(
+                error.to_string(),
+                format!(
+                    "invalid query: the size of a batch has to be between 1 and 50000, not {size}"
+                )
+            );
+            assert!(batches.next().is_none());
+            // Nothing was sent until the size was corrected.
+            let batches: Result<Vec<_>, _> = batches.batch_size(50_000).collect();
+            assert_eq!(batches.unwrap(), [[1]]);
+            assert_requests(&server, &["50000 long IS NOT NULL", "50000 long IS NULL"]);
         }
     }
 

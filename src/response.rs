@@ -209,30 +209,31 @@ fn mark_non_finite(json: &str) -> Cow<'_, str> {
     let mut copied = 0;
     let mut in_string = false;
     let mut position = 0;
-    while position < bytes.len() {
-        match bytes[position] {
-            b'\\' if in_string => position += 1,
+    while let Some(byte) = bytes.get(position) {
+        match byte {
+            b'\\' if in_string => position = position.saturating_add(1),
             b'"' => in_string = !in_string,
             b'N' | b'I' | b'-' if !in_string => {
+                let rest = bytes.get(position..).unwrap_or_default();
                 let word = ["NaN", "Infinity", "-Infinity"]
                     .into_iter()
-                    .find(|word| bytes[position..].starts_with(word.as_bytes()));
-                if let Some(word) = word {
-                    marked.push_str(&json[copied..position]);
+                    .find(|word| rest.starts_with(word.as_bytes()));
+                if let (Some(word), Some(before)) = (word, json.get(copied..position)) {
+                    marked.push_str(before);
                     marked.push_str(&format!("{{\"{word}\":null}}"));
-                    position += word.len();
+                    position = position.saturating_add(word.len());
                     copied = position;
                     continue;
                 }
             }
             _ => {}
         }
-        position += 1;
+        position = position.saturating_add(1);
     }
     if copied == 0 {
         return Cow::Borrowed(json);
     }
-    marked.push_str(&json[copied..]);
+    marked.push_str(json.get(copied..).unwrap_or_default());
     Cow::Owned(marked)
 }
 

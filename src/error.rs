@@ -4,7 +4,8 @@ use std::{fmt, time::Duration};
 #[derive(Debug)]
 #[non_exhaustive]
 pub enum Error {
-    /// The query cannot be expressed in ADQL, for example because a threshold is `NaN`. It was not sent.
+    /// The query cannot be expressed in ADQL, for example because a threshold is `NaN`, or the
+    /// [size of the batches](crate::Batches::batch_size) is not possible. It was not sent.
     InvalidQuery(String),
     /// The archive could not be reached, the connection failed, or the answer exceeded a limit of the
     /// [`Client`](crate::Client): its [timeout](crate::Client::timeout) or its

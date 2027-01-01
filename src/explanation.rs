@@ -46,8 +46,9 @@ pub(crate) fn summary(document: &str) -> Option<String> {
     if text.is_empty() {
         return None;
     }
-    match text.char_indices().nth(MAX_SUMMARY) {
-        Some((end, _)) => Some(format!("{}…", &text[..end])),
+    let end = text.char_indices().nth(MAX_SUMMARY);
+    match end.and_then(|(end, _)| text.get(..end)) {
+        Some(start) => Some(format!("{start}…")),
         None => Some(text),
     }
 }
@@ -60,9 +61,10 @@ fn join_words(text: &str) -> String {
 /// a space.
 fn text(mut markup: &str, end: &str) -> String {
     let mut text = String::new();
-    while let Some(start) = markup.find('<') {
-        text.push_str(&unescape(&markup[..start]));
-        markup = &markup[start..];
+    while let Some((before, after)) = markup.split_once('<') {
+        text.push_str(&unescape(before));
+        // Starts with the `<`, unlike `after`.
+        markup = markup.get(before.len()..).unwrap_or_default();
         if starts_with(markup, end) {
             return text;
         }
@@ -72,11 +74,11 @@ fn text(mut markup: &str, end: &str) -> String {
             markup = rest;
             continue;
         }
-        let is_tag = markup[1..].starts_with(|next: char| next.is_ascii_alphabetic())
-            || markup[1..].starts_with(['/', '!', '?']);
+        let is_tag = after.starts_with(|next: char| next.is_ascii_alphabetic())
+            || after.starts_with(['/', '!', '?']);
         if !is_tag {
             text.push('<');
-            markup = &markup[1..];
+            markup = after;
             continue;
         }
         text.push(' ');
@@ -93,7 +95,7 @@ fn text(mut markup: &str, end: &str) -> String {
             .find(|(opening, _)| starts_with(markup, opening))
             .map_or(">", |(_, closing)| closing)
         };
-        markup = find(markup, closing).map_or("", |position| &markup[position + closing.len()..]);
+        markup = find_after(markup, closing).unwrap_or_default();
     }
     text.push_str(&unescape(markup));
     text
@@ -106,33 +108,40 @@ fn starts_with(text: &str, prefix: &str) -> bool {
         .is_some_and(|start| start.eq_ignore_ascii_case(prefix.as_bytes()))
 }
 
-/// Like [`str::find`], but ignores the case.
-fn find(text: &str, pattern: &str) -> Option<usize> {
-    text.as_bytes()
+/// The text after the first occurrence of `pattern`, which must not be empty. Ignores the case.
+fn find_after<'a>(text: &'a str, pattern: &str) -> Option<&'a str> {
+    let position = text
+        .as_bytes()
         .windows(pattern.len())
-        .position(|window| window.eq_ignore_ascii_case(pattern.as_bytes()))
+        .position(|window| window.eq_ignore_ascii_case(pattern.as_bytes()))?;
+    text.get(position.saturating_add(pattern.len())..)
 }
 
 /// Replaces the entities of XML and numeric ones. Everything else stays as it is.
 fn unescape(mut text: &str) -> String {
     let mut unescaped = String::new();
-    while let Some(start) = text.find('&') {
-        unescaped.push_str(&text[..start]);
-        text = &text[start..];
-        let end = text.bytes().take(MAX_ENTITY + 2).position(|b| b == b';');
-        match end.and_then(|end| Some((character(&text[1..end])?, &text[end + 1..]))) {
+    while let Some((before, after)) = text.split_once('&') {
+        unescaped.push_str(before);
+        match split_entity(after) {
             Some((character, rest)) => {
                 unescaped.push(character);
                 text = rest;
             }
             None => {
                 unescaped.push('&');
-                text = &text[1..];
+                text = after;
             }
         }
     }
     unescaped.push_str(text);
     unescaped
+}
+
+/// The character that an entity stands for, and the text after the entity. `text` starts after the `&`.
+fn split_entity(text: &str) -> Option<(char, &str)> {
+    let end = text.bytes().take(MAX_ENTITY + 1).position(|b| b == b';')?;
+    let (entity, rest) = text.split_at_checked(end)?;
+    Some((character(entity)?, rest.strip_prefix(';')?))
 }
 
 fn character(entity: &str) -> Option<char> {

@@ -145,7 +145,8 @@ for batch in query.fetch_batched(gs::SOURCE_ID) {
 - An error that does not go away, such as a rejected query, is returned once and ends the iterator. Otherwise, a loop
   that skips errors would never end. Setting another `batch_size` lets it go on.
 - `.top(n)` limits the total over all batches.
-- `.batch_size(n)` on the iterator requests fewer rows at a time, for very wide rows.
+- `.batch_size(n)` on the iterator requests fewer rows at a time, for very wide rows. An impossible size is an
+  `Error::InvalidQuery` when the iterator is used, because the crate must not panic.
 - The key does not have to be unique. If a batch is full, the rows sharing its last key are held back and
   requested again with the next batch, unless `top` ends there. If a single key fills a whole batch, the result is
   `Error::Truncated`.
