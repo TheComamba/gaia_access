@@ -160,7 +160,7 @@ impl<T: Table, S: Selection<T>> Query<T, S> {
 
     /// Sends the query to the archive and returns all rows of the result.
     ///
-    /// This is a shortcut for [`Client::fetch`] with default settings. A result that reaches the archive's
+    /// This is a shortcut for [`Client::fetch`] with default settings. A result that exceeds the archive's
     /// limit of 50,000 rows is an error, see there. Use [`fetch_batched`](Query::fetch_batched) for larger results.
     ///
     /// The archive is often overloaded, which is an error as well. [`Client::retry`] repeats the request instead.

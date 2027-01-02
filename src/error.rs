@@ -27,6 +27,16 @@ pub enum Error {
         /// [size of the batches](crate::Batches::batch_size).
         limit: usize,
     },
+    /// A download in batches is incomplete: it ended, but the archive [counts](crate::Client::count) more rows.
+    ///
+    /// This happens if the server returns fewer rows per request than expected. Start again with a smaller
+    /// [size of the batches](crate::Batches::batch_size).
+    Incomplete {
+        /// The number of rows that the archive counts, at most the query's [`top`](crate::Query::top).
+        expected: u64,
+        /// The number of rows that were returned.
+        received: u64,
+    },
     /// The archive's answer does not have the expected structure.
     InvalidResponse(String),
     /// A value does not fit the type of its column.
@@ -54,7 +64,10 @@ impl Error {
     /// Whether the same request with the same settings would fail again.
     pub(crate) fn is_permanent(&self) -> bool {
         match self {
-            Error::InvalidQuery(_) | Error::Truncated { .. } | Error::Decode { .. } => true,
+            Error::InvalidQuery(_)
+            | Error::Truncated { .. }
+            | Error::Incomplete { .. }
+            | Error::Decode { .. } => true,
             Error::Http(error) => error.is_too_large(),
             // Redirects and rejected requests, except for "Request Timeout" and "Too Many Requests".
             Error::Service { status, .. } => {
@@ -81,6 +94,11 @@ impl fmt::Display for Error {
                 f,
                 "the result is incomplete, because the archive returns at most {limit} rows per request \
                  (fetch_batched returns more, unless that many rows have the same key or none)"
+            ),
+            Error::Incomplete { expected, received } => write!(
+                f,
+                "the result is incomplete, because the archive returned only {received} of {expected} rows \
+                 (a smaller batch_size can help)"
             ),
             Error::InvalidResponse(message) => {
                 write!(f, "cannot read the archive's answer: {message}")
@@ -209,6 +227,13 @@ mod tests {
                  returns more, unless that many rows have the same key or none)",
             ),
             (
+                Error::Incomplete {
+                    expected: 5,
+                    received: 3,
+                },
+                "the result is incomplete, because the archive returned only 3 of 5 rows (a smaller batch_size can help)",
+            ),
+            (
                 Error::InvalidResponse("no data".into()),
                 "cannot read the archive's answer: no data",
             ),
@@ -250,6 +275,10 @@ mod tests {
         for error in [
             Error::InvalidQuery(String::new()),
             Error::Truncated { limit: 5 },
+            Error::Incomplete {
+                expected: 5,
+                received: 3,
+            },
             Error::Decode {
                 column: String::new(),
                 message: String::new(),

@@ -157,7 +157,8 @@ pub mod gaia_source {
 
 ### More than 50,000 rows
 
-`fetch()` sends one request and returns `Error::Truncated` if the limit was reached. For larger results there is
+`fetch()` sends one request. If the limit was reached, a second one counts the rows, and the result is
+`Error::Truncated` if there are more. For larger results there is
 `fetch_batched`, which takes an integer column to page by:
 
 ```rust
@@ -182,6 +183,8 @@ for batch in query.fetch_batched(gs::SOURCE_ID) {
   `Error::Truncated`.
 - Rows whose key is null are requested separately at the end, so they are not lost. If they fill a whole batch, the
   result is `Error::Truncated` as well.
+- At the end, the returned rows are compared with `count()`, unless `top` was reached. If some are missing, the last
+  item is an `Error::Incomplete`. This reveals a server with a lower limit, whose batches look like the last one.
 - Batches are never empty. An answer that is not sorted or has other rows than requested is an `Error::InvalidResponse`.
 
 **Why the user names the key:** the archive does not reliably publish which column identifies a row. Its
@@ -200,7 +203,8 @@ pub enum Error {
     InvalidQuery(String),                      // e.g. a NaN threshold
     Http(HttpError),                           // opaque, hides ureq
     Service { status: u16, message: String },  // the archive's own explanation
-    Truncated { limit: usize },                // 50,000 rows reached
+    Truncated { limit: usize },                // more than 50,000 rows
+    Incomplete { expected: u64, received: u64 }, // batches ended too early
     InvalidResponse(String),                   // not the expected JSON structure
     Decode { column: String, message: String },
 }
@@ -208,7 +212,7 @@ pub enum Error {
 
 It implements `Display` and `std::error::Error`. `Truncated` is an error, not a flag, because incomplete data
 that looks complete is the worst outcome. A query with `.top(n)` up to the limit never triggers it. A result of
-exactly 50,000 rows without `top` is reported although it may be complete.
+exactly 50,000 rows is only reported by `fetch_adql`, which cannot count them.
 
 ### Tests
 

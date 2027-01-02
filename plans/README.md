@@ -35,8 +35,8 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
 - [doc_tables.rs](../src/doc_tables.rs) is not a module of the crate. The examples in the documentation include it,
   because they have to work without any feature.
 - [client.rs](../src/client.rs) is the only file that sends requests. `Client::send(adql)` sends one, repeats it
-  as set by `Client::retry`, and returns the parsed `Response`, without checking for truncation. `check_complete` does
-  that, and its callers decide when.
+  as set by `Client::retry`, and returns the parsed `Response`, without checking for truncation. Its
+  callers do that.
 - `Response::into_values(&selection)` and `Response::into_untyped_rows()` in [response.rs](../src/response.rs) decode it.
 - [batches.rs](../src/batches.rs) holds `Batches`, the iterator of `fetch_batched`. Its state changes only when
   a request succeeds.

@@ -10,6 +10,9 @@ use crate::{
 /// Each step of the iterator returns up to 50,000 rows, or up to the [`batch_size`](Batches::batch_size). Most steps
 /// send one request, but a step sends another one when the answer has no rows, so a batch is never empty.
 ///
+/// The last step [counts](Client::count) the rows of the query, unless its [`top`](Query::top) was reached. If there are
+/// more than were returned, it is an [`Error::Incomplete`] instead of `None`.
+///
 /// The rows are sorted by the key column, and those whose key is null come last. Their order within the same key is
 /// arbitrary.
 ///
@@ -45,13 +48,14 @@ use crate::{
 ///
 /// An error that does not go away is returned once and ends the iterator. These are:
 ///
-/// - [`Error::InvalidQuery`], [`Error::Truncated`] and [`Error::Decode`],
+/// - [`Error::InvalidQuery`], [`Error::Truncated`], [`Error::Incomplete`] and [`Error::Decode`],
 /// - [`Error::Http`] if the answer [is too large](crate::HttpError::is_too_large),
 /// - [`Error::Service`] with a status from 300 to 499, such as a rejected query, except for 408 and 429.
 ///
 /// The iterator then returns `None`, as it does after the last batch. So **do not skip errors**, for example with
 /// [`flatten`](Iterator::flatten): an incomplete download would look like a complete one. Calling
-/// [`batch_size`](Batches::batch_size) lets the iterator go on where it stopped, because another size can help.
+/// [`batch_size`](Batches::batch_size) lets the iterator go on where it stopped, because another size can help. Only
+/// after an [`Error::Incomplete`], the download has to start again, because it is unknown which rows are missing.
 ///
 /// **All other errors do not end the iterator**, even if they last, for example because there is no network. A loop
 /// that skips them may never end. Stop at the first error, or limit how often the loop goes on after one.
@@ -69,6 +73,8 @@ pub struct Batches<T, S> {
     batch_size: usize,
     /// How many rows the query's `top` still allows.
     remaining: Option<usize>,
+    /// How many rows were returned.
+    received: u64,
     next: Page,
     /// An error occurred that repeating the request would not solve.
     failed: bool,
@@ -83,6 +89,8 @@ enum Page {
     After(i64),
     /// Those whose key is null. They are never part of the other pages.
     WithoutKey,
+    /// None, but the number of rows that should have been returned.
+    Count,
     End,
 }
 
@@ -94,6 +102,7 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
             query,
             key,
             batch_size: ROW_LIMIT,
+            received: 0,
             next: Page::First,
             failed: false,
         }
@@ -134,6 +143,11 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
             Page::First => format!("{} IS NOT NULL", self.key),
             Page::After(key) => format!("{} > {key}", self.key),
             Page::WithoutKey => format!("{} IS NULL", self.key),
+            Page::Count => {
+                self.check_count()?;
+                self.next = Page::End;
+                return Ok(Vec::new());
+            }
             Page::End => return Ok(Vec::new()),
         };
         // The archive accepts the key twice, so it does not matter if the user selects it as well.
@@ -166,7 +180,7 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
             Page::End
         } else if rows.len() < limit {
             match self.next {
-                Page::WithoutKey => Page::End,
+                Page::WithoutKey => Page::Count,
                 _ => Page::WithoutKey,
             }
         } else {
@@ -182,6 +196,7 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
         };
 
         self.next = next;
+        self.received = self.received.saturating_add(rows.len() as u64);
         self.remaining = self
             .remaining
             .map(|remaining| remaining.saturating_sub(rows.len()));
@@ -189,6 +204,19 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
             .into_iter()
             .map(|(values, _)| Row::new(values))
             .collect())
+    }
+
+    /// Fails if the archive left out rows. A page with fewer rows than requested is taken for the last one, which is
+    /// wrong if the server has a lower limit.
+    fn check_count(&self) -> Result<(), Error> {
+        let expected = self.client.count(&self.query)?;
+        if self.received < expected {
+            return Err(Error::Incomplete {
+                expected,
+                received: self.received,
+            });
+        }
+        Ok(())
     }
 
     /// Fails if the rows are not the requested ones or not sorted. Going on would lose or repeat rows.
@@ -249,6 +277,7 @@ impl<T, S: fmt::Debug> fmt::Debug for Batches<T, S> {
             .field("key", &self.key)
             .field("batch_size", &self.batch_size)
             .field("remaining", &self.remaining)
+            .field("received", &self.received)
             .field("next", &self.next)
             .field("failed", &self.failed)
             .finish()
@@ -308,12 +337,15 @@ mod tests {
         assert_requests(&server, &requests);
     }
 
-    /// `expected` are numbers of rows and conditions, such as `3 long > 5`.
+    /// `expected` are numbers of rows and conditions, such as `3 long > 5`, or [`COUNT`].
     #[track_caller]
     fn assert_requests(server: &Server, expected: &[&str]) {
         let expected: Vec<_> = expected
             .iter()
             .map(|request| {
+                if *request == COUNT {
+                    return "SELECT COUNT(*) FROM test.table".to_string();
+                }
                 let (top, condition) = request.split_once(' ').unwrap();
                 let order = match condition {
                     "long IS NULL" => "",
@@ -338,6 +370,11 @@ mod tests {
 
     const FIRST: &str = "3 long IS NOT NULL";
     const NULL: &str = "3 long IS NULL";
+    const COUNT: &str = "count";
+
+    fn count(rows: i64) -> Answer {
+        Answer::longs([rows])
+    }
 
     #[test]
     fn rows_with_the_last_key_of_a_full_batch_are_requested_again() {
@@ -352,6 +389,7 @@ mod tests {
                 ),
                 ("3 long > 7", rows(&[(5, Some(8)), (4, Some(8))])),
                 (NULL, rows(&[])),
+                (COUNT, count(5)),
             ],
             [&[1, 2], &[3], &[5, 4]],
         );
@@ -366,6 +404,7 @@ mod tests {
                 (FIRST, rows(&[(1, Some(1)), (2, Some(2)), (3, Some(3))])),
                 ("3 long > 2", rows(&[(3, Some(3))])),
                 (NULL, rows(&[])),
+                (COUNT, count(3)),
             ],
             [&[1, 2], &[3]],
         );
@@ -373,7 +412,12 @@ mod tests {
 
     #[test]
     fn an_empty_result_has_no_batches() {
-        assert_batches(3, None, [(FIRST, rows(&[])), (NULL, rows(&[]))], []);
+        assert_batches(
+            3,
+            None,
+            [(FIRST, rows(&[])), (NULL, rows(&[])), (COUNT, count(0))],
+            [],
+        );
     }
 
     #[test]
@@ -384,13 +428,18 @@ mod tests {
             [
                 (FIRST, rows(&[(1, Some(1))])),
                 (NULL, rows(&[(2, None), (3, None)])),
+                (COUNT, count(3)),
             ],
             [&[1], &[2, 3]],
         );
         assert_batches(
             3,
             None,
-            [(FIRST, rows(&[])), (NULL, rows(&[(2, None)]))],
+            [
+                (FIRST, rows(&[])),
+                (NULL, rows(&[(2, None)])),
+                (COUNT, count(1)),
+            ],
             [&[2]],
         );
     }
@@ -431,9 +480,46 @@ mod tests {
         assert_batches(
             3,
             Some(9),
-            [(FIRST, rows(&[(1, Some(1))])), (NULL, rows(&[(2, None)]))],
+            [
+                (FIRST, rows(&[(1, Some(1))])),
+                (NULL, rows(&[(2, None)])),
+                (COUNT, count(2)),
+            ],
             [&[1], &[2]],
         );
+    }
+
+    #[test]
+    fn missing_rows_are_reported_at_the_end() {
+        // The server returns at most two rows, so the first batch looks like the last one.
+        for (top, expected_count) in [(None, 5), (Some(4), 4)] {
+            let server = Server::start([
+                rows(&[(1, Some(1)), (2, Some(2))]),
+                rows(&[]),
+                overloaded(),
+                count(5),
+            ]);
+            let mut query = query().select(INT.required());
+            query.top = top;
+            let mut batches = server.client().fetch_batched(&query, LONG).batch_size(3);
+            assert_eq!(values(&batches.next().unwrap().unwrap(), INT), [1, 2]);
+            // Only counting is repeated.
+            let error = batches.next().unwrap().unwrap_err();
+            assert!(matches!(error, Error::Service { status: 503, .. }));
+            match batches.next() {
+                Some(Err(Error::Incomplete { expected, received })) => {
+                    assert_eq!((expected, received), (expected_count, 2));
+                }
+                other => panic!("{other:?}"),
+            }
+            assert!(batches.next().is_none());
+            let null = if top.is_some() {
+                "2 long IS NULL"
+            } else {
+                NULL
+            };
+            assert_requests(&server, &[FIRST, null, COUNT, COUNT]);
+        }
     }
 
     #[test]
@@ -452,6 +538,7 @@ mod tests {
             rows(&[(2, Some(2)), (3, Some(2)), (4, Some(2))]),
             rows(&[(2, Some(2)), (3, Some(2)), (4, Some(2))]),
             rows(&[]),
+            count(4),
         ]);
         let query = query().select(INT.required());
         let client = server.client();
@@ -465,7 +552,7 @@ mod tests {
         assert_eq!(ints(batches), [[2, 3, 4]]);
         assert_requests(
             &server,
-            &[FIRST, "3 long > 1", "4 long > 1", "4 long IS NULL"],
+            &[FIRST, "3 long > 1", "4 long > 1", "4 long IS NULL", COUNT],
         );
     }
 
@@ -498,6 +585,7 @@ mod tests {
                 ),
                 ("2 long > 0", rows(&[(3, Some(i64::MAX))])),
                 ("2 long IS NULL", rows(&[])),
+                (COUNT, count(3)),
             ],
             [&[1], &[2], &[3]],
         );
@@ -542,6 +630,8 @@ mod tests {
             rows(&[(3, Some(3)), (4, Some(4))]),
             overloaded(),
             rows(&[(5, None)]),
+            overloaded(),
+            count(5),
         ]);
         let query = query().select(INT.required()).top(6);
         let client = server.client();
@@ -560,15 +650,18 @@ mod tests {
                 failure.clone(),
                 failure.clone(),
                 batch(&[3, 4]),
-                failure,
+                failure.clone(),
                 batch(&[5]),
+                failure,
             ]
         );
         let after = "3 long > 2";
         let null = "2 long IS NULL";
         assert_requests(
             &server,
-            &[FIRST, FIRST, after, after, after, after, after, null, null],
+            &[
+                FIRST, FIRST, after, after, after, after, after, null, null, COUNT, COUNT,
+            ],
         );
     }
 
@@ -579,18 +672,25 @@ mod tests {
             rows(&[(1, Some(1))]),
             overloaded(),
             rows(&[(2, None)]),
+            overloaded(),
+            count(2),
         ]);
         let query = query().select(INT.required());
         let client = server.client().retry(1, Duration::ZERO);
         let batches = client.fetch_batched(&query, LONG).batch_size(3);
         let batches: Result<Vec<_>, _> = batches.collect();
         assert_eq!(ints(batches.unwrap()), [[1], [2]]);
-        assert_requests(&server, &[FIRST, FIRST, NULL, NULL]);
+        assert_requests(&server, &[FIRST, FIRST, NULL, NULL, COUNT, COUNT]);
     }
 
     #[test]
     fn nothing_follows_the_end() {
-        let server = Server::start([rows(&[(1, Some(1))]), rows(&[]), rows(&[(2, None)])]);
+        let server = Server::start([
+            rows(&[(1, Some(1))]),
+            rows(&[]),
+            count(1),
+            rows(&[(2, None)]),
+        ]);
         let query = query().select(INT);
         let client = server.client();
         let mut batches = client.fetch_batched(&query, LONG).batch_size(3);
@@ -598,7 +698,7 @@ mod tests {
         for _ in 0..3 {
             assert!(batches.next().is_none());
         }
-        assert_eq!(server.requests().len(), 2);
+        assert_eq!(server.requests().len(), 3);
     }
 
     #[test]
@@ -645,6 +745,7 @@ mod tests {
             Answer::table(4, r#"[1,"a",1,1],[2,null,2,2]"#),
             Answer::table(4, r#"[2,null,2,2]"#),
             Answer::table(4, ""),
+            count(2),
         ]);
         let query = query()
             // Contains the key as well.
@@ -657,8 +758,8 @@ mod tests {
         assert_eq!(values(&rows, INT), [1, 2]);
         assert_eq!(values(&rows, TEXT), [Some("a"), None]);
         assert_eq!(values(&rows, SIZE), [Some(1), Some(2)]);
-        let start = "SELECT TOP 2 int, text, \"size\", \"size\" FROM test.table WHERE \
-                     ((\"size\" > 0) OR (text IS NULL)) AND (\"size\" <> 5) AND";
+        let end = "FROM test.table WHERE ((\"size\" > 0) OR (text IS NULL)) AND (\"size\" <> 5)";
+        let start = format!("SELECT TOP 2 int, text, \"size\", \"size\" {end} AND");
         let requests = server.requests();
         let requests: Vec<_> = requests.iter().map(|request| request.adql()).collect();
         assert_eq!(
@@ -667,6 +768,7 @@ mod tests {
                 format!("{start} (\"size\" IS NOT NULL) ORDER BY \"size\""),
                 format!("{start} (\"size\" > 1) ORDER BY \"size\""),
                 format!("{start} (\"size\" IS NULL)"),
+                format!("SELECT COUNT(*) {end}"),
             ]
         );
     }
@@ -686,7 +788,7 @@ mod tests {
     #[test]
     fn impossible_batch_sizes_are_rejected() {
         for size in [0, 50_001] {
-            let server = Server::start([rows(&[(1, Some(1))]), rows(&[])]);
+            let server = Server::start([rows(&[(1, Some(1))]), rows(&[]), count(1)]);
             let query = query().select(INT.required());
             let mut batches = server.client().fetch_batched(&query, LONG).batch_size(size);
             let error = batches.next().unwrap().unwrap_err();
@@ -700,7 +802,10 @@ mod tests {
             // Nothing was sent until the size was corrected.
             let batches: Result<Vec<_>, _> = batches.batch_size(50_000).collect();
             assert_eq!(ints(batches.unwrap()), [[1]]);
-            assert_requests(&server, &["50000 long IS NOT NULL", "50000 long IS NULL"]);
+            assert_requests(
+                &server,
+                &["50000 long IS NOT NULL", "50000 long IS NULL", COUNT],
+            );
         }
     }
 
@@ -722,7 +827,7 @@ mod tests {
 
     #[test]
     fn a_loop_can_contain_the_whole_query() {
-        let server = Server::start([rows(&[(1, Some(1))]), rows(&[])]);
+        let server = Server::start([rows(&[(1, Some(1))]), rows(&[]), count(1)]);
         let mut found = Vec::new();
         for batch in server
             .client()
@@ -758,6 +863,9 @@ mod tests {
     fn evaluate(table: &[(i32, Option<i64>)], request: usize, adql: &str) -> Answer {
         if request % 3 == 2 {
             return overloaded();
+        }
+        if adql == "SELECT COUNT(*) FROM test.table" {
+            return count(table.len() as i64);
         }
         let adql = adql.strip_prefix("SELECT TOP ").unwrap();
         let (top, adql) = adql

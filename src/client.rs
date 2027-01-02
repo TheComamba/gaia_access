@@ -75,7 +75,7 @@ impl Client {
     /// The URL that queries are sent to, `https://gea.esac.esa.int/tap-server/tap/sync` by default.
     ///
     /// It has to behave like the archive. In particular, [`Error::Truncated`] relies on a limit of 50,000 rows: if
-    /// another server stops at fewer rows, this is not noticed.
+    /// another server stops at fewer rows, only [`fetch_batched`](Client::fetch_batched) notices it.
     pub fn endpoint(mut self, url: impl Into<String>) -> Self {
         self.endpoint = url.into();
         self
@@ -128,17 +128,21 @@ impl Client {
 
     /// Sends the query and returns all rows of the result.
     ///
-    /// The archive returns at most 50,000 rows and does not report that it left some out. A result with that many rows
-    /// is therefore an [`Error::Truncated`], unless the query asks for at most 50,000 with [`top`](Query::top). This
-    /// includes the rare result that has exactly 50,000 rows and is complete. Use
-    /// [`fetch_batched`](Client::fetch_batched) for larger results.
+    /// The archive returns at most 50,000 rows and does not report that it left some out. If a result has that many
+    /// rows, a second request [counts](Client::count) them, unless the query asks for at most 50,000 with
+    /// [`top`](Query::top). If there are more, the result is an [`Error::Truncated`]. If counting fails, its error is
+    /// returned. Use [`fetch_batched`](Client::fetch_batched) for larger results.
     pub fn fetch<T: Table, S: Selection<T>>(
         &self,
         query: &Query<T, S>,
     ) -> Result<Vec<Row<S>>, Error> {
         let response = self.send(&query.to_adql()?)?;
-        if !query.top.is_some_and(|rows| rows <= ROW_LIMIT) {
-            check_complete(&response)?;
+        let received = response.row_count();
+        if received >= ROW_LIMIT
+            && query.top.is_none_or(|rows| rows > ROW_LIMIT)
+            && self.count(query)? > received as u64
+        {
+            return Err(Error::Truncated { limit: ROW_LIMIT });
         }
         let rows = response.into_values(&query.selection)?;
         Ok(rows.into_iter().map(Row::new).collect())
@@ -148,6 +152,9 @@ impl Client {
     ///
     /// The iterator sends a request for each batch, so memory use stays bounded, and the download can be stopped at
     /// any time. It can also go on after an error, see [`Batches`].
+    ///
+    /// At the end, one more request [counts](Client::count) the rows of the query, unless [`top`](Query::top) was
+    /// reached. If the archive left out any, the last item is an [`Error::Incomplete`].
     ///
     /// ```no_run
     /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
@@ -254,7 +261,9 @@ impl Client {
     /// [`fetch_batched`](Client::fetch_batched) for larger results.
     pub fn fetch_adql(&self, adql: &str) -> Result<UntypedRows, Error> {
         let response = self.send(adql)?;
-        check_complete(&response)?;
+        if response.row_count() >= ROW_LIMIT {
+            return Err(Error::Truncated { limit: ROW_LIMIT });
+        }
         response.into_untyped_rows()
     }
 
@@ -344,15 +353,6 @@ impl Client {
 impl Default for Client {
     fn default() -> Self {
         Self::new()
-    }
-}
-
-/// Fails if the archive may have left out rows.
-fn check_complete(response: &Response) -> Result<(), Error> {
-    if response.row_count() < ROW_LIMIT {
-        Ok(())
-    } else {
-        Err(Error::Truncated { limit: ROW_LIMIT })
     }
 }
 
@@ -658,9 +658,14 @@ body { background-color: white; color: black; }
     }
 
     #[test]
-    fn a_result_that_reaches_the_row_limit_is_truncated() {
-        let fetch = |rows: i64, top: Option<usize>| {
-            let server = Server::start([Answer::longs(0..rows)]);
+    fn a_result_that_reaches_the_row_limit_is_counted() {
+        // Without a count, a request for it would fail.
+        let fetch = |rows: i64, count: Option<i64>, top: Option<usize>| {
+            let answers = [
+                Some(Answer::longs(0..rows)),
+                count.map(|count| Answer::longs([count])),
+            ];
+            let server = Server::start(answers.into_iter().flatten());
             let query = query().select(LONG.required());
             let query = match top {
                 Some(top) => query.top(top),
@@ -669,17 +674,21 @@ body { background-color: white; color: black; }
             server.client().fetch(&query)
         };
         for top in [None, Some(50_001)] {
-            let result = fetch(50_000, top);
+            let result = fetch(50_000, Some(50_001), top);
             assert!(matches!(result, Err(Error::Truncated { limit: 50_000 })));
-            assert_eq!(fetch(49_999, top).unwrap().len(), 49_999);
+            let rows = fetch(50_000, Some(50_000), top).unwrap();
+            assert!(values(&rows, LONG).into_iter().eq(0..50_000));
+            // It is unknown whether the result is complete.
+            assert!(matches!(fetch(50_000, None, top), Err(Error::Http(_))));
+            assert_eq!(fetch(49_999, None, top).unwrap().len(), 49_999);
         }
-        let rows = fetch(50_000, Some(50_000)).unwrap();
-        assert!(values(&rows, LONG).into_iter().eq(0..50_000));
+        let rows = fetch(50_000, None, Some(50_000)).unwrap();
+        assert_eq!(rows.len(), 50_000);
     }
 
     #[test]
     fn a_truncated_result_is_reported_before_its_values_are_read() {
-        let result = Server::start([Answer::longs(0..50_000)])
+        let result = Server::start([Answer::longs(0..50_000), Answer::longs([50_001])])
             .client()
             .fetch(&query().select(TEXT));
         assert!(matches!(result, Err(Error::Truncated { .. })));
