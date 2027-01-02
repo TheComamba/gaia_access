@@ -15,120 +15,447 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// G-mag folded Abbe value
-pub const ABBE_FOLDED_MAG_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("abbe_folded_mag_g_fov");
+///
+/// Type: `f32`
+pub const ABBE_FOLDED_MAG_G_FOV: crate::Column<AbbeFoldedMagGFov> = crate::Column::new();
+
+/// Identifies the column [`ABBE_FOLDED_MAG_G_FOV`](const@ABBE_FOLDED_MAG_G_FOV).
+pub enum AbbeFoldedMagGFov {}
+
+impl crate::ColumnSpec for AbbeFoldedMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abbe_folded_mag_g_fov";
+}
 
 /// G mag left-tailed Abbe p-value
-pub const ABBE_MAG_G_FOV_LEFT_PVAL: crate::Column<Table, f32> =
-    crate::Column::new("abbe_mag_g_fov_left_pval");
+///
+/// Type: `f32`
+pub const ABBE_MAG_G_FOV_LEFT_PVAL: crate::Column<AbbeMagGFovLeftPval> = crate::Column::new();
+
+/// Identifies the column [`ABBE_MAG_G_FOV_LEFT_PVAL`](const@ABBE_MAG_G_FOV_LEFT_PVAL).
+pub enum AbbeMagGFovLeftPval {}
+
+impl crate::ColumnSpec for AbbeMagGFovLeftPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abbe_mag_g_fov_left_pval";
+}
 
 /// G mag right-tailed Abbe p-value
-pub const ABBE_MAG_G_FOV_RIGHT_PVAL: crate::Column<Table, f32> =
-    crate::Column::new("abbe_mag_g_fov_right_pval");
+///
+/// Type: `f32`
+pub const ABBE_MAG_G_FOV_RIGHT_PVAL: crate::Column<AbbeMagGFovRightPval> = crate::Column::new();
+
+/// Identifies the column [`ABBE_MAG_G_FOV_RIGHT_PVAL`](const@ABBE_MAG_G_FOV_RIGHT_PVAL).
+pub enum AbbeMagGFovRightPval {}
+
+impl crate::ColumnSpec for AbbeMagGFovRightPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abbe_mag_g_fov_right_pval";
+}
 
 /// GVD probability
-pub const GVD_PROBABILITY: crate::Column<Table, f32> = crate::Column::new("gvd_probability");
+///
+/// Type: `f32`
+pub const GVD_PROBABILITY: crate::Column<GvdProbability> = crate::Column::new();
+
+/// Identifies the column [`GVD_PROBABILITY`](const@GVD_PROBABILITY).
+pub enum GvdProbability {}
+
+impl crate::ColumnSpec for GvdProbability {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gvd_probability";
+}
 
 /// G mag IQR right-tailed p-value
-pub const IQR_MAG_G_FOV_PVAL: crate::Column<Table, f32> = crate::Column::new("iqr_mag_g_fov_pval");
+///
+/// Type: `f32`
+pub const IQR_MAG_G_FOV_PVAL: crate::Column<IqrMagGFovPval> = crate::Column::new();
+
+/// Identifies the column [`IQR_MAG_G_FOV_PVAL`](const@IQR_MAG_G_FOV_PVAL).
+pub enum IqrMagGFovPval {}
+
+impl crate::ColumnSpec for IqrMagGFovPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "iqr_mag_g_fov_pval";
+}
 
 /// Flags photometric processing primary sources
-pub const IS_PRIMARY: crate::Column<Table, f32> = crate::Column::new("is_primary");
+///
+/// Type: `f32`
+pub const IS_PRIMARY: crate::Column<IsPrimary> = crate::Column::new();
+
+/// Identifies the column [`IS_PRIMARY`](const@IS_PRIMARY).
+pub enum IsPrimary {}
+
+impl crate::ColumnSpec for IsPrimary {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "is_primary";
+}
 
 /// G mag left-tailed kurtosis p-value
-pub const KURTOSIS_MAG_G_FOV_LEFT_PVAL: crate::Column<Table, f32> =
-    crate::Column::new("kurtosis_mag_g_fov_left_pval");
+///
+/// Type: `f32`
+pub const KURTOSIS_MAG_G_FOV_LEFT_PVAL: crate::Column<KurtosisMagGFovLeftPval> =
+    crate::Column::new();
+
+/// Identifies the column [`KURTOSIS_MAG_G_FOV_LEFT_PVAL`](const@KURTOSIS_MAG_G_FOV_LEFT_PVAL).
+pub enum KurtosisMagGFovLeftPval {}
+
+impl crate::ColumnSpec for KurtosisMagGFovLeftPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "kurtosis_mag_g_fov_left_pval";
+}
 
 /// G mag right-tailed kurtosis p-value
-pub const KURTOSIS_MAG_G_FOV_RIGHT_PVAL: crate::Column<Table, f32> =
-    crate::Column::new("kurtosis_mag_g_fov_right_pval");
+///
+/// Type: `f32`
+pub const KURTOSIS_MAG_G_FOV_RIGHT_PVAL: crate::Column<KurtosisMagGFovRightPval> =
+    crate::Column::new();
+
+/// Identifies the column [`KURTOSIS_MAG_G_FOV_RIGHT_PVAL`](const@KURTOSIS_MAG_G_FOV_RIGHT_PVAL).
+pub enum KurtosisMagGFovRightPval {}
+
+impl crate::ColumnSpec for KurtosisMagGFovRightPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "kurtosis_mag_g_fov_right_pval";
+}
 
 /// Quasar variability metric
-pub const LOG_QSO_VAR: crate::Column<Table, f32> = crate::Column::new("log_qso_var");
+///
+/// Type: `f32`
+pub const LOG_QSO_VAR: crate::Column<LogQsoVar> = crate::Column::new();
+
+/// Identifies the column [`LOG_QSO_VAR`](const@LOG_QSO_VAR).
+pub enum LogQsoVar {}
+
+impl crate::ColumnSpec for LogQsoVar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "log_qso_var";
+}
 
 /// Log10 of the difference between the highest and the lowest G mag
-pub const LOG_RANGE_MAG_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("log_range_mag_g_fov");
+///
+/// Type: `f32`
+pub const LOG_RANGE_MAG_G_FOV: crate::Column<LogRangeMagGFov> = crate::Column::new();
+
+/// Identifies the column [`LOG_RANGE_MAG_G_FOV`](const@LOG_RANGE_MAG_G_FOV).
+pub enum LogRangeMagGFov {}
+
+impl crate::ColumnSpec for LogRangeMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "log_range_mag_g_fov";
+}
 
 /// Log10 of the standard deviation of per-CCD G mag
-pub const LOG_STD_DEV_MAG_G_CCD: crate::Column<Table, f32> =
-    crate::Column::new("log_std_dev_mag_g_ccd");
+///
+/// Type: `f32`
+pub const LOG_STD_DEV_MAG_G_CCD: crate::Column<LogStdDevMagGCcd> = crate::Column::new();
+
+/// Identifies the column [`LOG_STD_DEV_MAG_G_CCD`](const@LOG_STD_DEV_MAG_G_CCD).
+pub enum LogStdDevMagGCcd {}
+
+impl crate::ColumnSpec for LogStdDevMagGCcd {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "log_std_dev_mag_g_ccd";
+}
 
 /// Log10 of the standard deviation of per-FoV G mag
-pub const LOG_STD_DEV_MAG_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("log_std_dev_mag_g_fov");
+///
+/// Type: `f32`
+pub const LOG_STD_DEV_MAG_G_FOV: crate::Column<LogStdDevMagGFov> = crate::Column::new();
+
+/// Identifies the column [`LOG_STD_DEV_MAG_G_FOV`](const@LOG_STD_DEV_MAG_G_FOV).
+pub enum LogStdDevMagGFov {}
+
+impl crate::ColumnSpec for LogStdDevMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "log_std_dev_mag_g_fov";
+}
 
 /// BP-RP colour mag using the medians of each band
 ///
 /// Unit: mag
-pub const MEDIAN_MAG_BP_MINUS_RP: crate::Column<Table, f32> =
-    crate::Column::new("median_mag_bp_minus_rp");
+///
+/// Type: `f32`
+pub const MEDIAN_MAG_BP_MINUS_RP: crate::Column<MedianMagBpMinusRp> = crate::Column::new();
+
+/// Identifies the column [`MEDIAN_MAG_BP_MINUS_RP`](const@MEDIAN_MAG_BP_MINUS_RP).
+pub enum MedianMagBpMinusRp {}
+
+impl crate::ColumnSpec for MedianMagBpMinusRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_mag_bp_minus_rp";
+}
 
 /// Median of G magnitudes
 ///
 /// Unit: mag
-pub const MEDIAN_MAG_G_FOV: crate::Column<Table, f32> = crate::Column::new("median_mag_g_fov");
+///
+/// Type: `f32`
+pub const MEDIAN_MAG_G_FOV: crate::Column<MedianMagGFov> = crate::Column::new();
+
+/// Identifies the column [`MEDIAN_MAG_G_FOV`](const@MEDIAN_MAG_G_FOV).
+pub enum MedianMagGFov {}
+
+impl crate::ColumnSpec for MedianMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_mag_g_fov";
+}
 
 /// Median of RP magnitudes
 ///
 /// Unit: mag
-pub const MEDIAN_MAG_RP: crate::Column<Table, f32> = crate::Column::new("median_mag_rp");
+///
+/// Type: `f32`
+pub const MEDIAN_MAG_RP: crate::Column<MedianMagRp> = crate::Column::new();
+
+/// Identifies the column [`MEDIAN_MAG_RP`](const@MEDIAN_MAG_RP).
+pub enum MedianMagRp {}
+
+impl crate::ColumnSpec for MedianMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_mag_rp";
+}
 
 /// Non-quasar variability metric
-pub const NON_QSO_PROB: crate::Column<Table, f32> = crate::Column::new("non_qso_prob");
+///
+/// Type: `f32`
+pub const NON_QSO_PROB: crate::Column<NonQsoProb> = crate::Column::new();
+
+/// Identifies the column [`NON_QSO_PROB`](const@NON_QSO_PROB).
+pub enum NonQsoProb {}
+
+impl crate::ColumnSpec for NonQsoProb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "non_qso_prob";
+}
 
 /// BP-RP colour mag outlier median right-tailed p-value
-pub const OUTLIER_MEDIAN_BP_RP_PVAL: crate::Column<Table, f32> =
-    crate::Column::new("outlier_median_bp_rp_pval");
+///
+/// Type: `f32`
+pub const OUTLIER_MEDIAN_BP_RP_PVAL: crate::Column<OutlierMedianBpRpPval> = crate::Column::new();
+
+/// Identifies the column [`OUTLIER_MEDIAN_BP_RP_PVAL`](const@OUTLIER_MEDIAN_BP_RP_PVAL).
+pub enum OutlierMedianBpRpPval {}
+
+impl crate::ColumnSpec for OutlierMedianBpRpPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "outlier_median_bp_rp_pval";
+}
 
 /// G mag outlier median right-tailed p-value
-pub const OUTLIER_MEDIAN_G_FOV_PVAL: crate::Column<Table, f32> =
-    crate::Column::new("outlier_median_g_fov_pval");
+///
+/// Type: `f32`
+pub const OUTLIER_MEDIAN_G_FOV_PVAL: crate::Column<OutlierMedianGFovPval> = crate::Column::new();
+
+/// Identifies the column [`OUTLIER_MEDIAN_G_FOV_PVAL`](const@OUTLIER_MEDIAN_G_FOV_PVAL).
+pub enum OutlierMedianGFovPval {}
+
+impl crate::ColumnSpec for OutlierMedianGFovPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "outlier_median_g_fov_pval";
+}
 
 /// G-RP colour mag outlier median right-tailed p-value
-pub const OUTLIER_MEDIAN_G_RP_PVAL: crate::Column<Table, f32> =
-    crate::Column::new("outlier_median_g_rp_pval");
+///
+/// Type: `f32`
+pub const OUTLIER_MEDIAN_G_RP_PVAL: crate::Column<OutlierMedianGRpPval> = crate::Column::new();
+
+/// Identifies the column [`OUTLIER_MEDIAN_G_RP_PVAL`](const@OUTLIER_MEDIAN_G_RP_PVAL).
+pub enum OutlierMedianGRpPval {}
+
+impl crate::ColumnSpec for OutlierMedianGRpPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "outlier_median_g_rp_pval";
+}
 
 /// Pearson correlation coefficient between BP and RP time series
-pub const PEARSON_BP_RP: crate::Column<Table, f32> = crate::Column::new("pearson_bp_rp");
+///
+/// Type: `f32`
+pub const PEARSON_BP_RP: crate::Column<PearsonBpRp> = crate::Column::new();
+
+/// Identifies the column [`PEARSON_BP_RP`](const@PEARSON_BP_RP).
+pub enum PearsonBpRp {}
+
+impl crate::ColumnSpec for PearsonBpRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pearson_bp_rp";
+}
 
 /// G mag reduced chi-squared right-tailed p-value
-pub const REDUCED_CHI_SQUARED_MAG_G_FOV_PVAL: crate::Column<Table, f32> =
-    crate::Column::new("reduced_chi_squared_mag_g_fov_pval");
+///
+/// Type: `f32`
+pub const REDUCED_CHI_SQUARED_MAG_G_FOV_PVAL: crate::Column<ReducedChiSquaredMagGFovPval> =
+    crate::Column::new();
+
+/// Identifies the column [`REDUCED_CHI_SQUARED_MAG_G_FOV_PVAL`](const@REDUCED_CHI_SQUARED_MAG_G_FOV_PVAL).
+pub enum ReducedChiSquaredMagGFovPval {}
+
+impl crate::ColumnSpec for ReducedChiSquaredMagGFovPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "reduced_chi_squared_mag_g_fov_pval";
+}
 
 /// G flux left-tailed skewness p-value
-pub const SKEWNESS_FLUX_G_FOV_LEFT_PVAL: crate::Column<Table, f32> =
-    crate::Column::new("skewness_flux_g_fov_left_pval");
+///
+/// Type: `f32`
+pub const SKEWNESS_FLUX_G_FOV_LEFT_PVAL: crate::Column<SkewnessFluxGFovLeftPval> =
+    crate::Column::new();
+
+/// Identifies the column [`SKEWNESS_FLUX_G_FOV_LEFT_PVAL`](const@SKEWNESS_FLUX_G_FOV_LEFT_PVAL).
+pub enum SkewnessFluxGFovLeftPval {}
+
+impl crate::ColumnSpec for SkewnessFluxGFovLeftPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "skewness_flux_g_fov_left_pval";
+}
 
 /// G mag left-tailed skewness p-value
-pub const SKEWNESS_MAG_G_FOV_LEFT_PVAL: crate::Column<Table, f32> =
-    crate::Column::new("skewness_mag_g_fov_left_pval");
+///
+/// Type: `f32`
+pub const SKEWNESS_MAG_G_FOV_LEFT_PVAL: crate::Column<SkewnessMagGFovLeftPval> =
+    crate::Column::new();
+
+/// Identifies the column [`SKEWNESS_MAG_G_FOV_LEFT_PVAL`](const@SKEWNESS_MAG_G_FOV_LEFT_PVAL).
+pub enum SkewnessMagGFovLeftPval {}
+
+impl crate::ColumnSpec for SkewnessMagGFovLeftPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "skewness_mag_g_fov_left_pval";
+}
 
 /// G mag right-tailed skewness p-value
-pub const SKEWNESS_MAG_G_FOV_RIGHT_PVAL: crate::Column<Table, f32> =
-    crate::Column::new("skewness_mag_g_fov_right_pval");
+///
+/// Type: `f32`
+pub const SKEWNESS_MAG_G_FOV_RIGHT_PVAL: crate::Column<SkewnessMagGFovRightPval> =
+    crate::Column::new();
+
+/// Identifies the column [`SKEWNESS_MAG_G_FOV_RIGHT_PVAL`](const@SKEWNESS_MAG_G_FOV_RIGHT_PVAL).
+pub enum SkewnessMagGFovRightPval {}
+
+impl crate::ColumnSpec for SkewnessMagGFovRightPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "skewness_mag_g_fov_right_pval";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Spearman rank correlation right-tailed p-value between BP and RP time series
-pub const SPEARMAN_BP_RP_PVAL: crate::Column<Table, f32> =
-    crate::Column::new("spearman_bp_rp_pval");
+///
+/// Type: `f32`
+pub const SPEARMAN_BP_RP_PVAL: crate::Column<SpearmanBpRpPval> = crate::Column::new();
+
+/// Identifies the column [`SPEARMAN_BP_RP_PVAL`](const@SPEARMAN_BP_RP_PVAL).
+pub enum SpearmanBpRpPval {}
+
+impl crate::ColumnSpec for SpearmanBpRpPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "spearman_bp_rp_pval";
+}
 
 /// Spearman rank correlation coefficient between G and IPD time series
-pub const SPEARMAN_G_IPD: crate::Column<Table, f32> = crate::Column::new("spearman_g_ipd");
+///
+/// Type: `f32`
+pub const SPEARMAN_G_IPD: crate::Column<SpearmanGIpd> = crate::Column::new();
+
+/// Identifies the column [`SPEARMAN_G_IPD`](const@SPEARMAN_G_IPD).
+pub enum SpearmanGIpd {}
+
+impl crate::ColumnSpec for SpearmanGIpd {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "spearman_g_ipd";
+}
 
 /// Ratio of the standard deviations in BP and RP mag
-pub const STD_DEV_MAG_BP_OVER_RP: crate::Column<Table, f32> =
-    crate::Column::new("std_dev_mag_bp_over_rp");
+///
+/// Type: `f32`
+pub const STD_DEV_MAG_BP_OVER_RP: crate::Column<StdDevMagBpOverRp> = crate::Column::new();
+
+/// Identifies the column [`STD_DEV_MAG_BP_OVER_RP`](const@STD_DEV_MAG_BP_OVER_RP).
+pub enum StdDevMagBpOverRp {}
+
+impl crate::ColumnSpec for StdDevMagBpOverRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "std_dev_mag_bp_over_rp";
+}
 
 /// BP vs RP double-band Stetson right-tailed p-value
-pub const STETSON_MAG_BP_RP_PVAL: crate::Column<Table, f32> =
-    crate::Column::new("stetson_mag_bp_rp_pval");
+///
+/// Type: `f32`
+pub const STETSON_MAG_BP_RP_PVAL: crate::Column<StetsonMagBpRpPval> = crate::Column::new();
+
+/// Identifies the column [`STETSON_MAG_BP_RP_PVAL`](const@STETSON_MAG_BP_RP_PVAL).
+pub enum StetsonMagBpRpPval {}
+
+impl crate::ColumnSpec for StetsonMagBpRpPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "stetson_mag_bp_rp_pval";
+}
 
 /// G mag single-band Stetson right-tailed p-value
-pub const STETSON_MAG_G_FOV_PVAL: crate::Column<Table, f32> =
-    crate::Column::new("stetson_mag_g_fov_pval");
+///
+/// Type: `f32`
+pub const STETSON_MAG_G_FOV_PVAL: crate::Column<StetsonMagGFovPval> = crate::Column::new();
+
+/// Identifies the column [`STETSON_MAG_G_FOV_PVAL`](const@STETSON_MAG_G_FOV_PVAL).
+pub enum StetsonMagGFovPval {}
+
+impl crate::ColumnSpec for StetsonMagGFovPval {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "stetson_mag_g_fov_pval";
+}

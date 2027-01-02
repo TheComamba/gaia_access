@@ -17,129 +17,489 @@ pub fn query() -> crate::Query<Table> {
 /// Age estimation
 ///
 /// Unit: yr
-pub const AGE_BDASP: crate::Column<Table, f64> = crate::Column::new("age_bdasp");
+///
+/// Type: `f64`
+pub const AGE_BDASP: crate::Column<AgeBdasp> = crate::Column::new();
+
+/// Identifies the column [`AGE_BDASP`](const@AGE_BDASP).
+pub enum AgeBdasp {}
+
+impl crate::ColumnSpec for AgeBdasp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "age_bdasp";
+}
 
 /// Error of age estimation
 ///
 /// Unit: yr
-pub const AGE_ERROR_BDASP: crate::Column<Table, f64> = crate::Column::new("age_error_bdasp");
+///
+/// Type: `f64`
+pub const AGE_ERROR_BDASP: crate::Column<AgeErrorBdasp> = crate::Column::new();
+
+/// Identifies the column [`AGE_ERROR_BDASP`](const@AGE_ERROR_BDASP).
+pub enum AgeErrorBdasp {}
+
+impl crate::ColumnSpec for AgeErrorBdasp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "age_error_bdasp";
+}
 
 /// Chi-square of \[Alpha/Fe\]
-pub const ALPHA_FE_CHISQ_GAUGUIN: crate::Column<Table, f32> =
-    crate::Column::new("alpha_fe_chisq_gauguin");
+///
+/// Type: `f32`
+pub const ALPHA_FE_CHISQ_GAUGUIN: crate::Column<AlphaFeChisqGauguin> = crate::Column::new();
+
+/// Identifies the column [`ALPHA_FE_CHISQ_GAUGUIN`](const@ALPHA_FE_CHISQ_GAUGUIN).
+pub enum AlphaFeChisqGauguin {}
+
+impl crate::ColumnSpec for AlphaFeChisqGauguin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alpha_fe_chisq_gauguin";
+}
 
 /// Error of \[Alpha/Fe\]
-pub const ALPHA_FE_ERROR_GAUGUIN: crate::Column<Table, f32> =
-    crate::Column::new("alpha_fe_error_gauguin");
+///
+/// Type: `f32`
+pub const ALPHA_FE_ERROR_GAUGUIN: crate::Column<AlphaFeErrorGauguin> = crate::Column::new();
+
+/// Identifies the column [`ALPHA_FE_ERROR_GAUGUIN`](const@ALPHA_FE_ERROR_GAUGUIN).
+pub enum AlphaFeErrorGauguin {}
+
+impl crate::ColumnSpec for AlphaFeErrorGauguin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alpha_fe_error_gauguin";
+}
 
 /// \[Alpha/Fe\]
-pub const ALPHA_FE_GAUGUIN: crate::Column<Table, f32> = crate::Column::new("alpha_fe_gauguin");
+///
+/// Type: `f32`
+pub const ALPHA_FE_GAUGUIN: crate::Column<AlphaFeGauguin> = crate::Column::new();
+
+/// Identifies the column [`ALPHA_FE_GAUGUIN`](const@ALPHA_FE_GAUGUIN).
+pub enum AlphaFeGauguin {}
+
+impl crate::ColumnSpec for AlphaFeGauguin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alpha_fe_gauguin";
+}
 
 /// Chi-square of \[Al/H\] abundance of Al
-pub const AL_H_CHISQ_GAUGUIN: crate::Column<Table, f32> = crate::Column::new("al_h_chisq_gauguin");
+///
+/// Type: `f32`
+pub const AL_H_CHISQ_GAUGUIN: crate::Column<AlHChisqGauguin> = crate::Column::new();
+
+/// Identifies the column [`AL_H_CHISQ_GAUGUIN`](const@AL_H_CHISQ_GAUGUIN).
+pub enum AlHChisqGauguin {}
+
+impl crate::ColumnSpec for AlHChisqGauguin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "al_h_chisq_gauguin";
+}
 
 /// Error of \[Al/H\] abundance of Al
-pub const AL_H_ERROR_GAUGUIN: crate::Column<Table, f32> = crate::Column::new("al_h_error_gauguin");
+///
+/// Type: `f32`
+pub const AL_H_ERROR_GAUGUIN: crate::Column<AlHErrorGauguin> = crate::Column::new();
+
+/// Identifies the column [`AL_H_ERROR_GAUGUIN`](const@AL_H_ERROR_GAUGUIN).
+pub enum AlHErrorGauguin {}
+
+impl crate::ColumnSpec for AlHErrorGauguin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "al_h_error_gauguin";
+}
 
 /// \[Al/H\] abundance of Al
-pub const AL_H_GAUGUIN: crate::Column<Table, f32> = crate::Column::new("al_h_gauguin");
+///
+/// Type: `f32`
+pub const AL_H_GAUGUIN: crate::Column<AlHGauguin> = crate::Column::new();
+
+/// Identifies the column [`AL_H_GAUGUIN`](const@AL_H_GAUGUIN).
+pub enum AlHGauguin {}
+
+impl crate::ColumnSpec for AlHGauguin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "al_h_gauguin";
+}
 
 /// Number of used spectral lines in calc. of \[Al/H\]
-pub const AL_H_NL_GAUGUIN: crate::Column<Table, i16> = crate::Column::new("al_h_nl_gauguin");
+///
+/// Type: `i16`
+pub const AL_H_NL_GAUGUIN: crate::Column<AlHNlGauguin> = crate::Column::new();
+
+/// Identifies the column [`AL_H_NL_GAUGUIN`](const@AL_H_NL_GAUGUIN).
+pub enum AlHNlGauguin {}
+
+impl crate::ColumnSpec for AlHNlGauguin {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "al_h_nl_gauguin";
+}
 
 /// Declination (J2000)
 ///
 /// Unit: deg
-pub const DEC_INPUT: crate::Column<Table, f64> = crate::Column::new("dec_input");
+///
+/// Type: `f64`
+pub const DEC_INPUT: crate::Column<DecInput> = crate::Column::new();
+
+/// Identifies the column [`DEC_INPUT`](const@DEC_INPUT).
+pub enum DecInput {}
+
+impl crate::ColumnSpec for DecInput {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec_input";
+}
 
 /// Chi-square of \[Fe/H\] abundance of Fe
-pub const FE_H_CHISQ_GAUGUIN: crate::Column<Table, f32> = crate::Column::new("fe_h_chisq_gauguin");
+///
+/// Type: `f32`
+pub const FE_H_CHISQ_GAUGUIN: crate::Column<FeHChisqGauguin> = crate::Column::new();
+
+/// Identifies the column [`FE_H_CHISQ_GAUGUIN`](const@FE_H_CHISQ_GAUGUIN).
+pub enum FeHChisqGauguin {}
+
+impl crate::ColumnSpec for FeHChisqGauguin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fe_h_chisq_gauguin";
+}
 
 /// Error of \[Fe/H\] abundance of Fe
-pub const FE_H_ERROR_GAUGUIN: crate::Column<Table, f32> = crate::Column::new("fe_h_error_gauguin");
+///
+/// Type: `f32`
+pub const FE_H_ERROR_GAUGUIN: crate::Column<FeHErrorGauguin> = crate::Column::new();
+
+/// Identifies the column [`FE_H_ERROR_GAUGUIN`](const@FE_H_ERROR_GAUGUIN).
+pub enum FeHErrorGauguin {}
+
+impl crate::ColumnSpec for FeHErrorGauguin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fe_h_error_gauguin";
+}
 
 /// \[Fe/H\] abundance of Fe
-pub const FE_H_GAUGUIN: crate::Column<Table, f32> = crate::Column::new("fe_h_gauguin");
+///
+/// Type: `f32`
+pub const FE_H_GAUGUIN: crate::Column<FeHGauguin> = crate::Column::new();
+
+/// Identifies the column [`FE_H_GAUGUIN`](const@FE_H_GAUGUIN).
+pub enum FeHGauguin {}
+
+impl crate::ColumnSpec for FeHGauguin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fe_h_gauguin";
+}
 
 /// Number of used spectral lines in calc. of \[Fe/H\]
-pub const FE_H_NL_GAUGUIN: crate::Column<Table, i16> = crate::Column::new("fe_h_nl_gauguin");
+///
+/// Type: `i16`
+pub const FE_H_NL_GAUGUIN: crate::Column<FeHNlGauguin> = crate::Column::new();
+
+/// Identifies the column [`FE_H_NL_GAUGUIN`](const@FE_H_NL_GAUGUIN).
+pub enum FeHNlGauguin {}
+
+impl crate::ColumnSpec for FeHNlGauguin {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "fe_h_nl_gauguin";
+}
 
 /// Error of heliocentric radial velocity
 ///
 /// Unit: km/s
-pub const HRV_ERROR_SPARV: crate::Column<Table, f32> = crate::Column::new("hrv_error_sparv");
+///
+/// Type: `f32`
+pub const HRV_ERROR_SPARV: crate::Column<HrvErrorSparv> = crate::Column::new();
+
+/// Identifies the column [`HRV_ERROR_SPARV`](const@HRV_ERROR_SPARV).
+pub enum HrvErrorSparv {}
+
+impl crate::ColumnSpec for HrvErrorSparv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hrv_error_sparv";
+}
 
 /// Heliocentric radial velocity
 ///
 /// Unit: km/s
-pub const HRV_SPARV: crate::Column<Table, f32> = crate::Column::new("hrv_sparv");
+///
+/// Type: `f32`
+pub const HRV_SPARV: crate::Column<HrvSparv> = crate::Column::new();
+
+/// Identifies the column [`HRV_SPARV`](const@HRV_SPARV).
+pub enum HrvSparv {}
+
+impl crate::ColumnSpec for HrvSparv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hrv_sparv";
+}
 
 /// Log gravity
 ///
 /// Unit: log(cm/s\*\*2)
-pub const LOGG_BDASP: crate::Column<Table, f32> = crate::Column::new("logg_bdasp");
+///
+/// Type: `f32`
+pub const LOGG_BDASP: crate::Column<LoggBdasp> = crate::Column::new();
+
+/// Identifies the column [`LOGG_BDASP`](const@LOGG_BDASP).
+pub enum LoggBdasp {}
+
+impl crate::ColumnSpec for LoggBdasp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_bdasp";
+}
 
 /// Error of Log gravity
 ///
 /// Unit: log(cm/s\*\*2)
-pub const LOGG_ERROR_BDASP: crate::Column<Table, f32> = crate::Column::new("logg_error_bdasp");
+///
+/// Type: `f32`
+pub const LOGG_ERROR_BDASP: crate::Column<LoggErrorBdasp> = crate::Column::new();
+
+/// Identifies the column [`LOGG_ERROR_BDASP`](const@LOGG_ERROR_BDASP).
+pub enum LoggErrorBdasp {}
+
+impl crate::ColumnSpec for LoggErrorBdasp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_error_bdasp";
+}
 
 /// log_10(Av) optical extinction
 ///
 /// Unit: log(mag)
-pub const LOG_A_V_BDASP: crate::Column<Table, f32> = crate::Column::new("log_a_v_bdasp");
+///
+/// Type: `f32`
+pub const LOG_A_V_BDASP: crate::Column<LogAVBdasp> = crate::Column::new();
+
+/// Identifies the column [`LOG_A_V_BDASP`](const@LOG_A_V_BDASP).
+pub enum LogAVBdasp {}
+
+impl crate::ColumnSpec for LogAVBdasp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "log_a_v_bdasp";
+}
 
 /// error log_10(Av) optical extinction
 ///
 /// Unit: log(mag)
-pub const LOG_A_V_ERROR_BDASP: crate::Column<Table, f32> =
-    crate::Column::new("log_a_v_error_bdasp");
+///
+/// Type: `f32`
+pub const LOG_A_V_ERROR_BDASP: crate::Column<LogAVErrorBdasp> = crate::Column::new();
+
+/// Identifies the column [`LOG_A_V_ERROR_BDASP`](const@LOG_A_V_ERROR_BDASP).
+pub enum LogAVErrorBdasp {}
+
+impl crate::ColumnSpec for LogAVErrorBdasp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "log_a_v_error_bdasp";
+}
 
 /// Mass
 ///
 /// Unit: solMass
-pub const MASS_BDASP: crate::Column<Table, f32> = crate::Column::new("mass_bdasp");
+///
+/// Type: `f32`
+pub const MASS_BDASP: crate::Column<MassBdasp> = crate::Column::new();
+
+/// Identifies the column [`MASS_BDASP`](const@MASS_BDASP).
+pub enum MassBdasp {}
+
+impl crate::ColumnSpec for MassBdasp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_bdasp";
+}
 
 /// Error of Mass
 ///
 /// Unit: solMass
-pub const MASS_ERROR_BDASP: crate::Column<Table, f32> = crate::Column::new("mass_error_bdasp");
+///
+/// Type: `f32`
+pub const MASS_ERROR_BDASP: crate::Column<MassErrorBdasp> = crate::Column::new();
+
+/// Identifies the column [`MASS_ERROR_BDASP`](const@MASS_ERROR_BDASP).
+pub enum MassErrorBdasp {}
+
+impl crate::ColumnSpec for MassErrorBdasp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_error_bdasp";
+}
 
 /// Calibrated abundance of \[M/H\]
-pub const M_H_CAL_MADERA: crate::Column<Table, f32> = crate::Column::new("m_h_cal_madera");
+///
+/// Type: `f32`
+pub const M_H_CAL_MADERA: crate::Column<MHCalMadera> = crate::Column::new();
+
+/// Identifies the column [`M_H_CAL_MADERA`](const@M_H_CAL_MADERA).
+pub enum MHCalMadera {}
+
+impl crate::ColumnSpec for MHCalMadera {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "m_h_cal_madera";
+}
 
 /// Error of abundance of \[M/H\]
-pub const M_H_ERROR_MADERA: crate::Column<Table, f32> = crate::Column::new("m_h_error_madera");
+///
+/// Type: `f32`
+pub const M_H_ERROR_MADERA: crate::Column<MHErrorMadera> = crate::Column::new();
+
+/// Identifies the column [`M_H_ERROR_MADERA`](const@M_H_ERROR_MADERA).
+pub enum MHErrorMadera {}
+
+impl crate::ColumnSpec for MHErrorMadera {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "m_h_error_madera";
+}
 
 /// Chi-square of \[Ni/H\] abundance of Ni
-pub const NI_H_CHISQ_GAUGUIN: crate::Column<Table, f32> = crate::Column::new("ni_h_chisq_gauguin");
+///
+/// Type: `f32`
+pub const NI_H_CHISQ_GAUGUIN: crate::Column<NiHChisqGauguin> = crate::Column::new();
+
+/// Identifies the column [`NI_H_CHISQ_GAUGUIN`](const@NI_H_CHISQ_GAUGUIN).
+pub enum NiHChisqGauguin {}
+
+impl crate::ColumnSpec for NiHChisqGauguin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ni_h_chisq_gauguin";
+}
 
 /// Error of \[Ni/H\] abundance of Ni
-pub const NI_H_ERROR_GAUGUIN: crate::Column<Table, f32> = crate::Column::new("ni_h_error_gauguin");
+///
+/// Type: `f32`
+pub const NI_H_ERROR_GAUGUIN: crate::Column<NiHErrorGauguin> = crate::Column::new();
+
+/// Identifies the column [`NI_H_ERROR_GAUGUIN`](const@NI_H_ERROR_GAUGUIN).
+pub enum NiHErrorGauguin {}
+
+impl crate::ColumnSpec for NiHErrorGauguin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ni_h_error_gauguin";
+}
 
 /// \[Ni/H\] abundance of Ni
-pub const NI_H_GAUGUIN: crate::Column<Table, f32> = crate::Column::new("ni_h_gauguin");
+///
+/// Type: `f32`
+pub const NI_H_GAUGUIN: crate::Column<NiHGauguin> = crate::Column::new();
+
+/// Identifies the column [`NI_H_GAUGUIN`](const@NI_H_GAUGUIN).
+pub enum NiHGauguin {}
+
+impl crate::ColumnSpec for NiHGauguin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ni_h_gauguin";
+}
 
 /// Number of used spectral lines in calc. of \[Ni/H\]
-pub const NI_H_NL_GAUGUIN: crate::Column<Table, i16> = crate::Column::new("ni_h_nl_gauguin");
+///
+/// Type: `i16`
+pub const NI_H_NL_GAUGUIN: crate::Column<NiHNlGauguin> = crate::Column::new();
+
+/// Identifies the column [`NI_H_NL_GAUGUIN`](const@NI_H_NL_GAUGUIN).
+pub enum NiHNlGauguin {}
+
+impl crate::ColumnSpec for NiHNlGauguin {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "ni_h_nl_gauguin";
+}
 
 /// Unique Identifier for RAVE objects, Observation Date, Fieldname, Fibernumber
-pub const RAVE_OBS_ID: crate::Column<Table, String> = crate::Column::new("rave_obs_id");
+///
+/// Type: `String`
+pub const RAVE_OBS_ID: crate::Column<RaveObsId> = crate::Column::new();
+
+/// Identifies the column [`RAVE_OBS_ID`](const@RAVE_OBS_ID).
+pub enum RaveObsId {}
+
+impl crate::ColumnSpec for RaveObsId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "rave_obs_id";
+}
 
 /// Right ascension (J2000)
 ///
 /// Unit: deg
-pub const RA_INPUT: crate::Column<Table, f64> = crate::Column::new("ra_input");
+///
+/// Type: `f64`
+pub const RA_INPUT: crate::Column<RaInput> = crate::Column::new();
+
+/// Identifies the column [`RA_INPUT`](const@RA_INPUT).
+pub enum RaInput {}
+
+impl crate::ColumnSpec for RaInput {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_input";
+}
 
 /// Signal/Noise Ratio
-pub const SNR_MED_SPARV: crate::Column<Table, f64> = crate::Column::new("snr_med_sparv");
+///
+/// Type: `f64`
+pub const SNR_MED_SPARV: crate::Column<SnrMedSparv> = crate::Column::new();
+
+/// Identifies the column [`SNR_MED_SPARV`](const@SNR_MED_SPARV).
+pub enum SnrMedSparv {}
+
+impl crate::ColumnSpec for SnrMedSparv {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "snr_med_sparv";
+}
 
 /// Effective temperature
 ///
 /// Unit: K
-pub const TEFF_BDASP: crate::Column<Table, f64> = crate::Column::new("teff_bdasp");
+///
+/// Type: `f64`
+pub const TEFF_BDASP: crate::Column<TeffBdasp> = crate::Column::new();
+
+/// Identifies the column [`TEFF_BDASP`](const@TEFF_BDASP).
+pub enum TeffBdasp {}
+
+impl crate::ColumnSpec for TeffBdasp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "teff_bdasp";
+}
 
 /// Error of Effective Temperature
 ///
 /// Unit: K
-pub const TEFF_ERROR_BDASP: crate::Column<Table, f64> = crate::Column::new("teff_error_bdasp");
+///
+/// Type: `f64`
+pub const TEFF_ERROR_BDASP: crate::Column<TeffErrorBdasp> = crate::Column::new();
+
+/// Identifies the column [`TEFF_ERROR_BDASP`](const@TEFF_ERROR_BDASP).
+pub enum TeffErrorBdasp {}
+
+impl crate::ColumnSpec for TeffErrorBdasp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "teff_error_bdasp";
+}

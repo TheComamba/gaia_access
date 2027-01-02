@@ -15,1746 +15,6399 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// LCSB blocking factor (1, 2, 4, 8)
-pub const BLK_FAC: crate::Column<Table, i64> = crate::Column::new("blk_fac");
+///
+/// Type: `i64`
+pub const BLK_FAC: crate::Column<BlkFac> = crate::Column::new();
+
+/// Identifies the column [`BLK_FAC`](const@BLK_FAC).
+pub enum BlkFac {}
+
+impl crate::ColumnSpec for BlkFac {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "blk_fac";
+}
 
 /// blanked/subtracted src description flag
-pub const BL_SUB_FLG: crate::Column<Table, i64> = crate::Column::new("bl_sub_flg");
+///
+/// Type: `i64`
+pub const BL_SUB_FLG: crate::Column<BlSubFlg> = crate::Column::new();
+
+/// Identifies the column [`BL_SUB_FLG`](const@BL_SUB_FLG).
+pub enum BlSubFlg {}
+
+impl crate::ColumnSpec for BlSubFlg {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "bl_sub_flg";
+}
 
 /// default B-J mag color
 ///
 /// Unit: mag
-pub const B_J: crate::Column<Table, f64> = crate::Column::new("b_j");
+///
+/// Type: `f64`
+pub const B_J: crate::Column<BJ> = crate::Column::new();
+
+/// Identifies the column [`B_J`](const@B_J).
+pub enum BJ {}
+
+impl crate::ColumnSpec for BJ {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "b_j";
+}
 
 /// default B-K mag color
 ///
 /// Unit: mag
-pub const B_K: crate::Column<Table, f64> = crate::Column::new("b_k");
+///
+/// Type: `f64`
+pub const B_K: crate::Column<BK> = crate::Column::new();
+
+/// Identifies the column [`B_K`](const@B_K).
+pub enum BK {}
+
+impl crate::ColumnSpec for BK {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "b_k";
+}
 
 /// B-R mag color of associated optical source
 ///
 /// Unit: mag
-pub const B_R: crate::Column<Table, f64> = crate::Column::new("b_r");
+///
+/// Type: `f64`
+pub const B_R: crate::Column<BR> = crate::Column::new();
+
+/// Identifies the column [`B_R`](const@B_R).
+pub enum BR {}
+
+impl crate::ColumnSpec for BR {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "b_r";
+}
 
 /// indicates artifact contamination and/or confusion
-pub const CC_FLG: crate::Column<Table, String> = crate::Column::new("cc_flg");
+///
+/// Type: `String`
+pub const CC_FLG: crate::Column<CcFlg> = crate::Column::new();
+
+/// Identifies the column [`CC_FLG`](const@CC_FLG).
+pub enum CcFlg {}
+
+impl crate::ColumnSpec for CcFlg {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "cc_flg";
+}
 
 /// color index key
-pub const CLR_IND: crate::Column<Table, i64> = crate::Column::new("clr_ind");
+///
+/// Type: `i64`
+pub const CLR_IND: crate::Column<ClrInd> = crate::Column::new();
+
+/// Identifies the column [`CLR_IND`](const@CLR_IND).
+pub enum ClrInd {}
+
+impl crate::ColumnSpec for ClrInd {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "clr_ind";
+}
 
 /// entry key (counter) number (unique within table)
-pub const CNTR: crate::Column<Table, i64> = crate::Column::new("cntr");
+///
+/// Type: `i64`
+pub const CNTR: crate::Column<Cntr> = crate::Column::new();
+
+/// Identifies the column [`CNTR`](const@CNTR).
+pub enum Cntr {}
+
+impl crate::ColumnSpec for Cntr {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "cntr";
+}
 
 /// 3-digit coadd number (unique within scan)
-pub const COADD: crate::Column<Table, i64> = crate::Column::new("coadd");
+///
+/// Type: `i64`
+pub const COADD: crate::Column<Coadd> = crate::Column::new();
+
+/// Identifies the column [`COADD`](const@COADD).
+pub enum Coadd {}
+
+impl crate::ColumnSpec for Coadd {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "coadd";
+}
 
 /// key to coadd data record in "scan DB"
-pub const COADD_KEY: crate::Column<Table, i64> = crate::Column::new("coadd_key");
+///
+/// Type: `i64`
+pub const COADD_KEY: crate::Column<CoaddKey> = crate::Column::new();
+
+/// Identifies the column [`COADD_KEY`](const@COADD_KEY).
+pub enum CoaddKey {}
+
+impl crate::ColumnSpec for CoaddKey {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "coadd_key";
+}
 
 /// contamination flag: 0=no stars, 1=stellar flux incl. in mag
-pub const CONTAM_FLG: crate::Column<Table, i64> = crate::Column::new("contam_flg");
+///
+/// Type: `i64`
+pub const CONTAM_FLG: crate::Column<ContamFlg> = crate::Column::new();
+
+/// Identifies the column [`CONTAM_FLG`](const@CONTAM_FLG).
+pub enum ContamFlg {}
+
+impl crate::ColumnSpec for ContamFlg {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "contam_flg";
+}
 
 /// declination (J2000 decimal deg) based on peak pixel
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// coadd log(density) of stars with k\<14 mag
-pub const DENSITY: crate::Column<Table, f64> = crate::Column::new("density");
+///
+/// Type: `f64`
+pub const DENSITY: crate::Column<Density> = crate::Column::new();
+
+/// Identifies the column [`DENSITY`](const@DENSITY).
+pub enum Density {}
+
+impl crate::ColumnSpec for Density {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "density";
+}
 
 /// source designation formed from sexigesimal coordinates
-pub const DESIGNATION: crate::Column<Table, String> = crate::Column::new("designation");
+///
+/// Type: `String`
+pub const DESIGNATION: crate::Column<Designation> = crate::Column::new();
+
+/// Identifies the column [`DESIGNATION`](const@DESIGNATION).
+pub enum Designation {}
+
+impl crate::ColumnSpec for Designation {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "designation";
+}
 
 /// dirty data flag (0=OK, 1=dirty)
-pub const DIRTY: crate::Column<Table, i64> = crate::Column::new("dirty");
+///
+/// Type: `i64`
+pub const DIRTY: crate::Column<Dirty> = crate::Column::new();
+
+/// Identifies the column [`DIRTY`](const@DIRTY).
+pub enum Dirty {}
+
+impl crate::ColumnSpec for Dirty {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "dirty";
+}
 
 /// distance to nearest east or west full-coverage scan edge
 ///
 /// Unit: arcsec
-pub const DIST_EDGE_EW: crate::Column<Table, f64> = crate::Column::new("dist_edge_ew");
+///
+/// Type: `f64`
+pub const DIST_EDGE_EW: crate::Column<DistEdgeEw> = crate::Column::new();
+
+/// Identifies the column [`DIST_EDGE_EW`](const@DIST_EDGE_EW).
+pub enum DistEdgeEw {}
+
+impl crate::ColumnSpec for DistEdgeEw {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dist_edge_ew";
+}
 
 /// flag indicating which edges (\[n\|s\]\[e\|w\]) are nearest to src
-pub const DIST_EDGE_FLG: crate::Column<Table, String> = crate::Column::new("dist_edge_flg");
+///
+/// Type: `String`
+pub const DIST_EDGE_FLG: crate::Column<DistEdgeFlg> = crate::Column::new();
+
+/// Identifies the column [`DIST_EDGE_FLG`](const@DIST_EDGE_FLG).
+pub enum DistEdgeFlg {}
+
+impl crate::ColumnSpec for DistEdgeFlg {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "dist_edge_flg";
+}
 
 /// distance to nearest north or south full-coverage scan edge
 ///
 /// Unit: arcsec
-pub const DIST_EDGE_NS: crate::Column<Table, f64> = crate::Column::new("dist_edge_ns");
+///
+/// Type: `f64`
+pub const DIST_EDGE_NS: crate::Column<DistEdgeNs> = crate::Column::new();
+
+/// Identifies the column [`DIST_EDGE_NS`](const@DIST_EDGE_NS).
+pub enum DistEdgeNs {}
+
+impl crate::ColumnSpec for DistEdgeNs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dist_edge_ns";
+}
 
 /// has duplicate source extractions (overlap areas)
-pub const DUP_SRC: crate::Column<Table, i64> = crate::Column::new("dup_src");
+///
+/// Type: `i64`
+pub const DUP_SRC: crate::Column<DupSrc> = crate::Column::new();
+
+/// Identifies the column [`DUP_SRC`](const@DUP_SRC).
+pub enum DupSrc {}
+
+impl crate::ColumnSpec for DupSrc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "dup_src";
+}
 
 /// ellipse fitting contamination flag
-pub const ELLFIT_FLG: crate::Column<Table, i64> = crate::Column::new("ellfit_flg");
+///
+/// Type: `i64`
+pub const ELLFIT_FLG: crate::Column<EllfitFlg> = crate::Column::new();
+
+/// Identifies the column [`ELLFIT_FLG`](const@ELLFIT_FLG).
+pub enum EllfitFlg {}
+
+impl crate::ColumnSpec for EllfitFlg {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "ellfit_flg";
+}
 
 /// extended score: 1(extended) \< e_score \< 2(point-like)
-pub const E_SCORE: crate::Column<Table, f64> = crate::Column::new("e_score");
+///
+/// Type: `f64`
+pub const E_SCORE: crate::Column<EScore> = crate::Column::new();
+
+/// Identifies the column [`E_SCORE`](const@E_SCORE).
+pub enum EScore {}
+
+impl crate::ColumnSpec for EScore {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_score";
+}
 
 /// flux-growth convergence flag
-pub const FG_FLG: crate::Column<Table, String> = crate::Column::new("fg_flg");
+///
+/// Type: `String`
+pub const FG_FLG: crate::Column<FgFlg> = crate::Column::new();
+
+/// Identifies the column [`FG_FLG`](const@FG_FLG).
+pub enum FgFlg {}
+
+impl crate::ColumnSpec for FgFlg {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "fg_flg";
+}
 
 /// galactic latitude (decimal deg) based on peak pixel
 ///
 /// Unit: deg
-pub const GLAT: crate::Column<Table, f64> = crate::Column::new("glat");
+///
+/// Type: `f64`
+pub const GLAT: crate::Column<Glat> = crate::Column::new();
+
+/// Identifies the column [`GLAT`](const@GLAT).
+pub enum Glat {}
+
+impl crate::ColumnSpec for Glat {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "glat";
+}
 
 /// galactic longitude (decimal deg) based on peak pixel
 ///
 /// Unit: deg
-pub const GLON: crate::Column<Table, f64> = crate::Column::new("glon");
+///
+/// Type: `f64`
+pub const GLON: crate::Column<Glon> = crate::Column::new();
+
+/// Identifies the column [`GLON`](const@GLON).
+pub enum Glon {}
+
+impl crate::ColumnSpec for Glon {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "glon";
+}
 
 /// galaxy score: 1(extended) \< g_score \< 2(point-like)
-pub const G_SCORE: crate::Column<Table, f64> = crate::Column::new("g_score");
+///
+/// Type: `f64`
+pub const G_SCORE: crate::Column<GScore> = crate::Column::new();
+
+/// Identifies the column [`G_SCORE`](const@G_SCORE).
+pub enum GScore {}
+
+impl crate::ColumnSpec for GScore {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_score";
+}
 
 /// hemisphere (N/S) of observation
-pub const HEMIS: crate::Column<Table, String> = crate::Column::new("hemis");
+///
+/// Type: `String`
+pub const HEMIS: crate::Column<Hemis> = crate::Column::new();
+
+/// Identifies the column [`HEMIS`](const@HEMIS).
+pub enum Hemis {}
+
+impl crate::ColumnSpec for Hemis {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "hemis";
+}
 
 /// H minor/major axis ratio fit to the 5-sigma isophote
-pub const H_5SIG_BA: crate::Column<Table, f64> = crate::Column::new("h_5sig_ba");
+///
+/// Type: `f64`
+pub const H_5SIG_BA: crate::Column<H5sigBa> = crate::Column::new();
+
+/// Identifies the column [`H_5SIG_BA`](const@H_5SIG_BA).
+pub enum H5sigBa {}
+
+impl crate::ColumnSpec for H5sigBa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_5sig_ba";
+}
 
 /// H angle to 5-sigma major axis (E of N)
 ///
 /// Unit: deg
-pub const H_5SIG_PHI: crate::Column<Table, i64> = crate::Column::new("h_5sig_phi");
+///
+/// Type: `i64`
+pub const H_5SIG_PHI: crate::Column<H5sigPhi> = crate::Column::new();
+
+/// Identifies the column [`H_5SIG_PHI`](const@H_5SIG_PHI).
+pub enum H5sigPhi {}
+
+impl crate::ColumnSpec for H5sigPhi {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_5sig_phi";
+}
 
 /// H central surface brightness (r\<=5)
 ///
 /// Unit: mag
-pub const H_5SURF: crate::Column<Table, f64> = crate::Column::new("h_5surf");
+///
+/// Type: `f64`
+pub const H_5SURF: crate::Column<H5surf> = crate::Column::new();
+
+/// Identifies the column [`H_5SURF`](const@H_5SURF).
+pub enum H5surf {}
+
+impl crate::ColumnSpec for H5surf {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_5surf";
+}
 
 /// H minor/major axis ratio fit to the 3-sigma isophote
-pub const H_BA: crate::Column<Table, f64> = crate::Column::new("h_ba");
+///
+/// Type: `f64`
+pub const H_BA: crate::Column<HBa> = crate::Column::new();
+
+/// Identifies the column [`H_BA`](const@H_BA).
+pub enum HBa {}
+
+impl crate::ColumnSpec for HBa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_ba";
+}
 
 /// H coadd median background
-pub const H_BACK: crate::Column<Table, f64> = crate::Column::new("h_back");
+///
+/// Type: `f64`
+pub const H_BACK: crate::Column<HBack> = crate::Column::new();
+
+/// Identifies the column [`H_BACK`](const@H_BACK).
+pub enum HBack {}
+
+impl crate::ColumnSpec for HBack {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_back";
+}
 
 /// H bi-symmetric cross-correlation chi
-pub const H_BISYM_CHI: crate::Column<Table, f64> = crate::Column::new("h_bisym_chi");
+///
+/// Type: `f64`
+pub const H_BISYM_CHI: crate::Column<HBisymChi> = crate::Column::new();
+
+/// Identifies the column [`H_BISYM_CHI`](const@H_BISYM_CHI).
+pub enum HBisymChi {}
+
+impl crate::ColumnSpec for HBisymChi {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_bisym_chi";
+}
 
 /// H bi-symmetric flux ratio
-pub const H_BISYM_RAT: crate::Column<Table, f64> = crate::Column::new("h_bisym_rat");
+///
+/// Type: `f64`
+pub const H_BISYM_RAT: crate::Column<HBisymRat> = crate::Column::new();
+
+/// Identifies the column [`H_BISYM_RAT`](const@H_BISYM_RAT).
+pub enum HBisymRat {}
+
+impl crate::ColumnSpec for HBisymRat {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_bisym_rat";
+}
 
 /// H banding maximum FT amplitude on this side of coadd
 ///
 /// Unit: 'DN'
-pub const H_BNDG_AMP: crate::Column<Table, f64> = crate::Column::new("h_bndg_amp");
+///
+/// Type: `f64`
+pub const H_BNDG_AMP: crate::Column<HBndgAmp> = crate::Column::new();
+
+/// Identifies the column [`H_BNDG_AMP`](const@H_BNDG_AMP).
+pub enum HBndgAmp {}
+
+impl crate::ColumnSpec for HBndgAmp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_bndg_amp";
+}
 
 /// H banding Fourier Transf. period on this side of coadd
 ///
 /// Unit: arcsec
-pub const H_BNDG_PER: crate::Column<Table, i64> = crate::Column::new("h_bndg_per");
+///
+/// Type: `i64`
+pub const H_BNDG_PER: crate::Column<HBndgPer> = crate::Column::new();
+
+/// Identifies the column [`H_BNDG_PER`](const@H_BNDG_PER).
+pub enum HBndgPer {}
+
+impl crate::ColumnSpec for HBndgPer {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_bndg_per";
+}
 
 /// H mag calibration value for source
 ///
 /// Unit: mag
-pub const H_CAL: crate::Column<Table, f64> = crate::Column::new("h_cal");
+///
+/// Type: `f64`
+pub const H_CAL: crate::Column<HCal> = crate::Column::new();
+
+/// Identifies the column [`H_CAL`](const@H_CAL).
+pub enum HCal {}
+
+impl crate::ColumnSpec for HCal {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_cal";
+}
 
 /// H concentration index r_75%/r_25%
-pub const H_CON_INDX: crate::Column<Table, f64> = crate::Column::new("h_con_indx");
+///
+/// Type: `f64`
+pub const H_CON_INDX: crate::Column<HConIndx> = crate::Column::new();
+
+/// Identifies the column [`H_CON_INDX`](const@H_CON_INDX).
+pub enum HConIndx {}
+
+impl crate::ColumnSpec for HConIndx {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_con_indx";
+}
 
 /// H 5-sigma to 3-sigma differential area
-pub const H_D_AREA: crate::Column<Table, i64> = crate::Column::new("h_d_area");
+///
+/// Type: `i64`
+pub const H_D_AREA: crate::Column<HDArea> = crate::Column::new();
+
+/// Identifies the column [`H_D_AREA`](const@H_D_AREA).
+pub enum HDArea {}
+
+impl crate::ColumnSpec for HDArea {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_d_area";
+}
 
 /// H confusion flag for "default" magnitude
-pub const H_FLG: crate::Column<Table, i64> = crate::Column::new("h_flg");
+///
+/// Type: `i64`
+pub const H_FLG: crate::Column<HFlg> = crate::Column::new();
+
+/// Identifies the column [`H_FLG`](const@H_FLG).
+pub enum HFlg {}
+
+impl crate::ColumnSpec for HFlg {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg";
+}
 
 /// H confusion flag for 10 arcsec circular ap. mag
-pub const H_FLG_10: crate::Column<Table, i64> = crate::Column::new("h_flg_10");
+///
+/// Type: `i64`
+pub const H_FLG_10: crate::Column<HFlg10> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_10`](const@H_FLG_10).
+pub enum HFlg10 {}
+
+impl crate::ColumnSpec for HFlg10 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_10";
+}
 
 /// H confusion flag for 15 arcsec circular ap. mag
-pub const H_FLG_15: crate::Column<Table, i64> = crate::Column::new("h_flg_15");
+///
+/// Type: `i64`
+pub const H_FLG_15: crate::Column<HFlg15> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_15`](const@H_FLG_15).
+pub enum HFlg15 {}
+
+impl crate::ColumnSpec for HFlg15 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_15";
+}
 
 /// H confusion flag for 20 arcsec circular ap. mag
-pub const H_FLG_20: crate::Column<Table, i64> = crate::Column::new("h_flg_20");
+///
+/// Type: `i64`
+pub const H_FLG_20: crate::Column<HFlg20> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_20`](const@H_FLG_20).
+pub enum HFlg20 {}
+
+impl crate::ColumnSpec for HFlg20 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_20";
+}
 
 /// H confusion flag for 25 arcsec circular ap. mag
-pub const H_FLG_25: crate::Column<Table, i64> = crate::Column::new("h_flg_25");
+///
+/// Type: `i64`
+pub const H_FLG_25: crate::Column<HFlg25> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_25`](const@H_FLG_25).
+pub enum HFlg25 {}
+
+impl crate::ColumnSpec for HFlg25 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_25";
+}
 
 /// H confusion flag for 30 arcsec circular ap. mag
-pub const H_FLG_30: crate::Column<Table, i64> = crate::Column::new("h_flg_30");
+///
+/// Type: `i64`
+pub const H_FLG_30: crate::Column<HFlg30> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_30`](const@H_FLG_30).
+pub enum HFlg30 {}
+
+impl crate::ColumnSpec for HFlg30 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_30";
+}
 
 /// H confusion flag for 40 arcsec circular ap. mag
-pub const H_FLG_40: crate::Column<Table, i64> = crate::Column::new("h_flg_40");
+///
+/// Type: `i64`
+pub const H_FLG_40: crate::Column<HFlg40> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_40`](const@H_FLG_40).
+pub enum HFlg40 {}
+
+impl crate::ColumnSpec for HFlg40 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_40";
+}
 
 /// H confusion flag for 5 arcsec circular ap. mag
-pub const H_FLG_5: crate::Column<Table, i64> = crate::Column::new("h_flg_5");
+///
+/// Type: `i64`
+pub const H_FLG_5: crate::Column<HFlg5> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_5`](const@H_FLG_5).
+pub enum HFlg5 {}
+
+impl crate::ColumnSpec for HFlg5 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_5";
+}
 
 /// H confusion flag for 50 arcsec circular ap. mag
-pub const H_FLG_50: crate::Column<Table, i64> = crate::Column::new("h_flg_50");
+///
+/// Type: `i64`
+pub const H_FLG_50: crate::Column<HFlg50> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_50`](const@H_FLG_50).
+pub enum HFlg50 {}
+
+impl crate::ColumnSpec for HFlg50 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_50";
+}
 
 /// H confusion flag for 60 arcsec circular ap. mag
-pub const H_FLG_60: crate::Column<Table, i64> = crate::Column::new("h_flg_60");
+///
+/// Type: `i64`
+pub const H_FLG_60: crate::Column<HFlg60> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_60`](const@H_FLG_60).
+pub enum HFlg60 {}
+
+impl crate::ColumnSpec for HFlg60 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_60";
+}
 
 /// H confusion flag for 7 arcsec circular ap. mag
-pub const H_FLG_7: crate::Column<Table, i64> = crate::Column::new("h_flg_7");
+///
+/// Type: `i64`
+pub const H_FLG_7: crate::Column<HFlg7> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_7`](const@H_FLG_7).
+pub enum HFlg7 {}
+
+impl crate::ColumnSpec for HFlg7 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_7";
+}
 
 /// H confusion flag for 70 arcsec circular ap. mag
-pub const H_FLG_70: crate::Column<Table, i64> = crate::Column::new("h_flg_70");
+///
+/// Type: `i64`
+pub const H_FLG_70: crate::Column<HFlg70> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_70`](const@H_FLG_70).
+pub enum HFlg70 {}
+
+impl crate::ColumnSpec for HFlg70 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_70";
+}
 
 /// H confusion flag for Kron circular mag
-pub const H_FLG_C: crate::Column<Table, i64> = crate::Column::new("h_flg_c");
+///
+/// Type: `i64`
+pub const H_FLG_C: crate::Column<HFlgC> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_C`](const@H_FLG_C).
+pub enum HFlgC {}
+
+impl crate::ColumnSpec for HFlgC {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_c";
+}
 
 /// H confusion flag for Kron elliptical mag
-pub const H_FLG_E: crate::Column<Table, i64> = crate::Column::new("h_flg_e");
+///
+/// Type: `i64`
+pub const H_FLG_E: crate::Column<HFlgE> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_E`](const@H_FLG_E).
+pub enum HFlgE {}
+
+impl crate::ColumnSpec for HFlgE {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_e";
+}
 
 /// H confusion flag for fiducial Kron circ. mag
-pub const H_FLG_FC: crate::Column<Table, i64> = crate::Column::new("h_flg_fc");
+///
+/// Type: `i64`
+pub const H_FLG_FC: crate::Column<HFlgFc> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_FC`](const@H_FLG_FC).
+pub enum HFlgFc {}
+
+impl crate::ColumnSpec for HFlgFc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_fc";
+}
 
 /// H confusion flag for fiducial Kron ell. mag
-pub const H_FLG_FE: crate::Column<Table, i64> = crate::Column::new("h_flg_fe");
+///
+/// Type: `i64`
+pub const H_FLG_FE: crate::Column<HFlgFe> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_FE`](const@H_FLG_FE).
+pub enum HFlgFe {}
+
+impl crate::ColumnSpec for HFlgFe {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_fe";
+}
 
 /// H confusion flag for 20mag/sq." iso. circ. mag
-pub const H_FLG_I20C: crate::Column<Table, i64> = crate::Column::new("h_flg_i20c");
+///
+/// Type: `i64`
+pub const H_FLG_I20C: crate::Column<HFlgI20c> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_I20C`](const@H_FLG_I20C).
+pub enum HFlgI20c {}
+
+impl crate::ColumnSpec for HFlgI20c {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_i20c";
+}
 
 /// H confusion flag for 20mag/sq." iso. ell. mag
-pub const H_FLG_I20E: crate::Column<Table, i64> = crate::Column::new("h_flg_i20e");
+///
+/// Type: `i64`
+pub const H_FLG_I20E: crate::Column<HFlgI20e> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_I20E`](const@H_FLG_I20E).
+pub enum HFlgI20e {}
+
+impl crate::ColumnSpec for HFlgI20e {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_i20e";
+}
 
 /// H confusion flag for 21mag/sq." iso. circ. mag
-pub const H_FLG_I21C: crate::Column<Table, i64> = crate::Column::new("h_flg_i21c");
+///
+/// Type: `i64`
+pub const H_FLG_I21C: crate::Column<HFlgI21c> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_I21C`](const@H_FLG_I21C).
+pub enum HFlgI21c {}
+
+impl crate::ColumnSpec for HFlgI21c {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_i21c";
+}
 
 /// H confusion flag for 21mag/sq." iso. ell. mag
-pub const H_FLG_I21E: crate::Column<Table, i64> = crate::Column::new("h_flg_i21e");
+///
+/// Type: `i64`
+pub const H_FLG_I21E: crate::Column<HFlgI21e> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_I21E`](const@H_FLG_I21E).
+pub enum HFlgI21e {}
+
+impl crate::ColumnSpec for HFlgI21e {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_i21e";
+}
 
 /// H confusion flag for 21mag/sq." iso. fid. circ. mag
-pub const H_FLG_J21FC: crate::Column<Table, i64> = crate::Column::new("h_flg_j21fc");
+///
+/// Type: `i64`
+pub const H_FLG_J21FC: crate::Column<HFlgJ21fc> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_J21FC`](const@H_FLG_J21FC).
+pub enum HFlgJ21fc {}
+
+impl crate::ColumnSpec for HFlgJ21fc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_j21fc";
+}
 
 /// H confusion flag for 21mag/sq." iso. fid. ell. mag
-pub const H_FLG_J21FE: crate::Column<Table, i64> = crate::Column::new("h_flg_j21fe");
+///
+/// Type: `i64`
+pub const H_FLG_J21FE: crate::Column<HFlgJ21fe> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_J21FE`](const@H_FLG_J21FE).
+pub enum HFlgJ21fe {}
+
+impl crate::ColumnSpec for HFlgJ21fe {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_j21fe";
+}
 
 /// H confusion flag for 20mag/sq." iso. fid. circ. mag
-pub const H_FLG_K20FC: crate::Column<Table, i64> = crate::Column::new("h_flg_k20fc");
+///
+/// Type: `i64`
+pub const H_FLG_K20FC: crate::Column<HFlgK20fc> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_K20FC`](const@H_FLG_K20FC).
+pub enum HFlgK20fc {}
+
+impl crate::ColumnSpec for HFlgK20fc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_k20fc";
+}
 
 /// H confusion flag for 20mag/sq." iso. fid. ell. mag
-pub const H_FLG_K20FE: crate::Column<Table, i64> = crate::Column::new("h_flg_k20fe");
+///
+/// Type: `i64`
+pub const H_FLG_K20FE: crate::Column<HFlgK20fe> = crate::Column::new();
+
+/// Identifies the column [`H_FLG_K20FE`](const@H_FLG_K20FE).
+pub enum HFlgK20fe {}
+
+impl crate::ColumnSpec for HFlgK20fe {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_flg_k20fe";
+}
 
 /// default H-K mag color
 ///
 /// Unit: mag
-pub const H_K: crate::Column<Table, f64> = crate::Column::new("h_k");
+///
+/// Type: `f64`
+pub const H_K: crate::Column<HK> = crate::Column::new();
+
+/// Identifies the column [`H_K`](const@H_K).
+pub enum HK {}
+
+impl crate::ColumnSpec for HK {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_k";
+}
 
 /// sigma for H-K mag color
 ///
 /// Unit: mag
-pub const H_K_SIG: crate::Column<Table, f64> = crate::Column::new("h_k_sig");
+///
+/// Type: `f64`
+pub const H_K_SIG: crate::Column<HKSig> = crate::Column::new();
+
+/// Identifies the column [`H_K_SIG`](const@H_K_SIG).
+pub enum HKSig {}
+
+impl crate::ColumnSpec for HKSig {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_k_sig";
+}
 
 /// H selected "default" magnitude
 ///
 /// Unit: mag
-pub const H_M: crate::Column<Table, f64> = crate::Column::new("h_m");
+///
+/// Type: `f64`
+pub const H_M: crate::Column<HM> = crate::Column::new();
+
+/// Identifies the column [`H_M`](const@H_M).
+pub enum HM {}
+
+impl crate::ColumnSpec for HM {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m";
+}
 
 /// H mean surface brightness at the half-light radius
 ///
 /// Unit: mag
-pub const H_MNSURFB_EFF: crate::Column<Table, f64> = crate::Column::new("h_mnsurfb_eff");
+///
+/// Type: `f64`
+pub const H_MNSURFB_EFF: crate::Column<HMnsurfbEff> = crate::Column::new();
+
+/// Identifies the column [`H_MNSURFB_EFF`](const@H_MNSURFB_EFF).
+pub enum HMnsurfbEff {}
+
+impl crate::ColumnSpec for HMnsurfbEff {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_mnsurfb_eff";
+}
 
 /// H "default" mag uncertainty
 ///
 /// Unit: mag
-pub const H_MSIG: crate::Column<Table, f64> = crate::Column::new("h_msig");
+///
+/// Type: `f64`
+pub const H_MSIG: crate::Column<HMsig> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG`](const@H_MSIG).
+pub enum HMsig {}
+
+impl crate::ColumnSpec for HMsig {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig";
+}
 
 /// H 1-sigma uncertainty in 10 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const H_MSIG_10: crate::Column<Table, f64> = crate::Column::new("h_msig_10");
+///
+/// Type: `f64`
+pub const H_MSIG_10: crate::Column<HMsig10> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_10`](const@H_MSIG_10).
+pub enum HMsig10 {}
+
+impl crate::ColumnSpec for HMsig10 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_10";
+}
 
 /// H 1-sigma uncertainty in 15 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const H_MSIG_15: crate::Column<Table, f64> = crate::Column::new("h_msig_15");
+///
+/// Type: `f64`
+pub const H_MSIG_15: crate::Column<HMsig15> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_15`](const@H_MSIG_15).
+pub enum HMsig15 {}
+
+impl crate::ColumnSpec for HMsig15 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_15";
+}
 
 /// H 1-sigma uncertainty in 20 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const H_MSIG_20: crate::Column<Table, f64> = crate::Column::new("h_msig_20");
+///
+/// Type: `f64`
+pub const H_MSIG_20: crate::Column<HMsig20> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_20`](const@H_MSIG_20).
+pub enum HMsig20 {}
+
+impl crate::ColumnSpec for HMsig20 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_20";
+}
 
 /// H 1-sigma uncertainty in 25 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const H_MSIG_25: crate::Column<Table, f64> = crate::Column::new("h_msig_25");
+///
+/// Type: `f64`
+pub const H_MSIG_25: crate::Column<HMsig25> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_25`](const@H_MSIG_25).
+pub enum HMsig25 {}
+
+impl crate::ColumnSpec for HMsig25 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_25";
+}
 
 /// H 1-sigma uncertainty in 30 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const H_MSIG_30: crate::Column<Table, f64> = crate::Column::new("h_msig_30");
+///
+/// Type: `f64`
+pub const H_MSIG_30: crate::Column<HMsig30> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_30`](const@H_MSIG_30).
+pub enum HMsig30 {}
+
+impl crate::ColumnSpec for HMsig30 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_30";
+}
 
 /// H 1-sigma uncertainty in 40 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const H_MSIG_40: crate::Column<Table, f64> = crate::Column::new("h_msig_40");
+///
+/// Type: `f64`
+pub const H_MSIG_40: crate::Column<HMsig40> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_40`](const@H_MSIG_40).
+pub enum HMsig40 {}
+
+impl crate::ColumnSpec for HMsig40 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_40";
+}
 
 /// H 1-sigma uncertainty in 5 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const H_MSIG_5: crate::Column<Table, f64> = crate::Column::new("h_msig_5");
+///
+/// Type: `f64`
+pub const H_MSIG_5: crate::Column<HMsig5> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_5`](const@H_MSIG_5).
+pub enum HMsig5 {}
+
+impl crate::ColumnSpec for HMsig5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_5";
+}
 
 /// H 1-sigma uncertainty in 50 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const H_MSIG_50: crate::Column<Table, f64> = crate::Column::new("h_msig_50");
+///
+/// Type: `f64`
+pub const H_MSIG_50: crate::Column<HMsig50> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_50`](const@H_MSIG_50).
+pub enum HMsig50 {}
+
+impl crate::ColumnSpec for HMsig50 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_50";
+}
 
 /// H 1-sigma uncertainty in 60 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const H_MSIG_60: crate::Column<Table, f64> = crate::Column::new("h_msig_60");
+///
+/// Type: `f64`
+pub const H_MSIG_60: crate::Column<HMsig60> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_60`](const@H_MSIG_60).
+pub enum HMsig60 {}
+
+impl crate::ColumnSpec for HMsig60 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_60";
+}
 
 /// H 1-sigma uncertainty in 7 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const H_MSIG_7: crate::Column<Table, f64> = crate::Column::new("h_msig_7");
+///
+/// Type: `f64`
+pub const H_MSIG_7: crate::Column<HMsig7> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_7`](const@H_MSIG_7).
+pub enum HMsig7 {}
+
+impl crate::ColumnSpec for HMsig7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_7";
+}
 
 /// H 1-sigma uncertainty in 70 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const H_MSIG_70: crate::Column<Table, f64> = crate::Column::new("h_msig_70");
+///
+/// Type: `f64`
+pub const H_MSIG_70: crate::Column<HMsig70> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_70`](const@H_MSIG_70).
+pub enum HMsig70 {}
+
+impl crate::ColumnSpec for HMsig70 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_70";
+}
 
 /// H 1-sigma uncertainty in Kron circular mag
 ///
 /// Unit: mag
-pub const H_MSIG_C: crate::Column<Table, f64> = crate::Column::new("h_msig_c");
+///
+/// Type: `f64`
+pub const H_MSIG_C: crate::Column<HMsigC> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_C`](const@H_MSIG_C).
+pub enum HMsigC {}
+
+impl crate::ColumnSpec for HMsigC {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_c";
+}
 
 /// H 1-sigma uncertainty in Kron elliptical mag
 ///
 /// Unit: mag
-pub const H_MSIG_E: crate::Column<Table, f64> = crate::Column::new("h_msig_e");
+///
+/// Type: `f64`
+pub const H_MSIG_E: crate::Column<HMsigE> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_E`](const@H_MSIG_E).
+pub enum HMsigE {}
+
+impl crate::ColumnSpec for HMsigE {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_e";
+}
 
 /// H 1-sigma uncertainty in mag from fit extrapolation
 ///
 /// Unit: mag
-pub const H_MSIG_EXT: crate::Column<Table, f64> = crate::Column::new("h_msig_ext");
+///
+/// Type: `f64`
+pub const H_MSIG_EXT: crate::Column<HMsigExt> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_EXT`](const@H_MSIG_EXT).
+pub enum HMsigExt {}
+
+impl crate::ColumnSpec for HMsigExt {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_ext";
+}
 
 /// H 1-sigma uncertainty in fiducial Kron circ. mag
 ///
 /// Unit: mag
-pub const H_MSIG_FC: crate::Column<Table, f64> = crate::Column::new("h_msig_fc");
+///
+/// Type: `f64`
+pub const H_MSIG_FC: crate::Column<HMsigFc> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_FC`](const@H_MSIG_FC).
+pub enum HMsigFc {}
+
+impl crate::ColumnSpec for HMsigFc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_fc";
+}
 
 /// H 1-sigma uncertainty in fiducial Kron ell. mag
 ///
 /// Unit: mag
-pub const H_MSIG_FE: crate::Column<Table, f64> = crate::Column::new("h_msig_fe");
+///
+/// Type: `f64`
+pub const H_MSIG_FE: crate::Column<HMsigFe> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_FE`](const@H_MSIG_FE).
+pub enum HMsigFe {}
+
+impl crate::ColumnSpec for HMsigFe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_fe";
+}
 
 /// H 1-sigma uncertainty in 20mag/sq." iso. circ. mag
 ///
 /// Unit: mag
-pub const H_MSIG_I20C: crate::Column<Table, f64> = crate::Column::new("h_msig_i20c");
+///
+/// Type: `f64`
+pub const H_MSIG_I20C: crate::Column<HMsigI20c> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_I20C`](const@H_MSIG_I20C).
+pub enum HMsigI20c {}
+
+impl crate::ColumnSpec for HMsigI20c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_i20c";
+}
 
 /// H 1-sigma uncertainty in 20mag/sq." iso. ell. mag
 ///
 /// Unit: mag
-pub const H_MSIG_I20E: crate::Column<Table, f64> = crate::Column::new("h_msig_i20e");
+///
+/// Type: `f64`
+pub const H_MSIG_I20E: crate::Column<HMsigI20e> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_I20E`](const@H_MSIG_I20E).
+pub enum HMsigI20e {}
+
+impl crate::ColumnSpec for HMsigI20e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_i20e";
+}
 
 /// H 1-sigma uncertainty in 21mag/sq." iso. circ. mag
 ///
 /// Unit: mag
-pub const H_MSIG_I21C: crate::Column<Table, f64> = crate::Column::new("h_msig_i21c");
+///
+/// Type: `f64`
+pub const H_MSIG_I21C: crate::Column<HMsigI21c> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_I21C`](const@H_MSIG_I21C).
+pub enum HMsigI21c {}
+
+impl crate::ColumnSpec for HMsigI21c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_i21c";
+}
 
 /// H 1-sigma uncertainty in 21mag/sq." iso. ell. mag
 ///
 /// Unit: mag
-pub const H_MSIG_I21E: crate::Column<Table, f64> = crate::Column::new("h_msig_i21e");
+///
+/// Type: `f64`
+pub const H_MSIG_I21E: crate::Column<HMsigI21e> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_I21E`](const@H_MSIG_I21E).
+pub enum HMsigI21e {}
+
+impl crate::ColumnSpec for HMsigI21e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_i21e";
+}
 
 /// H 1-sigma uncertainty in 21mag/sq." iso.fid.circ.mag
 ///
 /// Unit: mag
-pub const H_MSIG_J21FC: crate::Column<Table, f64> = crate::Column::new("h_msig_j21fc");
+///
+/// Type: `f64`
+pub const H_MSIG_J21FC: crate::Column<HMsigJ21fc> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_J21FC`](const@H_MSIG_J21FC).
+pub enum HMsigJ21fc {}
+
+impl crate::ColumnSpec for HMsigJ21fc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_j21fc";
+}
 
 /// H 1-sigma uncertainty in 21mag/sq." iso.fid.ell.mag
 ///
 /// Unit: mag
-pub const H_MSIG_J21FE: crate::Column<Table, f64> = crate::Column::new("h_msig_j21fe");
+///
+/// Type: `f64`
+pub const H_MSIG_J21FE: crate::Column<HMsigJ21fe> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_J21FE`](const@H_MSIG_J21FE).
+pub enum HMsigJ21fe {}
+
+impl crate::ColumnSpec for HMsigJ21fe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_j21fe";
+}
 
 /// H 1-sigma uncertainty in 20mag/sq." iso.fid.circ. mag
 ///
 /// Unit: mag
-pub const H_MSIG_K20FC: crate::Column<Table, f64> = crate::Column::new("h_msig_k20fc");
+///
+/// Type: `f64`
+pub const H_MSIG_K20FC: crate::Column<HMsigK20fc> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_K20FC`](const@H_MSIG_K20FC).
+pub enum HMsigK20fc {}
+
+impl crate::ColumnSpec for HMsigK20fc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_k20fc";
+}
 
 /// H 1-sigma uncertainty in 20mag/sq." iso.fid.ell.mag
 ///
 /// Unit: mag
-pub const H_MSIG_K20FE: crate::Column<Table, f64> = crate::Column::new("h_msig_k20fe");
+///
+/// Type: `f64`
+pub const H_MSIG_K20FE: crate::Column<HMsigK20fe> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_K20FE`](const@H_MSIG_K20FE).
+pub enum HMsigK20fe {}
+
+impl crate::ColumnSpec for HMsigK20fe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_k20fe";
+}
 
 /// H 1-sigma uncertainty in system photometry mag
 ///
 /// Unit: mag
-pub const H_MSIG_SYS: crate::Column<Table, f64> = crate::Column::new("h_msig_sys");
+///
+/// Type: `f64`
+pub const H_MSIG_SYS: crate::Column<HMsigSys> = crate::Column::new();
+
+/// Identifies the column [`H_MSIG_SYS`](const@H_MSIG_SYS).
+pub enum HMsigSys {}
+
+impl crate::ColumnSpec for HMsigSys {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_msig_sys";
+}
 
 /// source of H "default" mag (0=h_m_k20fc, 1=h_m_j21fc)
-pub const H_MTYPE: crate::Column<Table, i64> = crate::Column::new("h_mtype");
+///
+/// Type: `i64`
+pub const H_MTYPE: crate::Column<HMtype> = crate::Column::new();
+
+/// Identifies the column [`H_MTYPE`](const@H_MTYPE).
+pub enum HMtype {}
+
+impl crate::ColumnSpec for HMtype {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_mtype";
+}
 
 /// H 10 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const H_M_10: crate::Column<Table, f64> = crate::Column::new("h_m_10");
+///
+/// Type: `f64`
+pub const H_M_10: crate::Column<HM10> = crate::Column::new();
+
+/// Identifies the column [`H_M_10`](const@H_M_10).
+pub enum HM10 {}
+
+impl crate::ColumnSpec for HM10 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_10";
+}
 
 /// H 15 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const H_M_15: crate::Column<Table, f64> = crate::Column::new("h_m_15");
+///
+/// Type: `f64`
+pub const H_M_15: crate::Column<HM15> = crate::Column::new();
+
+/// Identifies the column [`H_M_15`](const@H_M_15).
+pub enum HM15 {}
+
+impl crate::ColumnSpec for HM15 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_15";
+}
 
 /// H 20 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const H_M_20: crate::Column<Table, f64> = crate::Column::new("h_m_20");
+///
+/// Type: `f64`
+pub const H_M_20: crate::Column<HM20> = crate::Column::new();
+
+/// Identifies the column [`H_M_20`](const@H_M_20).
+pub enum HM20 {}
+
+impl crate::ColumnSpec for HM20 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_20";
+}
 
 /// H 25 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const H_M_25: crate::Column<Table, f64> = crate::Column::new("h_m_25");
+///
+/// Type: `f64`
+pub const H_M_25: crate::Column<HM25> = crate::Column::new();
+
+/// Identifies the column [`H_M_25`](const@H_M_25).
+pub enum HM25 {}
+
+impl crate::ColumnSpec for HM25 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_25";
+}
 
 /// H 30 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const H_M_30: crate::Column<Table, f64> = crate::Column::new("h_m_30");
+///
+/// Type: `f64`
+pub const H_M_30: crate::Column<HM30> = crate::Column::new();
+
+/// Identifies the column [`H_M_30`](const@H_M_30).
+pub enum HM30 {}
+
+impl crate::ColumnSpec for HM30 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_30";
+}
 
 /// H 40 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const H_M_40: crate::Column<Table, f64> = crate::Column::new("h_m_40");
+///
+/// Type: `f64`
+pub const H_M_40: crate::Column<HM40> = crate::Column::new();
+
+/// Identifies the column [`H_M_40`](const@H_M_40).
+pub enum HM40 {}
+
+impl crate::ColumnSpec for HM40 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_40";
+}
 
 /// H 5 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const H_M_5: crate::Column<Table, f64> = crate::Column::new("h_m_5");
+///
+/// Type: `f64`
+pub const H_M_5: crate::Column<HM5> = crate::Column::new();
+
+/// Identifies the column [`H_M_5`](const@H_M_5).
+pub enum HM5 {}
+
+impl crate::ColumnSpec for HM5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_5";
+}
 
 /// H 50 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const H_M_50: crate::Column<Table, f64> = crate::Column::new("h_m_50");
+///
+/// Type: `f64`
+pub const H_M_50: crate::Column<HM50> = crate::Column::new();
+
+/// Identifies the column [`H_M_50`](const@H_M_50).
+pub enum HM50 {}
+
+impl crate::ColumnSpec for HM50 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_50";
+}
 
 /// H 60 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const H_M_60: crate::Column<Table, f64> = crate::Column::new("h_m_60");
+///
+/// Type: `f64`
+pub const H_M_60: crate::Column<HM60> = crate::Column::new();
+
+/// Identifies the column [`H_M_60`](const@H_M_60).
+pub enum HM60 {}
+
+impl crate::ColumnSpec for HM60 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_60";
+}
 
 /// H 7 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const H_M_7: crate::Column<Table, f64> = crate::Column::new("h_m_7");
+///
+/// Type: `f64`
+pub const H_M_7: crate::Column<HM7> = crate::Column::new();
+
+/// Identifies the column [`H_M_7`](const@H_M_7).
+pub enum HM7 {}
+
+impl crate::ColumnSpec for HM7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_7";
+}
 
 /// H 70 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const H_M_70: crate::Column<Table, f64> = crate::Column::new("h_m_70");
+///
+/// Type: `f64`
+pub const H_M_70: crate::Column<HM70> = crate::Column::new();
+
+/// Identifies the column [`H_M_70`](const@H_M_70).
+pub enum HM70 {}
+
+impl crate::ColumnSpec for HM70 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_70";
+}
 
 /// H Kron circular aperture magnitude
 ///
 /// Unit: mag
-pub const H_M_C: crate::Column<Table, f64> = crate::Column::new("h_m_c");
+///
+/// Type: `f64`
+pub const H_M_C: crate::Column<HMC> = crate::Column::new();
+
+/// Identifies the column [`H_M_C`](const@H_M_C).
+pub enum HMC {}
+
+impl crate::ColumnSpec for HMC {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_c";
+}
 
 /// H Kron elliptical aperture magnitude
 ///
 /// Unit: mag
-pub const H_M_E: crate::Column<Table, f64> = crate::Column::new("h_m_e");
+///
+/// Type: `f64`
+pub const H_M_E: crate::Column<HME> = crate::Column::new();
+
+/// Identifies the column [`H_M_E`](const@H_M_E).
+pub enum HME {}
+
+impl crate::ColumnSpec for HME {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_e";
+}
 
 /// H mag from fit extrapolation
 ///
 /// Unit: mag
-pub const H_M_EXT: crate::Column<Table, f64> = crate::Column::new("h_m_ext");
+///
+/// Type: `f64`
+pub const H_M_EXT: crate::Column<HMExt> = crate::Column::new();
+
+/// Identifies the column [`H_M_EXT`](const@H_M_EXT).
+pub enum HMExt {}
+
+impl crate::ColumnSpec for HMExt {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_ext";
+}
 
 /// H fiducial Kron circular magnitude
 ///
 /// Unit: mag
-pub const H_M_FC: crate::Column<Table, f64> = crate::Column::new("h_m_fc");
+///
+/// Type: `f64`
+pub const H_M_FC: crate::Column<HMFc> = crate::Column::new();
+
+/// Identifies the column [`H_M_FC`](const@H_M_FC).
+pub enum HMFc {}
+
+impl crate::ColumnSpec for HMFc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_fc";
+}
 
 /// H fiducial Kron elliptical aperture magnitude
 ///
 /// Unit: mag
-pub const H_M_FE: crate::Column<Table, f64> = crate::Column::new("h_m_fe");
+///
+/// Type: `f64`
+pub const H_M_FE: crate::Column<HMFe> = crate::Column::new();
+
+/// Identifies the column [`H_M_FE`](const@H_M_FE).
+pub enum HMFe {}
+
+impl crate::ColumnSpec for HMFe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_fe";
+}
 
 /// H 20mag/sq." isophotal circular ap. magnitude
 ///
 /// Unit: mag
-pub const H_M_I20C: crate::Column<Table, f64> = crate::Column::new("h_m_i20c");
+///
+/// Type: `f64`
+pub const H_M_I20C: crate::Column<HMI20c> = crate::Column::new();
+
+/// Identifies the column [`H_M_I20C`](const@H_M_I20C).
+pub enum HMI20c {}
+
+impl crate::ColumnSpec for HMI20c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_i20c";
+}
 
 /// H 20mag/sq." isophotal elliptical ap. magnitude
 ///
 /// Unit: mag
-pub const H_M_I20E: crate::Column<Table, f64> = crate::Column::new("h_m_i20e");
+///
+/// Type: `f64`
+pub const H_M_I20E: crate::Column<HMI20e> = crate::Column::new();
+
+/// Identifies the column [`H_M_I20E`](const@H_M_I20E).
+pub enum HMI20e {}
+
+impl crate::ColumnSpec for HMI20e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_i20e";
+}
 
 /// H 21mag/sq." isophotal circular ap. magnitude
 ///
 /// Unit: mag
-pub const H_M_I21C: crate::Column<Table, f64> = crate::Column::new("h_m_i21c");
+///
+/// Type: `f64`
+pub const H_M_I21C: crate::Column<HMI21c> = crate::Column::new();
+
+/// Identifies the column [`H_M_I21C`](const@H_M_I21C).
+pub enum HMI21c {}
+
+impl crate::ColumnSpec for HMI21c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_i21c";
+}
 
 /// H 21mag/sq." isophotal elliptical ap. magnitude
 ///
 /// Unit: mag
-pub const H_M_I21E: crate::Column<Table, f64> = crate::Column::new("h_m_i21e");
+///
+/// Type: `f64`
+pub const H_M_I21E: crate::Column<HMI21e> = crate::Column::new();
+
+/// Identifies the column [`H_M_I21E`](const@H_M_I21E).
+pub enum HMI21e {}
+
+impl crate::ColumnSpec for HMI21e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_i21e";
+}
 
 /// H 21mag/sq." isophotal fiducial circ. ap. mag
 ///
 /// Unit: mag
-pub const H_M_J21FC: crate::Column<Table, f64> = crate::Column::new("h_m_j21fc");
+///
+/// Type: `f64`
+pub const H_M_J21FC: crate::Column<HMJ21fc> = crate::Column::new();
+
+/// Identifies the column [`H_M_J21FC`](const@H_M_J21FC).
+pub enum HMJ21fc {}
+
+impl crate::ColumnSpec for HMJ21fc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_j21fc";
+}
 
 /// H 21mag/sq." isophotal fiducial ell. ap. magnitude
 ///
 /// Unit: mag
-pub const H_M_J21FE: crate::Column<Table, f64> = crate::Column::new("h_m_j21fe");
+///
+/// Type: `f64`
+pub const H_M_J21FE: crate::Column<HMJ21fe> = crate::Column::new();
+
+/// Identifies the column [`H_M_J21FE`](const@H_M_J21FE).
+pub enum HMJ21fe {}
+
+impl crate::ColumnSpec for HMJ21fe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_j21fe";
+}
 
 /// H 20mag/sq." isophotal fiducial circ. ap. mag
 ///
 /// Unit: mag
-pub const H_M_K20FC: crate::Column<Table, f64> = crate::Column::new("h_m_k20fc");
+///
+/// Type: `f64`
+pub const H_M_K20FC: crate::Column<HMK20fc> = crate::Column::new();
+
+/// Identifies the column [`H_M_K20FC`](const@H_M_K20FC).
+pub enum HMK20fc {}
+
+impl crate::ColumnSpec for HMK20fc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_k20fc";
+}
 
 /// H 20mag/sq." isophotal fiducial ell. ap. magnitude
 ///
 /// Unit: mag
-pub const H_M_K20FE: crate::Column<Table, f64> = crate::Column::new("h_m_k20fe");
+///
+/// Type: `f64`
+pub const H_M_K20FE: crate::Column<HMK20fe> = crate::Column::new();
+
+/// Identifies the column [`H_M_K20FE`](const@H_M_K20FE).
+pub enum HMK20fe {}
+
+impl crate::ColumnSpec for HMK20fe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_k20fe";
+}
 
 /// H system photometry magnitude
 ///
 /// Unit: mag
-pub const H_M_SYS: crate::Column<Table, f64> = crate::Column::new("h_m_sys");
+///
+/// Type: `f64`
+pub const H_M_SYS: crate::Column<HMSys> = crate::Column::new();
+
+/// Identifies the column [`H_M_SYS`](const@H_M_SYS).
+pub enum HMSys {}
+
+impl crate::ColumnSpec for HMSys {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_m_sys";
+}
 
 /// H chi^2 of fit to radial profile (LCSB: alpha scale length)
-pub const H_PCHI: crate::Column<Table, f64> = crate::Column::new("h_pchi");
+///
+/// Type: `f64`
+pub const H_PCHI: crate::Column<HPchi> = crate::Column::new();
+
+/// Identifies the column [`H_PCHI`](const@H_PCHI).
+pub enum HPchi {}
+
+impl crate::ColumnSpec for HPchi {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_pchi";
+}
 
 /// H peak pixel brightness
 ///
 /// Unit: mag
-pub const H_PEAK: crate::Column<Table, f64> = crate::Column::new("h_peak");
+///
+/// Type: `f64`
+pub const H_PEAK: crate::Column<HPeak> = crate::Column::new();
+
+/// Identifies the column [`H_PEAK`](const@H_PEAK).
+pub enum HPeak {}
+
+impl crate::ColumnSpec for HPeak {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_peak";
+}
 
 /// H 5-sigma to 3-sigma percent area change
-pub const H_PERC_DAREA: crate::Column<Table, i64> = crate::Column::new("h_perc_darea");
+///
+/// Type: `i64`
+pub const H_PERC_DAREA: crate::Column<HPercDarea> = crate::Column::new();
+
+/// Identifies the column [`H_PERC_DAREA`](const@H_PERC_DAREA).
+pub enum HPercDarea {}
+
+impl crate::ColumnSpec for HPercDarea {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_perc_darea";
+}
 
 /// H angle to 3-sigma major axis (E of N)
 ///
 /// Unit: deg
-pub const H_PHI: crate::Column<Table, i64> = crate::Column::new("h_phi");
+///
+/// Type: `i64`
+pub const H_PHI: crate::Column<HPhi> = crate::Column::new();
+
+/// Identifies the column [`H_PHI`](const@H_PHI).
+pub enum HPhi {}
+
+impl crate::ColumnSpec for HPhi {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "h_phi";
+}
 
 /// H residual annulus background median
 ///
 /// Unit: 'DN'
-pub const H_RESID_ANN: crate::Column<Table, f64> = crate::Column::new("h_resid_ann");
+///
+/// Type: `f64`
+pub const H_RESID_ANN: crate::Column<HResidAnn> = crate::Column::new();
+
+/// Identifies the column [`H_RESID_ANN`](const@H_RESID_ANN).
+pub enum HResidAnn {}
+
+impl crate::ColumnSpec for HResidAnn {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_resid_ann";
+}
 
 /// H Kron circular aperture radius
 ///
 /// Unit: arcsec
-pub const H_R_C: crate::Column<Table, f64> = crate::Column::new("h_r_c");
+///
+/// Type: `f64`
+pub const H_R_C: crate::Column<HRC> = crate::Column::new();
+
+/// Identifies the column [`H_R_C`](const@H_R_C).
+pub enum HRC {}
+
+impl crate::ColumnSpec for HRC {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_r_c";
+}
 
 /// H Kron elliptical aperture semi-major axis
 ///
 /// Unit: arcsec
-pub const H_R_E: crate::Column<Table, f64> = crate::Column::new("h_r_e");
+///
+/// Type: `f64`
+pub const H_R_E: crate::Column<HRE> = crate::Column::new();
+
+/// Identifies the column [`H_R_E`](const@H_R_E).
+pub enum HRE {}
+
+impl crate::ColumnSpec for HRE {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_r_e";
+}
 
 /// H half-light (integrated half-flux point) radius
 ///
 /// Unit: arcsec
-pub const H_R_EFF: crate::Column<Table, f64> = crate::Column::new("h_r_eff");
+///
+/// Type: `f64`
+pub const H_R_EFF: crate::Column<HREff> = crate::Column::new();
+
+/// Identifies the column [`H_R_EFF`](const@H_R_EFF).
+pub enum HREff {}
+
+impl crate::ColumnSpec for HREff {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_r_eff";
+}
 
 /// H 20mag/sq." isophotal circular aperture radius
 ///
 /// Unit: arcsec
-pub const H_R_I20C: crate::Column<Table, f64> = crate::Column::new("h_r_i20c");
+///
+/// Type: `f64`
+pub const H_R_I20C: crate::Column<HRI20c> = crate::Column::new();
+
+/// Identifies the column [`H_R_I20C`](const@H_R_I20C).
+pub enum HRI20c {}
+
+impl crate::ColumnSpec for HRI20c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_r_i20c";
+}
 
 /// H 20mag/sq." isophotal elliptical ap. semi-major axis
 ///
 /// Unit: arcsec
-pub const H_R_I20E: crate::Column<Table, f64> = crate::Column::new("h_r_i20e");
+///
+/// Type: `f64`
+pub const H_R_I20E: crate::Column<HRI20e> = crate::Column::new();
+
+/// Identifies the column [`H_R_I20E`](const@H_R_I20E).
+pub enum HRI20e {}
+
+impl crate::ColumnSpec for HRI20e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_r_i20e";
+}
 
 /// H 21mag/sq." isophotal circular aperture radius
 ///
 /// Unit: arcsec
-pub const H_R_I21C: crate::Column<Table, f64> = crate::Column::new("h_r_i21c");
+///
+/// Type: `f64`
+pub const H_R_I21C: crate::Column<HRI21c> = crate::Column::new();
+
+/// Identifies the column [`H_R_I21C`](const@H_R_I21C).
+pub enum HRI21c {}
+
+impl crate::ColumnSpec for HRI21c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_r_i21c";
+}
 
 /// H 21mag/sq." isophotal elliptical ap. semi-major axis
 ///
 /// Unit: arcsec
-pub const H_R_I21E: crate::Column<Table, f64> = crate::Column::new("h_r_i21e");
+///
+/// Type: `f64`
+pub const H_R_I21E: crate::Column<HRI21e> = crate::Column::new();
+
+/// Identifies the column [`H_R_I21E`](const@H_R_I21E).
+pub enum HRI21e {}
+
+impl crate::ColumnSpec for HRI21e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_r_i21e";
+}
 
 /// H 1st moment (score) (LCSB: super blk 2,4,8 SNR)
-pub const H_SC_1MM: crate::Column<Table, f64> = crate::Column::new("h_sc_1mm");
+///
+/// Type: `f64`
+pub const H_SC_1MM: crate::Column<HSc1mm> = crate::Column::new();
+
+/// Identifies the column [`H_SC_1MM`](const@H_SC_1MM).
+pub enum HSc1mm {}
+
+impl crate::ColumnSpec for HSc1mm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_sc_1mm";
+}
 
 /// H 2nd moment (score) (LCSB: SNRMAX - super SNR max)
-pub const H_SC_2MM: crate::Column<Table, f64> = crate::Column::new("h_sc_2mm");
+///
+/// Type: `f64`
+pub const H_SC_2MM: crate::Column<HSc2mm> = crate::Column::new();
+
+/// Identifies the column [`H_SC_2MM`](const@H_SC_2MM).
+pub enum HSc2mm {}
+
+impl crate::ColumnSpec for HSc2mm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_sc_2mm";
+}
 
 /// H median shape score
-pub const H_SC_MSH: crate::Column<Table, f64> = crate::Column::new("h_sc_msh");
+///
+/// Type: `f64`
+pub const H_SC_MSH: crate::Column<HScMsh> = crate::Column::new();
+
+/// Identifies the column [`H_SC_MSH`](const@H_SC_MSH).
+pub enum HScMsh {}
+
+impl crate::ColumnSpec for HScMsh {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_sc_msh";
+}
 
 /// H mxdn (score) (LCSB: BSNR - block/smoothed SNR)
-pub const H_SC_MXDN: crate::Column<Table, f64> = crate::Column::new("h_sc_mxdn");
+///
+/// Type: `f64`
+pub const H_SC_MXDN: crate::Column<HScMxdn> = crate::Column::new();
+
+/// Identifies the column [`H_SC_MXDN`](const@H_SC_MXDN).
+pub enum HScMxdn {}
+
+impl crate::ColumnSpec for HScMxdn {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_sc_mxdn";
+}
 
 /// H r1 (score)
-pub const H_SC_R1: crate::Column<Table, f64> = crate::Column::new("h_sc_r1");
+///
+/// Type: `f64`
+pub const H_SC_R1: crate::Column<HScR1> = crate::Column::new();
+
+/// Identifies the column [`H_SC_R1`](const@H_SC_R1).
+pub enum HScR1 {}
+
+impl crate::ColumnSpec for HScR1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_sc_r1";
+}
 
 /// H r23 (score) (LCSB: TSNR - integrated SNR for r=15)
-pub const H_SC_R23: crate::Column<Table, f64> = crate::Column::new("h_sc_r23");
+///
+/// Type: `f64`
+pub const H_SC_R23: crate::Column<HScR23> = crate::Column::new();
+
+/// Identifies the column [`H_SC_R23`](const@H_SC_R23).
+pub enum HScR23 {}
+
+impl crate::ColumnSpec for HScR23 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_sc_r23";
+}
 
 /// H shape (score)
-pub const H_SC_SH: crate::Column<Table, f64> = crate::Column::new("h_sc_sh");
+///
+/// Type: `f64`
+pub const H_SC_SH: crate::Column<HScSh> = crate::Column::new();
+
+/// Identifies the column [`H_SC_SH`](const@H_SC_SH).
+pub enum HScSh {}
+
+impl crate::ColumnSpec for HScSh {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_sc_sh";
+}
 
 /// H vint (score)
-pub const H_SC_VINT: crate::Column<Table, f64> = crate::Column::new("h_sc_vint");
+///
+/// Type: `f64`
+pub const H_SC_VINT: crate::Column<HScVint> = crate::Column::new();
+
+/// Identifies the column [`H_SC_VINT`](const@H_SC_VINT).
+pub enum HScVint {}
+
+impl crate::ColumnSpec for HScVint {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_sc_vint";
+}
 
 /// H wsh (score) (LCSB: PSNR - peak raw SNR)
-pub const H_SC_WSH: crate::Column<Table, f64> = crate::Column::new("h_sc_wsh");
+///
+/// Type: `f64`
+pub const H_SC_WSH: crate::Column<HScWsh> = crate::Column::new();
+
+/// Identifies the column [`H_SC_WSH`](const@H_SC_WSH).
+pub enum HScWsh {}
+
+impl crate::ColumnSpec for HScWsh {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_sc_wsh";
+}
 
 /// H band seetracking score
-pub const H_SEETRACK: crate::Column<Table, f64> = crate::Column::new("h_seetrack");
+///
+/// Type: `f64`
+pub const H_SEETRACK: crate::Column<HSeetrack> = crate::Column::new();
+
+/// Identifies the column [`H_SEETRACK`](const@H_SEETRACK).
+pub enum HSeetrack {}
+
+impl crate::ColumnSpec for HSeetrack {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_seetrack";
+}
 
 /// H ridge shape (LCSB: BSNR limit)
-pub const H_SH0: crate::Column<Table, f64> = crate::Column::new("h_sh0");
+///
+/// Type: `f64`
+pub const H_SH0: crate::Column<HSh0> = crate::Column::new();
+
+/// Identifies the column [`H_SH0`](const@H_SH0).
+pub enum HSh0 {}
+
+impl crate::ColumnSpec for HSh0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_sh0";
+}
 
 /// H ridge shape sigma (LCSB: B2SNR limit)
-pub const H_SIG_SH0: crate::Column<Table, f64> = crate::Column::new("h_sig_sh0");
+///
+/// Type: `f64`
+pub const H_SIG_SH0: crate::Column<HSigSh0> = crate::Column::new();
+
+/// Identifies the column [`H_SIG_SH0`](const@H_SIG_SH0).
+pub enum HSigSh0 {}
+
+impl crate::ColumnSpec for HSigSh0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_sig_sh0";
+}
 
 /// H residual background #2 (score)
-pub const H_SUBST2: crate::Column<Table, f64> = crate::Column::new("h_subst2");
+///
+/// Type: `f64`
+pub const H_SUBST2: crate::Column<HSubst2> = crate::Column::new();
+
+/// Identifies the column [`H_SUBST2`](const@H_SUBST2).
+pub enum HSubst2 {}
+
+impl crate::ColumnSpec for HSubst2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "h_subst2";
+}
 
 /// source ID number (unique within scan, coadd)
-pub const ID: crate::Column<Table, i64> = crate::Column::new("id");
+///
+/// Type: `i64`
+pub const ID: crate::Column<Id> = crate::Column::new();
+
+/// Identifies the column [`ID`](const@ID).
+pub enum Id {}
+
+impl crate::ColumnSpec for Id {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "id";
+}
 
 /// matched galaxy's catalog name
-pub const ID_CAT: crate::Column<Table, String> = crate::Column::new("id_cat");
+///
+/// Type: `String`
+pub const ID_CAT: crate::Column<IdCat> = crate::Column::new();
+
+/// Identifies the column [`ID_CAT`](const@ID_CAT).
+pub enum IdCat {}
+
+impl crate::ColumnSpec for IdCat {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "id_cat";
+}
 
 /// type/galaxy ID flag (0=non-catalog, 1=catalog, 2=LCSB)
-pub const ID_FLG: crate::Column<Table, i64> = crate::Column::new("id_flg");
+///
+/// Type: `i64`
+pub const ID_FLG: crate::Column<IdFlg> = crate::Column::new();
+
+/// Identifies the column [`ID_FLG`](const@ID_FLG).
+pub enum IdFlg {}
+
+impl crate::ColumnSpec for IdFlg {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "id_flg";
+}
 
 /// size of postage stamp image in pixels
-pub const IM_NX: crate::Column<Table, i64> = crate::Column::new("im_nx");
+///
+/// Type: `i64`
+pub const IM_NX: crate::Column<ImNx> = crate::Column::new();
+
+/// Identifies the column [`IM_NX`](const@IM_NX).
+pub enum ImNx {}
+
+impl crate::ColumnSpec for ImNx {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "im_nx";
+}
 
 /// julian date of source measurement to +/- 30 sec
 ///
 /// Unit: d
-pub const JDATE: crate::Column<Table, f64> = crate::Column::new("jdate");
+///
+/// Type: `f64`
+pub const JDATE: crate::Column<Jdate> = crate::Column::new();
+
+/// Identifies the column [`JDATE`](const@JDATE).
+pub enum Jdate {}
+
+impl crate::ColumnSpec for Jdate {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "jdate";
+}
 
 /// J minor/major axis ratio fit to the 5-sigma isophote
-pub const J_5SIG_BA: crate::Column<Table, f64> = crate::Column::new("j_5sig_ba");
+///
+/// Type: `f64`
+pub const J_5SIG_BA: crate::Column<J5sigBa> = crate::Column::new();
+
+/// Identifies the column [`J_5SIG_BA`](const@J_5SIG_BA).
+pub enum J5sigBa {}
+
+impl crate::ColumnSpec for J5sigBa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_5sig_ba";
+}
 
 /// J angle to 5-sigma major axis (E of N)
 ///
 /// Unit: deg
-pub const J_5SIG_PHI: crate::Column<Table, i64> = crate::Column::new("j_5sig_phi");
+///
+/// Type: `i64`
+pub const J_5SIG_PHI: crate::Column<J5sigPhi> = crate::Column::new();
+
+/// Identifies the column [`J_5SIG_PHI`](const@J_5SIG_PHI).
+pub enum J5sigPhi {}
+
+impl crate::ColumnSpec for J5sigPhi {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_5sig_phi";
+}
 
 /// J central surface brightness (r\<=5)
 ///
 /// Unit: mag
-pub const J_5SURF: crate::Column<Table, f64> = crate::Column::new("j_5surf");
+///
+/// Type: `f64`
+pub const J_5SURF: crate::Column<J5surf> = crate::Column::new();
+
+/// Identifies the column [`J_5SURF`](const@J_5SURF).
+pub enum J5surf {}
+
+impl crate::ColumnSpec for J5surf {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_5surf";
+}
 
 /// J minor/major axis ratio fit to the 3-sigma isophote
-pub const J_BA: crate::Column<Table, f64> = crate::Column::new("j_ba");
+///
+/// Type: `f64`
+pub const J_BA: crate::Column<JBa> = crate::Column::new();
+
+/// Identifies the column [`J_BA`](const@J_BA).
+pub enum JBa {}
+
+impl crate::ColumnSpec for JBa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_ba";
+}
 
 /// J coadd median background
-pub const J_BACK: crate::Column<Table, f64> = crate::Column::new("j_back");
+///
+/// Type: `f64`
+pub const J_BACK: crate::Column<JBack> = crate::Column::new();
+
+/// Identifies the column [`J_BACK`](const@J_BACK).
+pub enum JBack {}
+
+impl crate::ColumnSpec for JBack {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_back";
+}
 
 /// J bi-symmetric cross-correlation chi
-pub const J_BISYM_CHI: crate::Column<Table, f64> = crate::Column::new("j_bisym_chi");
+///
+/// Type: `f64`
+pub const J_BISYM_CHI: crate::Column<JBisymChi> = crate::Column::new();
+
+/// Identifies the column [`J_BISYM_CHI`](const@J_BISYM_CHI).
+pub enum JBisymChi {}
+
+impl crate::ColumnSpec for JBisymChi {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_bisym_chi";
+}
 
 /// J bi-symmetric flux ratio
-pub const J_BISYM_RAT: crate::Column<Table, f64> = crate::Column::new("j_bisym_rat");
+///
+/// Type: `f64`
+pub const J_BISYM_RAT: crate::Column<JBisymRat> = crate::Column::new();
+
+/// Identifies the column [`J_BISYM_RAT`](const@J_BISYM_RAT).
+pub enum JBisymRat {}
+
+impl crate::ColumnSpec for JBisymRat {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_bisym_rat";
+}
 
 /// J banding maximum FT amplitude on this side of coadd
 ///
 /// Unit: 'DN'
-pub const J_BNDG_AMP: crate::Column<Table, f64> = crate::Column::new("j_bndg_amp");
+///
+/// Type: `f64`
+pub const J_BNDG_AMP: crate::Column<JBndgAmp> = crate::Column::new();
+
+/// Identifies the column [`J_BNDG_AMP`](const@J_BNDG_AMP).
+pub enum JBndgAmp {}
+
+impl crate::ColumnSpec for JBndgAmp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_bndg_amp";
+}
 
 /// J banding Fourier Transf. period on this side of coadd
 ///
 /// Unit: arcsec
-pub const J_BNDG_PER: crate::Column<Table, i64> = crate::Column::new("j_bndg_per");
+///
+/// Type: `i64`
+pub const J_BNDG_PER: crate::Column<JBndgPer> = crate::Column::new();
+
+/// Identifies the column [`J_BNDG_PER`](const@J_BNDG_PER).
+pub enum JBndgPer {}
+
+impl crate::ColumnSpec for JBndgPer {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_bndg_per";
+}
 
 /// J mag calibration value for source
 ///
 /// Unit: mag
-pub const J_CAL: crate::Column<Table, f64> = crate::Column::new("j_cal");
+///
+/// Type: `f64`
+pub const J_CAL: crate::Column<JCal> = crate::Column::new();
+
+/// Identifies the column [`J_CAL`](const@J_CAL).
+pub enum JCal {}
+
+impl crate::ColumnSpec for JCal {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_cal";
+}
 
 /// J % chi-fraction for elliptical fit to 3-sig isophote
-pub const J_CHIF_ELLF: crate::Column<Table, f64> = crate::Column::new("j_chif_ellf");
+///
+/// Type: `f64`
+pub const J_CHIF_ELLF: crate::Column<JChifEllf> = crate::Column::new();
+
+/// Identifies the column [`J_CHIF_ELLF`](const@J_CHIF_ELLF).
+pub enum JChifEllf {}
+
+impl crate::ColumnSpec for JChifEllf {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_chif_ellf";
+}
 
 /// J concentration index r_75%/r_25%
-pub const J_CON_INDX: crate::Column<Table, f64> = crate::Column::new("j_con_indx");
+///
+/// Type: `f64`
+pub const J_CON_INDX: crate::Column<JConIndx> = crate::Column::new();
+
+/// Identifies the column [`J_CON_INDX`](const@J_CON_INDX).
+pub enum JConIndx {}
+
+impl crate::ColumnSpec for JConIndx {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_con_indx";
+}
 
 /// J 5-sigma to 3-sigma differential area
-pub const J_D_AREA: crate::Column<Table, i64> = crate::Column::new("j_d_area");
+///
+/// Type: `i64`
+pub const J_D_AREA: crate::Column<JDArea> = crate::Column::new();
+
+/// Identifies the column [`J_D_AREA`](const@J_D_AREA).
+pub enum JDArea {}
+
+impl crate::ColumnSpec for JDArea {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_d_area";
+}
 
 /// J confusion flag for "default" magnitude
-pub const J_FLG: crate::Column<Table, i64> = crate::Column::new("j_flg");
+///
+/// Type: `i64`
+pub const J_FLG: crate::Column<JFlg> = crate::Column::new();
+
+/// Identifies the column [`J_FLG`](const@J_FLG).
+pub enum JFlg {}
+
+impl crate::ColumnSpec for JFlg {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg";
+}
 
 /// J confusion flag for 10 arcsec circular ap. mag
-pub const J_FLG_10: crate::Column<Table, i64> = crate::Column::new("j_flg_10");
+///
+/// Type: `i64`
+pub const J_FLG_10: crate::Column<JFlg10> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_10`](const@J_FLG_10).
+pub enum JFlg10 {}
+
+impl crate::ColumnSpec for JFlg10 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_10";
+}
 
 /// J confusion flag for 15 arcsec circular ap. mag
-pub const J_FLG_15: crate::Column<Table, i64> = crate::Column::new("j_flg_15");
+///
+/// Type: `i64`
+pub const J_FLG_15: crate::Column<JFlg15> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_15`](const@J_FLG_15).
+pub enum JFlg15 {}
+
+impl crate::ColumnSpec for JFlg15 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_15";
+}
 
 /// J confusion flag for 20 arcsec circular ap. mag
-pub const J_FLG_20: crate::Column<Table, i64> = crate::Column::new("j_flg_20");
+///
+/// Type: `i64`
+pub const J_FLG_20: crate::Column<JFlg20> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_20`](const@J_FLG_20).
+pub enum JFlg20 {}
+
+impl crate::ColumnSpec for JFlg20 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_20";
+}
 
 /// J confusion flag for 25 arcsec circular ap. mag
-pub const J_FLG_25: crate::Column<Table, i64> = crate::Column::new("j_flg_25");
+///
+/// Type: `i64`
+pub const J_FLG_25: crate::Column<JFlg25> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_25`](const@J_FLG_25).
+pub enum JFlg25 {}
+
+impl crate::ColumnSpec for JFlg25 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_25";
+}
 
 /// J confusion flag for 30 arcsec circular ap. mag
-pub const J_FLG_30: crate::Column<Table, i64> = crate::Column::new("j_flg_30");
+///
+/// Type: `i64`
+pub const J_FLG_30: crate::Column<JFlg30> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_30`](const@J_FLG_30).
+pub enum JFlg30 {}
+
+impl crate::ColumnSpec for JFlg30 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_30";
+}
 
 /// J confusion flag for 40 arcsec circular ap. mag
-pub const J_FLG_40: crate::Column<Table, i64> = crate::Column::new("j_flg_40");
+///
+/// Type: `i64`
+pub const J_FLG_40: crate::Column<JFlg40> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_40`](const@J_FLG_40).
+pub enum JFlg40 {}
+
+impl crate::ColumnSpec for JFlg40 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_40";
+}
 
 /// J confusion flag for 5 arcsec circular ap. mag
-pub const J_FLG_5: crate::Column<Table, i64> = crate::Column::new("j_flg_5");
+///
+/// Type: `i64`
+pub const J_FLG_5: crate::Column<JFlg5> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_5`](const@J_FLG_5).
+pub enum JFlg5 {}
+
+impl crate::ColumnSpec for JFlg5 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_5";
+}
 
 /// J confusion flag for 50 arcsec circular ap. mag
-pub const J_FLG_50: crate::Column<Table, i64> = crate::Column::new("j_flg_50");
+///
+/// Type: `i64`
+pub const J_FLG_50: crate::Column<JFlg50> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_50`](const@J_FLG_50).
+pub enum JFlg50 {}
+
+impl crate::ColumnSpec for JFlg50 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_50";
+}
 
 /// J confusion flag for 60 arcsec circular ap. mag
-pub const J_FLG_60: crate::Column<Table, i64> = crate::Column::new("j_flg_60");
+///
+/// Type: `i64`
+pub const J_FLG_60: crate::Column<JFlg60> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_60`](const@J_FLG_60).
+pub enum JFlg60 {}
+
+impl crate::ColumnSpec for JFlg60 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_60";
+}
 
 /// J confusion flag for 7 arcsec circular ap. mag
-pub const J_FLG_7: crate::Column<Table, i64> = crate::Column::new("j_flg_7");
+///
+/// Type: `i64`
+pub const J_FLG_7: crate::Column<JFlg7> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_7`](const@J_FLG_7).
+pub enum JFlg7 {}
+
+impl crate::ColumnSpec for JFlg7 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_7";
+}
 
 /// J confusion flag for 70 arcsec circular ap. mag
-pub const J_FLG_70: crate::Column<Table, i64> = crate::Column::new("j_flg_70");
+///
+/// Type: `i64`
+pub const J_FLG_70: crate::Column<JFlg70> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_70`](const@J_FLG_70).
+pub enum JFlg70 {}
+
+impl crate::ColumnSpec for JFlg70 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_70";
+}
 
 /// J confusion flag for Kron circular mag
-pub const J_FLG_C: crate::Column<Table, i64> = crate::Column::new("j_flg_c");
+///
+/// Type: `i64`
+pub const J_FLG_C: crate::Column<JFlgC> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_C`](const@J_FLG_C).
+pub enum JFlgC {}
+
+impl crate::ColumnSpec for JFlgC {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_c";
+}
 
 /// J confusion flag for Kron elliptical mag
-pub const J_FLG_E: crate::Column<Table, i64> = crate::Column::new("j_flg_e");
+///
+/// Type: `i64`
+pub const J_FLG_E: crate::Column<JFlgE> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_E`](const@J_FLG_E).
+pub enum JFlgE {}
+
+impl crate::ColumnSpec for JFlgE {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_e";
+}
 
 /// J confusion flag for fiducial Kron circ. mag
-pub const J_FLG_FC: crate::Column<Table, i64> = crate::Column::new("j_flg_fc");
+///
+/// Type: `i64`
+pub const J_FLG_FC: crate::Column<JFlgFc> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_FC`](const@J_FLG_FC).
+pub enum JFlgFc {}
+
+impl crate::ColumnSpec for JFlgFc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_fc";
+}
 
 /// J confusion flag for fiducial Kron ell. mag
-pub const J_FLG_FE: crate::Column<Table, i64> = crate::Column::new("j_flg_fe");
+///
+/// Type: `i64`
+pub const J_FLG_FE: crate::Column<JFlgFe> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_FE`](const@J_FLG_FE).
+pub enum JFlgFe {}
+
+impl crate::ColumnSpec for JFlgFe {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_fe";
+}
 
 /// J confusion flag for 20mag/sq." iso. circ. mag
-pub const J_FLG_I20C: crate::Column<Table, i64> = crate::Column::new("j_flg_i20c");
+///
+/// Type: `i64`
+pub const J_FLG_I20C: crate::Column<JFlgI20c> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_I20C`](const@J_FLG_I20C).
+pub enum JFlgI20c {}
+
+impl crate::ColumnSpec for JFlgI20c {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_i20c";
+}
 
 /// J confusion flag for 20mag/sq." iso. ell. mag
-pub const J_FLG_I20E: crate::Column<Table, i64> = crate::Column::new("j_flg_i20e");
+///
+/// Type: `i64`
+pub const J_FLG_I20E: crate::Column<JFlgI20e> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_I20E`](const@J_FLG_I20E).
+pub enum JFlgI20e {}
+
+impl crate::ColumnSpec for JFlgI20e {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_i20e";
+}
 
 /// J confusion flag for 21mag/sq." iso. circ. mag
-pub const J_FLG_I21C: crate::Column<Table, i64> = crate::Column::new("j_flg_i21c");
+///
+/// Type: `i64`
+pub const J_FLG_I21C: crate::Column<JFlgI21c> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_I21C`](const@J_FLG_I21C).
+pub enum JFlgI21c {}
+
+impl crate::ColumnSpec for JFlgI21c {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_i21c";
+}
 
 /// J confusion flag for 21mag/sq." iso. ell. mag
-pub const J_FLG_I21E: crate::Column<Table, i64> = crate::Column::new("j_flg_i21e");
+///
+/// Type: `i64`
+pub const J_FLG_I21E: crate::Column<JFlgI21e> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_I21E`](const@J_FLG_I21E).
+pub enum JFlgI21e {}
+
+impl crate::ColumnSpec for JFlgI21e {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_i21e";
+}
 
 /// J confusion flag for 21mag/sq." iso. fid. circ. mag
-pub const J_FLG_J21FC: crate::Column<Table, i64> = crate::Column::new("j_flg_j21fc");
+///
+/// Type: `i64`
+pub const J_FLG_J21FC: crate::Column<JFlgJ21fc> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_J21FC`](const@J_FLG_J21FC).
+pub enum JFlgJ21fc {}
+
+impl crate::ColumnSpec for JFlgJ21fc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_j21fc";
+}
 
 /// J confusion flag for 21mag/sq." iso. fid. ell. mag
-pub const J_FLG_J21FE: crate::Column<Table, i64> = crate::Column::new("j_flg_j21fe");
+///
+/// Type: `i64`
+pub const J_FLG_J21FE: crate::Column<JFlgJ21fe> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_J21FE`](const@J_FLG_J21FE).
+pub enum JFlgJ21fe {}
+
+impl crate::ColumnSpec for JFlgJ21fe {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_j21fe";
+}
 
 /// J confusion flag for 20mag/sq." iso. fid. circ. mag
-pub const J_FLG_K20FC: crate::Column<Table, i64> = crate::Column::new("j_flg_k20fc");
+///
+/// Type: `i64`
+pub const J_FLG_K20FC: crate::Column<JFlgK20fc> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_K20FC`](const@J_FLG_K20FC).
+pub enum JFlgK20fc {}
+
+impl crate::ColumnSpec for JFlgK20fc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_k20fc";
+}
 
 /// J confusion flag for 20mag/sq." iso. fid. ell. mag
-pub const J_FLG_K20FE: crate::Column<Table, i64> = crate::Column::new("j_flg_k20fe");
+///
+/// Type: `i64`
+pub const J_FLG_K20FE: crate::Column<JFlgK20fe> = crate::Column::new();
+
+/// Identifies the column [`J_FLG_K20FE`](const@J_FLG_K20FE).
+pub enum JFlgK20fe {}
+
+impl crate::ColumnSpec for JFlgK20fe {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_flg_k20fe";
+}
 
 /// default J-H mag color
 ///
 /// Unit: mag
-pub const J_H: crate::Column<Table, f64> = crate::Column::new("j_h");
+///
+/// Type: `f64`
+pub const J_H: crate::Column<JH> = crate::Column::new();
+
+/// Identifies the column [`J_H`](const@J_H).
+pub enum JH {}
+
+impl crate::ColumnSpec for JH {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_h";
+}
 
 /// sigma for J-H mag color
 ///
 /// Unit: mag
-pub const J_H_SIG: crate::Column<Table, f64> = crate::Column::new("j_h_sig");
+///
+/// Type: `f64`
+pub const J_H_SIG: crate::Column<JHSig> = crate::Column::new();
+
+/// Identifies the column [`J_H_SIG`](const@J_H_SIG).
+pub enum JHSig {}
+
+impl crate::ColumnSpec for JHSig {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_h_sig";
+}
 
 /// default J-K mag color
 ///
 /// Unit: mag
-pub const J_K: crate::Column<Table, f64> = crate::Column::new("j_k");
+///
+/// Type: `f64`
+pub const J_K: crate::Column<JK> = crate::Column::new();
+
+/// Identifies the column [`J_K`](const@J_K).
+pub enum JK {}
+
+impl crate::ColumnSpec for JK {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_k";
+}
 
 /// sigma for J-K mag color
 ///
 /// Unit: mag
-pub const J_K_SIG: crate::Column<Table, f64> = crate::Column::new("j_k_sig");
+///
+/// Type: `f64`
+pub const J_K_SIG: crate::Column<JKSig> = crate::Column::new();
+
+/// Identifies the column [`J_K_SIG`](const@J_K_SIG).
+pub enum JKSig {}
+
+impl crate::ColumnSpec for JKSig {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_k_sig";
+}
 
 /// J selected "default" magnitude
 ///
 /// Unit: mag
-pub const J_M: crate::Column<Table, f64> = crate::Column::new("j_m");
+///
+/// Type: `f64`
+pub const J_M: crate::Column<JM> = crate::Column::new();
+
+/// Identifies the column [`J_M`](const@J_M).
+pub enum JM {}
+
+impl crate::ColumnSpec for JM {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m";
+}
 
 /// J mean surface brightness at the half-light radius
 ///
 /// Unit: mag
-pub const J_MNSURFB_EFF: crate::Column<Table, f64> = crate::Column::new("j_mnsurfb_eff");
+///
+/// Type: `f64`
+pub const J_MNSURFB_EFF: crate::Column<JMnsurfbEff> = crate::Column::new();
+
+/// Identifies the column [`J_MNSURFB_EFF`](const@J_MNSURFB_EFF).
+pub enum JMnsurfbEff {}
+
+impl crate::ColumnSpec for JMnsurfbEff {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_mnsurfb_eff";
+}
 
 /// J "default" mag uncertainty
 ///
 /// Unit: mag
-pub const J_MSIG: crate::Column<Table, f64> = crate::Column::new("j_msig");
+///
+/// Type: `f64`
+pub const J_MSIG: crate::Column<JMsig> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG`](const@J_MSIG).
+pub enum JMsig {}
+
+impl crate::ColumnSpec for JMsig {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig";
+}
 
 /// J 1-sigma uncertainty in 10 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const J_MSIG_10: crate::Column<Table, f64> = crate::Column::new("j_msig_10");
+///
+/// Type: `f64`
+pub const J_MSIG_10: crate::Column<JMsig10> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_10`](const@J_MSIG_10).
+pub enum JMsig10 {}
+
+impl crate::ColumnSpec for JMsig10 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_10";
+}
 
 /// J 1-sigma uncertainty in 15 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const J_MSIG_15: crate::Column<Table, f64> = crate::Column::new("j_msig_15");
+///
+/// Type: `f64`
+pub const J_MSIG_15: crate::Column<JMsig15> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_15`](const@J_MSIG_15).
+pub enum JMsig15 {}
+
+impl crate::ColumnSpec for JMsig15 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_15";
+}
 
 /// J 1-sigma uncertainty in 20 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const J_MSIG_20: crate::Column<Table, f64> = crate::Column::new("j_msig_20");
+///
+/// Type: `f64`
+pub const J_MSIG_20: crate::Column<JMsig20> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_20`](const@J_MSIG_20).
+pub enum JMsig20 {}
+
+impl crate::ColumnSpec for JMsig20 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_20";
+}
 
 /// J 1-sigma uncertainty in 25 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const J_MSIG_25: crate::Column<Table, f64> = crate::Column::new("j_msig_25");
+///
+/// Type: `f64`
+pub const J_MSIG_25: crate::Column<JMsig25> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_25`](const@J_MSIG_25).
+pub enum JMsig25 {}
+
+impl crate::ColumnSpec for JMsig25 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_25";
+}
 
 /// J 1-sigma uncertainty in 30 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const J_MSIG_30: crate::Column<Table, f64> = crate::Column::new("j_msig_30");
+///
+/// Type: `f64`
+pub const J_MSIG_30: crate::Column<JMsig30> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_30`](const@J_MSIG_30).
+pub enum JMsig30 {}
+
+impl crate::ColumnSpec for JMsig30 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_30";
+}
 
 /// J 1-sigma uncertainty in 40 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const J_MSIG_40: crate::Column<Table, f64> = crate::Column::new("j_msig_40");
+///
+/// Type: `f64`
+pub const J_MSIG_40: crate::Column<JMsig40> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_40`](const@J_MSIG_40).
+pub enum JMsig40 {}
+
+impl crate::ColumnSpec for JMsig40 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_40";
+}
 
 /// J 1-sigma uncertainty in 5 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const J_MSIG_5: crate::Column<Table, f64> = crate::Column::new("j_msig_5");
+///
+/// Type: `f64`
+pub const J_MSIG_5: crate::Column<JMsig5> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_5`](const@J_MSIG_5).
+pub enum JMsig5 {}
+
+impl crate::ColumnSpec for JMsig5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_5";
+}
 
 /// J 1-sigma uncertainty in 50 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const J_MSIG_50: crate::Column<Table, f64> = crate::Column::new("j_msig_50");
+///
+/// Type: `f64`
+pub const J_MSIG_50: crate::Column<JMsig50> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_50`](const@J_MSIG_50).
+pub enum JMsig50 {}
+
+impl crate::ColumnSpec for JMsig50 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_50";
+}
 
 /// J 1-sigma uncertainty in 60 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const J_MSIG_60: crate::Column<Table, f64> = crate::Column::new("j_msig_60");
+///
+/// Type: `f64`
+pub const J_MSIG_60: crate::Column<JMsig60> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_60`](const@J_MSIG_60).
+pub enum JMsig60 {}
+
+impl crate::ColumnSpec for JMsig60 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_60";
+}
 
 /// J 1-sigma uncertainty in 7 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const J_MSIG_7: crate::Column<Table, f64> = crate::Column::new("j_msig_7");
+///
+/// Type: `f64`
+pub const J_MSIG_7: crate::Column<JMsig7> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_7`](const@J_MSIG_7).
+pub enum JMsig7 {}
+
+impl crate::ColumnSpec for JMsig7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_7";
+}
 
 /// J 1-sigma uncertainty in 70 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const J_MSIG_70: crate::Column<Table, f64> = crate::Column::new("j_msig_70");
+///
+/// Type: `f64`
+pub const J_MSIG_70: crate::Column<JMsig70> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_70`](const@J_MSIG_70).
+pub enum JMsig70 {}
+
+impl crate::ColumnSpec for JMsig70 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_70";
+}
 
 /// J 1-sigma uncertainty in Kron circular mag
 ///
 /// Unit: mag
-pub const J_MSIG_C: crate::Column<Table, f64> = crate::Column::new("j_msig_c");
+///
+/// Type: `f64`
+pub const J_MSIG_C: crate::Column<JMsigC> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_C`](const@J_MSIG_C).
+pub enum JMsigC {}
+
+impl crate::ColumnSpec for JMsigC {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_c";
+}
 
 /// J 1-sigma uncertainty in Kron elliptical mag
 ///
 /// Unit: mag
-pub const J_MSIG_E: crate::Column<Table, f64> = crate::Column::new("j_msig_e");
+///
+/// Type: `f64`
+pub const J_MSIG_E: crate::Column<JMsigE> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_E`](const@J_MSIG_E).
+pub enum JMsigE {}
+
+impl crate::ColumnSpec for JMsigE {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_e";
+}
 
 /// J 1-sigma uncertainty in mag from fit extrapolation
 ///
 /// Unit: mag
-pub const J_MSIG_EXT: crate::Column<Table, f64> = crate::Column::new("j_msig_ext");
+///
+/// Type: `f64`
+pub const J_MSIG_EXT: crate::Column<JMsigExt> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_EXT`](const@J_MSIG_EXT).
+pub enum JMsigExt {}
+
+impl crate::ColumnSpec for JMsigExt {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_ext";
+}
 
 /// J 1-sigma uncertainty in fiducial Kron circ. mag
 ///
 /// Unit: mag
-pub const J_MSIG_FC: crate::Column<Table, f64> = crate::Column::new("j_msig_fc");
+///
+/// Type: `f64`
+pub const J_MSIG_FC: crate::Column<JMsigFc> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_FC`](const@J_MSIG_FC).
+pub enum JMsigFc {}
+
+impl crate::ColumnSpec for JMsigFc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_fc";
+}
 
 /// J 1-sigma uncertainty in fiducial Kron ell. mag
 ///
 /// Unit: mag
-pub const J_MSIG_FE: crate::Column<Table, f64> = crate::Column::new("j_msig_fe");
+///
+/// Type: `f64`
+pub const J_MSIG_FE: crate::Column<JMsigFe> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_FE`](const@J_MSIG_FE).
+pub enum JMsigFe {}
+
+impl crate::ColumnSpec for JMsigFe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_fe";
+}
 
 /// J 1-sigma uncertainty in 20mag/sq." iso. circ. mag
 ///
 /// Unit: mag
-pub const J_MSIG_I20C: crate::Column<Table, f64> = crate::Column::new("j_msig_i20c");
+///
+/// Type: `f64`
+pub const J_MSIG_I20C: crate::Column<JMsigI20c> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_I20C`](const@J_MSIG_I20C).
+pub enum JMsigI20c {}
+
+impl crate::ColumnSpec for JMsigI20c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_i20c";
+}
 
 /// J 1-sigma uncertainty in 20mag/sq." iso. ell. mag
 ///
 /// Unit: mag
-pub const J_MSIG_I20E: crate::Column<Table, f64> = crate::Column::new("j_msig_i20e");
+///
+/// Type: `f64`
+pub const J_MSIG_I20E: crate::Column<JMsigI20e> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_I20E`](const@J_MSIG_I20E).
+pub enum JMsigI20e {}
+
+impl crate::ColumnSpec for JMsigI20e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_i20e";
+}
 
 /// J 1-sigma uncertainty in 21mag/sq." iso. circ. mag
 ///
 /// Unit: mag
-pub const J_MSIG_I21C: crate::Column<Table, f64> = crate::Column::new("j_msig_i21c");
+///
+/// Type: `f64`
+pub const J_MSIG_I21C: crate::Column<JMsigI21c> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_I21C`](const@J_MSIG_I21C).
+pub enum JMsigI21c {}
+
+impl crate::ColumnSpec for JMsigI21c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_i21c";
+}
 
 /// J 1-sigma uncertainty in 21mag/sq." iso. ell. mag
 ///
 /// Unit: mag
-pub const J_MSIG_I21E: crate::Column<Table, f64> = crate::Column::new("j_msig_i21e");
+///
+/// Type: `f64`
+pub const J_MSIG_I21E: crate::Column<JMsigI21e> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_I21E`](const@J_MSIG_I21E).
+pub enum JMsigI21e {}
+
+impl crate::ColumnSpec for JMsigI21e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_i21e";
+}
 
 /// J 1-sigma uncertainty in 21mag/sq." iso.fid.circ.mag
 ///
 /// Unit: mag
-pub const J_MSIG_J21FC: crate::Column<Table, f64> = crate::Column::new("j_msig_j21fc");
+///
+/// Type: `f64`
+pub const J_MSIG_J21FC: crate::Column<JMsigJ21fc> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_J21FC`](const@J_MSIG_J21FC).
+pub enum JMsigJ21fc {}
+
+impl crate::ColumnSpec for JMsigJ21fc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_j21fc";
+}
 
 /// J 1-sigma uncertainty in 21mag/sq." iso.fid.ell.mag
 ///
 /// Unit: mag
-pub const J_MSIG_J21FE: crate::Column<Table, f64> = crate::Column::new("j_msig_j21fe");
+///
+/// Type: `f64`
+pub const J_MSIG_J21FE: crate::Column<JMsigJ21fe> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_J21FE`](const@J_MSIG_J21FE).
+pub enum JMsigJ21fe {}
+
+impl crate::ColumnSpec for JMsigJ21fe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_j21fe";
+}
 
 /// J 1-sigma uncertainty in 20mag/sq." iso.fid.circ. mag
 ///
 /// Unit: mag
-pub const J_MSIG_K20FC: crate::Column<Table, f64> = crate::Column::new("j_msig_k20fc");
+///
+/// Type: `f64`
+pub const J_MSIG_K20FC: crate::Column<JMsigK20fc> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_K20FC`](const@J_MSIG_K20FC).
+pub enum JMsigK20fc {}
+
+impl crate::ColumnSpec for JMsigK20fc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_k20fc";
+}
 
 /// J 1-sigma uncertainty in 20mag/sq." iso.fid.ell.mag
 ///
 /// Unit: mag
-pub const J_MSIG_K20FE: crate::Column<Table, f64> = crate::Column::new("j_msig_k20fe");
+///
+/// Type: `f64`
+pub const J_MSIG_K20FE: crate::Column<JMsigK20fe> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_K20FE`](const@J_MSIG_K20FE).
+pub enum JMsigK20fe {}
+
+impl crate::ColumnSpec for JMsigK20fe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_k20fe";
+}
 
 /// J 1-sigma uncertainty in system photometry mag
 ///
 /// Unit: mag
-pub const J_MSIG_SYS: crate::Column<Table, f64> = crate::Column::new("j_msig_sys");
+///
+/// Type: `f64`
+pub const J_MSIG_SYS: crate::Column<JMsigSys> = crate::Column::new();
+
+/// Identifies the column [`J_MSIG_SYS`](const@J_MSIG_SYS).
+pub enum JMsigSys {}
+
+impl crate::ColumnSpec for JMsigSys {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_msig_sys";
+}
 
 /// source of J "default" mag (0=j_m_k20fc, 1=j_m_j21fc)
-pub const J_MTYPE: crate::Column<Table, i64> = crate::Column::new("j_mtype");
+///
+/// Type: `i64`
+pub const J_MTYPE: crate::Column<JMtype> = crate::Column::new();
+
+/// Identifies the column [`J_MTYPE`](const@J_MTYPE).
+pub enum JMtype {}
+
+impl crate::ColumnSpec for JMtype {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_mtype";
+}
 
 /// J 10 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const J_M_10: crate::Column<Table, f64> = crate::Column::new("j_m_10");
+///
+/// Type: `f64`
+pub const J_M_10: crate::Column<JM10> = crate::Column::new();
+
+/// Identifies the column [`J_M_10`](const@J_M_10).
+pub enum JM10 {}
+
+impl crate::ColumnSpec for JM10 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_10";
+}
 
 /// J 15 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const J_M_15: crate::Column<Table, f64> = crate::Column::new("j_m_15");
+///
+/// Type: `f64`
+pub const J_M_15: crate::Column<JM15> = crate::Column::new();
+
+/// Identifies the column [`J_M_15`](const@J_M_15).
+pub enum JM15 {}
+
+impl crate::ColumnSpec for JM15 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_15";
+}
 
 /// J 20 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const J_M_20: crate::Column<Table, f64> = crate::Column::new("j_m_20");
+///
+/// Type: `f64`
+pub const J_M_20: crate::Column<JM20> = crate::Column::new();
+
+/// Identifies the column [`J_M_20`](const@J_M_20).
+pub enum JM20 {}
+
+impl crate::ColumnSpec for JM20 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_20";
+}
 
 /// J 25 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const J_M_25: crate::Column<Table, f64> = crate::Column::new("j_m_25");
+///
+/// Type: `f64`
+pub const J_M_25: crate::Column<JM25> = crate::Column::new();
+
+/// Identifies the column [`J_M_25`](const@J_M_25).
+pub enum JM25 {}
+
+impl crate::ColumnSpec for JM25 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_25";
+}
 
 /// J 30 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const J_M_30: crate::Column<Table, f64> = crate::Column::new("j_m_30");
+///
+/// Type: `f64`
+pub const J_M_30: crate::Column<JM30> = crate::Column::new();
+
+/// Identifies the column [`J_M_30`](const@J_M_30).
+pub enum JM30 {}
+
+impl crate::ColumnSpec for JM30 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_30";
+}
 
 /// J 40 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const J_M_40: crate::Column<Table, f64> = crate::Column::new("j_m_40");
+///
+/// Type: `f64`
+pub const J_M_40: crate::Column<JM40> = crate::Column::new();
+
+/// Identifies the column [`J_M_40`](const@J_M_40).
+pub enum JM40 {}
+
+impl crate::ColumnSpec for JM40 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_40";
+}
 
 /// J 5 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const J_M_5: crate::Column<Table, f64> = crate::Column::new("j_m_5");
+///
+/// Type: `f64`
+pub const J_M_5: crate::Column<JM5> = crate::Column::new();
+
+/// Identifies the column [`J_M_5`](const@J_M_5).
+pub enum JM5 {}
+
+impl crate::ColumnSpec for JM5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_5";
+}
 
 /// J 50 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const J_M_50: crate::Column<Table, f64> = crate::Column::new("j_m_50");
+///
+/// Type: `f64`
+pub const J_M_50: crate::Column<JM50> = crate::Column::new();
+
+/// Identifies the column [`J_M_50`](const@J_M_50).
+pub enum JM50 {}
+
+impl crate::ColumnSpec for JM50 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_50";
+}
 
 /// J 60 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const J_M_60: crate::Column<Table, f64> = crate::Column::new("j_m_60");
+///
+/// Type: `f64`
+pub const J_M_60: crate::Column<JM60> = crate::Column::new();
+
+/// Identifies the column [`J_M_60`](const@J_M_60).
+pub enum JM60 {}
+
+impl crate::ColumnSpec for JM60 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_60";
+}
 
 /// J 7 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const J_M_7: crate::Column<Table, f64> = crate::Column::new("j_m_7");
+///
+/// Type: `f64`
+pub const J_M_7: crate::Column<JM7> = crate::Column::new();
+
+/// Identifies the column [`J_M_7`](const@J_M_7).
+pub enum JM7 {}
+
+impl crate::ColumnSpec for JM7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_7";
+}
 
 /// J 70 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const J_M_70: crate::Column<Table, f64> = crate::Column::new("j_m_70");
+///
+/// Type: `f64`
+pub const J_M_70: crate::Column<JM70> = crate::Column::new();
+
+/// Identifies the column [`J_M_70`](const@J_M_70).
+pub enum JM70 {}
+
+impl crate::ColumnSpec for JM70 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_70";
+}
 
 /// J Kron circular aperture magnitude
 ///
 /// Unit: mag
-pub const J_M_C: crate::Column<Table, f64> = crate::Column::new("j_m_c");
+///
+/// Type: `f64`
+pub const J_M_C: crate::Column<JMC> = crate::Column::new();
+
+/// Identifies the column [`J_M_C`](const@J_M_C).
+pub enum JMC {}
+
+impl crate::ColumnSpec for JMC {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_c";
+}
 
 /// J Kron elliptical aperture magnitude
 ///
 /// Unit: mag
-pub const J_M_E: crate::Column<Table, f64> = crate::Column::new("j_m_e");
+///
+/// Type: `f64`
+pub const J_M_E: crate::Column<JME> = crate::Column::new();
+
+/// Identifies the column [`J_M_E`](const@J_M_E).
+pub enum JME {}
+
+impl crate::ColumnSpec for JME {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_e";
+}
 
 /// J mag from fit extrapolation
 ///
 /// Unit: mag
-pub const J_M_EXT: crate::Column<Table, f64> = crate::Column::new("j_m_ext");
+///
+/// Type: `f64`
+pub const J_M_EXT: crate::Column<JMExt> = crate::Column::new();
+
+/// Identifies the column [`J_M_EXT`](const@J_M_EXT).
+pub enum JMExt {}
+
+impl crate::ColumnSpec for JMExt {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_ext";
+}
 
 /// J fiducial Kron circular magnitude
 ///
 /// Unit: mag
-pub const J_M_FC: crate::Column<Table, f64> = crate::Column::new("j_m_fc");
+///
+/// Type: `f64`
+pub const J_M_FC: crate::Column<JMFc> = crate::Column::new();
+
+/// Identifies the column [`J_M_FC`](const@J_M_FC).
+pub enum JMFc {}
+
+impl crate::ColumnSpec for JMFc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_fc";
+}
 
 /// J fiducial Kron elliptical aperture magnitude
 ///
 /// Unit: mag
-pub const J_M_FE: crate::Column<Table, f64> = crate::Column::new("j_m_fe");
+///
+/// Type: `f64`
+pub const J_M_FE: crate::Column<JMFe> = crate::Column::new();
+
+/// Identifies the column [`J_M_FE`](const@J_M_FE).
+pub enum JMFe {}
+
+impl crate::ColumnSpec for JMFe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_fe";
+}
 
 /// J 20mag/sq." isophotal circular ap. magnitude
 ///
 /// Unit: mag
-pub const J_M_I20C: crate::Column<Table, f64> = crate::Column::new("j_m_i20c");
+///
+/// Type: `f64`
+pub const J_M_I20C: crate::Column<JMI20c> = crate::Column::new();
+
+/// Identifies the column [`J_M_I20C`](const@J_M_I20C).
+pub enum JMI20c {}
+
+impl crate::ColumnSpec for JMI20c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_i20c";
+}
 
 /// J 20mag/sq." isophotal elliptical ap. magnitude
 ///
 /// Unit: mag
-pub const J_M_I20E: crate::Column<Table, f64> = crate::Column::new("j_m_i20e");
+///
+/// Type: `f64`
+pub const J_M_I20E: crate::Column<JMI20e> = crate::Column::new();
+
+/// Identifies the column [`J_M_I20E`](const@J_M_I20E).
+pub enum JMI20e {}
+
+impl crate::ColumnSpec for JMI20e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_i20e";
+}
 
 /// J 21mag/sq." isophotal circular ap. magnitude
 ///
 /// Unit: mag
-pub const J_M_I21C: crate::Column<Table, f64> = crate::Column::new("j_m_i21c");
+///
+/// Type: `f64`
+pub const J_M_I21C: crate::Column<JMI21c> = crate::Column::new();
+
+/// Identifies the column [`J_M_I21C`](const@J_M_I21C).
+pub enum JMI21c {}
+
+impl crate::ColumnSpec for JMI21c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_i21c";
+}
 
 /// J 21mag/sq." isophotal elliptical ap. magnitude
 ///
 /// Unit: mag
-pub const J_M_I21E: crate::Column<Table, f64> = crate::Column::new("j_m_i21e");
+///
+/// Type: `f64`
+pub const J_M_I21E: crate::Column<JMI21e> = crate::Column::new();
+
+/// Identifies the column [`J_M_I21E`](const@J_M_I21E).
+pub enum JMI21e {}
+
+impl crate::ColumnSpec for JMI21e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_i21e";
+}
 
 /// J 21mag/sq." isophotal fiducial circ. ap. mag
 ///
 /// Unit: mag
-pub const J_M_J21FC: crate::Column<Table, f64> = crate::Column::new("j_m_j21fc");
+///
+/// Type: `f64`
+pub const J_M_J21FC: crate::Column<JMJ21fc> = crate::Column::new();
+
+/// Identifies the column [`J_M_J21FC`](const@J_M_J21FC).
+pub enum JMJ21fc {}
+
+impl crate::ColumnSpec for JMJ21fc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_j21fc";
+}
 
 /// J 21mag/sq." isophotal fiducial ell. ap. magnitude
 ///
 /// Unit: mag
-pub const J_M_J21FE: crate::Column<Table, f64> = crate::Column::new("j_m_j21fe");
+///
+/// Type: `f64`
+pub const J_M_J21FE: crate::Column<JMJ21fe> = crate::Column::new();
+
+/// Identifies the column [`J_M_J21FE`](const@J_M_J21FE).
+pub enum JMJ21fe {}
+
+impl crate::ColumnSpec for JMJ21fe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_j21fe";
+}
 
 /// J 20mag/sq." isophotal fiducial circ. ap. mag
 ///
 /// Unit: mag
-pub const J_M_K20FC: crate::Column<Table, f64> = crate::Column::new("j_m_k20fc");
+///
+/// Type: `f64`
+pub const J_M_K20FC: crate::Column<JMK20fc> = crate::Column::new();
+
+/// Identifies the column [`J_M_K20FC`](const@J_M_K20FC).
+pub enum JMK20fc {}
+
+impl crate::ColumnSpec for JMK20fc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_k20fc";
+}
 
 /// J 20mag/sq." isophotal fiducial ell. ap. magnitude
 ///
 /// Unit: mag
-pub const J_M_K20FE: crate::Column<Table, f64> = crate::Column::new("j_m_k20fe");
+///
+/// Type: `f64`
+pub const J_M_K20FE: crate::Column<JMK20fe> = crate::Column::new();
+
+/// Identifies the column [`J_M_K20FE`](const@J_M_K20FE).
+pub enum JMK20fe {}
+
+impl crate::ColumnSpec for JMK20fe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_k20fe";
+}
 
 /// J system photometry magnitude
 ///
 /// Unit: mag
-pub const J_M_SYS: crate::Column<Table, f64> = crate::Column::new("j_m_sys");
+///
+/// Type: `f64`
+pub const J_M_SYS: crate::Column<JMSys> = crate::Column::new();
+
+/// Identifies the column [`J_M_SYS`](const@J_M_SYS).
+pub enum JMSys {}
+
+impl crate::ColumnSpec for JMSys {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_m_sys";
+}
 
 /// J chi^2 of fit to radial profile (LCSB: alpha scale length)
-pub const J_PCHI: crate::Column<Table, f64> = crate::Column::new("j_pchi");
+///
+/// Type: `f64`
+pub const J_PCHI: crate::Column<JPchi> = crate::Column::new();
+
+/// Identifies the column [`J_PCHI`](const@J_PCHI).
+pub enum JPchi {}
+
+impl crate::ColumnSpec for JPchi {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_pchi";
+}
 
 /// J peak pixel brightness
 ///
 /// Unit: mag
-pub const J_PEAK: crate::Column<Table, f64> = crate::Column::new("j_peak");
+///
+/// Type: `f64`
+pub const J_PEAK: crate::Column<JPeak> = crate::Column::new();
+
+/// Identifies the column [`J_PEAK`](const@J_PEAK).
+pub enum JPeak {}
+
+impl crate::ColumnSpec for JPeak {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_peak";
+}
 
 /// J 5-sigma to 3-sigma percent area change
-pub const J_PERC_DAREA: crate::Column<Table, i64> = crate::Column::new("j_perc_darea");
+///
+/// Type: `i64`
+pub const J_PERC_DAREA: crate::Column<JPercDarea> = crate::Column::new();
+
+/// Identifies the column [`J_PERC_DAREA`](const@J_PERC_DAREA).
+pub enum JPercDarea {}
+
+impl crate::ColumnSpec for JPercDarea {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_perc_darea";
+}
 
 /// J angle to 3-sigma major axis (E of N)
 ///
 /// Unit: deg
-pub const J_PHI: crate::Column<Table, i64> = crate::Column::new("j_phi");
+///
+/// Type: `i64`
+pub const J_PHI: crate::Column<JPhi> = crate::Column::new();
+
+/// Identifies the column [`J_PHI`](const@J_PHI).
+pub enum JPhi {}
+
+impl crate::ColumnSpec for JPhi {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "j_phi";
+}
 
 /// J residual annulus background median
 ///
 /// Unit: 'DN'
-pub const J_RESID_ANN: crate::Column<Table, f64> = crate::Column::new("j_resid_ann");
+///
+/// Type: `f64`
+pub const J_RESID_ANN: crate::Column<JResidAnn> = crate::Column::new();
+
+/// Identifies the column [`J_RESID_ANN`](const@J_RESID_ANN).
+pub enum JResidAnn {}
+
+impl crate::ColumnSpec for JResidAnn {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_resid_ann";
+}
 
 /// J Kron circular aperture radius
 ///
 /// Unit: arcsec
-pub const J_R_C: crate::Column<Table, f64> = crate::Column::new("j_r_c");
+///
+/// Type: `f64`
+pub const J_R_C: crate::Column<JRC> = crate::Column::new();
+
+/// Identifies the column [`J_R_C`](const@J_R_C).
+pub enum JRC {}
+
+impl crate::ColumnSpec for JRC {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_r_c";
+}
 
 /// J Kron elliptical aperture semi-major axis
 ///
 /// Unit: arcsec
-pub const J_R_E: crate::Column<Table, f64> = crate::Column::new("j_r_e");
+///
+/// Type: `f64`
+pub const J_R_E: crate::Column<JRE> = crate::Column::new();
+
+/// Identifies the column [`J_R_E`](const@J_R_E).
+pub enum JRE {}
+
+impl crate::ColumnSpec for JRE {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_r_e";
+}
 
 /// J half-light (integrated half-flux point) radius
 ///
 /// Unit: arcsec
-pub const J_R_EFF: crate::Column<Table, f64> = crate::Column::new("j_r_eff");
+///
+/// Type: `f64`
+pub const J_R_EFF: crate::Column<JREff> = crate::Column::new();
+
+/// Identifies the column [`J_R_EFF`](const@J_R_EFF).
+pub enum JREff {}
+
+impl crate::ColumnSpec for JREff {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_r_eff";
+}
 
 /// J 20mag/sq." isophotal circular aperture radius
 ///
 /// Unit: arcsec
-pub const J_R_I20C: crate::Column<Table, f64> = crate::Column::new("j_r_i20c");
+///
+/// Type: `f64`
+pub const J_R_I20C: crate::Column<JRI20c> = crate::Column::new();
+
+/// Identifies the column [`J_R_I20C`](const@J_R_I20C).
+pub enum JRI20c {}
+
+impl crate::ColumnSpec for JRI20c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_r_i20c";
+}
 
 /// J 20mag/sq." isophotal elliptical ap. semi-major axis
 ///
 /// Unit: arcsec
-pub const J_R_I20E: crate::Column<Table, f64> = crate::Column::new("j_r_i20e");
+///
+/// Type: `f64`
+pub const J_R_I20E: crate::Column<JRI20e> = crate::Column::new();
+
+/// Identifies the column [`J_R_I20E`](const@J_R_I20E).
+pub enum JRI20e {}
+
+impl crate::ColumnSpec for JRI20e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_r_i20e";
+}
 
 /// J 21mag/sq." isophotal circular aperture radius
 ///
 /// Unit: arcsec
-pub const J_R_I21C: crate::Column<Table, f64> = crate::Column::new("j_r_i21c");
+///
+/// Type: `f64`
+pub const J_R_I21C: crate::Column<JRI21c> = crate::Column::new();
+
+/// Identifies the column [`J_R_I21C`](const@J_R_I21C).
+pub enum JRI21c {}
+
+impl crate::ColumnSpec for JRI21c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_r_i21c";
+}
 
 /// J 21mag/sq." isophotal elliptical ap. semi-major axis
 ///
 /// Unit: arcsec
-pub const J_R_I21E: crate::Column<Table, f64> = crate::Column::new("j_r_i21e");
+///
+/// Type: `f64`
+pub const J_R_I21E: crate::Column<JRI21e> = crate::Column::new();
+
+/// Identifies the column [`J_R_I21E`](const@J_R_I21E).
+pub enum JRI21e {}
+
+impl crate::ColumnSpec for JRI21e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_r_i21e";
+}
 
 /// J 1st moment (score) (LCSB: super blk 2,4,8 SNR)
-pub const J_SC_1MM: crate::Column<Table, f64> = crate::Column::new("j_sc_1mm");
+///
+/// Type: `f64`
+pub const J_SC_1MM: crate::Column<JSc1mm> = crate::Column::new();
+
+/// Identifies the column [`J_SC_1MM`](const@J_SC_1MM).
+pub enum JSc1mm {}
+
+impl crate::ColumnSpec for JSc1mm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_sc_1mm";
+}
 
 /// J 2nd moment (score) (LCSB: SNRMAX - super SNR max)
-pub const J_SC_2MM: crate::Column<Table, f64> = crate::Column::new("j_sc_2mm");
+///
+/// Type: `f64`
+pub const J_SC_2MM: crate::Column<JSc2mm> = crate::Column::new();
+
+/// Identifies the column [`J_SC_2MM`](const@J_SC_2MM).
+pub enum JSc2mm {}
+
+impl crate::ColumnSpec for JSc2mm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_sc_2mm";
+}
 
 /// J median shape score
-pub const J_SC_MSH: crate::Column<Table, f64> = crate::Column::new("j_sc_msh");
+///
+/// Type: `f64`
+pub const J_SC_MSH: crate::Column<JScMsh> = crate::Column::new();
+
+/// Identifies the column [`J_SC_MSH`](const@J_SC_MSH).
+pub enum JScMsh {}
+
+impl crate::ColumnSpec for JScMsh {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_sc_msh";
+}
 
 /// J mxdn (score) (LCSB: BSNR - block/smoothed SNR)
-pub const J_SC_MXDN: crate::Column<Table, f64> = crate::Column::new("j_sc_mxdn");
+///
+/// Type: `f64`
+pub const J_SC_MXDN: crate::Column<JScMxdn> = crate::Column::new();
+
+/// Identifies the column [`J_SC_MXDN`](const@J_SC_MXDN).
+pub enum JScMxdn {}
+
+impl crate::ColumnSpec for JScMxdn {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_sc_mxdn";
+}
 
 /// J r1 (score)
-pub const J_SC_R1: crate::Column<Table, f64> = crate::Column::new("j_sc_r1");
+///
+/// Type: `f64`
+pub const J_SC_R1: crate::Column<JScR1> = crate::Column::new();
+
+/// Identifies the column [`J_SC_R1`](const@J_SC_R1).
+pub enum JScR1 {}
+
+impl crate::ColumnSpec for JScR1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_sc_r1";
+}
 
 /// J r23 (score) (LCSB: TSNR - integrated SNR for r=15)
-pub const J_SC_R23: crate::Column<Table, f64> = crate::Column::new("j_sc_r23");
+///
+/// Type: `f64`
+pub const J_SC_R23: crate::Column<JScR23> = crate::Column::new();
+
+/// Identifies the column [`J_SC_R23`](const@J_SC_R23).
+pub enum JScR23 {}
+
+impl crate::ColumnSpec for JScR23 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_sc_r23";
+}
 
 /// J shape (score)
-pub const J_SC_SH: crate::Column<Table, f64> = crate::Column::new("j_sc_sh");
+///
+/// Type: `f64`
+pub const J_SC_SH: crate::Column<JScSh> = crate::Column::new();
+
+/// Identifies the column [`J_SC_SH`](const@J_SC_SH).
+pub enum JScSh {}
+
+impl crate::ColumnSpec for JScSh {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_sc_sh";
+}
 
 /// J vint (score)
-pub const J_SC_VINT: crate::Column<Table, f64> = crate::Column::new("j_sc_vint");
+///
+/// Type: `f64`
+pub const J_SC_VINT: crate::Column<JScVint> = crate::Column::new();
+
+/// Identifies the column [`J_SC_VINT`](const@J_SC_VINT).
+pub enum JScVint {}
+
+impl crate::ColumnSpec for JScVint {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_sc_vint";
+}
 
 /// J wsh (score) (LCSB: PSNR - peak raw SNR)
-pub const J_SC_WSH: crate::Column<Table, f64> = crate::Column::new("j_sc_wsh");
+///
+/// Type: `f64`
+pub const J_SC_WSH: crate::Column<JScWsh> = crate::Column::new();
+
+/// Identifies the column [`J_SC_WSH`](const@J_SC_WSH).
+pub enum JScWsh {}
+
+impl crate::ColumnSpec for JScWsh {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_sc_wsh";
+}
 
 /// J band seetracking score
-pub const J_SEETRACK: crate::Column<Table, f64> = crate::Column::new("j_seetrack");
+///
+/// Type: `f64`
+pub const J_SEETRACK: crate::Column<JSeetrack> = crate::Column::new();
+
+/// Identifies the column [`J_SEETRACK`](const@J_SEETRACK).
+pub enum JSeetrack {}
+
+impl crate::ColumnSpec for JSeetrack {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_seetrack";
+}
 
 /// J ridge shape (LCSB: BSNR limit)
-pub const J_SH0: crate::Column<Table, f64> = crate::Column::new("j_sh0");
+///
+/// Type: `f64`
+pub const J_SH0: crate::Column<JSh0> = crate::Column::new();
+
+/// Identifies the column [`J_SH0`](const@J_SH0).
+pub enum JSh0 {}
+
+impl crate::ColumnSpec for JSh0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_sh0";
+}
 
 /// J ridge shape sigma (LCSB: B2SNR limit)
-pub const J_SIG_SH0: crate::Column<Table, f64> = crate::Column::new("j_sig_sh0");
+///
+/// Type: `f64`
+pub const J_SIG_SH0: crate::Column<JSigSh0> = crate::Column::new();
+
+/// Identifies the column [`J_SIG_SH0`](const@J_SIG_SH0).
+pub enum JSigSh0 {}
+
+impl crate::ColumnSpec for JSigSh0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_sig_sh0";
+}
 
 /// J residual background #2 (score)
-pub const J_SUBST2: crate::Column<Table, f64> = crate::Column::new("j_subst2");
+///
+/// Type: `f64`
+pub const J_SUBST2: crate::Column<JSubst2> = crate::Column::new();
+
+/// Identifies the column [`J_SUBST2`](const@J_SUBST2).
+pub enum JSubst2 {}
+
+impl crate::ColumnSpec for JSubst2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_subst2";
+}
 
 /// K minor/major axis ratio fit to the 5-sigma isophote
-pub const K_5SIG_BA: crate::Column<Table, f64> = crate::Column::new("k_5sig_ba");
+///
+/// Type: `f64`
+pub const K_5SIG_BA: crate::Column<K5sigBa> = crate::Column::new();
+
+/// Identifies the column [`K_5SIG_BA`](const@K_5SIG_BA).
+pub enum K5sigBa {}
+
+impl crate::ColumnSpec for K5sigBa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_5sig_ba";
+}
 
 /// K angle to 5-sigma major axis (E of N)
 ///
 /// Unit: deg
-pub const K_5SIG_PHI: crate::Column<Table, i64> = crate::Column::new("k_5sig_phi");
+///
+/// Type: `i64`
+pub const K_5SIG_PHI: crate::Column<K5sigPhi> = crate::Column::new();
+
+/// Identifies the column [`K_5SIG_PHI`](const@K_5SIG_PHI).
+pub enum K5sigPhi {}
+
+impl crate::ColumnSpec for K5sigPhi {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_5sig_phi";
+}
 
 /// K central surface brightness (r\<=5)
 ///
 /// Unit: mag
-pub const K_5SURF: crate::Column<Table, f64> = crate::Column::new("k_5surf");
+///
+/// Type: `f64`
+pub const K_5SURF: crate::Column<K5surf> = crate::Column::new();
+
+/// Identifies the column [`K_5SURF`](const@K_5SURF).
+pub enum K5surf {}
+
+impl crate::ColumnSpec for K5surf {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_5surf";
+}
 
 /// K minor/major axis ratio fit to the 3-sigma isophote
-pub const K_BA: crate::Column<Table, f64> = crate::Column::new("k_ba");
+///
+/// Type: `f64`
+pub const K_BA: crate::Column<KBa> = crate::Column::new();
+
+/// Identifies the column [`K_BA`](const@K_BA).
+pub enum KBa {}
+
+impl crate::ColumnSpec for KBa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_ba";
+}
 
 /// K coadd median background
-pub const K_BACK: crate::Column<Table, f64> = crate::Column::new("k_back");
+///
+/// Type: `f64`
+pub const K_BACK: crate::Column<KBack> = crate::Column::new();
+
+/// Identifies the column [`K_BACK`](const@K_BACK).
+pub enum KBack {}
+
+impl crate::ColumnSpec for KBack {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_back";
+}
 
 /// K bi-symmetric cross-correlation chi
-pub const K_BISYM_CHI: crate::Column<Table, f64> = crate::Column::new("k_bisym_chi");
+///
+/// Type: `f64`
+pub const K_BISYM_CHI: crate::Column<KBisymChi> = crate::Column::new();
+
+/// Identifies the column [`K_BISYM_CHI`](const@K_BISYM_CHI).
+pub enum KBisymChi {}
+
+impl crate::ColumnSpec for KBisymChi {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_bisym_chi";
+}
 
 /// K bi-symmetric flux ratio
-pub const K_BISYM_RAT: crate::Column<Table, f64> = crate::Column::new("k_bisym_rat");
+///
+/// Type: `f64`
+pub const K_BISYM_RAT: crate::Column<KBisymRat> = crate::Column::new();
+
+/// Identifies the column [`K_BISYM_RAT`](const@K_BISYM_RAT).
+pub enum KBisymRat {}
+
+impl crate::ColumnSpec for KBisymRat {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_bisym_rat";
+}
 
 /// K banding maximum FT amplitude on this side of coadd
 ///
 /// Unit: 'DN'
-pub const K_BNDG_AMP: crate::Column<Table, f64> = crate::Column::new("k_bndg_amp");
+///
+/// Type: `f64`
+pub const K_BNDG_AMP: crate::Column<KBndgAmp> = crate::Column::new();
+
+/// Identifies the column [`K_BNDG_AMP`](const@K_BNDG_AMP).
+pub enum KBndgAmp {}
+
+impl crate::ColumnSpec for KBndgAmp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_bndg_amp";
+}
 
 /// K banding Fourier Transf. period on this side of coadd
 ///
 /// Unit: arcsec
-pub const K_BNDG_PER: crate::Column<Table, i64> = crate::Column::new("k_bndg_per");
+///
+/// Type: `i64`
+pub const K_BNDG_PER: crate::Column<KBndgPer> = crate::Column::new();
+
+/// Identifies the column [`K_BNDG_PER`](const@K_BNDG_PER).
+pub enum KBndgPer {}
+
+impl crate::ColumnSpec for KBndgPer {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_bndg_per";
+}
 
 /// K mag calibration value for source
 ///
 /// Unit: mag
-pub const K_CAL: crate::Column<Table, f64> = crate::Column::new("k_cal");
+///
+/// Type: `f64`
+pub const K_CAL: crate::Column<KCal> = crate::Column::new();
+
+/// Identifies the column [`K_CAL`](const@K_CAL).
+pub enum KCal {}
+
+impl crate::ColumnSpec for KCal {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_cal";
+}
 
 /// K % chi-fraction for elliptical fit to 3-sig isophote
-pub const K_CHIF_ELLF: crate::Column<Table, f64> = crate::Column::new("k_chif_ellf");
+///
+/// Type: `f64`
+pub const K_CHIF_ELLF: crate::Column<KChifEllf> = crate::Column::new();
+
+/// Identifies the column [`K_CHIF_ELLF`](const@K_CHIF_ELLF).
+pub enum KChifEllf {}
+
+impl crate::ColumnSpec for KChifEllf {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_chif_ellf";
+}
 
 /// K concentration index r_75%/r_25%
-pub const K_CON_INDX: crate::Column<Table, f64> = crate::Column::new("k_con_indx");
+///
+/// Type: `f64`
+pub const K_CON_INDX: crate::Column<KConIndx> = crate::Column::new();
+
+/// Identifies the column [`K_CON_INDX`](const@K_CON_INDX).
+pub enum KConIndx {}
+
+impl crate::ColumnSpec for KConIndx {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_con_indx";
+}
 
 /// K 5-sigma to 3-sigma differential area
-pub const K_D_AREA: crate::Column<Table, i64> = crate::Column::new("k_d_area");
+///
+/// Type: `i64`
+pub const K_D_AREA: crate::Column<KDArea> = crate::Column::new();
+
+/// Identifies the column [`K_D_AREA`](const@K_D_AREA).
+pub enum KDArea {}
+
+impl crate::ColumnSpec for KDArea {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_d_area";
+}
 
 /// K confusion flag for "default" magnitude
-pub const K_FLG: crate::Column<Table, i64> = crate::Column::new("k_flg");
+///
+/// Type: `i64`
+pub const K_FLG: crate::Column<KFlg> = crate::Column::new();
+
+/// Identifies the column [`K_FLG`](const@K_FLG).
+pub enum KFlg {}
+
+impl crate::ColumnSpec for KFlg {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg";
+}
 
 /// K confusion flag for 10 arcsec circular ap. mag
-pub const K_FLG_10: crate::Column<Table, i64> = crate::Column::new("k_flg_10");
+///
+/// Type: `i64`
+pub const K_FLG_10: crate::Column<KFlg10> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_10`](const@K_FLG_10).
+pub enum KFlg10 {}
+
+impl crate::ColumnSpec for KFlg10 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_10";
+}
 
 /// K confusion flag for 15 arcsec circular ap. mag
-pub const K_FLG_15: crate::Column<Table, i64> = crate::Column::new("k_flg_15");
+///
+/// Type: `i64`
+pub const K_FLG_15: crate::Column<KFlg15> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_15`](const@K_FLG_15).
+pub enum KFlg15 {}
+
+impl crate::ColumnSpec for KFlg15 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_15";
+}
 
 /// K confusion flag for 20 arcsec circular ap. mag
-pub const K_FLG_20: crate::Column<Table, i64> = crate::Column::new("k_flg_20");
+///
+/// Type: `i64`
+pub const K_FLG_20: crate::Column<KFlg20> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_20`](const@K_FLG_20).
+pub enum KFlg20 {}
+
+impl crate::ColumnSpec for KFlg20 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_20";
+}
 
 /// K confusion flag for 25 arcsec circular ap. mag
-pub const K_FLG_25: crate::Column<Table, i64> = crate::Column::new("k_flg_25");
+///
+/// Type: `i64`
+pub const K_FLG_25: crate::Column<KFlg25> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_25`](const@K_FLG_25).
+pub enum KFlg25 {}
+
+impl crate::ColumnSpec for KFlg25 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_25";
+}
 
 /// K confusion flag for 30 arcsec circular ap. mag
-pub const K_FLG_30: crate::Column<Table, i64> = crate::Column::new("k_flg_30");
+///
+/// Type: `i64`
+pub const K_FLG_30: crate::Column<KFlg30> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_30`](const@K_FLG_30).
+pub enum KFlg30 {}
+
+impl crate::ColumnSpec for KFlg30 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_30";
+}
 
 /// K confusion flag for 40 arcsec circular ap. mag
-pub const K_FLG_40: crate::Column<Table, i64> = crate::Column::new("k_flg_40");
+///
+/// Type: `i64`
+pub const K_FLG_40: crate::Column<KFlg40> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_40`](const@K_FLG_40).
+pub enum KFlg40 {}
+
+impl crate::ColumnSpec for KFlg40 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_40";
+}
 
 /// K confusion flag for 5 arcsec circular ap. mag
-pub const K_FLG_5: crate::Column<Table, i64> = crate::Column::new("k_flg_5");
+///
+/// Type: `i64`
+pub const K_FLG_5: crate::Column<KFlg5> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_5`](const@K_FLG_5).
+pub enum KFlg5 {}
+
+impl crate::ColumnSpec for KFlg5 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_5";
+}
 
 /// K confusion flag for 50 arcsec circular ap. mag
-pub const K_FLG_50: crate::Column<Table, i64> = crate::Column::new("k_flg_50");
+///
+/// Type: `i64`
+pub const K_FLG_50: crate::Column<KFlg50> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_50`](const@K_FLG_50).
+pub enum KFlg50 {}
+
+impl crate::ColumnSpec for KFlg50 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_50";
+}
 
 /// K confusion flag for 60 arcsec circular ap. mag
-pub const K_FLG_60: crate::Column<Table, i64> = crate::Column::new("k_flg_60");
+///
+/// Type: `i64`
+pub const K_FLG_60: crate::Column<KFlg60> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_60`](const@K_FLG_60).
+pub enum KFlg60 {}
+
+impl crate::ColumnSpec for KFlg60 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_60";
+}
 
 /// K confusion flag for 7 arcsec circular ap. mag
-pub const K_FLG_7: crate::Column<Table, i64> = crate::Column::new("k_flg_7");
+///
+/// Type: `i64`
+pub const K_FLG_7: crate::Column<KFlg7> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_7`](const@K_FLG_7).
+pub enum KFlg7 {}
+
+impl crate::ColumnSpec for KFlg7 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_7";
+}
 
 /// K confusion flag for 70 arcsec circular ap. mag
-pub const K_FLG_70: crate::Column<Table, i64> = crate::Column::new("k_flg_70");
+///
+/// Type: `i64`
+pub const K_FLG_70: crate::Column<KFlg70> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_70`](const@K_FLG_70).
+pub enum KFlg70 {}
+
+impl crate::ColumnSpec for KFlg70 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_70";
+}
 
 /// K confusion flag for Kron circular mag
-pub const K_FLG_C: crate::Column<Table, i64> = crate::Column::new("k_flg_c");
+///
+/// Type: `i64`
+pub const K_FLG_C: crate::Column<KFlgC> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_C`](const@K_FLG_C).
+pub enum KFlgC {}
+
+impl crate::ColumnSpec for KFlgC {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_c";
+}
 
 /// K confusion flag for Kron elliptical mag
-pub const K_FLG_E: crate::Column<Table, i64> = crate::Column::new("k_flg_e");
+///
+/// Type: `i64`
+pub const K_FLG_E: crate::Column<KFlgE> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_E`](const@K_FLG_E).
+pub enum KFlgE {}
+
+impl crate::ColumnSpec for KFlgE {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_e";
+}
 
 /// K confusion flag for fiducial Kron circ. mag
-pub const K_FLG_FC: crate::Column<Table, i64> = crate::Column::new("k_flg_fc");
+///
+/// Type: `i64`
+pub const K_FLG_FC: crate::Column<KFlgFc> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_FC`](const@K_FLG_FC).
+pub enum KFlgFc {}
+
+impl crate::ColumnSpec for KFlgFc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_fc";
+}
 
 /// K confusion flag for fiducial Kron ell. mag
-pub const K_FLG_FE: crate::Column<Table, i64> = crate::Column::new("k_flg_fe");
+///
+/// Type: `i64`
+pub const K_FLG_FE: crate::Column<KFlgFe> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_FE`](const@K_FLG_FE).
+pub enum KFlgFe {}
+
+impl crate::ColumnSpec for KFlgFe {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_fe";
+}
 
 /// K confusion flag for 20mag/sq." iso. circ. mag
-pub const K_FLG_I20C: crate::Column<Table, i64> = crate::Column::new("k_flg_i20c");
+///
+/// Type: `i64`
+pub const K_FLG_I20C: crate::Column<KFlgI20c> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_I20C`](const@K_FLG_I20C).
+pub enum KFlgI20c {}
+
+impl crate::ColumnSpec for KFlgI20c {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_i20c";
+}
 
 /// K confusion flag for 20mag/sq." iso. ell. mag
-pub const K_FLG_I20E: crate::Column<Table, i64> = crate::Column::new("k_flg_i20e");
+///
+/// Type: `i64`
+pub const K_FLG_I20E: crate::Column<KFlgI20e> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_I20E`](const@K_FLG_I20E).
+pub enum KFlgI20e {}
+
+impl crate::ColumnSpec for KFlgI20e {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_i20e";
+}
 
 /// K confusion flag for 21mag/sq." iso. circ. mag
-pub const K_FLG_I21C: crate::Column<Table, i64> = crate::Column::new("k_flg_i21c");
+///
+/// Type: `i64`
+pub const K_FLG_I21C: crate::Column<KFlgI21c> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_I21C`](const@K_FLG_I21C).
+pub enum KFlgI21c {}
+
+impl crate::ColumnSpec for KFlgI21c {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_i21c";
+}
 
 /// K confusion flag for 21mag/sq." iso. ell. mag
-pub const K_FLG_I21E: crate::Column<Table, i64> = crate::Column::new("k_flg_i21e");
+///
+/// Type: `i64`
+pub const K_FLG_I21E: crate::Column<KFlgI21e> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_I21E`](const@K_FLG_I21E).
+pub enum KFlgI21e {}
+
+impl crate::ColumnSpec for KFlgI21e {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_i21e";
+}
 
 /// K confusion flag for 21mag/sq." iso. fid. circ. mag
-pub const K_FLG_J21FC: crate::Column<Table, i64> = crate::Column::new("k_flg_j21fc");
+///
+/// Type: `i64`
+pub const K_FLG_J21FC: crate::Column<KFlgJ21fc> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_J21FC`](const@K_FLG_J21FC).
+pub enum KFlgJ21fc {}
+
+impl crate::ColumnSpec for KFlgJ21fc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_j21fc";
+}
 
 /// K confusion flag for 21mag/sq." iso. fid. ell. mag
-pub const K_FLG_J21FE: crate::Column<Table, i64> = crate::Column::new("k_flg_j21fe");
+///
+/// Type: `i64`
+pub const K_FLG_J21FE: crate::Column<KFlgJ21fe> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_J21FE`](const@K_FLG_J21FE).
+pub enum KFlgJ21fe {}
+
+impl crate::ColumnSpec for KFlgJ21fe {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_j21fe";
+}
 
 /// K confusion flag for 20mag/sq." iso. fid. circ. mag
-pub const K_FLG_K20FC: crate::Column<Table, i64> = crate::Column::new("k_flg_k20fc");
+///
+/// Type: `i64`
+pub const K_FLG_K20FC: crate::Column<KFlgK20fc> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_K20FC`](const@K_FLG_K20FC).
+pub enum KFlgK20fc {}
+
+impl crate::ColumnSpec for KFlgK20fc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_k20fc";
+}
 
 /// K confusion flag for 20mag/sq." iso. fid. ell. mag
-pub const K_FLG_K20FE: crate::Column<Table, i64> = crate::Column::new("k_flg_k20fe");
+///
+/// Type: `i64`
+pub const K_FLG_K20FE: crate::Column<KFlgK20fe> = crate::Column::new();
+
+/// Identifies the column [`K_FLG_K20FE`](const@K_FLG_K20FE).
+pub enum KFlgK20fe {}
+
+impl crate::ColumnSpec for KFlgK20fe {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_flg_k20fe";
+}
 
 /// K selected "default" magnitude
 ///
 /// Unit: mag
-pub const K_M: crate::Column<Table, f64> = crate::Column::new("k_m");
+///
+/// Type: `f64`
+pub const K_M: crate::Column<KM> = crate::Column::new();
+
+/// Identifies the column [`K_M`](const@K_M).
+pub enum KM {}
+
+impl crate::ColumnSpec for KM {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m";
+}
 
 /// K mean surface brightness at the half-light radius
 ///
 /// Unit: mag
-pub const K_MNSURFB_EFF: crate::Column<Table, f64> = crate::Column::new("k_mnsurfb_eff");
+///
+/// Type: `f64`
+pub const K_MNSURFB_EFF: crate::Column<KMnsurfbEff> = crate::Column::new();
+
+/// Identifies the column [`K_MNSURFB_EFF`](const@K_MNSURFB_EFF).
+pub enum KMnsurfbEff {}
+
+impl crate::ColumnSpec for KMnsurfbEff {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_mnsurfb_eff";
+}
 
 /// K "default" mag uncertainty
 ///
 /// Unit: mag
-pub const K_MSIG: crate::Column<Table, f64> = crate::Column::new("k_msig");
+///
+/// Type: `f64`
+pub const K_MSIG: crate::Column<KMsig> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG`](const@K_MSIG).
+pub enum KMsig {}
+
+impl crate::ColumnSpec for KMsig {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig";
+}
 
 /// K 1-sigma uncertainty in 10 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const K_MSIG_10: crate::Column<Table, f64> = crate::Column::new("k_msig_10");
+///
+/// Type: `f64`
+pub const K_MSIG_10: crate::Column<KMsig10> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_10`](const@K_MSIG_10).
+pub enum KMsig10 {}
+
+impl crate::ColumnSpec for KMsig10 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_10";
+}
 
 /// K 1-sigma uncertainty in 15 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const K_MSIG_15: crate::Column<Table, f64> = crate::Column::new("k_msig_15");
+///
+/// Type: `f64`
+pub const K_MSIG_15: crate::Column<KMsig15> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_15`](const@K_MSIG_15).
+pub enum KMsig15 {}
+
+impl crate::ColumnSpec for KMsig15 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_15";
+}
 
 /// K 1-sigma uncertainty in 20 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const K_MSIG_20: crate::Column<Table, f64> = crate::Column::new("k_msig_20");
+///
+/// Type: `f64`
+pub const K_MSIG_20: crate::Column<KMsig20> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_20`](const@K_MSIG_20).
+pub enum KMsig20 {}
+
+impl crate::ColumnSpec for KMsig20 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_20";
+}
 
 /// K 1-sigma uncertainty in 25 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const K_MSIG_25: crate::Column<Table, f64> = crate::Column::new("k_msig_25");
+///
+/// Type: `f64`
+pub const K_MSIG_25: crate::Column<KMsig25> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_25`](const@K_MSIG_25).
+pub enum KMsig25 {}
+
+impl crate::ColumnSpec for KMsig25 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_25";
+}
 
 /// K 1-sigma uncertainty in 30 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const K_MSIG_30: crate::Column<Table, f64> = crate::Column::new("k_msig_30");
+///
+/// Type: `f64`
+pub const K_MSIG_30: crate::Column<KMsig30> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_30`](const@K_MSIG_30).
+pub enum KMsig30 {}
+
+impl crate::ColumnSpec for KMsig30 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_30";
+}
 
 /// K 1-sigma uncertainty in 40 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const K_MSIG_40: crate::Column<Table, f64> = crate::Column::new("k_msig_40");
+///
+/// Type: `f64`
+pub const K_MSIG_40: crate::Column<KMsig40> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_40`](const@K_MSIG_40).
+pub enum KMsig40 {}
+
+impl crate::ColumnSpec for KMsig40 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_40";
+}
 
 /// K 1-sigma uncertainty in 5 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const K_MSIG_5: crate::Column<Table, f64> = crate::Column::new("k_msig_5");
+///
+/// Type: `f64`
+pub const K_MSIG_5: crate::Column<KMsig5> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_5`](const@K_MSIG_5).
+pub enum KMsig5 {}
+
+impl crate::ColumnSpec for KMsig5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_5";
+}
 
 /// K 1-sigma uncertainty in 50 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const K_MSIG_50: crate::Column<Table, f64> = crate::Column::new("k_msig_50");
+///
+/// Type: `f64`
+pub const K_MSIG_50: crate::Column<KMsig50> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_50`](const@K_MSIG_50).
+pub enum KMsig50 {}
+
+impl crate::ColumnSpec for KMsig50 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_50";
+}
 
 /// K 1-sigma uncertainty in 60 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const K_MSIG_60: crate::Column<Table, f64> = crate::Column::new("k_msig_60");
+///
+/// Type: `f64`
+pub const K_MSIG_60: crate::Column<KMsig60> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_60`](const@K_MSIG_60).
+pub enum KMsig60 {}
+
+impl crate::ColumnSpec for KMsig60 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_60";
+}
 
 /// K 1-sigma uncertainty in 7 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const K_MSIG_7: crate::Column<Table, f64> = crate::Column::new("k_msig_7");
+///
+/// Type: `f64`
+pub const K_MSIG_7: crate::Column<KMsig7> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_7`](const@K_MSIG_7).
+pub enum KMsig7 {}
+
+impl crate::ColumnSpec for KMsig7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_7";
+}
 
 /// K 1-sigma uncertainty in 70 arcsec circular ap. mag
 ///
 /// Unit: mag
-pub const K_MSIG_70: crate::Column<Table, f64> = crate::Column::new("k_msig_70");
+///
+/// Type: `f64`
+pub const K_MSIG_70: crate::Column<KMsig70> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_70`](const@K_MSIG_70).
+pub enum KMsig70 {}
+
+impl crate::ColumnSpec for KMsig70 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_70";
+}
 
 /// K 1-sigma uncertainty in Kron circular mag
 ///
 /// Unit: mag
-pub const K_MSIG_C: crate::Column<Table, f64> = crate::Column::new("k_msig_c");
+///
+/// Type: `f64`
+pub const K_MSIG_C: crate::Column<KMsigC> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_C`](const@K_MSIG_C).
+pub enum KMsigC {}
+
+impl crate::ColumnSpec for KMsigC {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_c";
+}
 
 /// K 1-sigma uncertainty in Kron elliptical mag
 ///
 /// Unit: mag
-pub const K_MSIG_E: crate::Column<Table, f64> = crate::Column::new("k_msig_e");
+///
+/// Type: `f64`
+pub const K_MSIG_E: crate::Column<KMsigE> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_E`](const@K_MSIG_E).
+pub enum KMsigE {}
+
+impl crate::ColumnSpec for KMsigE {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_e";
+}
 
 /// K 1-sigma uncertainty in mag from fit extrapolation
 ///
 /// Unit: mag
-pub const K_MSIG_EXT: crate::Column<Table, f64> = crate::Column::new("k_msig_ext");
+///
+/// Type: `f64`
+pub const K_MSIG_EXT: crate::Column<KMsigExt> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_EXT`](const@K_MSIG_EXT).
+pub enum KMsigExt {}
+
+impl crate::ColumnSpec for KMsigExt {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_ext";
+}
 
 /// K 1-sigma uncertainty in fiducial Kron circ. mag
 ///
 /// Unit: mag
-pub const K_MSIG_FC: crate::Column<Table, f64> = crate::Column::new("k_msig_fc");
+///
+/// Type: `f64`
+pub const K_MSIG_FC: crate::Column<KMsigFc> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_FC`](const@K_MSIG_FC).
+pub enum KMsigFc {}
+
+impl crate::ColumnSpec for KMsigFc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_fc";
+}
 
 /// K 1-sigma uncertainty in fiducial Kron ell. mag
 ///
 /// Unit: mag
-pub const K_MSIG_FE: crate::Column<Table, f64> = crate::Column::new("k_msig_fe");
+///
+/// Type: `f64`
+pub const K_MSIG_FE: crate::Column<KMsigFe> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_FE`](const@K_MSIG_FE).
+pub enum KMsigFe {}
+
+impl crate::ColumnSpec for KMsigFe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_fe";
+}
 
 /// K 1-sigma uncertainty in 20mag/sq." iso. circ. mag
 ///
 /// Unit: mag
-pub const K_MSIG_I20C: crate::Column<Table, f64> = crate::Column::new("k_msig_i20c");
+///
+/// Type: `f64`
+pub const K_MSIG_I20C: crate::Column<KMsigI20c> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_I20C`](const@K_MSIG_I20C).
+pub enum KMsigI20c {}
+
+impl crate::ColumnSpec for KMsigI20c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_i20c";
+}
 
 /// K 1-sigma uncertainty in 20mag/sq." iso. ell. mag
 ///
 /// Unit: mag
-pub const K_MSIG_I20E: crate::Column<Table, f64> = crate::Column::new("k_msig_i20e");
+///
+/// Type: `f64`
+pub const K_MSIG_I20E: crate::Column<KMsigI20e> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_I20E`](const@K_MSIG_I20E).
+pub enum KMsigI20e {}
+
+impl crate::ColumnSpec for KMsigI20e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_i20e";
+}
 
 /// K 1-sigma uncertainty in 21mag/sq." iso. circ. mag
 ///
 /// Unit: mag
-pub const K_MSIG_I21C: crate::Column<Table, f64> = crate::Column::new("k_msig_i21c");
+///
+/// Type: `f64`
+pub const K_MSIG_I21C: crate::Column<KMsigI21c> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_I21C`](const@K_MSIG_I21C).
+pub enum KMsigI21c {}
+
+impl crate::ColumnSpec for KMsigI21c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_i21c";
+}
 
 /// K 1-sigma uncertainty in 21mag/sq." iso. ell. mag
 ///
 /// Unit: mag
-pub const K_MSIG_I21E: crate::Column<Table, f64> = crate::Column::new("k_msig_i21e");
+///
+/// Type: `f64`
+pub const K_MSIG_I21E: crate::Column<KMsigI21e> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_I21E`](const@K_MSIG_I21E).
+pub enum KMsigI21e {}
+
+impl crate::ColumnSpec for KMsigI21e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_i21e";
+}
 
 /// K 1-sigma uncertainty in 21mag/sq." iso.fid.circ.mag
 ///
 /// Unit: mag
-pub const K_MSIG_J21FC: crate::Column<Table, f64> = crate::Column::new("k_msig_j21fc");
+///
+/// Type: `f64`
+pub const K_MSIG_J21FC: crate::Column<KMsigJ21fc> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_J21FC`](const@K_MSIG_J21FC).
+pub enum KMsigJ21fc {}
+
+impl crate::ColumnSpec for KMsigJ21fc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_j21fc";
+}
 
 /// K 1-sigma uncertainty in 21mag/sq." iso.fid.ell.mag
 ///
 /// Unit: mag
-pub const K_MSIG_J21FE: crate::Column<Table, f64> = crate::Column::new("k_msig_j21fe");
+///
+/// Type: `f64`
+pub const K_MSIG_J21FE: crate::Column<KMsigJ21fe> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_J21FE`](const@K_MSIG_J21FE).
+pub enum KMsigJ21fe {}
+
+impl crate::ColumnSpec for KMsigJ21fe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_j21fe";
+}
 
 /// K 1-sigma uncertainty in 20mag/sq." iso.fid.circ. mag
 ///
 /// Unit: mag
-pub const K_MSIG_K20FC: crate::Column<Table, f64> = crate::Column::new("k_msig_k20fc");
+///
+/// Type: `f64`
+pub const K_MSIG_K20FC: crate::Column<KMsigK20fc> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_K20FC`](const@K_MSIG_K20FC).
+pub enum KMsigK20fc {}
+
+impl crate::ColumnSpec for KMsigK20fc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_k20fc";
+}
 
 /// K 1-sigma uncertainty in 20mag/sq." iso.fid.ell.mag
 ///
 /// Unit: mag
-pub const K_MSIG_K20FE: crate::Column<Table, f64> = crate::Column::new("k_msig_k20fe");
+///
+/// Type: `f64`
+pub const K_MSIG_K20FE: crate::Column<KMsigK20fe> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_K20FE`](const@K_MSIG_K20FE).
+pub enum KMsigK20fe {}
+
+impl crate::ColumnSpec for KMsigK20fe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_k20fe";
+}
 
 /// K 1-sigma uncertainty in system photometry mag
 ///
 /// Unit: mag
-pub const K_MSIG_SYS: crate::Column<Table, f64> = crate::Column::new("k_msig_sys");
+///
+/// Type: `f64`
+pub const K_MSIG_SYS: crate::Column<KMsigSys> = crate::Column::new();
+
+/// Identifies the column [`K_MSIG_SYS`](const@K_MSIG_SYS).
+pub enum KMsigSys {}
+
+impl crate::ColumnSpec for KMsigSys {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_msig_sys";
+}
 
 /// source of K "default" mag (0=k_m_k20fc, 1=k_m_j21fc)
-pub const K_MTYPE: crate::Column<Table, i64> = crate::Column::new("k_mtype");
+///
+/// Type: `i64`
+pub const K_MTYPE: crate::Column<KMtype> = crate::Column::new();
+
+/// Identifies the column [`K_MTYPE`](const@K_MTYPE).
+pub enum KMtype {}
+
+impl crate::ColumnSpec for KMtype {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_mtype";
+}
 
 /// K 10 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const K_M_10: crate::Column<Table, f64> = crate::Column::new("k_m_10");
+///
+/// Type: `f64`
+pub const K_M_10: crate::Column<KM10> = crate::Column::new();
+
+/// Identifies the column [`K_M_10`](const@K_M_10).
+pub enum KM10 {}
+
+impl crate::ColumnSpec for KM10 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_10";
+}
 
 /// K 15 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const K_M_15: crate::Column<Table, f64> = crate::Column::new("k_m_15");
+///
+/// Type: `f64`
+pub const K_M_15: crate::Column<KM15> = crate::Column::new();
+
+/// Identifies the column [`K_M_15`](const@K_M_15).
+pub enum KM15 {}
+
+impl crate::ColumnSpec for KM15 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_15";
+}
 
 /// K 20 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const K_M_20: crate::Column<Table, f64> = crate::Column::new("k_m_20");
+///
+/// Type: `f64`
+pub const K_M_20: crate::Column<KM20> = crate::Column::new();
+
+/// Identifies the column [`K_M_20`](const@K_M_20).
+pub enum KM20 {}
+
+impl crate::ColumnSpec for KM20 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_20";
+}
 
 /// K 25 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const K_M_25: crate::Column<Table, f64> = crate::Column::new("k_m_25");
+///
+/// Type: `f64`
+pub const K_M_25: crate::Column<KM25> = crate::Column::new();
+
+/// Identifies the column [`K_M_25`](const@K_M_25).
+pub enum KM25 {}
+
+impl crate::ColumnSpec for KM25 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_25";
+}
 
 /// K 30 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const K_M_30: crate::Column<Table, f64> = crate::Column::new("k_m_30");
+///
+/// Type: `f64`
+pub const K_M_30: crate::Column<KM30> = crate::Column::new();
+
+/// Identifies the column [`K_M_30`](const@K_M_30).
+pub enum KM30 {}
+
+impl crate::ColumnSpec for KM30 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_30";
+}
 
 /// K 40 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const K_M_40: crate::Column<Table, f64> = crate::Column::new("k_m_40");
+///
+/// Type: `f64`
+pub const K_M_40: crate::Column<KM40> = crate::Column::new();
+
+/// Identifies the column [`K_M_40`](const@K_M_40).
+pub enum KM40 {}
+
+impl crate::ColumnSpec for KM40 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_40";
+}
 
 /// K 5 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const K_M_5: crate::Column<Table, f64> = crate::Column::new("k_m_5");
+///
+/// Type: `f64`
+pub const K_M_5: crate::Column<KM5> = crate::Column::new();
+
+/// Identifies the column [`K_M_5`](const@K_M_5).
+pub enum KM5 {}
+
+impl crate::ColumnSpec for KM5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_5";
+}
 
 /// K 50 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const K_M_50: crate::Column<Table, f64> = crate::Column::new("k_m_50");
+///
+/// Type: `f64`
+pub const K_M_50: crate::Column<KM50> = crate::Column::new();
+
+/// Identifies the column [`K_M_50`](const@K_M_50).
+pub enum KM50 {}
+
+impl crate::ColumnSpec for KM50 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_50";
+}
 
 /// K 60 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const K_M_60: crate::Column<Table, f64> = crate::Column::new("k_m_60");
+///
+/// Type: `f64`
+pub const K_M_60: crate::Column<KM60> = crate::Column::new();
+
+/// Identifies the column [`K_M_60`](const@K_M_60).
+pub enum KM60 {}
+
+impl crate::ColumnSpec for KM60 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_60";
+}
 
 /// K 7 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const K_M_7: crate::Column<Table, f64> = crate::Column::new("k_m_7");
+///
+/// Type: `f64`
+pub const K_M_7: crate::Column<KM7> = crate::Column::new();
+
+/// Identifies the column [`K_M_7`](const@K_M_7).
+pub enum KM7 {}
+
+impl crate::ColumnSpec for KM7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_7";
+}
 
 /// K 70 arcsec radius circular aperture magnitude
 ///
 /// Unit: mag
-pub const K_M_70: crate::Column<Table, f64> = crate::Column::new("k_m_70");
+///
+/// Type: `f64`
+pub const K_M_70: crate::Column<KM70> = crate::Column::new();
+
+/// Identifies the column [`K_M_70`](const@K_M_70).
+pub enum KM70 {}
+
+impl crate::ColumnSpec for KM70 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_70";
+}
 
 /// K Kron circular aperture magnitude
 ///
 /// Unit: mag
-pub const K_M_C: crate::Column<Table, f64> = crate::Column::new("k_m_c");
+///
+/// Type: `f64`
+pub const K_M_C: crate::Column<KMC> = crate::Column::new();
+
+/// Identifies the column [`K_M_C`](const@K_M_C).
+pub enum KMC {}
+
+impl crate::ColumnSpec for KMC {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_c";
+}
 
 /// K Kron elliptical aperture magnitude
 ///
 /// Unit: mag
-pub const K_M_E: crate::Column<Table, f64> = crate::Column::new("k_m_e");
+///
+/// Type: `f64`
+pub const K_M_E: crate::Column<KME> = crate::Column::new();
+
+/// Identifies the column [`K_M_E`](const@K_M_E).
+pub enum KME {}
+
+impl crate::ColumnSpec for KME {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_e";
+}
 
 /// K mag from fit extrapolation
 ///
 /// Unit: mag
-pub const K_M_EXT: crate::Column<Table, f64> = crate::Column::new("k_m_ext");
+///
+/// Type: `f64`
+pub const K_M_EXT: crate::Column<KMExt> = crate::Column::new();
+
+/// Identifies the column [`K_M_EXT`](const@K_M_EXT).
+pub enum KMExt {}
+
+impl crate::ColumnSpec for KMExt {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_ext";
+}
 
 /// K fiducial Kron circular magnitude
 ///
 /// Unit: mag
-pub const K_M_FC: crate::Column<Table, f64> = crate::Column::new("k_m_fc");
+///
+/// Type: `f64`
+pub const K_M_FC: crate::Column<KMFc> = crate::Column::new();
+
+/// Identifies the column [`K_M_FC`](const@K_M_FC).
+pub enum KMFc {}
+
+impl crate::ColumnSpec for KMFc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_fc";
+}
 
 /// K fiducial Kron elliptical aperture magnitude
 ///
 /// Unit: mag
-pub const K_M_FE: crate::Column<Table, f64> = crate::Column::new("k_m_fe");
+///
+/// Type: `f64`
+pub const K_M_FE: crate::Column<KMFe> = crate::Column::new();
+
+/// Identifies the column [`K_M_FE`](const@K_M_FE).
+pub enum KMFe {}
+
+impl crate::ColumnSpec for KMFe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_fe";
+}
 
 /// K 20mag/sq." isophotal circular ap. magnitude
 ///
 /// Unit: mag
-pub const K_M_I20C: crate::Column<Table, f64> = crate::Column::new("k_m_i20c");
+///
+/// Type: `f64`
+pub const K_M_I20C: crate::Column<KMI20c> = crate::Column::new();
+
+/// Identifies the column [`K_M_I20C`](const@K_M_I20C).
+pub enum KMI20c {}
+
+impl crate::ColumnSpec for KMI20c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_i20c";
+}
 
 /// K 20mag/sq." isophotal elliptical ap. magnitude
 ///
 /// Unit: mag
-pub const K_M_I20E: crate::Column<Table, f64> = crate::Column::new("k_m_i20e");
+///
+/// Type: `f64`
+pub const K_M_I20E: crate::Column<KMI20e> = crate::Column::new();
+
+/// Identifies the column [`K_M_I20E`](const@K_M_I20E).
+pub enum KMI20e {}
+
+impl crate::ColumnSpec for KMI20e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_i20e";
+}
 
 /// K 21mag/sq." isophotal circular ap. magnitude
 ///
 /// Unit: mag
-pub const K_M_I21C: crate::Column<Table, f64> = crate::Column::new("k_m_i21c");
+///
+/// Type: `f64`
+pub const K_M_I21C: crate::Column<KMI21c> = crate::Column::new();
+
+/// Identifies the column [`K_M_I21C`](const@K_M_I21C).
+pub enum KMI21c {}
+
+impl crate::ColumnSpec for KMI21c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_i21c";
+}
 
 /// K 21mag/sq." isophotal elliptical ap. magnitude
 ///
 /// Unit: mag
-pub const K_M_I21E: crate::Column<Table, f64> = crate::Column::new("k_m_i21e");
+///
+/// Type: `f64`
+pub const K_M_I21E: crate::Column<KMI21e> = crate::Column::new();
+
+/// Identifies the column [`K_M_I21E`](const@K_M_I21E).
+pub enum KMI21e {}
+
+impl crate::ColumnSpec for KMI21e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_i21e";
+}
 
 /// K 21mag/sq." isophotal fiducial circ. ap. mag
 ///
 /// Unit: mag
-pub const K_M_J21FC: crate::Column<Table, f64> = crate::Column::new("k_m_j21fc");
+///
+/// Type: `f64`
+pub const K_M_J21FC: crate::Column<KMJ21fc> = crate::Column::new();
+
+/// Identifies the column [`K_M_J21FC`](const@K_M_J21FC).
+pub enum KMJ21fc {}
+
+impl crate::ColumnSpec for KMJ21fc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_j21fc";
+}
 
 /// K 21mag/sq." isophotal fiducial ell. ap. magnitude
 ///
 /// Unit: mag
-pub const K_M_J21FE: crate::Column<Table, f64> = crate::Column::new("k_m_j21fe");
+///
+/// Type: `f64`
+pub const K_M_J21FE: crate::Column<KMJ21fe> = crate::Column::new();
+
+/// Identifies the column [`K_M_J21FE`](const@K_M_J21FE).
+pub enum KMJ21fe {}
+
+impl crate::ColumnSpec for KMJ21fe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_j21fe";
+}
 
 /// K 20mag/sq." isophotal fiducial circ. ap. mag
 ///
 /// Unit: mag
-pub const K_M_K20FC: crate::Column<Table, f64> = crate::Column::new("k_m_k20fc");
+///
+/// Type: `f64`
+pub const K_M_K20FC: crate::Column<KMK20fc> = crate::Column::new();
+
+/// Identifies the column [`K_M_K20FC`](const@K_M_K20FC).
+pub enum KMK20fc {}
+
+impl crate::ColumnSpec for KMK20fc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_k20fc";
+}
 
 /// K 20mag/sq." isophotal fiducial ell. ap. magnitude
 ///
 /// Unit: mag
-pub const K_M_K20FE: crate::Column<Table, f64> = crate::Column::new("k_m_k20fe");
+///
+/// Type: `f64`
+pub const K_M_K20FE: crate::Column<KMK20fe> = crate::Column::new();
+
+/// Identifies the column [`K_M_K20FE`](const@K_M_K20FE).
+pub enum KMK20fe {}
+
+impl crate::ColumnSpec for KMK20fe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_k20fe";
+}
 
 /// K system photometry magnitude
 ///
 /// Unit: mag
-pub const K_M_SYS: crate::Column<Table, f64> = crate::Column::new("k_m_sys");
+///
+/// Type: `f64`
+pub const K_M_SYS: crate::Column<KMSys> = crate::Column::new();
+
+/// Identifies the column [`K_M_SYS`](const@K_M_SYS).
+pub enum KMSys {}
+
+impl crate::ColumnSpec for KMSys {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_m_sys";
+}
 
 /// K chi^2 of fit to radial profile (LCSB: alpha scale length)
-pub const K_PCHI: crate::Column<Table, f64> = crate::Column::new("k_pchi");
+///
+/// Type: `f64`
+pub const K_PCHI: crate::Column<KPchi> = crate::Column::new();
+
+/// Identifies the column [`K_PCHI`](const@K_PCHI).
+pub enum KPchi {}
+
+impl crate::ColumnSpec for KPchi {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_pchi";
+}
 
 /// K peak pixel brightness
 ///
 /// Unit: mag
-pub const K_PEAK: crate::Column<Table, f64> = crate::Column::new("k_peak");
+///
+/// Type: `f64`
+pub const K_PEAK: crate::Column<KPeak> = crate::Column::new();
+
+/// Identifies the column [`K_PEAK`](const@K_PEAK).
+pub enum KPeak {}
+
+impl crate::ColumnSpec for KPeak {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_peak";
+}
 
 /// K 5-sigma to 3-sigma percent area change
-pub const K_PERC_DAREA: crate::Column<Table, i64> = crate::Column::new("k_perc_darea");
+///
+/// Type: `i64`
+pub const K_PERC_DAREA: crate::Column<KPercDarea> = crate::Column::new();
+
+/// Identifies the column [`K_PERC_DAREA`](const@K_PERC_DAREA).
+pub enum KPercDarea {}
+
+impl crate::ColumnSpec for KPercDarea {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_perc_darea";
+}
 
 /// K angle to 3-sigma major axis (E of N)
 ///
 /// Unit: deg
-pub const K_PHI: crate::Column<Table, i64> = crate::Column::new("k_phi");
+///
+/// Type: `i64`
+pub const K_PHI: crate::Column<KPhi> = crate::Column::new();
+
+/// Identifies the column [`K_PHI`](const@K_PHI).
+pub enum KPhi {}
+
+impl crate::ColumnSpec for KPhi {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "k_phi";
+}
 
 /// K residual annulus background median
 ///
 /// Unit: 'DN'
-pub const K_RESID_ANN: crate::Column<Table, f64> = crate::Column::new("k_resid_ann");
+///
+/// Type: `f64`
+pub const K_RESID_ANN: crate::Column<KResidAnn> = crate::Column::new();
+
+/// Identifies the column [`K_RESID_ANN`](const@K_RESID_ANN).
+pub enum KResidAnn {}
+
+impl crate::ColumnSpec for KResidAnn {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_resid_ann";
+}
 
 /// K Kron circular aperture radius
 ///
 /// Unit: arcsec
-pub const K_R_C: crate::Column<Table, f64> = crate::Column::new("k_r_c");
+///
+/// Type: `f64`
+pub const K_R_C: crate::Column<KRC> = crate::Column::new();
+
+/// Identifies the column [`K_R_C`](const@K_R_C).
+pub enum KRC {}
+
+impl crate::ColumnSpec for KRC {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_r_c";
+}
 
 /// K Kron elliptical aperture semi-major axis
 ///
 /// Unit: arcsec
-pub const K_R_E: crate::Column<Table, f64> = crate::Column::new("k_r_e");
+///
+/// Type: `f64`
+pub const K_R_E: crate::Column<KRE> = crate::Column::new();
+
+/// Identifies the column [`K_R_E`](const@K_R_E).
+pub enum KRE {}
+
+impl crate::ColumnSpec for KRE {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_r_e";
+}
 
 /// K half-light (integrated half-flux point) radius
 ///
 /// Unit: arcsec
-pub const K_R_EFF: crate::Column<Table, f64> = crate::Column::new("k_r_eff");
+///
+/// Type: `f64`
+pub const K_R_EFF: crate::Column<KREff> = crate::Column::new();
+
+/// Identifies the column [`K_R_EFF`](const@K_R_EFF).
+pub enum KREff {}
+
+impl crate::ColumnSpec for KREff {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_r_eff";
+}
 
 /// K 20mag/sq." isophotal circular aperture radius
 ///
 /// Unit: arcsec
-pub const K_R_I20C: crate::Column<Table, f64> = crate::Column::new("k_r_i20c");
+///
+/// Type: `f64`
+pub const K_R_I20C: crate::Column<KRI20c> = crate::Column::new();
+
+/// Identifies the column [`K_R_I20C`](const@K_R_I20C).
+pub enum KRI20c {}
+
+impl crate::ColumnSpec for KRI20c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_r_i20c";
+}
 
 /// K 20mag/sq." isophotal elliptical ap. semi-major axis
 ///
 /// Unit: arcsec
-pub const K_R_I20E: crate::Column<Table, f64> = crate::Column::new("k_r_i20e");
+///
+/// Type: `f64`
+pub const K_R_I20E: crate::Column<KRI20e> = crate::Column::new();
+
+/// Identifies the column [`K_R_I20E`](const@K_R_I20E).
+pub enum KRI20e {}
+
+impl crate::ColumnSpec for KRI20e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_r_i20e";
+}
 
 /// K 21mag/sq." isophotal circular aperture radius
 ///
 /// Unit: arcsec
-pub const K_R_I21C: crate::Column<Table, f64> = crate::Column::new("k_r_i21c");
+///
+/// Type: `f64`
+pub const K_R_I21C: crate::Column<KRI21c> = crate::Column::new();
+
+/// Identifies the column [`K_R_I21C`](const@K_R_I21C).
+pub enum KRI21c {}
+
+impl crate::ColumnSpec for KRI21c {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_r_i21c";
+}
 
 /// K 21mag/sq." isophotal elliptical ap. semi-major axis
 ///
 /// Unit: arcsec
-pub const K_R_I21E: crate::Column<Table, f64> = crate::Column::new("k_r_i21e");
+///
+/// Type: `f64`
+pub const K_R_I21E: crate::Column<KRI21e> = crate::Column::new();
+
+/// Identifies the column [`K_R_I21E`](const@K_R_I21E).
+pub enum KRI21e {}
+
+impl crate::ColumnSpec for KRI21e {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_r_i21e";
+}
 
 /// K 1st moment (score) (LCSB: super blk 2,4,8 SNR)
-pub const K_SC_1MM: crate::Column<Table, f64> = crate::Column::new("k_sc_1mm");
+///
+/// Type: `f64`
+pub const K_SC_1MM: crate::Column<KSc1mm> = crate::Column::new();
+
+/// Identifies the column [`K_SC_1MM`](const@K_SC_1MM).
+pub enum KSc1mm {}
+
+impl crate::ColumnSpec for KSc1mm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_sc_1mm";
+}
 
 /// K 2nd moment (score) (LCSB: SNRMAX - super SNR max)
-pub const K_SC_2MM: crate::Column<Table, f64> = crate::Column::new("k_sc_2mm");
+///
+/// Type: `f64`
+pub const K_SC_2MM: crate::Column<KSc2mm> = crate::Column::new();
+
+/// Identifies the column [`K_SC_2MM`](const@K_SC_2MM).
+pub enum KSc2mm {}
+
+impl crate::ColumnSpec for KSc2mm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_sc_2mm";
+}
 
 /// K median shape score
-pub const K_SC_MSH: crate::Column<Table, f64> = crate::Column::new("k_sc_msh");
+///
+/// Type: `f64`
+pub const K_SC_MSH: crate::Column<KScMsh> = crate::Column::new();
+
+/// Identifies the column [`K_SC_MSH`](const@K_SC_MSH).
+pub enum KScMsh {}
+
+impl crate::ColumnSpec for KScMsh {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_sc_msh";
+}
 
 /// K mxdn (score) (LCSB: BSNR - block/smoothed SNR)
-pub const K_SC_MXDN: crate::Column<Table, f64> = crate::Column::new("k_sc_mxdn");
+///
+/// Type: `f64`
+pub const K_SC_MXDN: crate::Column<KScMxdn> = crate::Column::new();
+
+/// Identifies the column [`K_SC_MXDN`](const@K_SC_MXDN).
+pub enum KScMxdn {}
+
+impl crate::ColumnSpec for KScMxdn {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_sc_mxdn";
+}
 
 /// K r1 (score)
-pub const K_SC_R1: crate::Column<Table, f64> = crate::Column::new("k_sc_r1");
+///
+/// Type: `f64`
+pub const K_SC_R1: crate::Column<KScR1> = crate::Column::new();
+
+/// Identifies the column [`K_SC_R1`](const@K_SC_R1).
+pub enum KScR1 {}
+
+impl crate::ColumnSpec for KScR1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_sc_r1";
+}
 
 /// K r23 (score) (LCSB: TSNR - integrated SNR for r=15)
-pub const K_SC_R23: crate::Column<Table, f64> = crate::Column::new("k_sc_r23");
+///
+/// Type: `f64`
+pub const K_SC_R23: crate::Column<KScR23> = crate::Column::new();
+
+/// Identifies the column [`K_SC_R23`](const@K_SC_R23).
+pub enum KScR23 {}
+
+impl crate::ColumnSpec for KScR23 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_sc_r23";
+}
 
 /// K shape (score)
-pub const K_SC_SH: crate::Column<Table, f64> = crate::Column::new("k_sc_sh");
+///
+/// Type: `f64`
+pub const K_SC_SH: crate::Column<KScSh> = crate::Column::new();
+
+/// Identifies the column [`K_SC_SH`](const@K_SC_SH).
+pub enum KScSh {}
+
+impl crate::ColumnSpec for KScSh {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_sc_sh";
+}
 
 /// K vint (score)
-pub const K_SC_VINT: crate::Column<Table, f64> = crate::Column::new("k_sc_vint");
+///
+/// Type: `f64`
+pub const K_SC_VINT: crate::Column<KScVint> = crate::Column::new();
+
+/// Identifies the column [`K_SC_VINT`](const@K_SC_VINT).
+pub enum KScVint {}
+
+impl crate::ColumnSpec for KScVint {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_sc_vint";
+}
 
 /// K wsh (score) (LCSB: PSNR - peak raw SNR)
-pub const K_SC_WSH: crate::Column<Table, f64> = crate::Column::new("k_sc_wsh");
+///
+/// Type: `f64`
+pub const K_SC_WSH: crate::Column<KScWsh> = crate::Column::new();
+
+/// Identifies the column [`K_SC_WSH`](const@K_SC_WSH).
+pub enum KScWsh {}
+
+impl crate::ColumnSpec for KScWsh {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_sc_wsh";
+}
 
 /// K band seetracking score
-pub const K_SEETRACK: crate::Column<Table, f64> = crate::Column::new("k_seetrack");
+///
+/// Type: `f64`
+pub const K_SEETRACK: crate::Column<KSeetrack> = crate::Column::new();
+
+/// Identifies the column [`K_SEETRACK`](const@K_SEETRACK).
+pub enum KSeetrack {}
+
+impl crate::ColumnSpec for KSeetrack {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_seetrack";
+}
 
 /// K ridge shape (LCSB: BSNR limit)
-pub const K_SH0: crate::Column<Table, f64> = crate::Column::new("k_sh0");
+///
+/// Type: `f64`
+pub const K_SH0: crate::Column<KSh0> = crate::Column::new();
+
+/// Identifies the column [`K_SH0`](const@K_SH0).
+pub enum KSh0 {}
+
+impl crate::ColumnSpec for KSh0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_sh0";
+}
 
 /// K ridge shape sigma (LCSB: B2SNR limit)
-pub const K_SIG_SH0: crate::Column<Table, f64> = crate::Column::new("k_sig_sh0");
+///
+/// Type: `f64`
+pub const K_SIG_SH0: crate::Column<KSigSh0> = crate::Column::new();
+
+/// Identifies the column [`K_SIG_SH0`](const@K_SIG_SH0).
+pub enum KSigSh0 {}
+
+impl crate::ColumnSpec for KSigSh0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_sig_sh0";
+}
 
 /// K residual background #2 (score)
-pub const K_SUBST2: crate::Column<Table, f64> = crate::Column::new("k_subst2");
+///
+/// Type: `f64`
+pub const K_SUBST2: crate::Column<KSubst2> = crate::Column::new();
+
+/// Identifies the column [`K_SUBST2`](const@K_SUBST2).
+pub enum KSubst2 {}
+
+impl crate::ColumnSpec for KSubst2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "k_subst2";
+}
 
 /// key to minor planet prediction DB record
-pub const MP_KEY: crate::Column<Table, i64> = crate::Column::new("mp_key");
+///
+/// Type: `i64`
+pub const MP_KEY: crate::Column<MpKey> = crate::Column::new();
+
+/// Identifies the column [`MP_KEY`](const@MP_KEY).
+pub enum MpKey {}
+
+impl crate::ColumnSpec for MpKey {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "mp_key";
+}
 
 /// key to night data record in "scan DB"
-pub const NIGHT_KEY: crate::Column<Table, i64> = crate::Column::new("night_key");
+///
+/// Type: `i64`
+pub const NIGHT_KEY: crate::Column<NightKey> = crate::Column::new();
+
+/// Identifies the column [`NIGHT_KEY`](const@NIGHT_KEY).
+pub enum NightKey {}
+
+impl crate::ColumnSpec for NightKey {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "night_key";
+}
 
 /// number of blanked source records
-pub const N_BLANK: crate::Column<Table, i64> = crate::Column::new("n_blank");
+///
+/// Type: `i64`
+pub const N_BLANK: crate::Column<NBlank> = crate::Column::new();
+
+/// Identifies the column [`N_BLANK`](const@N_BLANK).
+pub enum NBlank {}
+
+impl crate::ColumnSpec for NBlank {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "n_blank";
+}
 
 /// number of subtracted source records
-pub const N_SUB: crate::Column<Table, i64> = crate::Column::new("n_sub");
+///
+/// Type: `i64`
+pub const N_SUB: crate::Column<NSub> = crate::Column::new();
+
+/// Identifies the column [`N_SUB`](const@N_SUB).
+pub enum NSub {}
+
+impl crate::ColumnSpec for NSub {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "n_sub";
+}
 
 /// distance in arcsec to nearest cat. ext source within 999.9"
 ///
 /// Unit: arcsec
-pub const PROX: crate::Column<Table, f64> = crate::Column::new("prox");
+///
+/// Type: `f64`
+pub const PROX: crate::Column<Prox> = crate::Column::new();
+
+/// Identifies the column [`PROX`](const@PROX).
+pub enum Prox {}
+
+impl crate::ColumnSpec for Prox {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "prox";
+}
 
 /// key to point source data DB record
-pub const PTS_KEY: crate::Column<Table, i64> = crate::Column::new("pts_key");
+///
+/// Type: `i64`
+pub const PTS_KEY: crate::Column<PtsKey> = crate::Column::new();
+
+/// Identifies the column [`PTS_KEY`](const@PTS_KEY).
+pub enum PtsKey {}
+
+impl crate::ColumnSpec for PtsKey {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "pts_key";
+}
 
 /// cntr of nearest catalog extended source within 999.9"
-pub const PXCNTR: crate::Column<Table, i64> = crate::Column::new("pxcntr");
+///
+/// Type: `i64`
+pub const PXCNTR: crate::Column<Pxcntr> = crate::Column::new();
+
+/// Identifies the column [`PXCNTR`](const@PXCNTR).
+pub enum Pxcntr {}
+
+impl crate::ColumnSpec for Pxcntr {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "pxcntr";
+}
 
 /// angle (deg E of N) to nearest catalog source within 999.9"
 ///
 /// Unit: deg
-pub const PXPA: crate::Column<Table, i64> = crate::Column::new("pxpa");
+///
+/// Type: `i64`
+pub const PXPA: crate::Column<Pxpa> = crate::Column::new();
+
+/// Identifies the column [`PXPA`](const@PXPA).
+pub enum Pxpa {}
+
+impl crate::ColumnSpec for Pxpa {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "pxpa";
+}
 
 /// right ascension (J2000 decimal deg) based on peak pixel
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// 3-sigma K isophotal semi-major axis
 ///
 /// Unit: arcsec
-pub const R_3SIG: crate::Column<Table, f64> = crate::Column::new("r_3sig");
+///
+/// Type: `f64`
+pub const R_3SIG: crate::Column<R3sig> = crate::Column::new();
+
+/// Identifies the column [`R_3SIG`](const@R_3SIG).
+pub enum R3sig {}
+
+impl crate::ColumnSpec for R3sig {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_3sig";
+}
 
 /// extrapolation/total radius
 ///
 /// Unit: arcsec
-pub const R_EXT: crate::Column<Table, f64> = crate::Column::new("r_ext");
+///
+/// Type: `f64`
+pub const R_EXT: crate::Column<RExt> = crate::Column::new();
+
+/// Identifies the column [`R_EXT`](const@R_EXT).
+pub enum RExt {}
+
+impl crate::ColumnSpec for RExt {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_ext";
+}
 
 /// K fiducial Kron circular aperture radius
 ///
 /// Unit: arcsec
-pub const R_FC: crate::Column<Table, f64> = crate::Column::new("r_fc");
+///
+/// Type: `f64`
+pub const R_FC: crate::Column<RFc> = crate::Column::new();
+
+/// Identifies the column [`R_FC`](const@R_FC).
+pub enum RFc {}
+
+impl crate::ColumnSpec for RFc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_fc";
+}
 
 /// K fiducial Kron elliptical aperture semi-major axis
 ///
 /// Unit: arcsec
-pub const R_FE: crate::Column<Table, f64> = crate::Column::new("r_fe");
+///
+/// Type: `f64`
+pub const R_FE: crate::Column<RFe> = crate::Column::new();
+
+/// Identifies the column [`R_FE`](const@R_FE).
+pub enum RFe {}
+
+impl crate::ColumnSpec for RFe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_fe";
+}
 
 /// default R-J mag color
 ///
 /// Unit: mag
-pub const R_J: crate::Column<Table, f64> = crate::Column::new("r_j");
+///
+/// Type: `f64`
+pub const R_J: crate::Column<RJ> = crate::Column::new();
+
+/// Identifies the column [`R_J`](const@R_J).
+pub enum RJ {}
+
+impl crate::ColumnSpec for RJ {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_j";
+}
 
 /// 21mag/sq." isophotal J fiducial circular ap. radius
 ///
 /// Unit: arcsec
-pub const R_J21FC: crate::Column<Table, f64> = crate::Column::new("r_j21fc");
+///
+/// Type: `f64`
+pub const R_J21FC: crate::Column<RJ21fc> = crate::Column::new();
+
+/// Identifies the column [`R_J21FC`](const@R_J21FC).
+pub enum RJ21fc {}
+
+impl crate::ColumnSpec for RJ21fc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_j21fc";
+}
 
 /// 21mag/sq." isophotal J fiducial ell. ap. semi-major axis
 ///
 /// Unit: arcsec
-pub const R_J21FE: crate::Column<Table, f64> = crate::Column::new("r_j21fe");
+///
+/// Type: `f64`
+pub const R_J21FE: crate::Column<RJ21fe> = crate::Column::new();
+
+/// Identifies the column [`R_J21FE`](const@R_J21FE).
+pub enum RJ21fe {}
+
+impl crate::ColumnSpec for RJ21fe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_j21fe";
+}
 
 /// default R-K mag color (using associated optical source)
 ///
 /// Unit: mag
-pub const R_K: crate::Column<Table, f64> = crate::Column::new("r_k");
+///
+/// Type: `f64`
+pub const R_K: crate::Column<RK> = crate::Column::new();
+
+/// Identifies the column [`R_K`](const@R_K).
+pub enum RK {}
+
+impl crate::ColumnSpec for RK {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_k";
+}
 
 /// 20mag/sq." isophotal K fiducial circular ap. radius
 ///
 /// Unit: arcsec
-pub const R_K20FC: crate::Column<Table, f64> = crate::Column::new("r_k20fc");
+///
+/// Type: `f64`
+pub const R_K20FC: crate::Column<RK20fc> = crate::Column::new();
+
+/// Identifies the column [`R_K20FC`](const@R_K20FC).
+pub enum RK20fc {}
+
+impl crate::ColumnSpec for RK20fc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_k20fc";
+}
 
 /// 20mag/sq." isophotal K fiducial ell. ap. semi-major axis
 ///
 /// Unit: arcsec
-pub const R_K20FE: crate::Column<Table, f64> = crate::Column::new("r_k20fe");
+///
+/// Type: `f64`
+pub const R_K20FE: crate::Column<RK20fe> = crate::Column::new();
+
+/// Identifies the column [`R_K20FE`](const@R_K20FE).
+pub enum RK20fe {}
+
+impl crate::ColumnSpec for RK20fe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_k20fe";
+}
 
 /// scan number (unique within date)
-pub const SCAN: crate::Column<Table, i64> = crate::Column::new("scan");
+///
+/// Type: `i64`
+pub const SCAN: crate::Column<Scan> = crate::Column::new();
+
+/// Identifies the column [`SCAN`](const@SCAN).
+pub enum Scan {}
+
+impl crate::ColumnSpec for Scan {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "scan";
+}
 
 /// key to scan data record in "scan DB"
-pub const SCAN_KEY: crate::Column<Table, i64> = crate::Column::new("scan_key");
+///
+/// Type: `i64`
+pub const SCAN_KEY: crate::Column<ScanKey> = crate::Column::new();
+
+/// Identifies the column [`SCAN_KEY`](const@SCAN_KEY).
+pub enum ScanKey {}
+
+impl crate::ColumnSpec for ScanKey {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "scan_key";
+}
 
 /// \# of scans in which src was detected in \>=1 band
-pub const SDET: crate::Column<Table, i64> = crate::Column::new("sdet");
+///
+/// Type: `i64`
+pub const SDET: crate::Column<Sdet> = crate::Column::new();
+
+/// Identifies the column [`SDET`](const@SDET).
+pub enum Sdet {}
+
+impl crate::ColumnSpec for Sdet {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "sdet";
+}
 
 /// \# of scans in which src position falls inside coverage area
-pub const SPOS: crate::Column<Table, i64> = crate::Column::new("spos");
+///
+/// Type: `i64`
+pub const SPOS: crate::Column<Spos> = crate::Column::new();
+
+/// Identifies the column [`SPOS`](const@SPOS).
+pub enum Spos {}
+
+impl crate::ColumnSpec for Spos {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "spos";
+}
 
 /// spatial (x,y,z) index key
-pub const SPT_IND: crate::Column<Table, i64> = crate::Column::new("spt_ind");
+///
+/// Type: `i64`
+pub const SPT_IND: crate::Column<SptInd> = crate::Column::new();
+
+/// Identifies the column [`SPT_IND`](const@SPT_IND).
+pub enum SptInd {}
+
+impl crate::ColumnSpec for SptInd {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "spt_ind";
+}
 
 /// minor/major axis ratio fit to 3-sig. super-coadd isophote
-pub const SUP_BA: crate::Column<Table, f64> = crate::Column::new("sup_ba");
+///
+/// Type: `f64`
+pub const SUP_BA: crate::Column<SupBa> = crate::Column::new();
+
+/// Identifies the column [`SUP_BA`](const@SUP_BA).
+pub enum SupBa {}
+
+impl crate::ColumnSpec for SupBa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "sup_ba";
+}
 
 /// super-coadd % chi-fraction for ellip. fit to 3-sig isophote
-pub const SUP_CHIF_ELLF: crate::Column<Table, f64> = crate::Column::new("sup_chif_ellf");
+///
+/// Type: `f64`
+pub const SUP_CHIF_ELLF: crate::Column<SupChifEllf> = crate::Column::new();
+
+/// Identifies the column [`SUP_CHIF_ELLF`](const@SUP_CHIF_ELLF).
+pub enum SupChifEllf {}
+
+impl crate::ColumnSpec for SupChifEllf {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "sup_chif_ellf";
+}
 
 /// super-coadd centroid Dec (J2000 decimal deg)
 ///
 /// Unit: deg
-pub const SUP_DEC: crate::Column<Table, f64> = crate::Column::new("sup_dec");
+///
+/// Type: `f64`
+pub const SUP_DEC: crate::Column<SupDec> = crate::Column::new();
+
+/// Identifies the column [`SUP_DEC`](const@SUP_DEC).
+pub enum SupDec {}
+
+impl crate::ColumnSpec for SupDec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "sup_dec";
+}
 
 /// super-coadd angle to major axis (E of N)
 ///
 /// Unit: deg
-pub const SUP_PHI: crate::Column<Table, i64> = crate::Column::new("sup_phi");
+///
+/// Type: `i64`
+pub const SUP_PHI: crate::Column<SupPhi> = crate::Column::new();
+
+/// Identifies the column [`SUP_PHI`](const@SUP_PHI).
+pub enum SupPhi {}
+
+impl crate::ColumnSpec for SupPhi {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "sup_phi";
+}
 
 /// super-coadd centroid RA (J2000 decimal deg)
 ///
 /// Unit: deg
-pub const SUP_RA: crate::Column<Table, f64> = crate::Column::new("sup_ra");
+///
+/// Type: `f64`
+pub const SUP_RA: crate::Column<SupRa> = crate::Column::new();
+
+/// Identifies the column [`SUP_RA`](const@SUP_RA).
+pub enum SupRa {}
+
+impl crate::ColumnSpec for SupRa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "sup_ra";
+}
 
 /// super-coadd 3-sigma isophotal semi-major axis radius
 ///
 /// Unit: arcsec
-pub const SUP_R_3SIG: crate::Column<Table, f64> = crate::Column::new("sup_r_3sig");
+///
+/// Type: `f64`
+pub const SUP_R_3SIG: crate::Column<SupR3sig> = crate::Column::new();
+
+/// Identifies the column [`SUP_R_3SIG`](const@SUP_R_3SIG).
+pub enum SupR3sig {}
+
+impl crate::ColumnSpec for SupR3sig {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "sup_r_3sig";
+}
 
 /// system flag: 0=no system, 1=nearby galaxy flux incl. in mag
-pub const SYS_FLG: crate::Column<Table, i64> = crate::Column::new("sys_flg");
+///
+/// Type: `i64`
+pub const SYS_FLG: crate::Column<SysFlg> = crate::Column::new();
+
+/// Identifies the column [`SYS_FLG`](const@SYS_FLG).
+pub enum SysFlg {}
+
+impl crate::ColumnSpec for SysFlg {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "sys_flg";
+}
 
 /// this extraction of source is to be used in catalog
-pub const USE_SRC: crate::Column<Table, i64> = crate::Column::new("use_src");
+///
+/// Type: `i64`
+pub const USE_SRC: crate::Column<UseSrc> = crate::Column::new();
+
+/// Identifies the column [`USE_SRC`](const@USE_SRC).
+pub enum UseSrc {}
+
+impl crate::ColumnSpec for UseSrc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "use_src";
+}
 
 /// visual verification score for source
-pub const VC: crate::Column<Table, i64> = crate::Column::new("vc");
+///
+/// Type: `i64`
+pub const VC: crate::Column<Vc> = crate::Column::new();
+
+/// Identifies the column [`VC`](const@VC).
+pub enum Vc {}
+
+impl crate::ColumnSpec for Vc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "vc";
+}
 
 /// unit sphere x value
-pub const X: crate::Column<Table, f64> = crate::Column::new("x");
+///
+/// Type: `f64`
+pub const X: crate::Column<X> = crate::Column::new();
+
+/// Identifies the column [`X`](const@X).
+pub enum X {}
+
+impl crate::ColumnSpec for X {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "x";
+}
 
 /// observation date
-pub const XDATE: crate::Column<Table, String> = crate::Column::new("xdate");
+///
+/// Type: `String`
+pub const XDATE: crate::Column<Xdate> = crate::Column::new();
+
+/// Identifies the column [`XDATE`](const@XDATE).
+pub enum Xdate {}
+
+impl crate::ColumnSpec for Xdate {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "xdate";
+}
 
 /// x (cross-scan) position (coadd coord.)
 ///
 /// Unit: arcsec
-pub const X_COADD: crate::Column<Table, f64> = crate::Column::new("x_coadd");
+///
+/// Type: `f64`
+pub const X_COADD: crate::Column<XCoadd> = crate::Column::new();
+
+/// Identifies the column [`X_COADD`](const@X_COADD).
+pub enum XCoadd {}
+
+impl crate::ColumnSpec for XCoadd {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "x_coadd";
+}
 
 /// unit sphere y value
-pub const Y: crate::Column<Table, f64> = crate::Column::new("y");
+///
+/// Type: `f64`
+pub const Y: crate::Column<Y> = crate::Column::new();
+
+/// Identifies the column [`Y`](const@Y).
+pub enum Y {}
+
+impl crate::ColumnSpec for Y {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "y";
+}
 
 /// y (in-scan) position (coadd coord.)
 ///
 /// Unit: arcsec
-pub const Y_COADD: crate::Column<Table, f64> = crate::Column::new("y_coadd");
+///
+/// Type: `f64`
+pub const Y_COADD: crate::Column<YCoadd> = crate::Column::new();
+
+/// Identifies the column [`Y_COADD`](const@Y_COADD).
+pub enum YCoadd {}
+
+impl crate::ColumnSpec for YCoadd {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "y_coadd";
+}
 
 /// unit sphere z value
-pub const Z: crate::Column<Table, f64> = crate::Column::new("z");
+///
+/// Type: `f64`
+pub const Z: crate::Column<Z> = crate::Column::new();
+
+/// Identifies the column [`Z`](const@Z).
+pub enum Z {}
+
+impl crate::ColumnSpec for Z {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "z";
+}

@@ -15,4 +15,15 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// The column `dummy`. (No further description available)
-pub const DUMMY: crate::Column<Table, i32> = crate::Column::new("dummy");
+///
+/// Type: `i32`
+pub const DUMMY: crate::Column<Dummy> = crate::Column::new();
+
+/// Identifies the column [`DUMMY`](const@DUMMY).
+pub enum Dummy {}
+
+impl crate::ColumnSpec for Dummy {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "dummy";
+}

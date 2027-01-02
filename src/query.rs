@@ -1,21 +1,14 @@
 use std::{fmt, marker::PhantomData};
 
-use crate::{Batches, Client, Column, Condition, Error, Integer, Required, Selection, Table};
+use crate::{
+    Batches, Client, Column, ColumnSpec, Condition, Error, Integer, Required, Row, Selection, Table,
+};
 
 /// A query on the table `T`, returning the [selection](Selection) `S`.
 ///
 /// ```
-/// # mod gaia_source {
-/// #     use gaia_access::Column;
-/// #     pub struct Table;
-/// #     impl gaia_access::Table for Table {
-/// #         const NAME: &'static str = "gaiadr3.gaia_source";
-/// #     }
-/// #     pub fn query() -> gaia_access::Query<Table> { gaia_access::Query::new() }
-/// #     pub const DESIGNATION: Column<Table, String> = Column::new("designation");
-/// #     pub const TEFF_GSPPHOT: Column<Table, f32> = Column::new("teff_gspphot");
-/// #     pub const PHOT_G_MEAN_MAG: Column<Table, f32> = Column::new("phot_g_mean_mag");
-/// # }
+/// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+/// # fn main() -> Result<(), gaia_access::Error> {
 /// use gaia_source as gs;
 ///
 /// let query = gs::query()
@@ -26,7 +19,8 @@ use crate::{Batches, Client, Column, Condition, Error, Integer, Required, Select
 ///     query.to_adql()?,
 ///     "SELECT TOP 3 designation, teff_gspphot FROM gaiadr3.gaia_source WHERE (phot_g_mean_mag < 5.0)"
 /// );
-/// # Ok::<(), gaia_access::Error>(())
+/// # Ok(())
+/// # }
 /// ```
 #[must_use = "a query only describes what to request"]
 pub struct Query<T, S = ()> {
@@ -48,38 +42,24 @@ impl<T: Table> Query<T> {
         }
     }
 
-    /// Chooses what to return for each row. The type of the rows follows from it, see [`Selection::Row`].
+    /// Chooses what to return for each row. The type of the [rows](Row) follows from it.
     ///
     /// ```
-    /// # struct GaiaSource;
-    /// # impl gaia_access::Table for GaiaSource {
-    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() {
+    /// # use gaia_source as gs;
+    /// gs::query().select(gs::RA);
     /// # }
-    /// # struct ApClass;
-    /// # impl gaia_access::Table for ApClass {
-    /// #     const NAME: &'static str = "gaiadr4.ap_class";
-    /// # }
-    /// # use gaia_access::{Column, Query};
-    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
-    ///
-    /// Query::<GaiaSource>::new().select(RA);
     /// ```
     ///
     /// Columns of another table do not compile:
     ///
-    /// ```compile_fail,E0277
-    /// # struct GaiaSource;
-    /// # impl gaia_access::Table for GaiaSource {
-    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
+    /// ```compile_fail,E0271
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() {
+    /// # use gaia_source as gs;
+    /// ap_class::query().select(gs::RA);
     /// # }
-    /// # struct ApClass;
-    /// # impl gaia_access::Table for ApClass {
-    /// #     const NAME: &'static str = "gaiadr4.ap_class";
-    /// # }
-    /// # use gaia_access::{Column, Query};
-    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
-    ///
-    /// Query::<ApClass>::new().select(RA);
     /// ```
     pub fn select<S: Selection<T>>(self, selection: S) -> Query<T, S> {
         Query {
@@ -101,35 +81,21 @@ impl<T: Table, S> Query<T, S> {
     /// Returns only rows that fulfil the condition. If called repeatedly, rows must fulfil all of the conditions.
     ///
     /// ```
-    /// # struct GaiaSource;
-    /// # impl gaia_access::Table for GaiaSource {
-    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() {
+    /// # use gaia_source as gs;
+    /// gs::query().filter(gs::RA.lt(5.0));
     /// # }
-    /// # struct ApClass;
-    /// # impl gaia_access::Table for ApClass {
-    /// #     const NAME: &'static str = "gaiadr4.ap_class";
-    /// # }
-    /// # use gaia_access::{Column, Query};
-    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
-    ///
-    /// Query::<GaiaSource>::new().filter(RA.lt(5.0));
     /// ```
     ///
     /// Conditions on another table do not compile:
     ///
     /// ```compile_fail,E0308
-    /// # struct GaiaSource;
-    /// # impl gaia_access::Table for GaiaSource {
-    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() {
+    /// # use gaia_source as gs;
+    /// ap_class::query().filter(gs::RA.lt(5.0));
     /// # }
-    /// # struct ApClass;
-    /// # impl gaia_access::Table for ApClass {
-    /// #     const NAME: &'static str = "gaiadr4.ap_class";
-    /// # }
-    /// # use gaia_access::{Column, Query};
-    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
-    ///
-    /// Query::<ApClass>::new().filter(RA.lt(5.0));
     /// ```
     pub fn filter(mut self, condition: Condition<T>) -> Self {
         self.conditions.push(condition);
@@ -147,15 +113,12 @@ impl<T: Table, S> Query<T, S> {
     /// This is a shortcut for [`Client::count`] with default settings.
     ///
     /// ```no_run
-    /// # struct GaiaSource;
-    /// # impl gaia_access::Table for GaiaSource {
-    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() -> Result<(), gaia_access::Error> {
+    /// # use gaia_source as gs;
+    /// let count = gs::query().filter(gs::RA.lt(5.0)).count()?;
+    /// # Ok(())
     /// # }
-    /// # use gaia_access::{Column, Query};
-    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
-    ///
-    /// let count = Query::<GaiaSource>::new().filter(RA.lt(5.0)).count()?;
-    /// # Ok::<(), gaia_access::Error>(())
     /// ```
     pub fn count(&self) -> Result<u64, Error> {
         Client::new().count(self)
@@ -163,9 +126,9 @@ impl<T: Table, S> Query<T, S> {
 
     /// A query for the number of rows that fulfil the conditions. It ignores `top`, which the archive would apply to
     /// the single row of the result.
-    pub(crate) fn counting(&self) -> Query<T, Required<T, i64>> {
+    pub(crate) fn counting(&self) -> Query<T, Required<Count<T>>> {
         Query {
-            selection: Column::new("COUNT(*)").required(),
+            selection: Column::new().required(),
             conditions: self.conditions.clone(),
             top: None,
             marker: PhantomData,
@@ -203,30 +166,26 @@ impl<T: Table, S: Selection<T>> Query<T, S> {
     /// The archive is often overloaded, which is an error as well. [`Client::retry`] repeats the request instead.
     ///
     /// ```no_run
-    /// # struct GaiaSource;
-    /// # impl gaia_access::Table for GaiaSource {
-    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
-    /// # }
-    /// # use gaia_access::{Column, Query};
-    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
-    ///
-    /// for ra in Query::<GaiaSource>::new().select(RA.required()).top(3).fetch()? {
-    ///     println!("{ra}");
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() -> Result<(), gaia_access::Error> {
+    /// # use gaia_source as gs;
+    /// for row in gs::query().select(gs::RA.required()).top(3).fetch()? {
+    ///     println!("{}", row.get(gs::RA));
     /// }
-    /// # Ok::<(), gaia_access::Error>(())
+    /// # Ok(())
+    /// # }
     /// ```
     ///
     /// A query without a selection cannot be sent:
     ///
     /// ```compile_fail,E0599
-    /// # struct GaiaSource;
-    /// # impl gaia_access::Table for GaiaSource {
-    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() {
+    /// # use gaia_source as gs;
+    /// gs::query().fetch();
     /// # }
-    /// # use gaia_access::Query;
-    /// Query::<GaiaSource>::new().fetch();
     /// ```
-    pub fn fetch(&self) -> Result<Vec<S::Row>, Error> {
+    pub fn fetch(&self) -> Result<Vec<Row<S>>, Error> {
         Client::new().fetch(self)
     }
 
@@ -235,30 +194,25 @@ impl<T: Table, S: Selection<T>> Query<T, S> {
     /// This is a shortcut for [`Client::fetch_batched`] with default settings. See there for the choice of the key.
     ///
     /// ```no_run
-    /// # mod gaia_source {
-    /// #     use gaia_access::Column;
-    /// #     pub struct Table;
-    /// #     impl gaia_access::Table for Table {
-    /// #         const NAME: &'static str = "gaiadr3.gaia_source";
-    /// #     }
-    /// #     pub fn query() -> gaia_access::Query<Table> { gaia_access::Query::new() }
-    /// #     pub const SOURCE_ID: Column<Table, i64> = Column::new("source_id");
-    /// #     pub const RA: Column<Table, f64> = Column::new("ra");
-    /// #     pub const PHOT_G_MEAN_MAG: Column<Table, f32> = Column::new("phot_g_mean_mag");
-    /// # }
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() -> Result<(), gaia_access::Error> {
     /// use gaia_source as gs;
     ///
     /// let query = gs::query()
     ///     .select(gs::RA.required())
     ///     .filter(gs::PHOT_G_MEAN_MAG.lt(11.0));
     /// for batch in query.fetch_batched(gs::SOURCE_ID) {
-    ///     for ra in batch? {
-    ///         println!("{ra}");
+    ///     for row in batch? {
+    ///         println!("{}", row.get(gs::RA));
     ///     }
     /// }
-    /// # Ok::<(), gaia_access::Error>(())
+    /// # Ok(())
+    /// # }
     /// ```
-    pub fn fetch_batched<V: Integer>(&self, key: Column<T, V>) -> Batches<T, S> {
+    pub fn fetch_batched<K>(&self, key: Column<K>) -> Batches<T, S>
+    where
+        K: ColumnSpec<Table = T, Value: Integer>,
+    {
         Client::new().fetch_batched(self, key)
     }
 
@@ -273,6 +227,15 @@ impl<T: Table, S: Selection<T>> Query<T, S> {
             marker: PhantomData,
         }
     }
+}
+
+/// The number of rows, which can be selected like a column.
+pub(crate) struct Count<T>(PhantomData<T>);
+
+impl<T: Table> ColumnSpec for Count<T> {
+    type Table = T;
+    type Value = i64;
+    const NAME: &'static str = "COUNT(*)";
 }
 
 // Derived implementations would require the same traits of T.
@@ -421,16 +384,16 @@ mod tests {
 
     #[test]
     fn users_can_write_generic_code() {
-        fn brightest<T: Table, S: Selection<T>>(
+        fn brightest<C: ColumnSpec<Value = f32>, S: Selection<C::Table>>(
             selection: S,
-            magnitude: Column<T, f32>,
-        ) -> Query<T, S> {
+            magnitude: Column<C>,
+        ) -> Query<C::Table, S> {
             Query::new().select(selection).filter(magnitude.lt(5.0))
         }
         assert!(brightest(LONG, FLOAT).to_adql().is_ok());
 
         // Every selection can be copied, so fetch_batched needs no further bound.
-        fn with_text() -> Query<TestTable, impl Selection<TestTable, Row = (i64, Option<String>)>> {
+        fn with_text() -> Query<TestTable, impl Selection<TestTable>> {
             query().select((LONG.required(), TEXT)).top(0)
         }
         assert!(with_text().fetch_batched(LONG).next().is_none());

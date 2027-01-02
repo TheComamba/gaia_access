@@ -15,129 +15,410 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// alpha ellipsoidal coefficient
-pub const ALPHA: crate::Column<Table, f32> = crate::Column::new("alpha");
+///
+/// Type: `f32`
+pub const ALPHA: crate::Column<Alpha> = crate::Column::new();
+
+/// Identifies the column [`ALPHA`](const@ALPHA).
+pub enum Alpha {}
+
+impl crate::ColumnSpec for Alpha {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alpha";
+}
 
 /// BP-band harmonics
 ///
 /// Unit: mag
-pub const HARMONIC_MODEL_PARAMS_BP: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("harmonic_model_params_bp");
+///
+/// Type: `Vec<f32>`
+pub const HARMONIC_MODEL_PARAMS_BP: crate::Column<HarmonicModelParamsBp> = crate::Column::new();
+
+/// Identifies the column [`HARMONIC_MODEL_PARAMS_BP`](const@HARMONIC_MODEL_PARAMS_BP).
+pub enum HarmonicModelParamsBp {}
+
+impl crate::ColumnSpec for HarmonicModelParamsBp {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "harmonic_model_params_bp";
+}
 
 /// BP-band harmonics errors
 ///
 /// Unit: mag
-pub const HARMONIC_MODEL_PARAMS_BP_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("harmonic_model_params_bp_error");
+///
+/// Type: `Vec<f32>`
+pub const HARMONIC_MODEL_PARAMS_BP_ERROR: crate::Column<HarmonicModelParamsBpError> =
+    crate::Column::new();
+
+/// Identifies the column [`HARMONIC_MODEL_PARAMS_BP_ERROR`](const@HARMONIC_MODEL_PARAMS_BP_ERROR).
+pub enum HarmonicModelParamsBpError {}
+
+impl crate::ColumnSpec for HarmonicModelParamsBpError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "harmonic_model_params_bp_error";
+}
 
 /// G-band harmonics
 ///
 /// Unit: mag
-pub const HARMONIC_MODEL_PARAMS_G: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("harmonic_model_params_g");
+///
+/// Type: `Vec<f32>`
+pub const HARMONIC_MODEL_PARAMS_G: crate::Column<HarmonicModelParamsG> = crate::Column::new();
+
+/// Identifies the column [`HARMONIC_MODEL_PARAMS_G`](const@HARMONIC_MODEL_PARAMS_G).
+pub enum HarmonicModelParamsG {}
+
+impl crate::ColumnSpec for HarmonicModelParamsG {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "harmonic_model_params_g";
+}
 
 /// G-band harmonics errors
 ///
 /// Unit: mag
-pub const HARMONIC_MODEL_PARAMS_G_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("harmonic_model_params_g_error");
+///
+/// Type: `Vec<f32>`
+pub const HARMONIC_MODEL_PARAMS_G_ERROR: crate::Column<HarmonicModelParamsGError> =
+    crate::Column::new();
+
+/// Identifies the column [`HARMONIC_MODEL_PARAMS_G_ERROR`](const@HARMONIC_MODEL_PARAMS_G_ERROR).
+pub enum HarmonicModelParamsGError {}
+
+impl crate::ColumnSpec for HarmonicModelParamsGError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "harmonic_model_params_g_error";
+}
 
 /// RP-band harmonics
 ///
 /// Unit: mag
-pub const HARMONIC_MODEL_PARAMS_RP: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("harmonic_model_params_rp");
+///
+/// Type: `Vec<f32>`
+pub const HARMONIC_MODEL_PARAMS_RP: crate::Column<HarmonicModelParamsRp> = crate::Column::new();
+
+/// Identifies the column [`HARMONIC_MODEL_PARAMS_RP`](const@HARMONIC_MODEL_PARAMS_RP).
+pub enum HarmonicModelParamsRp {}
+
+impl crate::ColumnSpec for HarmonicModelParamsRp {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "harmonic_model_params_rp";
+}
 
 /// RP-band harmonics errors
 ///
 /// Unit: mag
-pub const HARMONIC_MODEL_PARAMS_RP_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("harmonic_model_params_rp_error");
+///
+/// Type: `Vec<f32>`
+pub const HARMONIC_MODEL_PARAMS_RP_ERROR: crate::Column<HarmonicModelParamsRpError> =
+    crate::Column::new();
+
+/// Identifies the column [`HARMONIC_MODEL_PARAMS_RP_ERROR`](const@HARMONIC_MODEL_PARAMS_RP_ERROR).
+pub enum HarmonicModelParamsRpError {}
+
+impl crate::ColumnSpec for HarmonicModelParamsRpError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "harmonic_model_params_rp_error";
+}
 
 /// Harmonics model mean BP-band magnitude
 ///
 /// Unit: mag
-pub const MODEL_MEAN_BP: crate::Column<Table, f32> = crate::Column::new("model_mean_bp");
+///
+/// Type: `f32`
+pub const MODEL_MEAN_BP: crate::Column<ModelMeanBp> = crate::Column::new();
+
+/// Identifies the column [`MODEL_MEAN_BP`](const@MODEL_MEAN_BP).
+pub enum ModelMeanBp {}
+
+impl crate::ColumnSpec for ModelMeanBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_mean_bp";
+}
 
 /// Harmonics model mean BP-band magnitude error
 ///
 /// Unit: mag
-pub const MODEL_MEAN_BP_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("model_mean_bp_error");
+///
+/// Type: `f32`
+pub const MODEL_MEAN_BP_ERROR: crate::Column<ModelMeanBpError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_MEAN_BP_ERROR`](const@MODEL_MEAN_BP_ERROR).
+pub enum ModelMeanBpError {}
+
+impl crate::ColumnSpec for ModelMeanBpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_mean_bp_error";
+}
 
 /// Harmonics model mean G-band magnitude
 ///
 /// Unit: mag
-pub const MODEL_MEAN_G: crate::Column<Table, f32> = crate::Column::new("model_mean_g");
+///
+/// Type: `f32`
+pub const MODEL_MEAN_G: crate::Column<ModelMeanG> = crate::Column::new();
+
+/// Identifies the column [`MODEL_MEAN_G`](const@MODEL_MEAN_G).
+pub enum ModelMeanG {}
+
+impl crate::ColumnSpec for ModelMeanG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_mean_g";
+}
 
 /// Harmonics model mean G-band magnitude error
 ///
 /// Unit: mag
-pub const MODEL_MEAN_G_ERROR: crate::Column<Table, f32> = crate::Column::new("model_mean_g_error");
+///
+/// Type: `f32`
+pub const MODEL_MEAN_G_ERROR: crate::Column<ModelMeanGError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_MEAN_G_ERROR`](const@MODEL_MEAN_G_ERROR).
+pub enum ModelMeanGError {}
+
+impl crate::ColumnSpec for ModelMeanGError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_mean_g_error";
+}
 
 /// Harmonics model mean RP-band magnitude
 ///
 /// Unit: mag
-pub const MODEL_MEAN_RP: crate::Column<Table, f32> = crate::Column::new("model_mean_rp");
+///
+/// Type: `f32`
+pub const MODEL_MEAN_RP: crate::Column<ModelMeanRp> = crate::Column::new();
+
+/// Identifies the column [`MODEL_MEAN_RP`](const@MODEL_MEAN_RP).
+pub enum ModelMeanRp {}
+
+impl crate::ColumnSpec for ModelMeanRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_mean_rp";
+}
 
 /// Harmonics model mean RP-band magnitude error
 ///
 /// Unit: mag
-pub const MODEL_MEAN_RP_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("model_mean_rp_error");
+///
+/// Type: `f32`
+pub const MODEL_MEAN_RP_ERROR: crate::Column<ModelMeanRpError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_MEAN_RP_ERROR`](const@MODEL_MEAN_RP_ERROR).
+pub enum ModelMeanRpError {}
+
+impl crate::ColumnSpec for ModelMeanRpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_mean_rp_error";
+}
 
 /// Modified minimum mass ratio
-pub const MOD_MIN_MASS_RATIO: crate::Column<Table, f32> = crate::Column::new("mod_min_mass_ratio");
+///
+/// Type: `f32`
+pub const MOD_MIN_MASS_RATIO: crate::Column<ModMinMassRatio> = crate::Column::new();
+
+/// Identifies the column [`MOD_MIN_MASS_RATIO`](const@MOD_MIN_MASS_RATIO).
+pub enum ModMinMassRatio {}
+
+impl crate::ColumnSpec for ModMinMassRatio {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mod_min_mass_ratio";
+}
 
 /// 15.9 percentile modified minimum mass ratio
-pub const MOD_MIN_MASS_RATIO_ONE_SIGMA: crate::Column<Table, f32> =
-    crate::Column::new("mod_min_mass_ratio_one_sigma");
+///
+/// Type: `f32`
+pub const MOD_MIN_MASS_RATIO_ONE_SIGMA: crate::Column<ModMinMassRatioOneSigma> =
+    crate::Column::new();
+
+/// Identifies the column [`MOD_MIN_MASS_RATIO_ONE_SIGMA`](const@MOD_MIN_MASS_RATIO_ONE_SIGMA).
+pub enum ModMinMassRatioOneSigma {}
+
+impl crate::ColumnSpec for ModMinMassRatioOneSigma {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mod_min_mass_ratio_one_sigma";
+}
 
 /// 0.135 percentile modified minimum mass ratio
-pub const MOD_MIN_MASS_RATIO_THREE_SIGMA: crate::Column<Table, f32> =
-    crate::Column::new("mod_min_mass_ratio_three_sigma");
+///
+/// Type: `f32`
+pub const MOD_MIN_MASS_RATIO_THREE_SIGMA: crate::Column<ModMinMassRatioThreeSigma> =
+    crate::Column::new();
+
+/// Identifies the column [`MOD_MIN_MASS_RATIO_THREE_SIGMA`](const@MOD_MIN_MASS_RATIO_THREE_SIGMA).
+pub enum ModMinMassRatioThreeSigma {}
+
+impl crate::ColumnSpec for ModMinMassRatioThreeSigma {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mod_min_mass_ratio_three_sigma";
+}
 
 /// Orbital period
 ///
 /// Unit: d
-pub const PERIOD: crate::Column<Table, f64> = crate::Column::new("period");
+///
+/// Type: `f64`
+pub const PERIOD: crate::Column<Period> = crate::Column::new();
+
+/// Identifies the column [`PERIOD`](const@PERIOD).
+pub enum Period {}
+
+impl crate::ColumnSpec for Period {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "period";
+}
 
 /// Orbital period error
 ///
 /// Unit: d
-pub const PERIOD_ERROR: crate::Column<Table, f32> = crate::Column::new("period_error");
+///
+/// Type: `f32`
+pub const PERIOD_ERROR: crate::Column<PeriodError> = crate::Column::new();
+
+/// Identifies the column [`PERIOD_ERROR`](const@PERIOD_ERROR).
+pub enum PeriodError {}
+
+impl crate::ColumnSpec for PeriodError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "period_error";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// BP-band reference time
 ///
 /// Unit: d
-pub const T0_BP: crate::Column<Table, f64> = crate::Column::new("t0_bp");
+///
+/// Type: `f64`
+pub const T0_BP: crate::Column<T0Bp> = crate::Column::new();
+
+/// Identifies the column [`T0_BP`](const@T0_BP).
+pub enum T0Bp {}
+
+impl crate::ColumnSpec for T0Bp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "t0_bp";
+}
 
 /// BP-band reference time error
 ///
 /// Unit: d
-pub const T0_BP_ERROR: crate::Column<Table, f32> = crate::Column::new("t0_bp_error");
+///
+/// Type: `f32`
+pub const T0_BP_ERROR: crate::Column<T0BpError> = crate::Column::new();
+
+/// Identifies the column [`T0_BP_ERROR`](const@T0_BP_ERROR).
+pub enum T0BpError {}
+
+impl crate::ColumnSpec for T0BpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "t0_bp_error";
+}
 
 /// G-band reference time
 ///
 /// Unit: d
-pub const T0_G: crate::Column<Table, f64> = crate::Column::new("t0_g");
+///
+/// Type: `f64`
+pub const T0_G: crate::Column<T0G> = crate::Column::new();
+
+/// Identifies the column [`T0_G`](const@T0_G).
+pub enum T0G {}
+
+impl crate::ColumnSpec for T0G {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "t0_g";
+}
 
 /// G-band reference time error
 ///
 /// Unit: d
-pub const T0_G_ERROR: crate::Column<Table, f32> = crate::Column::new("t0_g_error");
+///
+/// Type: `f32`
+pub const T0_G_ERROR: crate::Column<T0GError> = crate::Column::new();
+
+/// Identifies the column [`T0_G_ERROR`](const@T0_G_ERROR).
+pub enum T0GError {}
+
+impl crate::ColumnSpec for T0GError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "t0_g_error";
+}
 
 /// RP-band reference time
 ///
 /// Unit: d
-pub const T0_RP: crate::Column<Table, f64> = crate::Column::new("t0_rp");
+///
+/// Type: `f64`
+pub const T0_RP: crate::Column<T0Rp> = crate::Column::new();
+
+/// Identifies the column [`T0_RP`](const@T0_RP).
+pub enum T0Rp {}
+
+impl crate::ColumnSpec for T0Rp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "t0_rp";
+}
 
 /// RP-band reference time error
 ///
 /// Unit: d
-pub const T0_RP_ERROR: crate::Column<Table, f32> = crate::Column::new("t0_rp_error");
+///
+/// Type: `f32`
+pub const T0_RP_ERROR: crate::Column<T0RpError> = crate::Column::new();
+
+/// Identifies the column [`T0_RP_ERROR`](const@T0_RP_ERROR).
+pub enum T0RpError {}
+
+impl crate::ColumnSpec for T0RpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "t0_rp_error";
+}

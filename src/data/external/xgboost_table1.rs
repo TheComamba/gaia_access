@@ -17,30 +17,107 @@ pub fn query() -> crate::Query<Table> {
 /// Apparent CatWISE 2020 W1 magnitude
 ///
 /// Unit: mag
-pub const CATWISE_W1: crate::Column<Table, f64> = crate::Column::new("catwise_w1");
+///
+/// Type: `f64`
+pub const CATWISE_W1: crate::Column<CatwiseW1> = crate::Column::new();
+
+/// Identifies the column [`CATWISE_W1`](const@CATWISE_W1).
+pub enum CatwiseW1 {}
+
+impl crate::ColumnSpec for CatwiseW1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "catwise_w1";
+}
 
 /// Apparent CatWISE 2020 W2 magnitude
 ///
 /// Unit: mag
-pub const CATWISE_W2: crate::Column<Table, f64> = crate::Column::new("catwise_w2");
+///
+/// Type: `f64`
+pub const CATWISE_W2: crate::Column<CatwiseW2> = crate::Column::new();
+
+/// Identifies the column [`CATWISE_W2`](const@CATWISE_W2).
+pub enum CatwiseW2 {}
+
+impl crate::ColumnSpec for CatwiseW2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "catwise_w2";
+}
 
 /// Flag for membership in training sample
-pub const IN_TRAINING_SAMPLE: crate::Column<Table, bool> = crate::Column::new("in_training_sample");
+///
+/// Type: `bool`
+pub const IN_TRAINING_SAMPLE: crate::Column<InTrainingSample> = crate::Column::new();
+
+/// Identifies the column [`IN_TRAINING_SAMPLE`](const@IN_TRAINING_SAMPLE).
+pub enum InTrainingSample {}
+
+impl crate::ColumnSpec for InTrainingSample {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_training_sample";
+}
 
 /// XGBoost estimate of log(g)
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_XGBOOST: crate::Column<Table, f64> = crate::Column::new("logg_xgboost");
+///
+/// Type: `f64`
+pub const LOGG_XGBOOST: crate::Column<LoggXgboost> = crate::Column::new();
+
+/// Identifies the column [`LOGG_XGBOOST`](const@LOGG_XGBOOST).
+pub enum LoggXgboost {}
+
+impl crate::ColumnSpec for LoggXgboost {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "logg_xgboost";
+}
 
 /// XGBoost estimate of \[M/H\]
 ///
 /// Unit: 'dex'
-pub const MH_XGBOOST: crate::Column<Table, f64> = crate::Column::new("mh_xgboost");
+///
+/// Type: `f64`
+pub const MH_XGBOOST: crate::Column<MhXgboost> = crate::Column::new();
+
+/// Identifies the column [`MH_XGBOOST`](const@MH_XGBOOST).
+pub enum MhXgboost {}
+
+impl crate::ColumnSpec for MhXgboost {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mh_xgboost";
+}
 
 /// Gaia DR3 source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// XGBoost estimate of Teff
 ///
 /// Unit: K
-pub const TEFF_XGBOOST: crate::Column<Table, f64> = crate::Column::new("teff_xgboost");
+///
+/// Type: `f64`
+pub const TEFF_XGBOOST: crate::Column<TeffXgboost> = crate::Column::new();
+
+/// Identifies the column [`TEFF_XGBOOST`](const@TEFF_XGBOOST).
+pub enum TeffXgboost {}
+
+impl crate::ColumnSpec for TeffXgboost {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "teff_xgboost";
+}

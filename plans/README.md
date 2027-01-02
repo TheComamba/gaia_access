@@ -27,13 +27,17 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
 
 **Core types**
 
-- Everything is re-exported at the crate root from private modules: `Table`, `Column`, `Required`, `Value`,
-  `Comparable`, `Ordered`, `Integer`, `Selection`, `Condition`, `Query`, `Client`, `Batches`, `UntypedRows`,
-  `UntypedValue`, `Error`, `HttpError`.
+- Everything is re-exported at the crate root from private modules: `Table`, `Column`, `ColumnSpec`,
+  `Required`, `Value`, `Comparable`, `Ordered`, `Integer`, `Selection`, `Row`, `Contains`, `Condition`, `Query`, `Client`,
+  `Batches`, `UntypedRows`, `UntypedValue`, `Error`, `HttpError`.
+- [row.rs](../src/row.rs) finds a column in a selection at compile time: `Contains<C, I>` has one implementation for each
+  position in a tuple, and the compiler infers the position `I`.
+- [doc_tables.rs](../src/doc_tables.rs) is not a module of the crate. The examples in the documentation include it,
+  because they have to work without any feature.
 - [client.rs](../src/client.rs) is the only file that sends requests. `Client::send(adql)` sends one, repeats it
   as set by `Client::retry`, and returns the parsed `Response`, without checking for truncation. `check_complete` does
   that, and its callers decide when.
-- `Response::into_rows(&selection)` and `Response::into_untyped_rows()` in [response.rs](../src/response.rs) decode it.
+- `Response::into_values(&selection)` and `Response::into_untyped_rows()` in [response.rs](../src/response.rs) decode it.
 - [batches.rs](../src/batches.rs) holds `Batches`, the iterator of `fetch_batched`. Its state changes only when
   a request succeeds.
 - A timeout and an answer above the size limit are an `Error::Http`. Its type `HttpError` is opaque, but
@@ -50,7 +54,7 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
   unknown types, and on names that are not valid or not unique in Rust. HTTP 503 and connection failures are retried
   for about ten minutes.
 - All 12,073 columns of 368 tables are generated, one file per table: `src/data/<schema>/<table>.rs` with the marker
-  `Table`, `query()` and one constant per column. Everything is sorted by name, so the order in which the archive
+  `Table`, `query()`, and one constant and one type per column. Everything is sorted by name, so the order in which the archive
   answers does not matter.
 - `mod data` is private, and `src/lib.rs` re-exports its schemas: `gaia_access::gaiadr3::gaia_source::RA`.
 - Descriptions are shown literally, without interpreting their LaTeX or HTML. Only URLs and lists are formatted.
@@ -141,7 +145,7 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
   `cargo update -p <name> --precise <version>`.
 - `serde_json` needs its feature `float_roundtrip`, otherwise the last digit of a decoded number can be wrong.
 - Methods of a sealed trait cannot return an associated type of the public trait that extends it. The internal
-  methods of `Selection` and `Comparable` are therefore `#[doc(hidden)]` in the public traits.
+  methods of `Contains` and `Comparable` are therefore `#[doc(hidden)]` in the public traits.
 - Stable `rustdoc` does not check the error codes of `compile_fail` tests. Check them with
   `RUSTC_BOOTSTRAP=1 cargo test --doc`.
 - Descriptions from the archive contain indented lines, brackets, HTML and bare URLs. Unescaped, rustdoc warns about

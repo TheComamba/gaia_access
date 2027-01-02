@@ -15,67 +15,241 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Component object flag
-pub const COMPONENT_FLAG: crate::Column<Table, i16> = crate::Column::new("component_flag");
+///
+/// Type: `i16`
+pub const COMPONENT_FLAG: crate::Column<ComponentFlag> = crate::Column::new();
+
+/// Identifies the column [`COMPONENT_FLAG`](const@COMPONENT_FLAG).
+pub enum ComponentFlag {}
+
+impl crate::ColumnSpec for ComponentFlag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "component_flag";
+}
 
 /// Index of the component for this sourceId
-pub const COMPONENT_ID: crate::Column<Table, i32> = crate::Column::new("component_id");
+///
+/// Type: `i32`
+pub const COMPONENT_ID: crate::Column<ComponentId> = crate::Column::new();
+
+/// Identifies the column [`COMPONENT_ID`](const@COMPONENT_ID).
+pub enum ComponentId {}
+
+impl crate::ColumnSpec for ComponentId {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "component_id";
+}
 
 /// Mean declination of the clusters of measurements
 ///
 /// Unit: deg
-pub const DEC_COMPONENT: crate::Column<Table, f64> = crate::Column::new("dec_component");
+///
+/// Type: `f64`
+pub const DEC_COMPONENT: crate::Column<DecComponent> = crate::Column::new();
+
+/// Identifies the column [`DEC_COMPONENT`](const@DEC_COMPONENT).
+pub enum DecComponent {}
+
+impl crate::ColumnSpec for DecComponent {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec_component";
+}
 
 /// Standard deviation of the declination measurements
 ///
 /// Unit: mas
-pub const DEC_STD_COMPONENT: crate::Column<Table, f32> = crate::Column::new("dec_std_component");
+///
+/// Type: `f32`
+pub const DEC_STD_COMPONENT: crate::Column<DecStdComponent> = crate::Column::new();
+
+/// Identifies the column [`DEC_STD_COMPONENT`](const@DEC_STD_COMPONENT).
+pub enum DecStdComponent {}
+
+impl crate::ColumnSpec for DecStdComponent {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dec_std_component";
+}
 
 /// GravLens flag
-pub const FLAG: crate::Column<Table, i16> = crate::Column::new("flag");
+///
+/// Type: `i16`
+pub const FLAG: crate::Column<Flag> = crate::Column::new();
+
+/// Identifies the column [`FLAG`](const@FLAG).
+pub enum Flag {}
+
+impl crate::ColumnSpec for Flag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "flag";
+}
 
 /// Mean G flux of the component
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const G_FLUX_COMPONENT: crate::Column<Table, f64> = crate::Column::new("g_flux_component");
+///
+/// Type: `f64`
+pub const G_FLUX_COMPONENT: crate::Column<GFluxComponent> = crate::Column::new();
+
+/// Identifies the column [`G_FLUX_COMPONENT`](const@G_FLUX_COMPONENT).
+pub enum GFluxComponent {}
+
+impl crate::ColumnSpec for GFluxComponent {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_flux_component";
+}
 
 /// Uncertainty of the mean flux value for this component
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const G_FLUX_COMPONENT_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("g_flux_component_error");
+///
+/// Type: `f32`
+pub const G_FLUX_COMPONENT_ERROR: crate::Column<GFluxComponentError> = crate::Column::new();
+
+/// Identifies the column [`G_FLUX_COMPONENT_ERROR`](const@G_FLUX_COMPONENT_ERROR).
+pub enum GFluxComponentError {}
+
+impl crate::ColumnSpec for GFluxComponentError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_flux_component_error";
+}
 
 /// Mean onboard G magnitude of the component
 ///
 /// Unit: mag
-pub const G_MAG_COMPONENT: crate::Column<Table, f32> = crate::Column::new("g_mag_component");
+///
+/// Type: `f32`
+pub const G_MAG_COMPONENT: crate::Column<GMagComponent> = crate::Column::new();
+
+/// Identifies the column [`G_MAG_COMPONENT`](const@G_MAG_COMPONENT).
+pub enum GMagComponent {}
+
+impl crate::ColumnSpec for GMagComponent {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_mag_component";
+}
 
 /// Standard deviation of the onboard G magnitude of the component
 ///
 /// Unit: mag
-pub const G_MAG_STD_COMPONENT: crate::Column<Table, f32> =
-    crate::Column::new("g_mag_std_component");
+///
+/// Type: `f32`
+pub const G_MAG_STD_COMPONENT: crate::Column<GMagStdComponent> = crate::Column::new();
+
+/// Identifies the column [`G_MAG_STD_COMPONENT`](const@G_MAG_STD_COMPONENT).
+pub enum GMagStdComponent {}
+
+impl crate::ColumnSpec for GMagStdComponent {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_mag_std_component";
+}
 
 /// The name of the gravitational lens candidate
-pub const NAME: crate::Column<Table, String> = crate::Column::new("name");
+///
+/// Type: `String`
+pub const NAME: crate::Column<Name> = crate::Column::new();
+
+/// Identifies the column [`NAME`](const@NAME).
+pub enum Name {}
+
+impl crate::ColumnSpec for Name {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "name";
+}
 
 /// Number of components
-pub const N_COMPONENTS: crate::Column<Table, i32> = crate::Column::new("n_components");
+///
+/// Type: `i32`
+pub const N_COMPONENTS: crate::Column<NComponents> = crate::Column::new();
+
+/// Identifies the column [`N_COMPONENTS`](const@N_COMPONENTS).
+pub enum NComponents {}
+
+impl crate::ColumnSpec for NComponents {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "n_components";
+}
 
 /// Number of valid observations used for this component
-pub const N_OBS_COMPONENT: crate::Column<Table, i16> = crate::Column::new("n_obs_component");
+///
+/// Type: `i16`
+pub const N_OBS_COMPONENT: crate::Column<NObsComponent> = crate::Column::new();
+
+/// Identifies the column [`N_OBS_COMPONENT`](const@N_OBS_COMPONENT).
+pub enum NObsComponent {}
+
+impl crate::ColumnSpec for NObsComponent {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "n_obs_component";
+}
 
 /// Mean right ascension of the component
 ///
 /// Unit: deg
-pub const RA_COMPONENT: crate::Column<Table, f64> = crate::Column::new("ra_component");
+///
+/// Type: `f64`
+pub const RA_COMPONENT: crate::Column<RaComponent> = crate::Column::new();
+
+/// Identifies the column [`RA_COMPONENT`](const@RA_COMPONENT).
+pub enum RaComponent {}
+
+impl crate::ColumnSpec for RaComponent {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_component";
+}
 
 /// Standard deviation of the right ascension of the component
 ///
 /// Unit: mas
-pub const RA_STD_COMPONENT: crate::Column<Table, f32> = crate::Column::new("ra_std_component");
+///
+/// Type: `f32`
+pub const RA_STD_COMPONENT: crate::Column<RaStdComponent> = crate::Column::new();
+
+/// Identifies the column [`RA_STD_COMPONENT`](const@RA_STD_COMPONENT).
+pub enum RaStdComponent {}
+
+impl crate::ColumnSpec for RaStdComponent {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra_std_component";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

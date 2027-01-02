@@ -17,44 +17,172 @@ pub fn query() -> crate::Query<Table> {
 /// Variability amplitude for the G band
 ///
 /// Unit: mag
-pub const AMPLITUDE_G: crate::Column<Table, f32> = crate::Column::new("amplitude_g");
+///
+/// Type: `f32`
+pub const AMPLITUDE_G: crate::Column<AmplitudeG> = crate::Column::new();
+
+/// Identifies the column [`AMPLITUDE_G`](const@AMPLITUDE_G).
+pub enum AmplitudeG {}
+
+impl crate::ColumnSpec for AmplitudeG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "amplitude_g";
+}
 
 /// Assymmetry (M) index for the G band
-pub const ASYMMETRY_INDEX_G: crate::Column<Table, f32> = crate::Column::new("asymmetry_index_g");
+///
+/// Type: `f32`
+pub const ASYMMETRY_INDEX_G: crate::Column<AsymmetryIndexG> = crate::Column::new();
+
+/// Identifies the column [`ASYMMETRY_INDEX_G`](const@ASYMMETRY_INDEX_G).
+pub enum AsymmetryIndexG {}
+
+impl crate::ColumnSpec for AsymmetryIndexG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "asymmetry_index_g";
+}
 
 /// Label of variability based on the G vs G-RP analysis
-pub const COLOUR_LABEL: crate::Column<Table, String> = crate::Column::new("colour_label");
+///
+/// Type: `String`
+pub const COLOUR_LABEL: crate::Column<ColourLabel> = crate::Column::new();
+
+/// Identifies the column [`COLOUR_LABEL`](const@COLOUR_LABEL).
+pub enum ColourLabel {}
+
+impl crate::ColumnSpec for ColourLabel {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "colour_label";
+}
 
 /// Spearman correlation between G and G-RP
-pub const CORRELATION_GVS_G_RP: crate::Column<Table, f32> =
-    crate::Column::new("correlation_gvs_g_rp");
+///
+/// Type: `f32`
+pub const CORRELATION_GVS_G_RP: crate::Column<CorrelationGvsGRp> = crate::Column::new();
+
+/// Identifies the column [`CORRELATION_GVS_G_RP`](const@CORRELATION_GVS_G_RP).
+pub enum CorrelationGvsGRp {}
+
+impl crate::ColumnSpec for CorrelationGvsGRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "correlation_gvs_g_rp";
+}
 
 /// Variability class based on the Q-M indices for the G band
-pub const PERIODICITY_ASYMMETRY_CLASS_G: crate::Column<Table, String> =
-    crate::Column::new("periodicity_asymmetry_class_g");
+///
+/// Type: `String`
+pub const PERIODICITY_ASYMMETRY_CLASS_G: crate::Column<PeriodicityAsymmetryClassG> =
+    crate::Column::new();
+
+/// Identifies the column [`PERIODICITY_ASYMMETRY_CLASS_G`](const@PERIODICITY_ASYMMETRY_CLASS_G).
+pub enum PeriodicityAsymmetryClassG {}
+
+impl crate::ColumnSpec for PeriodicityAsymmetryClassG {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "periodicity_asymmetry_class_g";
+}
 
 /// Periodicity (Q) index for the G band
-pub const PERIODICITY_INDEX_G: crate::Column<Table, f32> =
-    crate::Column::new("periodicity_index_g");
+///
+/// Type: `f32`
+pub const PERIODICITY_INDEX_G: crate::Column<PeriodicityIndexG> = crate::Column::new();
+
+/// Identifies the column [`PERIODICITY_INDEX_G`](const@PERIODICITY_INDEX_G).
+pub enum PeriodicityIndexG {}
+
+impl crate::ColumnSpec for PeriodicityIndexG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "periodicity_index_g";
+}
 
 /// Fitted slope in the G vs G-RP plane
-pub const SLOPE_GVS_G_RP: crate::Column<Table, f32> = crate::Column::new("slope_gvs_g_rp");
+///
+/// Type: `f32`
+pub const SLOPE_GVS_G_RP: crate::Column<SlopeGvsGRp> = crate::Column::new();
+
+/// Identifies the column [`SLOPE_GVS_G_RP`](const@SLOPE_GVS_G_RP).
+pub enum SlopeGvsGRp {}
+
+impl crate::ColumnSpec for SlopeGvsGRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "slope_gvs_g_rp";
+}
 
 /// Error of the slope in the G vs G-RP plane
-pub const SLOPE_GVS_G_RP_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("slope_gvs_g_rp_error");
+///
+/// Type: `f32`
+pub const SLOPE_GVS_G_RP_ERROR: crate::Column<SlopeGvsGRpError> = crate::Column::new();
+
+/// Identifies the column [`SLOPE_GVS_G_RP_ERROR`](const@SLOPE_GVS_G_RP_ERROR).
+pub enum SlopeGvsGRpError {}
+
+impl crate::ColumnSpec for SlopeGvsGRpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "slope_gvs_g_rp_error";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Variability timescale for the G band
 ///
 /// Unit: d
-pub const TIMESCALE_G: crate::Column<Table, f32> = crate::Column::new("timescale_g");
+///
+/// Type: `f32`
+pub const TIMESCALE_G: crate::Column<TimescaleG> = crate::Column::new();
+
+/// Identifies the column [`TIMESCALE_G`](const@TIMESCALE_G).
+pub enum TimescaleG {}
+
+impl crate::ColumnSpec for TimescaleG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "timescale_g";
+}
 
 /// Method used to assign the variability timescale for the G band
-pub const TIMESCALE_METHOD_G: crate::Column<Table, String> =
-    crate::Column::new("timescale_method_g");
+///
+/// Type: `String`
+pub const TIMESCALE_METHOD_G: crate::Column<TimescaleMethodG> = crate::Column::new();
+
+/// Identifies the column [`TIMESCALE_METHOD_G`](const@TIMESCALE_METHOD_G).
+pub enum TimescaleMethodG {}
+
+impl crate::ColumnSpec for TimescaleMethodG {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "timescale_method_g";
+}

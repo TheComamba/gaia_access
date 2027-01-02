@@ -17,289 +17,911 @@ pub fn query() -> crate::Query<Table> {
 /// Argument of periastron
 ///
 /// Unit: deg
-pub const ARG_PERIASTRON: crate::Column<Table, f64> = crate::Column::new("arg_periastron");
+///
+/// Type: `f64`
+pub const ARG_PERIASTRON: crate::Column<ArgPeriastron> = crate::Column::new();
+
+/// Identifies the column [`ARG_PERIASTRON`](const@ARG_PERIASTRON).
+pub enum ArgPeriastron {}
+
+impl crate::ColumnSpec for ArgPeriastron {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "arg_periastron";
+}
 
 /// Standard error of Argument of periastron
 ///
 /// Unit: deg
-pub const ARG_PERIASTRON_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("arg_periastron_error");
+///
+/// Type: `f32`
+pub const ARG_PERIASTRON_ERROR: crate::Column<ArgPeriastronError> = crate::Column::new();
+
+/// Identifies the column [`ARG_PERIASTRON_ERROR`](const@ARG_PERIASTRON_ERROR).
+pub enum ArgPeriastronError {}
+
+impl crate::ColumnSpec for ArgPeriastronError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "arg_periastron_error";
+}
 
 /// Astrometric jitter term of the primary
 ///
 /// Unit: mas
-pub const ASTROMETRIC_JITTER_PRIMARY: crate::Column<Table, f32> =
-    crate::Column::new("astrometric_jitter_primary");
+///
+/// Type: `f32`
+pub const ASTROMETRIC_JITTER_PRIMARY: crate::Column<AstrometricJitterPrimary> =
+    crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_JITTER_PRIMARY`](const@ASTROMETRIC_JITTER_PRIMARY).
+pub enum AstrometricJitterPrimary {}
+
+impl crate::ColumnSpec for AstrometricJitterPrimary {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astrometric_jitter_primary";
+}
 
 /// Astrometric jitter standard error of the primary
 ///
 /// Unit: mas
-pub const ASTROMETRIC_JITTER_PRIMARY_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("astrometric_jitter_primary_error");
+///
+/// Type: `f32`
+pub const ASTROMETRIC_JITTER_PRIMARY_ERROR: crate::Column<AstrometricJitterPrimaryError> =
+    crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_JITTER_PRIMARY_ERROR`](const@ASTROMETRIC_JITTER_PRIMARY_ERROR).
+pub enum AstrometricJitterPrimaryError {}
+
+impl crate::ColumnSpec for AstrometricJitterPrimaryError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astrometric_jitter_primary_error";
+}
 
 /// Astrometric jitter term of the secondary
 ///
 /// Unit: mas
-pub const ASTROMETRIC_JITTER_SECONDARY: crate::Column<Table, f32> =
-    crate::Column::new("astrometric_jitter_secondary");
+///
+/// Type: `f32`
+pub const ASTROMETRIC_JITTER_SECONDARY: crate::Column<AstrometricJitterSecondary> =
+    crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_JITTER_SECONDARY`](const@ASTROMETRIC_JITTER_SECONDARY).
+pub enum AstrometricJitterSecondary {}
+
+impl crate::ColumnSpec for AstrometricJitterSecondary {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astrometric_jitter_secondary";
+}
 
 /// Astrometric jitter standard error of the secondary
 ///
 /// Unit: mas
-pub const ASTROMETRIC_JITTER_SECONDARY_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("astrometric_jitter_secondary_error");
+///
+/// Type: `f32`
+pub const ASTROMETRIC_JITTER_SECONDARY_ERROR: crate::Column<AstrometricJitterSecondaryError> =
+    crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_JITTER_SECONDARY_ERROR`](const@ASTROMETRIC_JITTER_SECONDARY_ERROR).
+pub enum AstrometricJitterSecondaryError {}
+
+impl crate::ColumnSpec for AstrometricJitterSecondaryError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astrometric_jitter_secondary_error";
+}
 
 /// Declination
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Standard error of Declination
 ///
 /// Unit: mas
-pub const DEC_ERROR: crate::Column<Table, f32> = crate::Column::new("dec_error");
+///
+/// Type: `f32`
+pub const DEC_ERROR: crate::Column<DecError> = crate::Column::new();
+
+/// Identifies the column [`DEC_ERROR`](const@DEC_ERROR).
+pub enum DecError {}
+
+impl crate::ColumnSpec for DecError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dec_error";
+}
 
 /// eccentricity
-pub const ECCENTRICITY: crate::Column<Table, f64> = crate::Column::new("eccentricity");
+///
+/// Type: `f64`
+pub const ECCENTRICITY: crate::Column<Eccentricity> = crate::Column::new();
+
+/// Identifies the column [`ECCENTRICITY`](const@ECCENTRICITY).
+pub enum Eccentricity {}
+
+impl crate::ColumnSpec for Eccentricity {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "eccentricity";
+}
 
 /// Lower confidence level (16th percentile) of the eccentricity
-pub const ECCENTRICITY_LOWER: crate::Column<Table, f32> = crate::Column::new("eccentricity_lower");
+///
+/// Type: `f32`
+pub const ECCENTRICITY_LOWER: crate::Column<EccentricityLower> = crate::Column::new();
+
+/// Identifies the column [`ECCENTRICITY_LOWER`](const@ECCENTRICITY_LOWER).
+pub enum EccentricityLower {}
+
+impl crate::ColumnSpec for EccentricityLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "eccentricity_lower";
+}
 
 /// Upper confidence level (84th percentile) of the eccentricity
-pub const ECCENTRICITY_UPPER: crate::Column<Table, f32> = crate::Column::new("eccentricity_upper");
+///
+/// Type: `f32`
+pub const ECCENTRICITY_UPPER: crate::Column<EccentricityUpper> = crate::Column::new();
+
+/// Identifies the column [`ECCENTRICITY_UPPER`](const@ECCENTRICITY_UPPER).
+pub enum EccentricityUpper {}
+
+impl crate::ColumnSpec for EccentricityUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "eccentricity_upper";
+}
 
 /// Flag on the orbit quality
-pub const FLAG: crate::Column<Table, String> = crate::Column::new("flag");
+///
+/// Type: `String`
+pub const FLAG: crate::Column<Flag> = crate::Column::new();
+
+/// Identifies the column [`FLAG`](const@FLAG).
+pub enum Flag {}
+
+impl crate::ColumnSpec for Flag {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flag";
+}
 
 /// goodness of fit in the Hipparcos sense
-pub const GOF: crate::Column<Table, f32> = crate::Column::new("gof");
+///
+/// Type: `f32`
+pub const GOF: crate::Column<Gof> = crate::Column::new();
+
+/// Identifies the column [`GOF`](const@GOF).
+pub enum Gof {}
+
+impl crate::ColumnSpec for Gof {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gof";
+}
 
 /// Orbital inclination
 ///
 /// Unit: deg
-pub const INCLINATION: crate::Column<Table, f64> = crate::Column::new("inclination");
+///
+/// Type: `f64`
+pub const INCLINATION: crate::Column<Inclination> = crate::Column::new();
+
+/// Identifies the column [`INCLINATION`](const@INCLINATION).
+pub enum Inclination {}
+
+impl crate::ColumnSpec for Inclination {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "inclination";
+}
 
 /// Standard error of Orbital inclination
 ///
 /// Unit: deg
-pub const INCLINATION_ERROR: crate::Column<Table, f32> = crate::Column::new("inclination_error");
+///
+/// Type: `f32`
+pub const INCLINATION_ERROR: crate::Column<InclinationError> = crate::Column::new();
+
+/// Identifies the column [`INCLINATION_ERROR`](const@INCLINATION_ERROR).
+pub enum InclinationError {}
+
+impl crate::ColumnSpec for InclinationError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "inclination_error";
+}
 
 /// Correlation between primary and secondary masses
-pub const MASSES_CORRELATION: crate::Column<Table, f32> = crate::Column::new("masses_correlation");
+///
+/// Type: `f32`
+pub const MASSES_CORRELATION: crate::Column<MassesCorrelation> = crate::Column::new();
+
+/// Identifies the column [`MASSES_CORRELATION`](const@MASSES_CORRELATION).
+pub enum MassesCorrelation {}
+
+impl crate::ColumnSpec for MassesCorrelation {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "masses_correlation";
+}
 
 /// Primary mass
 ///
 /// Unit: solMass
-pub const MASS_PRIMARY: crate::Column<Table, f32> = crate::Column::new("mass_primary");
+///
+/// Type: `f32`
+pub const MASS_PRIMARY: crate::Column<MassPrimary> = crate::Column::new();
+
+/// Identifies the column [`MASS_PRIMARY`](const@MASS_PRIMARY).
+pub enum MassPrimary {}
+
+impl crate::ColumnSpec for MassPrimary {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_primary";
+}
 
 /// Lower confidence level (16th percentile) of the primary mass
 ///
 /// Unit: solMass
-pub const MASS_PRIMARY_LOWER: crate::Column<Table, f32> = crate::Column::new("mass_primary_lower");
+///
+/// Type: `f32`
+pub const MASS_PRIMARY_LOWER: crate::Column<MassPrimaryLower> = crate::Column::new();
+
+/// Identifies the column [`MASS_PRIMARY_LOWER`](const@MASS_PRIMARY_LOWER).
+pub enum MassPrimaryLower {}
+
+impl crate::ColumnSpec for MassPrimaryLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_primary_lower";
+}
 
 /// Upper confidence level (84th percentile) of the primary mass
 ///
 /// Unit: solMass
-pub const MASS_PRIMARY_UPPER: crate::Column<Table, f32> = crate::Column::new("mass_primary_upper");
+///
+/// Type: `f32`
+pub const MASS_PRIMARY_UPPER: crate::Column<MassPrimaryUpper> = crate::Column::new();
+
+/// Identifies the column [`MASS_PRIMARY_UPPER`](const@MASS_PRIMARY_UPPER).
+pub enum MassPrimaryUpper {}
+
+impl crate::ColumnSpec for MassPrimaryUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_primary_upper";
+}
 
 /// Mass ratio
-pub const MASS_RATIO: crate::Column<Table, f64> = crate::Column::new("mass_ratio");
+///
+/// Type: `f64`
+pub const MASS_RATIO: crate::Column<MassRatio> = crate::Column::new();
+
+/// Identifies the column [`MASS_RATIO`](const@MASS_RATIO).
+pub enum MassRatio {}
+
+impl crate::ColumnSpec for MassRatio {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mass_ratio";
+}
 
 /// Standard error of Mass ratio
-pub const MASS_RATIO_ERROR: crate::Column<Table, f32> = crate::Column::new("mass_ratio_error");
+///
+/// Type: `f32`
+pub const MASS_RATIO_ERROR: crate::Column<MassRatioError> = crate::Column::new();
+
+/// Identifies the column [`MASS_RATIO_ERROR`](const@MASS_RATIO_ERROR).
+pub enum MassRatioError {}
+
+impl crate::ColumnSpec for MassRatioError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_ratio_error";
+}
 
 /// Secondary mass
 ///
 /// Unit: solMass
-pub const MASS_SECONDARY: crate::Column<Table, f32> = crate::Column::new("mass_secondary");
+///
+/// Type: `f32`
+pub const MASS_SECONDARY: crate::Column<MassSecondary> = crate::Column::new();
+
+/// Identifies the column [`MASS_SECONDARY`](const@MASS_SECONDARY).
+pub enum MassSecondary {}
+
+impl crate::ColumnSpec for MassSecondary {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_secondary";
+}
 
 /// Lower confidence level (16th percentile) of the secondary mass
 ///
 /// Unit: solMass
-pub const MASS_SECONDARY_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("mass_secondary_lower");
+///
+/// Type: `f32`
+pub const MASS_SECONDARY_LOWER: crate::Column<MassSecondaryLower> = crate::Column::new();
+
+/// Identifies the column [`MASS_SECONDARY_LOWER`](const@MASS_SECONDARY_LOWER).
+pub enum MassSecondaryLower {}
+
+impl crate::ColumnSpec for MassSecondaryLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_secondary_lower";
+}
 
 /// Upper confidence level (84th percentile) of the secondary mass
 ///
 /// Unit: solMass
-pub const MASS_SECONDARY_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("mass_secondary_upper");
+///
+/// Type: `f32`
+pub const MASS_SECONDARY_UPPER: crate::Column<MassSecondaryUpper> = crate::Column::new();
+
+/// Identifies the column [`MASS_SECONDARY_UPPER`](const@MASS_SECONDARY_UPPER).
+pub enum MassSecondaryUpper {}
+
+impl crate::ColumnSpec for MassSecondaryUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_secondary_upper";
+}
 
 /// Parallax
 ///
 /// Unit: mas
-pub const PARALLAX: crate::Column<Table, f64> = crate::Column::new("parallax");
+///
+/// Type: `f64`
+pub const PARALLAX: crate::Column<Parallax> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX`](const@PARALLAX).
+pub enum Parallax {}
+
+impl crate::ColumnSpec for Parallax {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "parallax";
+}
 
 /// Parallax bias correction of the primary
 ///
 /// Unit: mas
-pub const PARALLAX_BIAS_PRIMARY: crate::Column<Table, f64> =
-    crate::Column::new("parallax_bias_primary");
+///
+/// Type: `f64`
+pub const PARALLAX_BIAS_PRIMARY: crate::Column<ParallaxBiasPrimary> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX_BIAS_PRIMARY`](const@PARALLAX_BIAS_PRIMARY).
+pub enum ParallaxBiasPrimary {}
+
+impl crate::ColumnSpec for ParallaxBiasPrimary {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "parallax_bias_primary";
+}
 
 /// Parallax bias correction of the secondary
 ///
 /// Unit: mas
-pub const PARALLAX_BIAS_SECONDARY: crate::Column<Table, f64> =
-    crate::Column::new("parallax_bias_secondary");
+///
+/// Type: `f64`
+pub const PARALLAX_BIAS_SECONDARY: crate::Column<ParallaxBiasSecondary> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX_BIAS_SECONDARY`](const@PARALLAX_BIAS_SECONDARY).
+pub enum ParallaxBiasSecondary {}
+
+impl crate::ColumnSpec for ParallaxBiasSecondary {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "parallax_bias_secondary";
+}
 
 /// Standard error of the parallax bias correction of the secondary
 ///
 /// Unit: mas
-pub const PARALLAX_BIAS_SECONDARY_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("parallax_bias_secondary_error");
+///
+/// Type: `f32`
+pub const PARALLAX_BIAS_SECONDARY_ERROR: crate::Column<ParallaxBiasSecondaryError> =
+    crate::Column::new();
+
+/// Identifies the column [`PARALLAX_BIAS_SECONDARY_ERROR`](const@PARALLAX_BIAS_SECONDARY_ERROR).
+pub enum ParallaxBiasSecondaryError {}
+
+impl crate::ColumnSpec for ParallaxBiasSecondaryError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "parallax_bias_secondary_error";
+}
 
 /// Standard error of parallax
 ///
 /// Unit: mas
-pub const PARALLAX_ERROR: crate::Column<Table, f32> = crate::Column::new("parallax_error");
+///
+/// Type: `f32`
+pub const PARALLAX_ERROR: crate::Column<ParallaxError> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX_ERROR`](const@PARALLAX_ERROR).
+pub enum ParallaxError {}
+
+impl crate::ColumnSpec for ParallaxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "parallax_error";
+}
 
 /// Orbital Period
 ///
 /// Unit: d
-pub const PERIOD: crate::Column<Table, f64> = crate::Column::new("period");
+///
+/// Type: `f64`
+pub const PERIOD: crate::Column<Period> = crate::Column::new();
+
+/// Identifies the column [`PERIOD`](const@PERIOD).
+pub enum Period {}
+
+impl crate::ColumnSpec for Period {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "period";
+}
 
 /// Lower confidence level (16th percentile) of the period
 ///
 /// Unit: d
-pub const PERIOD_LOWER: crate::Column<Table, f32> = crate::Column::new("period_lower");
+///
+/// Type: `f32`
+pub const PERIOD_LOWER: crate::Column<PeriodLower> = crate::Column::new();
+
+/// Identifies the column [`PERIOD_LOWER`](const@PERIOD_LOWER).
+pub enum PeriodLower {}
+
+impl crate::ColumnSpec for PeriodLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "period_lower";
+}
 
 /// Upper confidence level (84th percentile) of the period
 ///
 /// Unit: d
-pub const PERIOD_UPPER: crate::Column<Table, f32> = crate::Column::new("period_upper");
+///
+/// Type: `f32`
+pub const PERIOD_UPPER: crate::Column<PeriodUpper> = crate::Column::new();
+
+/// Identifies the column [`PERIOD_UPPER`](const@PERIOD_UPPER).
+pub enum PeriodUpper {}
+
+impl crate::ColumnSpec for PeriodUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "period_upper";
+}
 
 /// G-band magnitude of the primary
 ///
 /// Unit: mag
-pub const PHOT_G_MAG_PRIMARY: crate::Column<Table, f32> = crate::Column::new("phot_g_mag_primary");
+///
+/// Type: `f32`
+pub const PHOT_G_MAG_PRIMARY: crate::Column<PhotGMagPrimary> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_MAG_PRIMARY`](const@PHOT_G_MAG_PRIMARY).
+pub enum PhotGMagPrimary {}
+
+impl crate::ColumnSpec for PhotGMagPrimary {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_mag_primary";
+}
 
 /// Standard error of the G-band magintude of the primary
 ///
 /// Unit: mag
-pub const PHOT_G_MAG_PRIMARY_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("phot_g_mag_primary_error");
+///
+/// Type: `f32`
+pub const PHOT_G_MAG_PRIMARY_ERROR: crate::Column<PhotGMagPrimaryError> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_MAG_PRIMARY_ERROR`](const@PHOT_G_MAG_PRIMARY_ERROR).
+pub enum PhotGMagPrimaryError {}
+
+impl crate::ColumnSpec for PhotGMagPrimaryError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_mag_primary_error";
+}
 
 /// Origin of the G-band magnitude of the primary
-pub const PHOT_G_MAG_PRIMARY_ORIGIN: crate::Column<Table, String> =
-    crate::Column::new("phot_g_mag_primary_origin");
+///
+/// Type: `String`
+pub const PHOT_G_MAG_PRIMARY_ORIGIN: crate::Column<PhotGMagPrimaryOrigin> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_MAG_PRIMARY_ORIGIN`](const@PHOT_G_MAG_PRIMARY_ORIGIN).
+pub enum PhotGMagPrimaryOrigin {}
+
+impl crate::ColumnSpec for PhotGMagPrimaryOrigin {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "phot_g_mag_primary_origin";
+}
 
 /// G-band magnitude of the secondary
 ///
 /// Unit: mag
-pub const PHOT_G_MAG_SECONDARY: crate::Column<Table, f32> =
-    crate::Column::new("phot_g_mag_secondary");
+///
+/// Type: `f32`
+pub const PHOT_G_MAG_SECONDARY: crate::Column<PhotGMagSecondary> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_MAG_SECONDARY`](const@PHOT_G_MAG_SECONDARY).
+pub enum PhotGMagSecondary {}
+
+impl crate::ColumnSpec for PhotGMagSecondary {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_mag_secondary";
+}
 
 /// Standard error of the G-band magintude of the secondary
 ///
 /// Unit: mag
-pub const PHOT_G_MAG_SECONDARY_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("phot_g_mag_secondary_error");
+///
+/// Type: `f32`
+pub const PHOT_G_MAG_SECONDARY_ERROR: crate::Column<PhotGMagSecondaryError> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_MAG_SECONDARY_ERROR`](const@PHOT_G_MAG_SECONDARY_ERROR).
+pub enum PhotGMagSecondaryError {}
+
+impl crate::ColumnSpec for PhotGMagSecondaryError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_mag_secondary_error";
+}
 
 /// Origin of the G-band magnitude of the secondary
-pub const PHOT_G_MAG_SECONDARY_ORIGIN: crate::Column<Table, String> =
-    crate::Column::new("phot_g_mag_secondary_origin");
+///
+/// Type: `String`
+pub const PHOT_G_MAG_SECONDARY_ORIGIN: crate::Column<PhotGMagSecondaryOrigin> =
+    crate::Column::new();
+
+/// Identifies the column [`PHOT_G_MAG_SECONDARY_ORIGIN`](const@PHOT_G_MAG_SECONDARY_ORIGIN).
+pub enum PhotGMagSecondaryOrigin {}
+
+impl crate::ColumnSpec for PhotGMagSecondaryOrigin {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "phot_g_mag_secondary_origin";
+}
 
 /// Proper motion in Declination direction
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMDEC: crate::Column<Table, f64> = crate::Column::new("pmdec");
+///
+/// Type: `f64`
+pub const PMDEC: crate::Column<Pmdec> = crate::Column::new();
+
+/// Identifies the column [`PMDEC`](const@PMDEC).
+pub enum Pmdec {}
+
+impl crate::ColumnSpec for Pmdec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmdec";
+}
 
 /// Standard error of proper motion in Declination direction
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMDEC_ERROR: crate::Column<Table, f32> = crate::Column::new("pmdec_error");
+///
+/// Type: `f32`
+pub const PMDEC_ERROR: crate::Column<PmdecError> = crate::Column::new();
+
+/// Identifies the column [`PMDEC_ERROR`](const@PMDEC_ERROR).
+pub enum PmdecError {}
+
+impl crate::ColumnSpec for PmdecError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pmdec_error";
+}
 
 /// Proper motion in Right Ascension direction
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMRA: crate::Column<Table, f64> = crate::Column::new("pmra");
+///
+/// Type: `f64`
+pub const PMRA: crate::Column<Pmra> = crate::Column::new();
+
+/// Identifies the column [`PMRA`](const@PMRA).
+pub enum Pmra {}
+
+impl crate::ColumnSpec for Pmra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmra";
+}
 
 /// Standard error of proper motion in Right Ascension direction
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMRA_ERROR: crate::Column<Table, f32> = crate::Column::new("pmra_error");
+///
+/// Type: `f32`
+pub const PMRA_ERROR: crate::Column<PmraError> = crate::Column::new();
+
+/// Identifies the column [`PMRA_ERROR`](const@PMRA_ERROR).
+pub enum PmraError {}
+
+impl crate::ColumnSpec for PmraError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pmra_error";
+}
 
 /// Position angle of the ascending node
 ///
 /// Unit: deg
-pub const POS_ASCENDING_NODE: crate::Column<Table, f64> = crate::Column::new("pos_ascending_node");
+///
+/// Type: `f64`
+pub const POS_ASCENDING_NODE: crate::Column<PosAscendingNode> = crate::Column::new();
+
+/// Identifies the column [`POS_ASCENDING_NODE`](const@POS_ASCENDING_NODE).
+pub enum PosAscendingNode {}
+
+impl crate::ColumnSpec for PosAscendingNode {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pos_ascending_node";
+}
 
 /// Standard error of the ascending node
 ///
 /// Unit: deg
-pub const POS_ASCENDING_NODE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("pos_ascending_node_error");
+///
+/// Type: `f32`
+pub const POS_ASCENDING_NODE_ERROR: crate::Column<PosAscendingNodeError> = crate::Column::new();
+
+/// Identifies the column [`POS_ASCENDING_NODE_ERROR`](const@POS_ASCENDING_NODE_ERROR).
+pub enum PosAscendingNodeError {}
+
+impl crate::ColumnSpec for PosAscendingNodeError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pos_ascending_node_error";
+}
 
 /// Astrometrically estimated pseudocolour of the primary
 ///
 /// Unit: um\*\*-1
-pub const PSEUDOCOLOUR_PRIMARY: crate::Column<Table, f32> =
-    crate::Column::new("pseudocolour_primary");
+///
+/// Type: `f32`
+pub const PSEUDOCOLOUR_PRIMARY: crate::Column<PseudocolourPrimary> = crate::Column::new();
+
+/// Identifies the column [`PSEUDOCOLOUR_PRIMARY`](const@PSEUDOCOLOUR_PRIMARY).
+pub enum PseudocolourPrimary {}
+
+impl crate::ColumnSpec for PseudocolourPrimary {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pseudocolour_primary";
+}
 
 /// Standard error of the pseudocolour of the primary
 ///
 /// Unit: um\*\*-1
-pub const PSEUDOCOLOUR_PRIMARY_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("pseudocolour_primary_error");
+///
+/// Type: `f32`
+pub const PSEUDOCOLOUR_PRIMARY_ERROR: crate::Column<PseudocolourPrimaryError> =
+    crate::Column::new();
+
+/// Identifies the column [`PSEUDOCOLOUR_PRIMARY_ERROR`](const@PSEUDOCOLOUR_PRIMARY_ERROR).
+pub enum PseudocolourPrimaryError {}
+
+impl crate::ColumnSpec for PseudocolourPrimaryError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pseudocolour_primary_error";
+}
 
 /// Astrometrically estimated pseudocolour of the secondary
 ///
 /// Unit: um\*\*-1
-pub const PSEUDOCOLOUR_SECONDARY: crate::Column<Table, f32> =
-    crate::Column::new("pseudocolour_secondary");
+///
+/// Type: `f32`
+pub const PSEUDOCOLOUR_SECONDARY: crate::Column<PseudocolourSecondary> = crate::Column::new();
+
+/// Identifies the column [`PSEUDOCOLOUR_SECONDARY`](const@PSEUDOCOLOUR_SECONDARY).
+pub enum PseudocolourSecondary {}
+
+impl crate::ColumnSpec for PseudocolourSecondary {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pseudocolour_secondary";
+}
 
 /// Standard error of the pseudocolour of the secondary
 ///
 /// Unit: um\*\*-1
-pub const PSEUDOCOLOUR_SECONDARY_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("pseudocolour_secondary_error");
+///
+/// Type: `f32`
+pub const PSEUDOCOLOUR_SECONDARY_ERROR: crate::Column<PseudocolourSecondaryError> =
+    crate::Column::new();
+
+/// Identifies the column [`PSEUDOCOLOUR_SECONDARY_ERROR`](const@PSEUDOCOLOUR_SECONDARY_ERROR).
+pub enum PseudocolourSecondaryError {}
+
+impl crate::ColumnSpec for PseudocolourSecondaryError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pseudocolour_secondary_error";
+}
 
 /// Right Ascension
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Standard error of Right Ascension
 ///
 /// Unit: mas
-pub const RA_ERROR: crate::Column<Table, f32> = crate::Column::new("ra_error");
+///
+/// Type: `f32`
+pub const RA_ERROR: crate::Column<RaError> = crate::Column::new();
+
+/// Identifies the column [`RA_ERROR`](const@RA_ERROR).
+pub enum RaError {}
+
+impl crate::ColumnSpec for RaError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra_error";
+}
 
 /// Assumed radial velocity of the source used in the astrometric solution
 ///
 /// Unit: km.s\*\*-1
-pub const RV_USED_IN_ASTROMETRY: crate::Column<Table, f32> =
-    crate::Column::new("rv_used_in_astrometry");
+///
+/// Type: `f32`
+pub const RV_USED_IN_ASTROMETRY: crate::Column<RvUsedInAstrometry> = crate::Column::new();
+
+/// Identifies the column [`RV_USED_IN_ASTROMETRY`](const@RV_USED_IN_ASTROMETRY).
+pub enum RvUsedInAstrometry {}
+
+impl crate::ColumnSpec for RvUsedInAstrometry {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_used_in_astrometry";
+}
 
 /// semi-major axis of the relative orbit
 ///
 /// Unit: mas
-pub const SEMI_MAJOR_AXIS: crate::Column<Table, f64> = crate::Column::new("semi_major_axis");
+///
+/// Type: `f64`
+pub const SEMI_MAJOR_AXIS: crate::Column<SemiMajorAxis> = crate::Column::new();
+
+/// Identifies the column [`SEMI_MAJOR_AXIS`](const@SEMI_MAJOR_AXIS).
+pub enum SemiMajorAxis {}
+
+impl crate::ColumnSpec for SemiMajorAxis {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "semi_major_axis";
+}
 
 /// Lower confidence level (16th percentile) of the semi-major axis
 ///
 /// Unit: mas
-pub const SEMI_MAJOR_AXIS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("semi_major_axis_lower");
+///
+/// Type: `f32`
+pub const SEMI_MAJOR_AXIS_LOWER: crate::Column<SemiMajorAxisLower> = crate::Column::new();
+
+/// Identifies the column [`SEMI_MAJOR_AXIS_LOWER`](const@SEMI_MAJOR_AXIS_LOWER).
+pub enum SemiMajorAxisLower {}
+
+impl crate::ColumnSpec for SemiMajorAxisLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "semi_major_axis_lower";
+}
 
 /// Upper confidence level (84th percentile) of the semi-major axis
 ///
 /// Unit: mas
-pub const SEMI_MAJOR_AXIS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("semi_major_axis_upper");
+///
+/// Type: `f32`
+pub const SEMI_MAJOR_AXIS_UPPER: crate::Column<SemiMajorAxisUpper> = crate::Column::new();
+
+/// Identifies the column [`SEMI_MAJOR_AXIS_UPPER`](const@SEMI_MAJOR_AXIS_UPPER).
+pub enum SemiMajorAxisUpper {}
+
+impl crate::ColumnSpec for SemiMajorAxisUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "semi_major_axis_upper";
+}
 
 /// Source Identifier for the primary source
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Source Identifier for the secondary source
-pub const SOURCE_ID_SECONDARY: crate::Column<Table, i64> =
-    crate::Column::new("source_id_secondary");
+///
+/// Type: `i64`
+pub const SOURCE_ID_SECONDARY: crate::Column<SourceIdSecondary> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID_SECONDARY`](const@SOURCE_ID_SECONDARY).
+pub enum SourceIdSecondary {}
+
+impl crate::ColumnSpec for SourceIdSecondary {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id_secondary";
+}
 
 /// Periastron epoch
 ///
 /// Unit: d
-pub const T_PERIASTRON: crate::Column<Table, f64> = crate::Column::new("t_periastron");
+///
+/// Type: `f64`
+pub const T_PERIASTRON: crate::Column<TPeriastron> = crate::Column::new();
+
+/// Identifies the column [`T_PERIASTRON`](const@T_PERIASTRON).
+pub enum TPeriastron {}
+
+impl crate::ColumnSpec for TPeriastron {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "t_periastron";
+}
 
 /// Standard error of Periastron epoch
 ///
 /// Unit: d
-pub const T_PERIASTRON_ERROR: crate::Column<Table, f32> = crate::Column::new("t_periastron_error");
+///
+/// Type: `f32`
+pub const T_PERIASTRON_ERROR: crate::Column<TPeriastronError> = crate::Column::new();
+
+/// Identifies the column [`T_PERIASTRON_ERROR`](const@T_PERIASTRON_ERROR).
+pub enum TPeriastronError {}
+
+impl crate::ColumnSpec for TPeriastronError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "t_periastron_error";
+}

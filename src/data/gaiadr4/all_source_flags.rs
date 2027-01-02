@@ -15,115 +15,491 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Unique source designation (unique across all Data Releases)
-pub const DESIGNATION: crate::Column<Table, String> = crate::Column::new("designation");
+///
+/// Type: `String`
+pub const DESIGNATION: crate::Column<Designation> = crate::Column::new();
+
+/// Identifies the column [`DESIGNATION`](const@DESIGNATION).
+pub enum Designation {}
+
+impl crate::ColumnSpec for Designation {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "designation";
+}
 
 /// Flag indicating the availability of mean RV obtained from RVS
-pub const HAS_ALL_SOURCE_RVS_RV: crate::Column<Table, bool> =
-    crate::Column::new("has_all_source_rvs_rv");
+///
+/// Type: `bool`
+pub const HAS_ALL_SOURCE_RVS_RV: crate::Column<HasAllSourceRvsRv> = crate::Column::new();
+
+/// Identifies the column [`HAS_ALL_SOURCE_RVS_RV`](const@HAS_ALL_SOURCE_RVS_RV).
+pub enum HasAllSourceRvsRv {}
+
+impl crate::ColumnSpec for HasAllSourceRvsRv {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "has_all_source_rvs_rv";
+}
 
 /// Flag indicating the availability of mean vbroad obtained from RVS
-pub const HAS_ALL_SOURCE_RVS_VBROAD: crate::Column<Table, bool> =
-    crate::Column::new("has_all_source_rvs_vbroad");
+///
+/// Type: `bool`
+pub const HAS_ALL_SOURCE_RVS_VBROAD: crate::Column<HasAllSourceRvsVbroad> = crate::Column::new();
+
+/// Identifies the column [`HAS_ALL_SOURCE_RVS_VBROAD`](const@HAS_ALL_SOURCE_RVS_VBROAD).
+pub enum HasAllSourceRvsVbroad {}
+
+impl crate::ColumnSpec for HasAllSourceRvsVbroad {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "has_all_source_rvs_vbroad";
+}
 
 /// Flag indicating the availability of epoch astrometry
-pub const HAS_EPOCH_ASTROMETRY: crate::Column<Table, bool> =
-    crate::Column::new("has_epoch_astrometry");
+///
+/// Type: `bool`
+pub const HAS_EPOCH_ASTROMETRY: crate::Column<HasEpochAstrometry> = crate::Column::new();
+
+/// Identifies the column [`HAS_EPOCH_ASTROMETRY`](const@HAS_EPOCH_ASTROMETRY).
+pub enum HasEpochAstrometry {}
+
+impl crate::ColumnSpec for HasEpochAstrometry {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "has_epoch_astrometry";
+}
 
 /// Flag indicating the availability of epoch images
-pub const HAS_EPOCH_IMAGE: crate::Column<Table, bool> = crate::Column::new("has_epoch_image");
+///
+/// Type: `bool`
+pub const HAS_EPOCH_IMAGE: crate::Column<HasEpochImage> = crate::Column::new();
+
+/// Identifies the column [`HAS_EPOCH_IMAGE`](const@HAS_EPOCH_IMAGE).
+pub enum HasEpochImage {}
+
+impl crate::ColumnSpec for HasEpochImage {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "has_epoch_image";
+}
 
 /// Flag indicating the availability of epoch photometry
-pub const HAS_EPOCH_PHOTOMETRY: crate::Column<Table, bool> =
-    crate::Column::new("has_epoch_photometry");
+///
+/// Type: `bool`
+pub const HAS_EPOCH_PHOTOMETRY: crate::Column<HasEpochPhotometry> = crate::Column::new();
+
+/// Identifies the column [`HAS_EPOCH_PHOTOMETRY`](const@HAS_EPOCH_PHOTOMETRY).
+pub enum HasEpochPhotometry {}
+
+impl crate::ColumnSpec for HasEpochPhotometry {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "has_epoch_photometry";
+}
 
 /// Flag indicating the availability of epoch radial velocity
-pub const HAS_EPOCH_RV: crate::Column<Table, bool> = crate::Column::new("has_epoch_rv");
+///
+/// Type: `bool`
+pub const HAS_EPOCH_RV: crate::Column<HasEpochRv> = crate::Column::new();
+
+/// Identifies the column [`HAS_EPOCH_RV`](const@HAS_EPOCH_RV).
+pub enum HasEpochRv {}
+
+impl crate::ColumnSpec for HasEpochRv {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "has_epoch_rv";
+}
 
 /// Flag indicating the availability of epoch RVS spectrum
-pub const HAS_EPOCH_RVS: crate::Column<Table, i16> = crate::Column::new("has_epoch_rvs");
+///
+/// Type: `i16`
+pub const HAS_EPOCH_RVS: crate::Column<HasEpochRvs> = crate::Column::new();
+
+/// Identifies the column [`HAS_EPOCH_RVS`](const@HAS_EPOCH_RVS).
+pub enum HasEpochRvs {}
+
+impl crate::ColumnSpec for HasEpochRvs {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "has_epoch_rvs";
+}
 
 /// Flag indicating the availability of epoch BP/RP spectrum
-pub const HAS_EPOCH_XP: crate::Column<Table, bool> = crate::Column::new("has_epoch_xp");
+///
+/// Type: `bool`
+pub const HAS_EPOCH_XP: crate::Column<HasEpochXp> = crate::Column::new();
+
+/// Identifies the column [`HAS_EPOCH_XP`](const@HAS_EPOCH_XP).
+pub enum HasEpochXp {}
+
+impl crate::ColumnSpec for HasEpochXp {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "has_epoch_xp";
+}
 
 /// Flag indicating the availability of GSP-Phot MCMC samples
-pub const HAS_MCMC_GSPPHOT: crate::Column<Table, bool> = crate::Column::new("has_mcmc_gspphot");
+///
+/// Type: `bool`
+pub const HAS_MCMC_GSPPHOT: crate::Column<HasMcmcGspphot> = crate::Column::new();
+
+/// Identifies the column [`HAS_MCMC_GSPPHOT`](const@HAS_MCMC_GSPPHOT).
+pub enum HasMcmcGspphot {}
+
+impl crate::ColumnSpec for HasMcmcGspphot {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "has_mcmc_gspphot";
+}
 
 /// Flag indicating presence of reconstructed 2d image data
-pub const HAS_RESIDUAL_IMAGE: crate::Column<Table, bool> = crate::Column::new("has_residual_image");
+///
+/// Type: `bool`
+pub const HAS_RESIDUAL_IMAGE: crate::Column<HasResidualImage> = crate::Column::new();
+
+/// Identifies the column [`HAS_RESIDUAL_IMAGE`](const@HAS_RESIDUAL_IMAGE).
+pub enum HasResidualImage {}
+
+impl crate::ColumnSpec for HasResidualImage {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "has_residual_image";
+}
 
 /// Flag indicating the availability of mean RVS spectrum
-pub const HAS_RVS: crate::Column<Table, i16> = crate::Column::new("has_rvs");
+///
+/// Type: `i16`
+pub const HAS_RVS: crate::Column<HasRvs> = crate::Column::new();
+
+/// Identifies the column [`HAS_RVS`](const@HAS_RVS).
+pub enum HasRvs {}
+
+impl crate::ColumnSpec for HasRvs {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "has_rvs";
+}
 
 /// Flag indicating the availability of mean BP/RP spectrum
-pub const HAS_XP: crate::Column<Table, bool> = crate::Column::new("has_xp");
+///
+/// Type: `bool`
+pub const HAS_XP: crate::Column<HasXp> = crate::Column::new();
+
+/// Identifies the column [`HAS_XP`](const@HAS_XP).
+pub enum HasXp {}
+
+impl crate::ColumnSpec for HasXp {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "has_xp";
+}
 
 /// Flag indicating the availability of chemo astrophysical parameters
-pub const IN_AP_CHEM: crate::Column<Table, bool> = crate::Column::new("in_ap_chem");
+///
+/// Type: `bool`
+pub const IN_AP_CHEM: crate::Column<InApChem> = crate::Column::new();
+
+/// Identifies the column [`IN_AP_CHEM`](const@IN_AP_CHEM).
+pub enum InApChem {}
+
+impl crate::ColumnSpec for InApChem {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_ap_chem";
+}
 
 /// Flag for class astrophysical parameters from a Gaia-only processing
-pub const IN_AP_CLASS: crate::Column<Table, bool> = crate::Column::new("in_ap_class");
+///
+/// Type: `bool`
+pub const IN_AP_CLASS: crate::Column<InApClass> = crate::Column::new();
+
+/// Identifies the column [`IN_AP_CLASS`](const@IN_AP_CLASS).
+pub enum InApClass {}
+
+impl crate::ColumnSpec for InApClass {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_ap_class";
+}
 
 /// Flag for class astrophysical parameters from a Gaia+IR processing
-pub const IN_AP_CLASS_IR: crate::Column<Table, bool> = crate::Column::new("in_ap_class_ir");
+///
+/// Type: `bool`
+pub const IN_AP_CLASS_IR: crate::Column<InApClassIr> = crate::Column::new();
+
+/// Identifies the column [`IN_AP_CLASS_IR`](const@IN_AP_CLASS_IR).
+pub enum InApClassIr {}
+
+impl crate::ColumnSpec for InApClassIr {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_ap_class_ir";
+}
 
 /// Flag for emission star astrophysical parameters
-pub const IN_AP_EMISSION: crate::Column<Table, bool> = crate::Column::new("in_ap_emission");
+///
+/// Type: `bool`
+pub const IN_AP_EMISSION: crate::Column<InApEmission> = crate::Column::new();
+
+/// Identifies the column [`IN_AP_EMISSION`](const@IN_AP_EMISSION).
+pub enum InApEmission {}
+
+impl crate::ColumnSpec for InApEmission {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_ap_emission";
+}
 
 /// Flag for hot star astrophysical parameters
-pub const IN_AP_HOT: crate::Column<Table, bool> = crate::Column::new("in_ap_hot");
+///
+/// Type: `bool`
+pub const IN_AP_HOT: crate::Column<InApHot> = crate::Column::new();
+
+/// Identifies the column [`IN_AP_HOT`](const@IN_AP_HOT).
+pub enum InApHot {}
+
+impl crate::ColumnSpec for InApHot {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_ap_hot";
+}
 
 /// Flag indicating the availability of RVS astrophysical parameters
-pub const IN_AP_RVS: crate::Column<Table, bool> = crate::Column::new("in_ap_rvs");
+///
+/// Type: `bool`
+pub const IN_AP_RVS: crate::Column<InApRvs> = crate::Column::new();
+
+/// Identifies the column [`IN_AP_RVS`](const@IN_AP_RVS).
+pub enum InApRvs {}
+
+impl crate::ColumnSpec for InApRvs {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_ap_rvs";
+}
 
 /// Flag for RVS epoch astrophysical parameters
-pub const IN_AP_RVS_EPOCH: crate::Column<Table, bool> = crate::Column::new("in_ap_rvs_epoch");
+///
+/// Type: `bool`
+pub const IN_AP_RVS_EPOCH: crate::Column<InApRvsEpoch> = crate::Column::new();
+
+/// Identifies the column [`IN_AP_RVS_EPOCH`](const@IN_AP_RVS_EPOCH).
+pub enum InApRvsEpoch {}
+
+impl crate::ColumnSpec for InApRvsEpoch {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_ap_rvs_epoch";
+}
 
 /// Flag indicating the availability of XP astrophysical parameters
-pub const IN_AP_XP: crate::Column<Table, bool> = crate::Column::new("in_ap_xp");
+///
+/// Type: `bool`
+pub const IN_AP_XP: crate::Column<InApXp> = crate::Column::new();
+
+/// Identifies the column [`IN_AP_XP`](const@IN_AP_XP).
+pub enum InApXp {}
+
+impl crate::ColumnSpec for InApXp {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_ap_xp";
+}
 
 /// Flag for XP epoch astrophysical parameters
-pub const IN_AP_XP_EPOCH: crate::Column<Table, bool> = crate::Column::new("in_ap_xp_epoch");
+///
+/// Type: `bool`
+pub const IN_AP_XP_EPOCH: crate::Column<InApXpEpoch> = crate::Column::new();
+
+/// Identifies the column [`IN_AP_XP_EPOCH`](const@IN_AP_XP_EPOCH).
+pub enum InApXpEpoch {}
+
+impl crate::ColumnSpec for InApXpEpoch {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_ap_xp_epoch";
+}
 
 /// Flag for supplementary astrophysical parameters
-pub const IN_AP_XP_SUPP: crate::Column<Table, bool> = crate::Column::new("in_ap_xp_supp");
+///
+/// Type: `bool`
+pub const IN_AP_XP_SUPP: crate::Column<InApXpSupp> = crate::Column::new();
+
+/// Identifies the column [`IN_AP_XP_SUPP`](const@IN_AP_XP_SUPP).
+pub enum InApXpSupp {}
+
+impl crate::ColumnSpec for InApXpSupp {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_ap_xp_supp";
+}
 
 /// Flag indicating presence in the main Gaia source catalogue
-pub const IN_GAIA_SOURCE: crate::Column<Table, bool> = crate::Column::new("in_gaia_source");
+///
+/// Type: `bool`
+pub const IN_GAIA_SOURCE: crate::Column<InGaiaSource> = crate::Column::new();
+
+/// Identifies the column [`IN_GAIA_SOURCE`](const@IN_GAIA_SOURCE).
+pub enum InGaiaSource {}
+
+impl crate::ColumnSpec for InGaiaSource {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_gaia_source";
+}
 
 /// Flag indicating presence in the galaxy candidates table
-pub const IN_GALAXY_CANDIDATES: crate::Column<Table, bool> =
-    crate::Column::new("in_galaxy_candidates");
+///
+/// Type: `bool`
+pub const IN_GALAXY_CANDIDATES: crate::Column<InGalaxyCandidates> = crate::Column::new();
+
+/// Identifies the column [`IN_GALAXY_CANDIDATES`](const@IN_GALAXY_CANDIDATES).
+pub enum InGalaxyCandidates {}
+
+impl crate::ColumnSpec for InGalaxyCandidates {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_galaxy_candidates";
+}
 
 /// Flag indicating presence in the QSO candidates table
-pub const IN_QSO_CANDIDATES: crate::Column<Table, bool> = crate::Column::new("in_qso_candidates");
+///
+/// Type: `bool`
+pub const IN_QSO_CANDIDATES: crate::Column<InQsoCandidates> = crate::Column::new();
+
+/// Identifies the column [`IN_QSO_CANDIDATES`](const@IN_QSO_CANDIDATES).
+pub enum InQsoCandidates {}
+
+impl crate::ColumnSpec for InQsoCandidates {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_qso_candidates";
+}
 
 /// Number of components found in the lens candidates table
-pub const LENS_NUM_COMPONENTS: crate::Column<Table, i32> =
-    crate::Column::new("lens_num_components");
+///
+/// Type: `i32`
+pub const LENS_NUM_COMPONENTS: crate::Column<LensNumComponents> = crate::Column::new();
+
+/// Identifies the column [`LENS_NUM_COMPONENTS`](const@LENS_NUM_COMPONENTS).
+pub enum LensNumComponents {}
+
+impl crate::ColumnSpec for LensNumComponents {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "lens_num_components";
+}
 
 /// Flag indicating presence in the various Non-Single Star tables
-pub const NON_SINGLE_STAR: crate::Column<Table, i16> = crate::Column::new("non_single_star");
+///
+/// Type: `i16`
+pub const NON_SINGLE_STAR: crate::Column<NonSingleStar> = crate::Column::new();
+
+/// Identifies the column [`NON_SINGLE_STAR`](const@NON_SINGLE_STAR).
+pub enum NonSingleStar {}
+
+impl crate::ColumnSpec for NonSingleStar {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "non_single_star";
+}
 
 /// Photometric best variability class
-pub const PHOT_VARIABLE_BEST_CLASS: crate::Column<Table, String> =
-    crate::Column::new("phot_variable_best_class");
+///
+/// Type: `String`
+pub const PHOT_VARIABLE_BEST_CLASS: crate::Column<PhotVariableBestClass> = crate::Column::new();
+
+/// Identifies the column [`PHOT_VARIABLE_BEST_CLASS`](const@PHOT_VARIABLE_BEST_CLASS).
+pub enum PhotVariableBestClass {}
+
+impl crate::ColumnSpec for PhotVariableBestClass {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "phot_variable_best_class";
+}
 
 /// Photometric variability flag
-pub const PHOT_VARIABLE_FLAG: crate::Column<Table, String> =
-    crate::Column::new("phot_variable_flag");
+///
+/// Type: `String`
+pub const PHOT_VARIABLE_FLAG: crate::Column<PhotVariableFlag> = crate::Column::new();
+
+/// Identifies the column [`PHOT_VARIABLE_FLAG`](const@PHOT_VARIABLE_FLAG).
+pub enum PhotVariableFlag {}
+
+impl crate::ColumnSpec for PhotVariableFlag {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "phot_variable_flag";
+}
 
 /// Photometric variability score between 0 and 1
-pub const PHOT_VARIABLE_SCORE: crate::Column<Table, f32> =
-    crate::Column::new("phot_variable_score");
+///
+/// Type: `f32`
+pub const PHOT_VARIABLE_SCORE: crate::Column<PhotVariableScore> = crate::Column::new();
+
+/// Identifies the column [`PHOT_VARIABLE_SCORE`](const@PHOT_VARIABLE_SCORE).
+pub enum PhotVariableScore {}
+
+impl crate::ColumnSpec for PhotVariableScore {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_variable_score";
+}
 
 /// Random index for use when selecting subsets
-pub const RANDOM_INDEX_AS: crate::Column<Table, i64> = crate::Column::new("random_index_as");
+///
+/// Type: `i64`
+pub const RANDOM_INDEX_AS: crate::Column<RandomIndexAs> = crate::Column::new();
+
+/// Identifies the column [`RANDOM_INDEX_AS`](const@RANDOM_INDEX_AS).
+pub enum RandomIndexAs {}
+
+impl crate::ColumnSpec for RandomIndexAs {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "random_index_as";
+}
 
 /// Flag indicating the nature of the source environment
-pub const SEA_ENV_FLAG: crate::Column<Table, i16> = crate::Column::new("sea_env_flag");
+///
+/// Type: `i16`
+pub const SEA_ENV_FLAG: crate::Column<SeaEnvFlag> = crate::Column::new();
+
+/// Identifies the column [`SEA_ENV_FLAG`](const@SEA_ENV_FLAG).
+pub enum SeaEnvFlag {}
+
+impl crate::ColumnSpec for SeaEnvFlag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "sea_env_flag";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Source Identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

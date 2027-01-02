@@ -17,121 +17,402 @@ pub fn query() -> crate::Query<Table> {
 /// Declination of the source
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Standard error of declination - random
 ///
 /// Unit: mas
-pub const DEC_ERROR_RANDOM: crate::Column<Table, f64> = crate::Column::new("dec_error_random");
+///
+/// Type: `f64`
+pub const DEC_ERROR_RANDOM: crate::Column<DecErrorRandom> = crate::Column::new();
+
+/// Identifies the column [`DEC_ERROR_RANDOM`](const@DEC_ERROR_RANDOM).
+pub enum DecErrorRandom {}
+
+impl crate::ColumnSpec for DecErrorRandom {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec_error_random";
+}
 
 /// Standard error of declination - systematic
 ///
 /// Unit: mas
-pub const DEC_ERROR_SYSTEMATIC: crate::Column<Table, f64> =
-    crate::Column::new("dec_error_systematic");
+///
+/// Type: `f64`
+pub const DEC_ERROR_SYSTEMATIC: crate::Column<DecErrorSystematic> = crate::Column::new();
+
+/// Identifies the column [`DEC_ERROR_SYSTEMATIC`](const@DEC_ERROR_SYSTEMATIC).
+pub enum DecErrorSystematic {}
+
+impl crate::ColumnSpec for DecErrorSystematic {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec_error_systematic";
+}
 
 /// Gaia-centric epoch TCB(Gaia)
 ///
 /// Unit: d
-pub const EPOCH: crate::Column<Table, f64> = crate::Column::new("epoch");
+///
+/// Type: `f64`
+pub const EPOCH: crate::Column<Epoch> = crate::Column::new();
+
+/// Identifies the column [`EPOCH`](const@EPOCH).
+pub enum Epoch {}
+
+impl crate::ColumnSpec for Epoch {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch";
+}
 
 /// Error in Gaiacentric epoch
 ///
 /// Unit: d
-pub const EPOCH_ERR: crate::Column<Table, f64> = crate::Column::new("epoch_err");
+///
+/// Type: `f64`
+pub const EPOCH_ERR: crate::Column<EpochErr> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_ERR`](const@EPOCH_ERR).
+pub enum EpochErr {}
+
+impl crate::ColumnSpec for EpochErr {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch_err";
+}
 
 /// Gaiacentric epoch UTC
 ///
 /// Unit: d
-pub const EPOCH_UTC: crate::Column<Table, f64> = crate::Column::new("epoch_utc");
+///
+/// Type: `f64`
+pub const EPOCH_UTC: crate::Column<EpochUtc> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_UTC`](const@EPOCH_UTC).
+pub enum EpochUtc {}
+
+impl crate::ColumnSpec for EpochUtc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch_utc";
+}
 
 /// Average calibrated G flux for the transit
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const G_FLUX: crate::Column<Table, f64> = crate::Column::new("g_flux");
+///
+/// Type: `f64`
+pub const G_FLUX: crate::Column<GFlux> = crate::Column::new();
+
+/// Identifies the column [`G_FLUX`](const@G_FLUX).
+pub enum GFlux {}
+
+impl crate::ColumnSpec for GFlux {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_flux";
+}
 
 /// Error on the G flux
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const G_FLUX_ERROR: crate::Column<Table, f64> = crate::Column::new("g_flux_error");
+///
+/// Type: `f64`
+pub const G_FLUX_ERROR: crate::Column<GFluxError> = crate::Column::new();
+
+/// Identifies the column [`G_FLUX_ERROR`](const@G_FLUX_ERROR).
+pub enum GFluxError {}
+
+impl crate::ColumnSpec for GFluxError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_flux_error";
+}
 
 /// Calibrated G mag
 ///
 /// Unit: mag
-pub const G_MAG: crate::Column<Table, f64> = crate::Column::new("g_mag");
+///
+/// Type: `f64`
+pub const G_MAG: crate::Column<GMag> = crate::Column::new();
+
+/// Identifies the column [`G_MAG`](const@G_MAG).
+pub enum GMag {}
+
+impl crate::ColumnSpec for GMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_mag";
+}
 
 /// Level of confidence of the identification
-pub const LEVEL_OF_CONFIDENCE: crate::Column<Table, i16> =
-    crate::Column::new("level_of_confidence");
+///
+/// Type: `i16`
+pub const LEVEL_OF_CONFIDENCE: crate::Column<LevelOfConfidence> = crate::Column::new();
+
+/// Identifies the column [`LEVEL_OF_CONFIDENCE`](const@LEVEL_OF_CONFIDENCE).
+pub enum LevelOfConfidence {}
+
+impl crate::ColumnSpec for LevelOfConfidence {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "level_of_confidence";
+}
 
 /// minor planet number attributed by MPC
-pub const NUMBER_MP: crate::Column<Table, i64> = crate::Column::new("number_mp");
+///
+/// Type: `i64`
+pub const NUMBER_MP: crate::Column<NumberMp> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_MP`](const@NUMBER_MP).
+pub enum NumberMp {}
+
+impl crate::ColumnSpec for NumberMp {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "number_mp";
+}
 
 /// Observation Identifier
-pub const OBSERVATION_ID: crate::Column<Table, i64> = crate::Column::new("observation_id");
+///
+/// Type: `i64`
+pub const OBSERVATION_ID: crate::Column<ObservationId> = crate::Column::new();
+
+/// Identifies the column [`OBSERVATION_ID`](const@OBSERVATION_ID).
+pub enum ObservationId {}
+
+impl crate::ColumnSpec for ObservationId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "observation_id";
+}
 
 /// Position angle of the scanning direction
 ///
 /// Unit: deg
-pub const POSITION_ANGLE_SCAN: crate::Column<Table, f64> =
-    crate::Column::new("position_angle_scan");
+///
+/// Type: `f64`
+pub const POSITION_ANGLE_SCAN: crate::Column<PositionAngleScan> = crate::Column::new();
+
+/// Identifies the column [`POSITION_ANGLE_SCAN`](const@POSITION_ANGLE_SCAN).
+pub enum PositionAngleScan {}
+
+impl crate::ColumnSpec for PositionAngleScan {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "position_angle_scan";
+}
 
 /// Right ascension of the source
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Correlation of ra and dec errors - random
-pub const RA_DEC_CORRELATION_RANDOM: crate::Column<Table, f64> =
-    crate::Column::new("ra_dec_correlation_random");
+///
+/// Type: `f64`
+pub const RA_DEC_CORRELATION_RANDOM: crate::Column<RaDecCorrelationRandom> = crate::Column::new();
+
+/// Identifies the column [`RA_DEC_CORRELATION_RANDOM`](const@RA_DEC_CORRELATION_RANDOM).
+pub enum RaDecCorrelationRandom {}
+
+impl crate::ColumnSpec for RaDecCorrelationRandom {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_dec_correlation_random";
+}
 
 /// Correlation of ra and dec errors - systematic
-pub const RA_DEC_CORRELATION_SYSTEMATIC: crate::Column<Table, f64> =
-    crate::Column::new("ra_dec_correlation_systematic");
+///
+/// Type: `f64`
+pub const RA_DEC_CORRELATION_SYSTEMATIC: crate::Column<RaDecCorrelationSystematic> =
+    crate::Column::new();
+
+/// Identifies the column [`RA_DEC_CORRELATION_SYSTEMATIC`](const@RA_DEC_CORRELATION_SYSTEMATIC).
+pub enum RaDecCorrelationSystematic {}
+
+impl crate::ColumnSpec for RaDecCorrelationSystematic {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_dec_correlation_systematic";
+}
 
 /// Standard error of right ascension - random
 ///
 /// Unit: mas
-pub const RA_ERROR_RANDOM: crate::Column<Table, f64> = crate::Column::new("ra_error_random");
+///
+/// Type: `f64`
+pub const RA_ERROR_RANDOM: crate::Column<RaErrorRandom> = crate::Column::new();
+
+/// Identifies the column [`RA_ERROR_RANDOM`](const@RA_ERROR_RANDOM).
+pub enum RaErrorRandom {}
+
+impl crate::ColumnSpec for RaErrorRandom {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_error_random";
+}
 
 /// Standard error of right ascension - systematic
 ///
 /// Unit: mas
-pub const RA_ERROR_SYSTEMATIC: crate::Column<Table, f64> =
-    crate::Column::new("ra_error_systematic");
+///
+/// Type: `f64`
+pub const RA_ERROR_SYSTEMATIC: crate::Column<RaErrorSystematic> = crate::Column::new();
+
+/// Identifies the column [`RA_ERROR_SYSTEMATIC`](const@RA_ERROR_SYSTEMATIC).
+pub enum RaErrorSystematic {}
+
+impl crate::ColumnSpec for RaErrorSystematic {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_error_systematic";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Barycentric x velocity of Gaia
 ///
 /// Unit: AU.d\*\*-1
-pub const VX_GAIA: crate::Column<Table, f64> = crate::Column::new("vx_gaia");
+///
+/// Type: `f64`
+pub const VX_GAIA: crate::Column<VxGaia> = crate::Column::new();
+
+/// Identifies the column [`VX_GAIA`](const@VX_GAIA).
+pub enum VxGaia {}
+
+impl crate::ColumnSpec for VxGaia {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "vx_gaia";
+}
 
 /// Barycentric y velocity of Gaia
 ///
 /// Unit: AU.d\*\*-1
-pub const VY_GAIA: crate::Column<Table, f64> = crate::Column::new("vy_gaia");
+///
+/// Type: `f64`
+pub const VY_GAIA: crate::Column<VyGaia> = crate::Column::new();
+
+/// Identifies the column [`VY_GAIA`](const@VY_GAIA).
+pub enum VyGaia {}
+
+impl crate::ColumnSpec for VyGaia {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "vy_gaia";
+}
 
 /// Barycentric z velocity of Gaia
 ///
 /// Unit: AU.d\*\*-1
-pub const VZ_GAIA: crate::Column<Table, f64> = crate::Column::new("vz_gaia");
+///
+/// Type: `f64`
+pub const VZ_GAIA: crate::Column<VzGaia> = crate::Column::new();
+
+/// Identifies the column [`VZ_GAIA`](const@VZ_GAIA).
+pub enum VzGaia {}
+
+impl crate::ColumnSpec for VzGaia {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "vz_gaia";
+}
 
 /// Barycentric x position of Gaia
 ///
 /// Unit: AU
-pub const X_GAIA: crate::Column<Table, f64> = crate::Column::new("x_gaia");
+///
+/// Type: `f64`
+pub const X_GAIA: crate::Column<XGaia> = crate::Column::new();
+
+/// Identifies the column [`X_GAIA`](const@X_GAIA).
+pub enum XGaia {}
+
+impl crate::ColumnSpec for XGaia {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "x_gaia";
+}
 
 /// Barycentric y position of Gaia
 ///
 /// Unit: AU
-pub const Y_GAIA: crate::Column<Table, f64> = crate::Column::new("y_gaia");
+///
+/// Type: `f64`
+pub const Y_GAIA: crate::Column<YGaia> = crate::Column::new();
+
+/// Identifies the column [`Y_GAIA`](const@Y_GAIA).
+pub enum YGaia {}
+
+impl crate::ColumnSpec for YGaia {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "y_gaia";
+}
 
 /// Barycentric z position of Gaia
 ///
 /// Unit: AU
-pub const Z_GAIA: crate::Column<Table, f64> = crate::Column::new("z_gaia");
+///
+/// Type: `f64`
+pub const Z_GAIA: crate::Column<ZGaia> = crate::Column::new();
+
+/// Identifies the column [`Z_GAIA`](const@Z_GAIA).
+pub enum ZGaia {}
+
+impl crate::ColumnSpec for ZGaia {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "z_gaia";
+}

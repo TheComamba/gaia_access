@@ -17,81 +17,289 @@ pub fn query() -> crate::Query<Table> {
 /// Absorption at 550 nm
 ///
 /// Unit: mag
-pub const A0: crate::Column<Table, f32> = crate::Column::new("a0");
+///
+/// Type: `f32`
+pub const A0: crate::Column<A0> = crate::Column::new();
+
+/// Identifies the column [`A0`](const@A0).
+pub enum A0 {}
+
+impl crate::ColumnSpec for A0 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a0";
+}
 
 /// Absorption in G
 ///
 /// Unit: mag
-pub const AG: crate::Column<Table, f32> = crate::Column::new("ag");
+///
+/// Type: `f32`
+pub const AG: crate::Column<Ag> = crate::Column::new();
+
+/// Identifies the column [`AG`](const@AG).
+pub enum Ag {}
+
+impl crate::ColumnSpec for Ag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag";
+}
 
 /// Galactic latitude
 ///
 /// Unit: deg
-pub const B: crate::Column<Table, f32> = crate::Column::new("b");
+///
+/// Type: `f32`
+pub const B: crate::Column<B> = crate::Column::new();
+
+/// Identifies the column [`B`](const@B).
+pub enum B {}
+
+impl crate::ColumnSpec for B {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "b";
+}
 
 /// Declination
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Galactic longitude
 ///
 /// Unit: deg
-pub const L: crate::Column<Table, f32> = crate::Column::new("l");
+///
+/// Type: `f32`
+pub const L: crate::Column<L> = crate::Column::new();
+
+/// Identifies the column [`L`](const@L).
+pub enum L {}
+
+impl crate::ColumnSpec for L {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "l";
+}
 
 /// Mean Apparent BP magnitude
 ///
 /// Unit: mag
-pub const MAG_BP: crate::Column<Table, f32> = crate::Column::new("mag_bp");
+///
+/// Type: `f32`
+pub const MAG_BP: crate::Column<MagBp> = crate::Column::new();
+
+/// Identifies the column [`MAG_BP`](const@MAG_BP).
+pub enum MagBp {}
+
+impl crate::ColumnSpec for MagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_bp";
+}
 
 /// Mean Apparent G magnitude
 ///
 /// Unit: mag
-pub const MAG_G: crate::Column<Table, f32> = crate::Column::new("mag_g");
+///
+/// Type: `f32`
+pub const MAG_G: crate::Column<MagG> = crate::Column::new();
+
+/// Identifies the column [`MAG_G`](const@MAG_G).
+pub enum MagG {}
+
+impl crate::ColumnSpec for MagG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_g";
+}
 
 /// Mean Apparent RP magnitude
 ///
 /// Unit: mag
-pub const MAG_RP: crate::Column<Table, f32> = crate::Column::new("mag_rp");
+///
+/// Type: `f32`
+pub const MAG_RP: crate::Column<MagRp> = crate::Column::new();
+
+/// Identifies the column [`MAG_RP`](const@MAG_RP).
+pub enum MagRp {}
+
+impl crate::ColumnSpec for MagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_rp";
+}
 
 /// Mean Apparent RVS magnitude
 ///
 /// Unit: mag
-pub const MAG_RVS: crate::Column<Table, f32> = crate::Column::new("mag_rvs");
+///
+/// Type: `f32`
+pub const MAG_RVS: crate::Column<MagRvs> = crate::Column::new();
+
+/// Identifies the column [`MAG_RVS`](const@MAG_RVS).
+pub enum MagRvs {}
+
+impl crate::ColumnSpec for MagRvs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_rvs";
+}
 
 /// Proper motion along declination
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMDEC: crate::Column<Table, f32> = crate::Column::new("pmdec");
+///
+/// Type: `f32`
+pub const PMDEC: crate::Column<Pmdec> = crate::Column::new();
+
+/// Identifies the column [`PMDEC`](const@PMDEC).
+pub enum Pmdec {}
+
+impl crate::ColumnSpec for Pmdec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pmdec";
+}
 
 /// Proper motion along right ascension
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMRA: crate::Column<Table, f32> = crate::Column::new("pmra");
+///
+/// Type: `f32`
+pub const PMRA: crate::Column<Pmra> = crate::Column::new();
+
+/// Identifies the column [`PMRA`](const@PMRA).
+pub enum Pmra {}
+
+impl crate::ColumnSpec for Pmra {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pmra";
+}
 
 /// Right Ascension
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Random index
-pub const RANDOM_INDEX: crate::Column<Table, i64> = crate::Column::new("random_index");
+///
+/// Type: `i64`
+pub const RANDOM_INDEX: crate::Column<RandomIndex> = crate::Column::new();
+
+/// Identifies the column [`RANDOM_INDEX`](const@RANDOM_INDEX).
+pub enum RandomIndex {}
+
+impl crate::ColumnSpec for RandomIndex {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "random_index";
+}
 
 /// Redshift
-pub const REDSHIFT: crate::Column<Table, f32> = crate::Column::new("redshift");
+///
+/// Type: `f32`
+pub const REDSHIFT: crate::Column<Redshift> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT`](const@REDSHIFT).
+pub enum Redshift {}
+
+impl crate::ColumnSpec for Redshift {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshift";
+}
 
 /// Slope of the continuum
-pub const SLOPE: crate::Column<Table, f32> = crate::Column::new("slope");
+///
+/// Type: `f32`
+pub const SLOPE: crate::Column<Slope> = crate::Column::new();
+
+/// Identifies the column [`SLOPE`](const@SLOPE).
+pub enum Slope {}
+
+impl crate::ColumnSpec for Slope {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "slope";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Extended source identifier
-pub const SOURCE_EXTENDED_ID: crate::Column<Table, String> =
-    crate::Column::new("source_extended_id");
+///
+/// Type: `String`
+pub const SOURCE_EXTENDED_ID: crate::Column<SourceExtendedId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_EXTENDED_ID`](const@SOURCE_EXTENDED_ID).
+pub enum SourceExtendedId {}
+
+impl crate::ColumnSpec for SourceExtendedId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "source_extended_id";
+}
 
 /// Long Identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Total equivalent width of the emission lines
-pub const W: crate::Column<Table, f32> = crate::Column::new("w");
+///
+/// Type: `f32`
+pub const W: crate::Column<W> = crate::Column::new();
+
+/// Identifies the column [`W`](const@W).
+pub enum W {}
+
+impl crate::ColumnSpec for W {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "w";
+}

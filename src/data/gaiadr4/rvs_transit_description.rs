@@ -15,29 +15,115 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// why the CCD observation is invalid
-pub const CCD_INVALID_REASON: crate::Column<Table, Vec<u8>> =
-    crate::Column::new("ccd_invalid_reason");
+///
+/// Type: `Vec<u8>`
+pub const CCD_INVALID_REASON: crate::Column<CcdInvalidReason> = crate::Column::new();
+
+/// Identifies the column [`CCD_INVALID_REASON`](const@CCD_INVALID_REASON).
+pub enum CcdInvalidReason {}
+
+impl crate::ColumnSpec for CcdInvalidReason {
+    type Table = Table;
+    type Value = Vec<u8>;
+    const NAME: &'static str = "ccd_invalid_reason";
+}
 
 /// array of CCD observation dates
 ///
 /// Unit: ns
-pub const CCD_OBS_TIMES: crate::Column<Table, Vec<i64>> = crate::Column::new("ccd_obs_times");
+///
+/// Type: `Vec<i64>`
+pub const CCD_OBS_TIMES: crate::Column<CcdObsTimes> = crate::Column::new();
+
+/// Identifies the column [`CCD_OBS_TIMES`](const@CCD_OBS_TIMES).
+pub enum CcdObsTimes {}
+
+impl crate::ColumnSpec for CcdObsTimes {
+    type Table = Table;
+    type Value = Vec<i64>;
+    const NAME: &'static str = "ccd_obs_times";
+}
 
 /// the status of the CCD observation
-pub const CCD_STATUS: crate::Column<Table, Vec<i64>> = crate::Column::new("ccd_status");
+///
+/// Type: `Vec<i64>`
+pub const CCD_STATUS: crate::Column<CcdStatus> = crate::Column::new();
+
+/// Identifies the column [`CCD_STATUS`](const@CCD_STATUS).
+pub enum CcdStatus {}
+
+impl crate::ColumnSpec for CcdStatus {
+    type Table = Table;
+    type Value = Vec<i64>;
+    const NAME: &'static str = "ccd_status";
+}
 
 /// is the spectrum used in mean spectrum?
-pub const CCD_USED_IN_COMBINE: crate::Column<Table, Vec<bool>> =
-    crate::Column::new("ccd_used_in_combine");
+///
+/// Type: `Vec<bool>`
+pub const CCD_USED_IN_COMBINE: crate::Column<CcdUsedInCombine> = crate::Column::new();
+
+/// Identifies the column [`CCD_USED_IN_COMBINE`](const@CCD_USED_IN_COMBINE).
+pub enum CcdUsedInCombine {}
+
+impl crate::ColumnSpec for CcdUsedInCombine {
+    type Table = Table;
+    type Value = Vec<bool>;
+    const NAME: &'static str = "ccd_used_in_combine";
+}
 
 /// is the CCD observation valid?
-pub const IS_CCD_VALID: crate::Column<Table, Vec<bool>> = crate::Column::new("is_ccd_valid");
+///
+/// Type: `Vec<bool>`
+pub const IS_CCD_VALID: crate::Column<IsCcdValid> = crate::Column::new();
+
+/// Identifies the column [`IS_CCD_VALID`](const@IS_CCD_VALID).
+pub enum IsCcdValid {}
+
+impl crate::ColumnSpec for IsCcdValid {
+    type Table = Table;
+    type Value = Vec<bool>;
+    const NAME: &'static str = "is_ccd_valid";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// transit identifier
-pub const TRANSIT_ID: crate::Column<Table, i64> = crate::Column::new("transit_id");
+///
+/// Type: `i64`
+pub const TRANSIT_ID: crate::Column<TransitId> = crate::Column::new();
+
+/// Identifies the column [`TRANSIT_ID`](const@TRANSIT_ID).
+pub enum TransitId {}
+
+impl crate::ColumnSpec for TransitId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "transit_id";
+}

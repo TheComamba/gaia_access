@@ -19,94 +19,303 @@ pub fn query() -> crate::Query<Table> {
 /// Magnitudes from USNO-B should be used with care, photometric calibration may be severely off for some plates. For objects from PPMX (bit#1 set in “fl”), these magnitudes have a special meaning: ———————————————————— Column \[PPMX\] Content ———————————————————— b1mag \[Cmag\] Catalogue magnitude from source b2mag \[Bmag\] Johnson B magnitude r1mag \[Rmag\] calculated Ru (UCAC) magnitude from source r2mag — (always empty) imag \[Vmag\] Johnson V magnitude
 ///
 /// Unit: mag
-pub const B1MAG: crate::Column<Table, f64> = crate::Column::new("b1mag");
+///
+/// Type: `f64`
+pub const B1MAG: crate::Column<B1mag> = crate::Column::new();
+
+/// Identifies the column [`B1MAG`](const@B1MAG).
+pub enum B1mag {}
+
+impl crate::ColumnSpec for B1mag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "b1mag";
+}
 
 /// B mag from USNO-B, second epoch.
 ///
 /// Magnitudes from USNO-B should be used with care, photometric calibration may be severely off for some plates. For objects from PPMX (bit#1 set in “fl”), these magnitudes have a special meaning: ———————————————————— Column \[PPMX\] Content ———————————————————— b1mag \[Cmag\] Catalogue magnitude from source b2mag \[Bmag\] Johnson B magnitude r1mag \[Rmag\] calculated Ru (UCAC) magnitude from source r2mag — (always empty) imag \[Vmag\] Johnson V magnitude
 ///
 /// Unit: mag
-pub const B2MAG: crate::Column<Table, f64> = crate::Column::new("b2mag");
+///
+/// Type: `f64`
+pub const B2MAG: crate::Column<B2mag> = crate::Column::new();
+
+/// Identifies the column [`B2MAG`](const@B2MAG).
+pub enum B2mag {}
+
+impl crate::ColumnSpec for B2mag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "b2mag";
+}
 
 /// J2000 declination with respect to the ICRS, epoch 2000.0.
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Mean error in DEC at mean epoch.
 ///
 /// Unit: mas
-pub const DEC_ERROR_EPDE: crate::Column<Table, f64> = crate::Column::new("dec_error_epde");
+///
+/// Type: `f64`
+pub const DEC_ERROR_EPDE: crate::Column<DecErrorEpde> = crate::Column::new();
+
+/// Identifies the column [`DEC_ERROR_EPDE`](const@DEC_ERROR_EPDE).
+pub enum DecErrorEpde {}
+
+impl crate::ColumnSpec for DecErrorEpde {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec_error_epde";
+}
 
 /// Mean Epoch for DEC.
 ///
 /// Unit: yr
-pub const EPDE: crate::Column<Table, f64> = crate::Column::new("epde");
+///
+/// Type: `f64`
+pub const EPDE: crate::Column<Epde> = crate::Column::new();
+
+/// Identifies the column [`EPDE`](const@EPDE).
+pub enum Epde {}
+
+impl crate::ColumnSpec for Epde {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epde";
+}
 
 /// Mean Epoch for RA.
 ///
 /// Unit: yr
-pub const EPRA: crate::Column<Table, f64> = crate::Column::new("epra");
+///
+/// Type: `f64`
+pub const EPRA: crate::Column<Epra> = crate::Column::new();
+
+/// Identifies the column [`EPRA`](const@EPRA).
+pub enum Epra {}
+
+impl crate::ColumnSpec for Epra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epra";
+}
 
 /// The flag is a bitwise or number (\\Sigma 2^i) where each bit number (i) has the meaning: #0 (1) = if set, one of the coordinates had an excessively large chi square. #1 (2) = Row is from PPMX. These objects are mostly Tycho stars that were masked out of USNO-B. When this bit is set, the USNO magnitudes (b1mag through imag) have special meanings. #2 (4) = Row is from PPMX and replaces a single row from USNO-B. This is done when the astrometry from PPMX was better (in terms of error estimates) than the astrometry of the corresponding PPMXL object. #3 (8) = Row replaces multiple USNO-B1.0 objects. When PPMX contains an object that has more than one counterpart in PPMXL, all such counterparts are discarded on the assumption that they should have been matched in USNO-B1.0 or result from erroneous matches. For these rows, bit#1 is always 1.
-pub const FLAGS: crate::Column<Table, i16> = crate::Column::new("flags");
+///
+/// Type: `i16`
+pub const FLAGS: crate::Column<Flags> = crate::Column::new();
+
+/// Identifies the column [`FLAGS`](const@FLAGS).
+pub enum Flags {}
+
+impl crate::ColumnSpec for Flags {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "flags";
+}
 
 /// I mag from USNO-B.
 ///
 /// Magnitudes from USNO-B should be used with care, photometric calibration may be severely off for some plates. For objects from PPMX (bit#1 set in “fl”), these magnitudes have a special meaning: ———————————————————— Column \[PPMX\] Content ———————————————————— b1mag \[Cmag\] Catalogue magnitude from source b2mag \[Bmag\] Johnson B magnitude r1mag \[Rmag\] calculated Ru (UCAC) magnitude from source r2mag — (always empty) imag \[Vmag\] Johnson V magnitude
 ///
 /// Unit: mag
-pub const IMAG: crate::Column<Table, f64> = crate::Column::new("imag");
+///
+/// Type: `f64`
+pub const IMAG: crate::Column<Imag> = crate::Column::new();
+
+/// Identifies the column [`IMAG`](const@IMAG).
+pub enum Imag {}
+
+impl crate::ColumnSpec for Imag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "imag";
+}
 
 /// Identifier (Q3C ipix of the USNO-B 1.0 object)
-pub const IPIX: crate::Column<Table, i64> = crate::Column::new("ipix");
+///
+/// Type: `i64`
+pub const IPIX: crate::Column<Ipix> = crate::Column::new();
+
+/// Identifies the column [`IPIX`](const@IPIX).
+pub enum Ipix {}
+
+impl crate::ColumnSpec for Ipix {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "ipix";
+}
 
 /// Number of catalogs (epoch) used for proper motions. May be blank (null) for stars coming from ARIHIP or Tycho-2 via PPMX (i.e. bit#1 is set in “fl”).
-pub const N_EPOCHS: crate::Column<Table, i16> = crate::Column::new("n_epochs");
+///
+/// Type: `i16`
+pub const N_EPOCHS: crate::Column<NEpochs> = crate::Column::new();
+
+/// Identifies the column [`N_EPOCHS`](const@N_EPOCHS).
+pub enum NEpochs {}
+
+impl crate::ColumnSpec for NEpochs {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "n_epochs";
+}
 
 /// Proper motion in Declination.
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMDE: crate::Column<Table, f64> = crate::Column::new("pmde");
+///
+/// Type: `f64`
+pub const PMDE: crate::Column<Pmde> = crate::Column::new();
+
+/// Identifies the column [`PMDE`](const@PMDE).
+pub enum Pmde {}
+
+impl crate::ColumnSpec for Pmde {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmde";
+}
 
 /// Mean error in proper motion in DEC.
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMDE_ERROR: crate::Column<Table, f64> = crate::Column::new("pmde_error");
+///
+/// Type: `f64`
+pub const PMDE_ERROR: crate::Column<PmdeError> = crate::Column::new();
+
+/// Identifies the column [`PMDE_ERROR`](const@PMDE_ERROR).
+pub enum PmdeError {}
+
+impl crate::ColumnSpec for PmdeError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmde_error";
+}
 
 /// Proper motion in RA\*cos(DEC).
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMRA: crate::Column<Table, f64> = crate::Column::new("pmra");
+///
+/// Type: `f64`
+pub const PMRA: crate::Column<Pmra> = crate::Column::new();
+
+/// Identifies the column [`PMRA`](const@PMRA).
+pub enum Pmra {}
+
+impl crate::ColumnSpec for Pmra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmra";
+}
 
 /// Mean error in proper motion in RA\*cos(DEC).
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMRA_ERROR: crate::Column<Table, f64> = crate::Column::new("pmra_error");
+///
+/// Type: `f64`
+pub const PMRA_ERROR: crate::Column<PmraError> = crate::Column::new();
+
+/// Identifies the column [`PMRA_ERROR`](const@PMRA_ERROR).
+pub enum PmraError {}
+
+impl crate::ColumnSpec for PmraError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmra_error";
+}
 
 /// Incremental unique numeric identifier (increasing with declination). This field was not in the original PPMXL catalogue, but was added for cross-match purposes.
-pub const PPMXL_OID: crate::Column<Table, i64> = crate::Column::new("ppmxl_oid");
+///
+/// Type: `i64`
+pub const PPMXL_OID: crate::Column<PpmxlOid> = crate::Column::new();
+
+/// Identifies the column [`PPMXL_OID`](const@PPMXL_OID).
+pub enum PpmxlOid {}
+
+impl crate::ColumnSpec for PpmxlOid {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "ppmxl_oid";
+}
 
 /// R mag from USNO-B, first epoch.
 ///
 /// Magnitudes from USNO-B should be used with care, photometric calibration may be severely off for some plates. For objects from PPMX (bit#1 set in “fl”), these magnitudes have a special meaning: ———————————————————— Column \[PPMX\] Content ———————————————————— b1mag \[Cmag\] Catalogue magnitude from source b2mag \[Bmag\] Johnson B magnitude r1mag \[Rmag\] calculated Ru (UCAC) magnitude from source r2mag — (always empty) imag \[Vmag\] Johnson V magnitude
 ///
 /// Unit: mag
-pub const R1MAG: crate::Column<Table, f64> = crate::Column::new("r1mag");
+///
+/// Type: `f64`
+pub const R1MAG: crate::Column<R1mag> = crate::Column::new();
+
+/// Identifies the column [`R1MAG`](const@R1MAG).
+pub enum R1mag {}
+
+impl crate::ColumnSpec for R1mag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r1mag";
+}
 
 /// R mag from USNO-B, second epoch.
 ///
 /// Magnitudes from USNO-B should be used with care, photometric calibration may be severely off for some plates. For objects from PPMX (bit#1 set in “fl”), these magnitudes have a special meaning: ———————————————————— Column \[PPMX\] Content ———————————————————— b1mag \[Cmag\] Catalogue magnitude from source b2mag \[Bmag\] Johnson B magnitude r1mag \[Rmag\] calculated Ru (UCAC) magnitude from source r2mag — (always empty) imag \[Vmag\] Johnson V magnitude
 ///
 /// Unit: mag
-pub const R2MAG: crate::Column<Table, f64> = crate::Column::new("r2mag");
+///
+/// Type: `f64`
+pub const R2MAG: crate::Column<R2mag> = crate::Column::new();
+
+/// Identifies the column [`R2MAG`](const@R2MAG).
+pub enum R2mag {}
+
+impl crate::ColumnSpec for R2mag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r2mag";
+}
 
 /// J2000 right ascension with respect to the ICRS, epoch 2000.0
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Mean error in RA\*cos(DEC) at mean epoch.
 ///
 /// Unit: mas
-pub const RA_ERROR_EPRA: crate::Column<Table, f64> = crate::Column::new("ra_error_epra");
+///
+/// Type: `f64`
+pub const RA_ERROR_EPRA: crate::Column<RaErrorEpra> = crate::Column::new();
+
+/// Identifies the column [`RA_ERROR_EPRA`](const@RA_ERROR_EPRA).
+pub enum RaErrorEpra {}
+
+impl crate::ColumnSpec for RaErrorEpra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_error_epra";
+}

@@ -15,37 +15,169 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// The IDs in the Gaia Ecliptic Pole Catalogue Version (GEPC 3.0) given as IAU standards: JHHMMSS.SS+DDMMSS.S.
-pub const ID_EPC: crate::Column<Table, String> = crate::Column::new("id_epc");
+///
+/// Type: `String`
+pub const ID_EPC: crate::Column<IdEpc> = crate::Column::new();
+
+/// Identifies the column [`ID_EPC`](const@ID_EPC).
+pub enum IdEpc {}
+
+impl crate::ColumnSpec for IdEpc {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "id_epc";
+}
 
 /// These are the IDs as published in the various input catalogs converted to a big integer. For the GSC23 we have had to alter slightly the name,specifically: GSC2.3 objects have original names that are combination of region names and running number, e.g. S00000001 is the first object in the region S0000000, we have converted the region names to the \`\`official' numerical values in the htm level 6 structure, hence the smallest is S0000000 = 32768 and N3333333 = 65535 is the highest.
-pub const ID_GSC23: crate::Column<Table, i64> = crate::Column::new("id_gsc23");
+///
+/// Type: `i64`
+pub const ID_GSC23: crate::Column<IdGsc23> = crate::Column::new();
+
+/// Identifies the column [`ID_GSC23`](const@ID_GSC23).
+pub enum IdGsc23 {}
+
+impl crate::ColumnSpec for IdGsc23 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "id_gsc23";
+}
 
 /// If the source is a Hipparcos star this field contains the Hipparcos number.
-pub const ID_HIP: crate::Column<Table, i32> = crate::Column::new("id_hip");
+///
+/// Type: `i32`
+pub const ID_HIP: crate::Column<IdHip> = crate::Column::new();
+
+/// Identifies the column [`ID_HIP`](const@ID_HIP).
+pub enum IdHip {}
+
+impl crate::ColumnSpec for IdHip {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "id_hip";
+}
 
 /// These are the running number in the Gaia Initial Quasar Catalog - version 4 - updated September 2011 - GIQC\\\_4.
-pub const ID_LQRF: crate::Column<Table, i32> = crate::Column::new("id_lqrf");
+///
+/// Type: `i32`
+pub const ID_LQRF: crate::Column<IdLqrf> = crate::Column::new();
+
+/// Identifies the column [`ID_LQRF`](const@ID_LQRF).
+pub enum IdLqrf {}
+
+impl crate::ColumnSpec for IdLqrf {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "id_lqrf";
+}
 
 /// The OGLE ID is given by a combination of \\\\ A region of sky identifier (RI) equal to 10, 11, 12, 13, 14 corresponding to map names blg, car, cen, lmc, mus.\\\\ The file running number ( NNN.N) \\\\ The running number in the file (RN) \\\\ The ID is defined as: long(string(RI)+string(NNN.N \* 10000))+RN.
-pub const ID_OGLE: crate::Column<Table, i64> = crate::Column::new("id_ogle");
+///
+/// Type: `i64`
+pub const ID_OGLE: crate::Column<IdOgle> = crate::Column::new();
+
+/// Identifies the column [`ID_OGLE`](const@ID_OGLE).
+pub enum IdOgle {}
+
+impl crate::ColumnSpec for IdOgle {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "id_ogle";
+}
 
 /// These are the IDs as published in the PPMXL, the ipix Identifier (Q3C ipix of the USNO-B 1.0 object) converted to a big integer.
-pub const ID_PPMXL: crate::Column<Table, i64> = crate::Column::new("id_ppmxl");
+///
+/// Type: `i64`
+pub const ID_PPMXL: crate::Column<IdPpmxl> = crate::Column::new();
+
+/// Identifies the column [`ID_PPMXL`](const@ID_PPMXL).
+pub enum IdPpmxl {}
+
+impl crate::ColumnSpec for IdPpmxl {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "id_ppmxl";
+}
 
 /// These are the IDs as published in the SDSS DR9 in big integer format.
-pub const ID_SDSS: crate::Column<Table, i64> = crate::Column::new("id_sdss");
+///
+/// Type: `i64`
+pub const ID_SDSS: crate::Column<IdSdss> = crate::Column::new();
+
+/// Identifies the column [`ID_SDSS`](const@ID_SDSS).
+pub enum IdSdss {}
+
+impl crate::ColumnSpec for IdSdss {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "id_sdss";
+}
 
 /// The Two Mass provided the names in a IAU standard fashion of 2MASS JHHMMSS.S +DDMMSS.S these were codeified as +HHMMSSSDDMMSSS.
-pub const ID_TMASS: crate::Column<Table, i64> = crate::Column::new("id_tmass");
+///
+/// Type: `i64`
+pub const ID_TMASS: crate::Column<IdTmass> = crate::Column::new();
+
+/// Identifies the column [`ID_TMASS`](const@ID_TMASS).
+pub enum IdTmass {}
+
+impl crate::ColumnSpec for IdTmass {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "id_tmass";
+}
 
 /// These are the IDs as published in Tycho2. In TYCHO-2 objects were identified by 3 numbers (TYC1,TYC2 and TYC3) and we have combined these into one complete number given by (TYC1\*1000000.0d0)+(TYC2\*10.0d0)+(TYC3\*1.0d0)
-pub const ID_TYCHO: crate::Column<Table, i64> = crate::Column::new("id_tycho");
+///
+/// Type: `i64`
+pub const ID_TYCHO: crate::Column<IdTycho> = crate::Column::new();
+
+/// Identifies the column [`ID_TYCHO`](const@ID_TYCHO).
+pub enum IdTycho {}
+
+impl crate::ColumnSpec for IdTycho {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "id_tycho";
+}
 
 /// These are the IDs as published in the UCAC4 specfically a running star ID number.
-pub const ID_UCAC: crate::Column<Table, i32> = crate::Column::new("id_ucac");
+///
+/// Type: `i32`
+pub const ID_UCAC: crate::Column<IdUcac> = crate::Column::new();
+
+/// Identifies the column [`ID_UCAC`](const@ID_UCAC).
+pub enum IdUcac {}
+
+impl crate::ColumnSpec for IdUcac {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "id_ucac";
+}
 
 /// The data in the MDB will be described by means of a "Solution identifier" parameter. This will be a numeric field attached to each table row that can be used to unequivocally identify the version of all the subsystems that where used in the generation of the data as well as the input data used.Each DPC generating the data will have the freedom to choose the Solution identifier number, but they must ensure that given the Solution identifier they can provide detailed information about the "conditions" used to generate the data: versions of the software, version of the data used,...
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// The column `source_id`. (No further description available)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

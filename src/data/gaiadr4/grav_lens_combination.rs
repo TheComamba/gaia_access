@@ -15,32 +15,141 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// The reduced chi-square coming from the comparison of the internally-calibrated spectra.
-pub const CHI2R: crate::Column<Table, f64> = crate::Column::new("chi2r");
+///
+/// Type: `f64`
+pub const CHI2R: crate::Column<Chi2r> = crate::Column::new();
+
+/// Identifies the column [`CHI2R`](const@CHI2R).
+pub enum Chi2r {}
+
+impl crate::ColumnSpec for Chi2r {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "chi2r";
+}
 
 /// The indices of the components in this combination
-pub const COMPONENTS: crate::Column<Table, Vec<i32>> = crate::Column::new("components");
+///
+/// Type: `Vec<i32>`
+pub const COMPONENTS: crate::Column<Components> = crate::Column::new();
+
+/// Identifies the column [`COMPONENTS`](const@COMPONENTS).
+pub enum Components {}
+
+impl crate::ColumnSpec for Components {
+    type Table = Table;
+    type Value = Vec<i32>;
+    const NAME: &'static str = "components";
+}
 
 /// The degree of freedom associated with the reduced chi-square
-pub const DOF: crate::Column<Table, i32> = crate::Column::new("dof");
+///
+/// Type: `i32`
+pub const DOF: crate::Column<Dof> = crate::Column::new();
+
+/// Identifies the column [`DOF`](const@DOF).
+pub enum Dof {}
+
+impl crate::ColumnSpec for Dof {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "dof";
+}
 
 /// Binary flags coming from the comparison of the internally calibrated spectra.
-pub const FLAG: crate::Column<Table, i64> = crate::Column::new("flag");
+///
+/// Type: `i64`
+pub const FLAG: crate::Column<Flag> = crate::Column::new();
+
+/// Identifies the column [`FLAG`](const@FLAG).
+pub enum Flag {}
+
+impl crate::ColumnSpec for Flag {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "flag";
+}
 
 /// The goodness of fit associated with reduced chi-square
-pub const GOF: crate::Column<Table, f64> = crate::Column::new("gof");
+///
+/// Type: `f64`
+pub const GOF: crate::Column<Gof> = crate::Column::new();
+
+/// Identifies the column [`GOF`](const@GOF).
+pub enum Gof {}
+
+impl crate::ColumnSpec for Gof {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "gof";
+}
 
 /// Unique source identifier for the lens multiplet
-pub const LENS_SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("lens_source_id");
+///
+/// Type: `i64`
+pub const LENS_SOURCE_ID: crate::Column<LensSourceId> = crate::Column::new();
+
+/// Identifies the column [`LENS_SOURCE_ID`](const@LENS_SOURCE_ID).
+pub enum LensSourceId {}
+
+impl crate::ColumnSpec for LensSourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "lens_source_id";
+}
 
 /// The name of the gravitational lens candidate
-pub const NAME: crate::Column<Table, String> = crate::Column::new("name");
+///
+/// Type: `String`
+pub const NAME: crate::Column<Name> = crate::Column::new();
+
+/// Identifies the column [`NAME`](const@NAME).
+pub enum Name {}
+
+impl crate::ColumnSpec for Name {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "name";
+}
 
 /// Number of components in this combination
-pub const N_COMPONENTS: crate::Column<Table, i32> = crate::Column::new("n_components");
+///
+/// Type: `i32`
+pub const N_COMPONENTS: crate::Column<NComponents> = crate::Column::new();
+
+/// Identifies the column [`N_COMPONENTS`](const@N_COMPONENTS).
+pub enum NComponents {}
+
+impl crate::ColumnSpec for NComponents {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "n_components";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// The minimal Wasserstein distance between any two pair of components in this combination.
-pub const WASSERSTEIN_DISTANCE: crate::Column<Table, f64> =
-    crate::Column::new("wasserstein_distance");
+///
+/// Type: `f64`
+pub const WASSERSTEIN_DISTANCE: crate::Column<WassersteinDistance> = crate::Column::new();
+
+/// Identifies the column [`WASSERSTEIN_DISTANCE`](const@WASSERSTEIN_DISTANCE).
+pub enum WassersteinDistance {}
+
+impl crate::ColumnSpec for WassersteinDistance {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "wasserstein_distance";
+}

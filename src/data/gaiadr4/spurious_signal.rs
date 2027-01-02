@@ -17,157 +17,557 @@ pub fn query() -> crate::Query<Table> {
 /// Frequency identified by the circular orbital model periodogram on astrometric along-scan timeseries
 ///
 /// Unit: d\*\*-1
-pub const ASTRO_CIRC_FREQ: crate::Column<Table, f32> = crate::Column::new("astro_circ_freq");
+///
+/// Type: `f32`
+pub const ASTRO_CIRC_FREQ: crate::Column<AstroCircFreq> = crate::Column::new();
+
+/// Identifies the column [`ASTRO_CIRC_FREQ`](const@ASTRO_CIRC_FREQ).
+pub enum AstroCircFreq {}
+
+impl crate::ColumnSpec for AstroCircFreq {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_circ_freq";
+}
 
 /// Log10 of the False Alarm Probability (FAP) of the frequency identified by the circular orbital model periodogram
-pub const ASTRO_CIRC_FREQ_FAP: crate::Column<Table, f32> =
-    crate::Column::new("astro_circ_freq_fap");
+///
+/// Type: `f32`
+pub const ASTRO_CIRC_FREQ_FAP: crate::Column<AstroCircFreqFap> = crate::Column::new();
+
+/// Identifies the column [`ASTRO_CIRC_FREQ_FAP`](const@ASTRO_CIRC_FREQ_FAP).
+pub enum AstroCircFreqFap {}
+
+impl crate::ColumnSpec for AstroCircFreqFap {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_circ_freq_fap";
+}
 
 /// Log10 of the False Alarm Probability (FAP) of the frequency identified by the circular orbit +K35 scan-angle model periodogram
-pub const ASTRO_CIRC_SCANANGLE_FREQ_FAP: crate::Column<Table, f32> =
-    crate::Column::new("astro_circ_scanangle_freq_fap");
+///
+/// Type: `f32`
+pub const ASTRO_CIRC_SCANANGLE_FREQ_FAP: crate::Column<AstroCircScanangleFreqFap> =
+    crate::Column::new();
+
+/// Identifies the column [`ASTRO_CIRC_SCANANGLE_FREQ_FAP`](const@ASTRO_CIRC_SCANANGLE_FREQ_FAP).
+pub enum AstroCircScanangleFreqFap {}
+
+impl crate::ColumnSpec for AstroCircScanangleFreqFap {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_circ_scanangle_freq_fap";
+}
 
 /// Frequency offset of the circular orbit+K35 scan angle model periodogram, with respect to the circular-only model frequency
 ///
 /// Unit: d\*\*-1
-pub const ASTRO_CIRC_SCANANGLE_FREQ_OFFSET: crate::Column<Table, f32> =
-    crate::Column::new("astro_circ_scanangle_freq_offset");
+///
+/// Type: `f32`
+pub const ASTRO_CIRC_SCANANGLE_FREQ_OFFSET: crate::Column<AstroCircScanangleFreqOffset> =
+    crate::Column::new();
+
+/// Identifies the column [`ASTRO_CIRC_SCANANGLE_FREQ_OFFSET`](const@ASTRO_CIRC_SCANANGLE_FREQ_OFFSET).
+pub enum AstroCircScanangleFreqOffset {}
+
+impl crate::ColumnSpec for AstroCircScanangleFreqOffset {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_circ_scanangle_freq_offset";
+}
 
 /// Number of selected astrometric along-scan observations
-pub const ASTRO_N_OBS: crate::Column<Table, i16> = crate::Column::new("astro_n_obs");
+///
+/// Type: `i16`
+pub const ASTRO_N_OBS: crate::Column<AstroNObs> = crate::Column::new();
+
+/// Identifies the column [`ASTRO_N_OBS`](const@ASTRO_N_OBS).
+pub enum AstroNObs {}
+
+impl crate::ColumnSpec for AstroNObs {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "astro_n_obs";
+}
 
 /// Amplitude of the K3 component of the K35 scan angle model fit to astrometric along-scan timeseries
 ///
 /// Unit: mas
-pub const ASTRO_SCANANGLE_AMPL3: crate::Column<Table, f32> =
-    crate::Column::new("astro_scanangle_ampl3");
+///
+/// Type: `f32`
+pub const ASTRO_SCANANGLE_AMPL3: crate::Column<AstroScanangleAmpl3> = crate::Column::new();
+
+/// Identifies the column [`ASTRO_SCANANGLE_AMPL3`](const@ASTRO_SCANANGLE_AMPL3).
+pub enum AstroScanangleAmpl3 {}
+
+impl crate::ColumnSpec for AstroScanangleAmpl3 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_scanangle_ampl3";
+}
 
 /// Combined K3 and K5 component amplitude of the K35 scan angle model fit to astrometric along-scan timeseries
 ///
 /// Unit: mas
-pub const ASTRO_SCANANGLE_AMPL35: crate::Column<Table, f32> =
-    crate::Column::new("astro_scanangle_ampl35");
+///
+/// Type: `f32`
+pub const ASTRO_SCANANGLE_AMPL35: crate::Column<AstroScanangleAmpl35> = crate::Column::new();
+
+/// Identifies the column [`ASTRO_SCANANGLE_AMPL35`](const@ASTRO_SCANANGLE_AMPL35).
+pub enum AstroScanangleAmpl35 {}
+
+impl crate::ColumnSpec for AstroScanangleAmpl35 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_scanangle_ampl35";
+}
 
 /// Combined K3 and K5 component amplitude of the K35 scan angle model divided by its error
-pub const ASTRO_SCANANGLE_AMPL35_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("astro_scanangle_ampl35_over_error");
+///
+/// Type: `f32`
+pub const ASTRO_SCANANGLE_AMPL35_OVER_ERROR: crate::Column<AstroScanangleAmpl35OverError> =
+    crate::Column::new();
+
+/// Identifies the column [`ASTRO_SCANANGLE_AMPL35_OVER_ERROR`](const@ASTRO_SCANANGLE_AMPL35_OVER_ERROR).
+pub enum AstroScanangleAmpl35OverError {}
+
+impl crate::ColumnSpec for AstroScanangleAmpl35OverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_scanangle_ampl35_over_error";
+}
 
 /// Amplitude of the K3 component of the K35 scan angle model divided by its error
-pub const ASTRO_SCANANGLE_AMPL3_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("astro_scanangle_ampl3_over_error");
+///
+/// Type: `f32`
+pub const ASTRO_SCANANGLE_AMPL3_OVER_ERROR: crate::Column<AstroScanangleAmpl3OverError> =
+    crate::Column::new();
+
+/// Identifies the column [`ASTRO_SCANANGLE_AMPL3_OVER_ERROR`](const@ASTRO_SCANANGLE_AMPL3_OVER_ERROR).
+pub enum AstroScanangleAmpl3OverError {}
+
+impl crate::ColumnSpec for AstroScanangleAmpl3OverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_scanangle_ampl3_over_error";
+}
 
 /// Amplitude of the K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
 ///
 /// Unit: mas
-pub const ASTRO_SCANANGLE_AMPL5: crate::Column<Table, f32> =
-    crate::Column::new("astro_scanangle_ampl5");
+///
+/// Type: `f32`
+pub const ASTRO_SCANANGLE_AMPL5: crate::Column<AstroScanangleAmpl5> = crate::Column::new();
+
+/// Identifies the column [`ASTRO_SCANANGLE_AMPL5`](const@ASTRO_SCANANGLE_AMPL5).
+pub enum AstroScanangleAmpl5 {}
+
+impl crate::ColumnSpec for AstroScanangleAmpl5 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_scanangle_ampl5";
+}
 
 /// Amplitude of the K5 component of the K35 scan angle model divided by its error
-pub const ASTRO_SCANANGLE_AMPL5_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("astro_scanangle_ampl5_over_error");
+///
+/// Type: `f32`
+pub const ASTRO_SCANANGLE_AMPL5_OVER_ERROR: crate::Column<AstroScanangleAmpl5OverError> =
+    crate::Column::new();
+
+/// Identifies the column [`ASTRO_SCANANGLE_AMPL5_OVER_ERROR`](const@ASTRO_SCANANGLE_AMPL5_OVER_ERROR).
+pub enum AstroScanangleAmpl5OverError {}
+
+impl crate::ColumnSpec for AstroScanangleAmpl5OverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_scanangle_ampl5_over_error";
+}
 
 /// F2 of the K35 scan angle model fit astrometric along-scan timeseries
-pub const ASTRO_SCANANGLE_F2: crate::Column<Table, f32> = crate::Column::new("astro_scanangle_f2");
+///
+/// Type: `f32`
+pub const ASTRO_SCANANGLE_F2: crate::Column<AstroScanangleF2> = crate::Column::new();
+
+/// Identifies the column [`ASTRO_SCANANGLE_F2`](const@ASTRO_SCANANGLE_F2).
+pub enum AstroScanangleF2 {}
+
+impl crate::ColumnSpec for AstroScanangleF2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_scanangle_f2";
+}
 
 /// Reduced Chi2 of the K35 scan angle model fit to astrometric along-scan timeseries, used to rescale the covariances
-pub const ASTRO_SCANANGLE_RED_CHI2: crate::Column<Table, f32> =
-    crate::Column::new("astro_scanangle_red_chi2");
+///
+/// Type: `f32`
+pub const ASTRO_SCANANGLE_RED_CHI2: crate::Column<AstroScanangleRedChi2> = crate::Column::new();
+
+/// Identifies the column [`ASTRO_SCANANGLE_RED_CHI2`](const@ASTRO_SCANANGLE_RED_CHI2).
+pub enum AstroScanangleRedChi2 {}
+
+impl crate::ColumnSpec for AstroScanangleRedChi2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_scanangle_red_chi2";
+}
 
 /// Significance of the K3 component of the K35 scan angle model fit to astrometric along-scan timeseries
-pub const ASTRO_SCANANGLE_SIG3: crate::Column<Table, f32> =
-    crate::Column::new("astro_scanangle_sig3");
+///
+/// Type: `f32`
+pub const ASTRO_SCANANGLE_SIG3: crate::Column<AstroScanangleSig3> = crate::Column::new();
+
+/// Identifies the column [`ASTRO_SCANANGLE_SIG3`](const@ASTRO_SCANANGLE_SIG3).
+pub enum AstroScanangleSig3 {}
+
+impl crate::ColumnSpec for AstroScanangleSig3 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_scanangle_sig3";
+}
 
 /// Significance of the combined K3 and K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
-pub const ASTRO_SCANANGLE_SIG35: crate::Column<Table, f32> =
-    crate::Column::new("astro_scanangle_sig35");
+///
+/// Type: `f32`
+pub const ASTRO_SCANANGLE_SIG35: crate::Column<AstroScanangleSig35> = crate::Column::new();
+
+/// Identifies the column [`ASTRO_SCANANGLE_SIG35`](const@ASTRO_SCANANGLE_SIG35).
+pub enum AstroScanangleSig35 {}
+
+impl crate::ColumnSpec for AstroScanangleSig35 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_scanangle_sig35";
+}
 
 /// Significance of the K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
-pub const ASTRO_SCANANGLE_SIG5: crate::Column<Table, f32> =
-    crate::Column::new("astro_scanangle_sig5");
+///
+/// Type: `f32`
+pub const ASTRO_SCANANGLE_SIG5: crate::Column<AstroScanangleSig5> = crate::Column::new();
+
+/// Identifies the column [`ASTRO_SCANANGLE_SIG5`](const@ASTRO_SCANANGLE_SIG5).
+pub enum AstroScanangleSig5 {}
+
+impl crate::ColumnSpec for AstroScanangleSig5 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astro_scanangle_sig5";
+}
 
 /// G-band FoV photometry Spearman correlation with corrected flux excess factor
-pub const PHOT_G_CORR_EXF: crate::Column<Table, f32> = crate::Column::new("phot_g_corr_exf");
+///
+/// Type: `f32`
+pub const PHOT_G_CORR_EXF: crate::Column<PhotGCorrExf> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_CORR_EXF`](const@PHOT_G_CORR_EXF).
+pub enum PhotGCorrExf {}
+
+impl crate::ColumnSpec for PhotGCorrExf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_corr_exf";
+}
 
 /// G-band FoV photometry Spearman correlation with IPD model
-pub const PHOT_G_CORR_IPD: crate::Column<Table, f32> = crate::Column::new("phot_g_corr_ipd");
+///
+/// Type: `f32`
+pub const PHOT_G_CORR_IPD: crate::Column<PhotGCorrIpd> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_CORR_IPD`](const@PHOT_G_CORR_IPD).
+pub enum PhotGCorrIpd {}
+
+impl crate::ColumnSpec for PhotGCorrIpd {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_corr_ipd";
+}
 
 /// Frequency identified by Generalised Least Squares period search on G FoV timeseries
 ///
 /// Unit: d\*\*-1
-pub const PHOT_G_FREQ: crate::Column<Table, f32> = crate::Column::new("phot_g_freq");
+///
+/// Type: `f32`
+pub const PHOT_G_FREQ: crate::Column<PhotGFreq> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_FREQ`](const@PHOT_G_FREQ).
+pub enum PhotGFreq {}
+
+impl crate::ColumnSpec for PhotGFreq {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_freq";
+}
 
 /// Normalised amplitude of the frequency identified by Generalised Least Squares period search on G FoV timeseries
-pub const PHOT_G_FREQ_AMPL: crate::Column<Table, f32> = crate::Column::new("phot_g_freq_ampl");
+///
+/// Type: `f32`
+pub const PHOT_G_FREQ_AMPL: crate::Column<PhotGFreqAmpl> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_FREQ_AMPL`](const@PHOT_G_FREQ_AMPL).
+pub enum PhotGFreqAmpl {}
+
+impl crate::ColumnSpec for PhotGFreqAmpl {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_freq_ampl";
+}
 
 /// Log10 of the False Alarm Probability (FAP) of the frequency identified by Generalised Least Squares period search on G FoV timeseries
-pub const PHOT_G_FREQ_FAP: crate::Column<Table, f32> = crate::Column::new("phot_g_freq_fap");
+///
+/// Type: `f32`
+pub const PHOT_G_FREQ_FAP: crate::Column<PhotGFreqFap> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_FREQ_FAP`](const@PHOT_G_FREQ_FAP).
+pub enum PhotGFreqFap {}
+
+impl crate::ColumnSpec for PhotGFreqFap {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_freq_fap";
+}
 
 /// Signal Detection Efficiency (SDE) of the frequency identified by Generalised Least Squares period search on G FoV timeseries
-pub const PHOT_G_FREQ_SDE: crate::Column<Table, f32> = crate::Column::new("phot_g_freq_sde");
+///
+/// Type: `f32`
+pub const PHOT_G_FREQ_SDE: crate::Column<PhotGFreqSde> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_FREQ_SDE`](const@PHOT_G_FREQ_SDE).
+pub enum PhotGFreqSde {}
+
+impl crate::ColumnSpec for PhotGFreqSde {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_freq_sde";
+}
 
 /// Number of selected observations of G FoV transits, used in the photometry frequency fields
-pub const PHOT_G_N_OBS: crate::Column<Table, i16> = crate::Column::new("phot_g_n_obs");
+///
+/// Type: `i16`
+pub const PHOT_G_N_OBS: crate::Column<PhotGNObs> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_N_OBS`](const@PHOT_G_N_OBS).
+pub enum PhotGNObs {}
+
+impl crate::ColumnSpec for PhotGNObs {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "phot_g_n_obs";
+}
 
 /// Number of observations in common between FoV-G, BP and RP bands
-pub const PHOT_G_N_OBS_COMMON_XP: crate::Column<Table, i16> =
-    crate::Column::new("phot_g_n_obs_common_xp");
+///
+/// Type: `i16`
+pub const PHOT_G_N_OBS_COMMON_XP: crate::Column<PhotGNObsCommonXp> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_N_OBS_COMMON_XP`](const@PHOT_G_N_OBS_COMMON_XP).
+pub enum PhotGNObsCommonXp {}
+
+impl crate::ColumnSpec for PhotGNObsCommonXp {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "phot_g_n_obs_common_xp";
+}
 
 /// Number of G-band FoV photometry observations excluding EPSL
-pub const PHOT_G_N_OBS_EXCL_EPSL: crate::Column<Table, i16> =
-    crate::Column::new("phot_g_n_obs_excl_epsl");
+///
+/// Type: `i16`
+pub const PHOT_G_N_OBS_EXCL_EPSL: crate::Column<PhotGNObsExclEpsl> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_N_OBS_EXCL_EPSL`](const@PHOT_G_N_OBS_EXCL_EPSL).
+pub enum PhotGNObsExclEpsl {}
+
+impl crate::ColumnSpec for PhotGNObsExclEpsl {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "phot_g_n_obs_excl_epsl";
+}
 
 /// Amplitude of the K2 component of the K024 scan angle model fit to G-band FoV photometry
 ///
 /// Unit: mag
-pub const PHOT_G_SCANANGLE_AMPL2: crate::Column<Table, f32> =
-    crate::Column::new("phot_g_scanangle_ampl2");
+///
+/// Type: `f32`
+pub const PHOT_G_SCANANGLE_AMPL2: crate::Column<PhotGScanangleAmpl2> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_SCANANGLE_AMPL2`](const@PHOT_G_SCANANGLE_AMPL2).
+pub enum PhotGScanangleAmpl2 {}
+
+impl crate::ColumnSpec for PhotGScanangleAmpl2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_scanangle_ampl2";
+}
 
 /// Combined K2 and K4 component amplitude of the K024 scan angle model fit to G-band FoV photometry
 ///
 /// Unit: mag
-pub const PHOT_G_SCANANGLE_AMPL24: crate::Column<Table, f32> =
-    crate::Column::new("phot_g_scanangle_ampl24");
+///
+/// Type: `f32`
+pub const PHOT_G_SCANANGLE_AMPL24: crate::Column<PhotGScanangleAmpl24> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_SCANANGLE_AMPL24`](const@PHOT_G_SCANANGLE_AMPL24).
+pub enum PhotGScanangleAmpl24 {}
+
+impl crate::ColumnSpec for PhotGScanangleAmpl24 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_scanangle_ampl24";
+}
 
 /// Combined K2 and K4 component amplitude of the K024 scan angle model divided by its error
-pub const PHOT_G_SCANANGLE_AMPL24_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("phot_g_scanangle_ampl24_over_error");
+///
+/// Type: `f32`
+pub const PHOT_G_SCANANGLE_AMPL24_OVER_ERROR: crate::Column<PhotGScanangleAmpl24OverError> =
+    crate::Column::new();
+
+/// Identifies the column [`PHOT_G_SCANANGLE_AMPL24_OVER_ERROR`](const@PHOT_G_SCANANGLE_AMPL24_OVER_ERROR).
+pub enum PhotGScanangleAmpl24OverError {}
+
+impl crate::ColumnSpec for PhotGScanangleAmpl24OverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_scanangle_ampl24_over_error";
+}
 
 /// Amplitude of the K2 component of the K024 scan angle model divided by its error
-pub const PHOT_G_SCANANGLE_AMPL2_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("phot_g_scanangle_ampl2_over_error");
+///
+/// Type: `f32`
+pub const PHOT_G_SCANANGLE_AMPL2_OVER_ERROR: crate::Column<PhotGScanangleAmpl2OverError> =
+    crate::Column::new();
+
+/// Identifies the column [`PHOT_G_SCANANGLE_AMPL2_OVER_ERROR`](const@PHOT_G_SCANANGLE_AMPL2_OVER_ERROR).
+pub enum PhotGScanangleAmpl2OverError {}
+
+impl crate::ColumnSpec for PhotGScanangleAmpl2OverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_scanangle_ampl2_over_error";
+}
 
 /// Amplitude of the K4 component of the K024 scan angle model fit to G-band FoV photometry
 ///
 /// Unit: mag
-pub const PHOT_G_SCANANGLE_AMPL4: crate::Column<Table, f32> =
-    crate::Column::new("phot_g_scanangle_ampl4");
+///
+/// Type: `f32`
+pub const PHOT_G_SCANANGLE_AMPL4: crate::Column<PhotGScanangleAmpl4> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_SCANANGLE_AMPL4`](const@PHOT_G_SCANANGLE_AMPL4).
+pub enum PhotGScanangleAmpl4 {}
+
+impl crate::ColumnSpec for PhotGScanangleAmpl4 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_scanangle_ampl4";
+}
 
 /// Amplitude of the K4 component of the K024 scan angle model divided by its error
-pub const PHOT_G_SCANANGLE_AMPL4_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("phot_g_scanangle_ampl4_over_error");
+///
+/// Type: `f32`
+pub const PHOT_G_SCANANGLE_AMPL4_OVER_ERROR: crate::Column<PhotGScanangleAmpl4OverError> =
+    crate::Column::new();
+
+/// Identifies the column [`PHOT_G_SCANANGLE_AMPL4_OVER_ERROR`](const@PHOT_G_SCANANGLE_AMPL4_OVER_ERROR).
+pub enum PhotGScanangleAmpl4OverError {}
+
+impl crate::ColumnSpec for PhotGScanangleAmpl4OverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_scanangle_ampl4_over_error";
+}
 
 /// F2 of the K024 scan angle model fit to G-band FoV photometry
-pub const PHOT_G_SCANANGLE_F2: crate::Column<Table, f32> =
-    crate::Column::new("phot_g_scanangle_f2");
+///
+/// Type: `f32`
+pub const PHOT_G_SCANANGLE_F2: crate::Column<PhotGScanangleF2> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_SCANANGLE_F2`](const@PHOT_G_SCANANGLE_F2).
+pub enum PhotGScanangleF2 {}
+
+impl crate::ColumnSpec for PhotGScanangleF2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_scanangle_f2";
+}
 
 /// Reduced Chi2 of the K024 scan angle model fit to G-band FoV photometry, used to rescale the covariances
-pub const PHOT_G_SCANANGLE_RED_CHI2: crate::Column<Table, f32> =
-    crate::Column::new("phot_g_scanangle_red_chi2");
+///
+/// Type: `f32`
+pub const PHOT_G_SCANANGLE_RED_CHI2: crate::Column<PhotGScanangleRedChi2> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_SCANANGLE_RED_CHI2`](const@PHOT_G_SCANANGLE_RED_CHI2).
+pub enum PhotGScanangleRedChi2 {}
+
+impl crate::ColumnSpec for PhotGScanangleRedChi2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_scanangle_red_chi2";
+}
 
 /// Significance of the K2 component of the K024 scan angle model fit to G-band FoV photometry
-pub const PHOT_G_SCANANGLE_SIG2: crate::Column<Table, f32> =
-    crate::Column::new("phot_g_scanangle_sig2");
+///
+/// Type: `f32`
+pub const PHOT_G_SCANANGLE_SIG2: crate::Column<PhotGScanangleSig2> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_SCANANGLE_SIG2`](const@PHOT_G_SCANANGLE_SIG2).
+pub enum PhotGScanangleSig2 {}
+
+impl crate::ColumnSpec for PhotGScanangleSig2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_scanangle_sig2";
+}
 
 /// Significance of the combined K2 and K4 component of the K024 scan angle model fit to G-band FoV photometry
-pub const PHOT_G_SCANANGLE_SIG24: crate::Column<Table, f32> =
-    crate::Column::new("phot_g_scanangle_sig24");
+///
+/// Type: `f32`
+pub const PHOT_G_SCANANGLE_SIG24: crate::Column<PhotGScanangleSig24> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_SCANANGLE_SIG24`](const@PHOT_G_SCANANGLE_SIG24).
+pub enum PhotGScanangleSig24 {}
+
+impl crate::ColumnSpec for PhotGScanangleSig24 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_scanangle_sig24";
+}
 
 /// Significance of the K4 component of the K024 scan angle model fit to G-band FoV photometry
-pub const PHOT_G_SCANANGLE_SIG4: crate::Column<Table, f32> =
-    crate::Column::new("phot_g_scanangle_sig4");
+///
+/// Type: `f32`
+pub const PHOT_G_SCANANGLE_SIG4: crate::Column<PhotGScanangleSig4> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_SCANANGLE_SIG4`](const@PHOT_G_SCANANGLE_SIG4).
+pub enum PhotGScanangleSig4 {}
+
+impl crate::ColumnSpec for PhotGScanangleSig4 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phot_g_scanangle_sig4";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

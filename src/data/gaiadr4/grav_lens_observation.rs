@@ -15,100 +15,353 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Flags associated with the processing of the individual BP observations
-pub const BP_FLAG: crate::Column<Table, i16> = crate::Column::new("bp_flag");
+///
+/// Type: `i16`
+pub const BP_FLAG: crate::Column<BpFlag> = crate::Column::new();
+
+/// Identifies the column [`BP_FLAG`](const@BP_FLAG).
+pub enum BpFlag {}
+
+impl crate::ColumnSpec for BpFlag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "bp_flag";
+}
 
 /// Integrated flux value for each individual observation belonging to this component in the BP band
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const BP_FLUX: crate::Column<Table, f32> = crate::Column::new("bp_flux");
+///
+/// Type: `f32`
+pub const BP_FLUX: crate::Column<BpFlux> = crate::Column::new();
+
+/// Identifies the column [`BP_FLUX`](const@BP_FLUX).
+pub enum BpFlux {}
+
+impl crate::ColumnSpec for BpFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_flux";
+}
 
 /// The uncertainties associated with integrated BP fluxes
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const BP_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("bp_flux_error");
+///
+/// Type: `f32`
+pub const BP_FLUX_ERROR: crate::Column<BpFluxError> = crate::Column::new();
+
+/// Identifies the column [`BP_FLUX_ERROR`](const@BP_FLUX_ERROR).
+pub enum BpFluxError {}
+
+impl crate::ColumnSpec for BpFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_flux_error";
+}
 
 /// Index of the component for this sourceId
-pub const COMPONENT_ID: crate::Column<Table, i32> = crate::Column::new("component_id");
+///
+/// Type: `i32`
+pub const COMPONENT_ID: crate::Column<ComponentId> = crate::Column::new();
+
+/// Identifies the column [`COMPONENT_ID`](const@COMPONENT_ID).
+pub enum ComponentId {}
+
+impl crate::ColumnSpec for ComponentId {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "component_id";
+}
 
 /// Declination of each individual observation belonging to this component
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Error of the declination of individual measurements
 ///
 /// Unit: mas
-pub const DEC_ERROR: crate::Column<Table, f32> = crate::Column::new("dec_error");
+///
+/// Type: `f32`
+pub const DEC_ERROR: crate::Column<DecError> = crate::Column::new();
+
+/// Identifies the column [`DEC_ERROR`](const@DEC_ERROR).
+pub enum DecError {}
+
+impl crate::ColumnSpec for DecError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dec_error";
+}
 
 /// Epoch of the individual observation belonging to this component
 ///
 /// Unit: d
-pub const EPOCH: crate::Column<Table, f64> = crate::Column::new("epoch");
+///
+/// Type: `f64`
+pub const EPOCH: crate::Column<Epoch> = crate::Column::new();
+
+/// Identifies the column [`EPOCH`](const@EPOCH).
+pub enum Epoch {}
+
+impl crate::ColumnSpec for Epoch {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch";
+}
 
 /// Calibrated flux value of each individual observation belonging to this component
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const G_FLUX: crate::Column<Table, f32> = crate::Column::new("g_flux");
+///
+/// Type: `f32`
+pub const G_FLUX: crate::Column<GFlux> = crate::Column::new();
+
+/// Identifies the column [`G_FLUX`](const@G_FLUX).
+pub enum GFlux {}
+
+impl crate::ColumnSpec for GFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_flux";
+}
 
 /// Calibrated flux error value of each individual observation belonging to this component
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const G_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("g_flux_error");
+///
+/// Type: `f32`
+pub const G_FLUX_ERROR: crate::Column<GFluxError> = crate::Column::new();
+
+/// Identifies the column [`G_FLUX_ERROR`](const@G_FLUX_ERROR).
+pub enum GFluxError {}
+
+impl crate::ColumnSpec for GFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_flux_error";
+}
 
 /// Calibrated G magnitudes of each individual observation belonging to this component
 ///
 /// Unit: mag
-pub const G_MAG: crate::Column<Table, f32> = crate::Column::new("g_mag");
+///
+/// Type: `f32`
+pub const G_MAG: crate::Column<GMag> = crate::Column::new();
+
+/// Identifies the column [`G_MAG`](const@G_MAG).
+pub enum GMag {}
+
+impl crate::ColumnSpec for GMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_mag";
+}
 
 /// Unique source identifier for the lens multiplet
-pub const LENS_SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("lens_source_id");
+///
+/// Type: `i64`
+pub const LENS_SOURCE_ID: crate::Column<LensSourceId> = crate::Column::new();
+
+/// Identifies the column [`LENS_SOURCE_ID`](const@LENS_SOURCE_ID).
+pub enum LensSourceId {}
+
+impl crate::ColumnSpec for LensSourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "lens_source_id";
+}
 
 /// Counter for the observations of each component
-pub const OBSERVATION_ID: crate::Column<Table, i32> = crate::Column::new("observation_id");
+///
+/// Type: `i32`
+pub const OBSERVATION_ID: crate::Column<ObservationId> = crate::Column::new();
+
+/// Identifies the column [`OBSERVATION_ID`](const@OBSERVATION_ID).
+pub enum ObservationId {}
+
+impl crate::ColumnSpec for ObservationId {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "observation_id";
+}
 
 /// Right ascension of each individual observation belonging to this component
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Uncalibrated flux value of each individual observations belonging to this component
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const RAW_G_FLUX: crate::Column<Table, f64> = crate::Column::new("raw_g_flux");
+///
+/// Type: `f64`
+pub const RAW_G_FLUX: crate::Column<RawGFlux> = crate::Column::new();
+
+/// Identifies the column [`RAW_G_FLUX`](const@RAW_G_FLUX).
+pub enum RawGFlux {}
+
+impl crate::ColumnSpec for RawGFlux {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "raw_g_flux";
+}
 
 /// Uncalibrated flux error value of each individual observations belonging to this component
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const RAW_G_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("raw_g_flux_error");
+///
+/// Type: `f32`
+pub const RAW_G_FLUX_ERROR: crate::Column<RawGFluxError> = crate::Column::new();
+
+/// Identifies the column [`RAW_G_FLUX_ERROR`](const@RAW_G_FLUX_ERROR).
+pub enum RawGFluxError {}
+
+impl crate::ColumnSpec for RawGFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "raw_g_flux_error";
+}
 
 /// Uncalibrated G magnitudes of individual measurements
 ///
 /// Unit: mag
-pub const RAW_G_MAG: crate::Column<Table, f32> = crate::Column::new("raw_g_mag");
+///
+/// Type: `f32`
+pub const RAW_G_MAG: crate::Column<RawGMag> = crate::Column::new();
+
+/// Identifies the column [`RAW_G_MAG`](const@RAW_G_MAG).
+pub enum RawGMag {}
+
+impl crate::ColumnSpec for RawGMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "raw_g_mag";
+}
 
 /// Error of the right ascensions of individual measurements
 ///
 /// Unit: mas
-pub const RA_ERROR: crate::Column<Table, f32> = crate::Column::new("ra_error");
+///
+/// Type: `f32`
+pub const RA_ERROR: crate::Column<RaError> = crate::Column::new();
+
+/// Identifies the column [`RA_ERROR`](const@RA_ERROR).
+pub enum RaError {}
+
+impl crate::ColumnSpec for RaError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra_error";
+}
 
 /// Flags associated with the processing of the individual RP observations
-pub const RP_FLAG: crate::Column<Table, i16> = crate::Column::new("rp_flag");
+///
+/// Type: `i16`
+pub const RP_FLAG: crate::Column<RpFlag> = crate::Column::new();
+
+/// Identifies the column [`RP_FLAG`](const@RP_FLAG).
+pub enum RpFlag {}
+
+impl crate::ColumnSpec for RpFlag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rp_flag";
+}
 
 /// Integrated flux value for each individual observation belonging to this component in the RP band
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const RP_FLUX: crate::Column<Table, f32> = crate::Column::new("rp_flux");
+///
+/// Type: `f32`
+pub const RP_FLUX: crate::Column<RpFlux> = crate::Column::new();
+
+/// Identifies the column [`RP_FLUX`](const@RP_FLUX).
+pub enum RpFlux {}
+
+impl crate::ColumnSpec for RpFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_flux";
+}
 
 /// The uncertainties associated with integrated RP fluxes
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const RP_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("rp_flux_error");
+///
+/// Type: `f32`
+pub const RP_FLUX_ERROR: crate::Column<RpFluxError> = crate::Column::new();
+
+/// Identifies the column [`RP_FLUX_ERROR`](const@RP_FLUX_ERROR).
+pub enum RpFluxError {}
+
+impl crate::ColumnSpec for RpFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_flux_error";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier for the component of the lens multiplet
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Transit Identifier
-pub const TRANSIT_ID: crate::Column<Table, i64> = crate::Column::new("transit_id");
+///
+/// Type: `i64`
+pub const TRANSIT_ID: crate::Column<TransitId> = crate::Column::new();
+
+/// Identifies the column [`TRANSIT_ID`](const@TRANSIT_ID).
+pub enum TransitId {}
+
+impl crate::ColumnSpec for TransitId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "transit_id";
+}

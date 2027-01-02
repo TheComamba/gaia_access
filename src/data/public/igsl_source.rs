@@ -15,175 +15,647 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// A boolean that indicates if the objects is present in the EPC, false=no, true=yes. Version and catalog details in the SourceCatalogReference table. If yes, the number in the SourceCatalogIDs table is the number in EPC.
-pub const AUX_EPC: crate::Column<Table, bool> = crate::Column::new("aux_epc");
+///
+/// Type: `bool`
+pub const AUX_EPC: crate::Column<AuxEpc> = crate::Column::new();
+
+/// Identifies the column [`AUX_EPC`](const@AUX_EPC).
+pub enum AuxEpc {}
+
+impl crate::ColumnSpec for AuxEpc {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "aux_epc";
+}
 
 /// A boolean that indicates if the objects is present in the GSC2.3 cat, 0=no, 1=yes. Version and catalog details in the SourceCatalogReferences table. If yes the GSC2.3 id is in the SourceCatalogIDs as idGSC23.
-pub const AUX_GSC23: crate::Column<Table, bool> = crate::Column::new("aux_gsc23");
+///
+/// Type: `bool`
+pub const AUX_GSC23: crate::Column<AuxGsc23> = crate::Column::new();
+
+/// Identifies the column [`AUX_GSC23`](const@AUX_GSC23).
+pub enum AuxGsc23 {}
+
+impl crate::ColumnSpec for AuxGsc23 {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "aux_gsc23";
+}
 
 /// A boolean that indicates if the objects is present in the Hipparcos catalog, 0=no, 1=yes=true.
-pub const AUX_HIP: crate::Column<Table, bool> = crate::Column::new("aux_hip");
+///
+/// Type: `bool`
+pub const AUX_HIP: crate::Column<AuxHip> = crate::Column::new();
+
+/// Identifies the column [`AUX_HIP`](const@AUX_HIP).
+pub enum AuxHip {}
+
+impl crate::ColumnSpec for AuxHip {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "aux_hip";
+}
 
 /// A boolean that indicates if the objects is present in the CU3 QSO Aux cat GIQC, 0=no, 1=yes. Version and catalog details in the SourceCatalogReferences table. If yes the ID is in the the SourceCatalogIDs as idLQRF.
-pub const AUX_LQRF: crate::Column<Table, bool> = crate::Column::new("aux_lqrf");
+///
+/// Type: `bool`
+pub const AUX_LQRF: crate::Column<AuxLqrf> = crate::Column::new();
+
+/// Identifies the column [`AUX_LQRF`](const@AUX_LQRF).
+pub enum AuxLqrf {}
+
+impl crate::ColumnSpec for AuxLqrf {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "aux_lqrf";
+}
 
 /// A boolean that indicates if the objects is present in the OGLE cat, 0=no, 1=yes. Version and catalog details in the SourceCatalogReferences table. If yes the ID is in the the SourceCatalogIDs as idOGLE
-pub const AUX_OGLE: crate::Column<Table, bool> = crate::Column::new("aux_ogle");
+///
+/// Type: `bool`
+pub const AUX_OGLE: crate::Column<AuxOgle> = crate::Column::new();
+
+/// Identifies the column [`AUX_OGLE`](const@AUX_OGLE).
+pub enum AuxOgle {}
+
+impl crate::ColumnSpec for AuxOgle {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "aux_ogle";
+}
 
 /// A boolean that indicates if the objects is present in the PPMXL cat, 0=no, 1=yes. Version and catalog details in the SourceCatalogReferences table. If yes the ID is in the the SourceCatalogIDs as idPPMXL
-pub const AUX_PPMXL: crate::Column<Table, bool> = crate::Column::new("aux_ppmxl");
+///
+/// Type: `bool`
+pub const AUX_PPMXL: crate::Column<AuxPpmxl> = crate::Column::new();
+
+/// Identifies the column [`AUX_PPMXL`](const@AUX_PPMXL).
+pub enum AuxPpmxl {}
+
+impl crate::ColumnSpec for AuxPpmxl {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "aux_ppmxl";
+}
 
 /// A boolean that indicates if the objects is present in the SDSS cat, 0=no, 1=yes. Version and catalog details in the SourceCatalogReferences table. If yes the ID is in the the SourceCatalogIDs as idSDSS
-pub const AUX_SDSS: crate::Column<Table, bool> = crate::Column::new("aux_sdss");
+///
+/// Type: `bool`
+pub const AUX_SDSS: crate::Column<AuxSdss> = crate::Column::new();
+
+/// Identifies the column [`AUX_SDSS`](const@AUX_SDSS).
+pub enum AuxSdss {}
+
+impl crate::ColumnSpec for AuxSdss {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "aux_sdss";
+}
 
 /// A boolean that indicates if the objects is present in the Two-MASS cat, 0=no, 1=yes. Version and catalog details in the SourceCatalogReferences table. If yes the ID is in the the SourceCatalogIDs as idTMASS.
-pub const AUX_TMASS: crate::Column<Table, bool> = crate::Column::new("aux_tmass");
+///
+/// Type: `bool`
+pub const AUX_TMASS: crate::Column<AuxTmass> = crate::Column::new();
+
+/// Identifies the column [`AUX_TMASS`](const@AUX_TMASS).
+pub enum AuxTmass {}
+
+impl crate::ColumnSpec for AuxTmass {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "aux_tmass";
+}
 
 /// A boolean that indicates if the objects is present in theTYCHO2 cat, 0=no, 1=yes. Version and catalog details in the SourceCatalogReferences table. If yes the ID is in the the SourceCatalogIDs as idTYCHO
-pub const AUX_TYCHO: crate::Column<Table, bool> = crate::Column::new("aux_tycho");
+///
+/// Type: `bool`
+pub const AUX_TYCHO: crate::Column<AuxTycho> = crate::Column::new();
+
+/// Identifies the column [`AUX_TYCHO`](const@AUX_TYCHO).
+pub enum AuxTycho {}
+
+impl crate::ColumnSpec for AuxTycho {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "aux_tycho";
+}
 
 /// A boolean that indicates if the objects is present in the UCAC cat, 0=no, 1=yes. Version and catalog details in the SourceCatalogReferences table. If yes the ID is in the the iSourceCatalogIDs as idUCAC.
-pub const AUX_UCAC: crate::Column<Table, bool> = crate::Column::new("aux_ucac");
+///
+/// Type: `bool`
+pub const AUX_UCAC: crate::Column<AuxUcac> = crate::Column::new();
+
+/// Identifies the column [`AUX_UCAC`](const@AUX_UCAC).
+pub enum AuxUcac {}
+
+impl crate::ColumnSpec for AuxUcac {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "aux_ucac";
+}
 
 /// Classification, simply a 0=star and 1=nonstar taken from different sources as given in the souceClass field
-pub const CLASSIFICATION: crate::Column<Table, bool> = crate::Column::new("classification");
+///
+/// Type: `bool`
+pub const CLASSIFICATION: crate::Column<Classification> = crate::Column::new();
+
+/// Identifies the column [`CLASSIFICATION`](const@CLASSIFICATION).
+pub enum Classification {}
+
+impl crate::ColumnSpec for Classification {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "classification";
+}
 
 /// The declination at epoch and equinox J2000
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// The mean epoch of the declination Julian Year in TCB. Note if there are proper motions the actual position will be at J2000 to have a consistent catalog and this is provided if the user wishes to add new information or find the best position.
 ///
 /// Unit: yr
-pub const DEC_EPOCH: crate::Column<Table, f32> = crate::Column::new("dec_epoch");
+///
+/// Type: `f32`
+pub const DEC_EPOCH: crate::Column<DecEpoch> = crate::Column::new();
+
+/// Identifies the column [`DEC_EPOCH`](const@DEC_EPOCH).
+pub enum DecEpoch {}
+
+impl crate::ColumnSpec for DecEpoch {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dec_epoch";
+}
 
 /// The mean error in the declination at mean epoch
 ///
 /// Unit: mas
-pub const DEC_ERROR: crate::Column<Table, f32> = crate::Column::new("dec_error");
+///
+/// Type: `f32`
+pub const DEC_ERROR: crate::Column<DecError> = crate::Column::new();
+
+/// Identifies the column [`DEC_ERROR`](const@DEC_ERROR).
+pub enum DecError {}
+
+impl crate::ColumnSpec for DecError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dec_error";
+}
 
 /// Ecliptic Latitude calculated in float to use for indexing
 ///
 /// Unit: deg
-pub const ECLIPTIC_LAT: crate::Column<Table, f32> = crate::Column::new("ecliptic_lat");
+///
+/// Type: `f32`
+pub const ECLIPTIC_LAT: crate::Column<EclipticLat> = crate::Column::new();
+
+/// Identifies the column [`ECLIPTIC_LAT`](const@ECLIPTIC_LAT).
+pub enum EclipticLat {}
+
+impl crate::ColumnSpec for EclipticLat {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ecliptic_lat";
+}
 
 /// Ecliptic Longditude calculated in float to use for indexing
 ///
 /// Unit: deg
-pub const ECLIPTIC_LON: crate::Column<Table, f32> = crate::Column::new("ecliptic_lon");
+///
+/// Type: `f32`
+pub const ECLIPTIC_LON: crate::Column<EclipticLon> = crate::Column::new();
+
+/// Identifies the column [`ECLIPTIC_LON`](const@ECLIPTIC_LON).
+pub enum EclipticLon {}
+
+impl crate::ColumnSpec for EclipticLon {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ecliptic_lon";
+}
 
 /// Galactic Latitude calculated in float to use for indexing
 ///
 /// Unit: deg
-pub const GALACTIC_LAT: crate::Column<Table, f32> = crate::Column::new("galactic_lat");
+///
+/// Type: `f32`
+pub const GALACTIC_LAT: crate::Column<GalacticLat> = crate::Column::new();
+
+/// Identifies the column [`GALACTIC_LAT`](const@GALACTIC_LAT).
+pub enum GalacticLat {}
+
+impl crate::ColumnSpec for GalacticLat {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "galactic_lat";
+}
 
 /// Galactic Longditude calculated in float to use for indexing
 ///
 /// Unit: deg
-pub const GALACTIC_LON: crate::Column<Table, f32> = crate::Column::new("galactic_lon");
+///
+/// Type: `f32`
+pub const GALACTIC_LON: crate::Column<GalacticLon> = crate::Column::new();
+
+/// Identifies the column [`GALACTIC_LON`](const@GALACTIC_LON).
+pub enum GalacticLon {}
+
+impl crate::ColumnSpec for GalacticLon {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "galactic_lon";
+}
 
 /// The $B_J$ magnitude from the GSC23 when present or estimated from transformations when not present in the GSC23 or too bright to be reliable from GSC23. Very similar to B Johnson.
 ///
 /// Unit: mag
-pub const MAG_BJ: crate::Column<Table, f32> = crate::Column::new("mag_bj");
+///
+/// Type: `f32`
+pub const MAG_BJ: crate::Column<MagBj> = crate::Column::new();
+
+/// Identifies the column [`MAG_BJ`](const@MAG_BJ).
+pub enum MagBj {}
+
+impl crate::ColumnSpec for MagBj {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_bj";
+}
 
 /// Error in the $B_J$ magnitude
 ///
 /// Unit: mag
-pub const MAG_BJ_ERROR: crate::Column<Table, f32> = crate::Column::new("mag_bj_error");
+///
+/// Type: `f32`
+pub const MAG_BJ_ERROR: crate::Column<MagBjError> = crate::Column::new();
+
+/// Identifies the column [`MAG_BJ_ERROR`](const@MAG_BJ_ERROR).
+pub enum MagBjError {}
+
+impl crate::ColumnSpec for MagBjError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_bj_error";
+}
 
 /// Estimated $G$ magnitude based on transformations in livelink document RLS 001
 ///
 /// Unit: mag
-pub const MAG_G: crate::Column<Table, f32> = crate::Column::new("mag_g");
+///
+/// Type: `f32`
+pub const MAG_G: crate::Column<MagG> = crate::Column::new();
+
+/// Identifies the column [`MAG_G`](const@MAG_G).
+pub enum MagG {}
+
+impl crate::ColumnSpec for MagG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_g";
+}
 
 /// Estimated $G_rvs$ magnitude based on transformations in livelink document RLS 004
 ///
 /// Unit: mag
-pub const MAG_GRVS: crate::Column<Table, f32> = crate::Column::new("mag_grvs");
+///
+/// Type: `f32`
+pub const MAG_GRVS: crate::Column<MagGrvs> = crate::Column::new();
+
+/// Identifies the column [`MAG_GRVS`](const@MAG_GRVS).
+pub enum MagGrvs {}
+
+impl crate::ColumnSpec for MagGrvs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_grvs";
+}
 
 /// Estimated of error on $G_rvs$ magnitude
 ///
 /// Unit: mag
-pub const MAG_GRVS_ERROR: crate::Column<Table, f32> = crate::Column::new("mag_grvs_error");
+///
+/// Type: `f32`
+pub const MAG_GRVS_ERROR: crate::Column<MagGrvsError> = crate::Column::new();
+
+/// Identifies the column [`MAG_GRVS_ERROR`](const@MAG_GRVS_ERROR).
+pub enum MagGrvsError {}
+
+impl crate::ColumnSpec for MagGrvsError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_grvs_error";
+}
 
 /// Estimated of error on G magnitude
 ///
 /// Unit: mag
-pub const MAG_G_ERROR: crate::Column<Table, f32> = crate::Column::new("mag_g_error");
+///
+/// Type: `f32`
+pub const MAG_G_ERROR: crate::Column<MagGError> = crate::Column::new();
+
+/// Identifies the column [`MAG_G_ERROR`](const@MAG_G_ERROR).
+pub enum MagGError {}
+
+impl crate::ColumnSpec for MagGError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_g_error";
+}
 
 /// The $R_F$ magnitude from the GSC23 when present or estimated from transformations when not present in the GSC23 or too bright to be reliable from GSC23. Very similar to R cousins.
 ///
 /// Unit: mag
-pub const MAG_RF: crate::Column<Table, f32> = crate::Column::new("mag_rf");
+///
+/// Type: `f32`
+pub const MAG_RF: crate::Column<MagRf> = crate::Column::new();
+
+/// Identifies the column [`MAG_RF`](const@MAG_RF).
+pub enum MagRf {}
+
+impl crate::ColumnSpec for MagRf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_rf";
+}
 
 /// Error in $R_F$
 ///
 /// Unit: mag
-pub const MAG_RF_ERROR: crate::Column<Table, f32> = crate::Column::new("mag_rf_error");
+///
+/// Type: `f32`
+pub const MAG_RF_ERROR: crate::Column<MagRfError> = crate::Column::new();
+
+/// Identifies the column [`MAG_RF_ERROR`](const@MAG_RF_ERROR).
+pub enum MagRfError {}
+
+impl crate::ColumnSpec for MagRfError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_rf_error";
+}
 
 /// Proper motion in declination
 ///
 /// Unit: mas.yr\*\*-1
-pub const PM_DEC: crate::Column<Table, f32> = crate::Column::new("pm_dec");
+///
+/// Type: `f32`
+pub const PM_DEC: crate::Column<PmDec> = crate::Column::new();
+
+/// Identifies the column [`PM_DEC`](const@PM_DEC).
+pub enum PmDec {}
+
+impl crate::ColumnSpec for PmDec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pm_dec";
+}
 
 /// Mean error of proper motion in declination
 ///
 /// Unit: mas.yr\*\*-1
-pub const PM_DEC_ERROR: crate::Column<Table, f32> = crate::Column::new("pm_dec_error");
+///
+/// Type: `f32`
+pub const PM_DEC_ERROR: crate::Column<PmDecError> = crate::Column::new();
+
+/// Identifies the column [`PM_DEC_ERROR`](const@PM_DEC_ERROR).
+pub enum PmDecError {}
+
+impl crate::ColumnSpec for PmDecError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pm_dec_error";
+}
 
 /// Proper motion in right ascension multiplied by cos(declination).
 ///
 /// Unit: mas.yr\*\*-1
-pub const PM_RA: crate::Column<Table, f32> = crate::Column::new("pm_ra");
+///
+/// Type: `f32`
+pub const PM_RA: crate::Column<PmRa> = crate::Column::new();
+
+/// Identifies the column [`PM_RA`](const@PM_RA).
+pub enum PmRa {}
+
+impl crate::ColumnSpec for PmRa {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pm_ra";
+}
 
 /// Mean error of proper motion in RA \* cos(declination)
 ///
 /// Unit: mas.yr\*\*-1
-pub const PM_RA_ERROR: crate::Column<Table, f32> = crate::Column::new("pm_ra_error");
+///
+/// Type: `f32`
+pub const PM_RA_ERROR: crate::Column<PmRaError> = crate::Column::new();
+
+/// Identifies the column [`PM_RA_ERROR`](const@PM_RA_ERROR).
+pub enum PmRaError {}
+
+impl crate::ColumnSpec for PmRaError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pm_ra_error";
+}
 
 /// The right ascension at epoch and equinox J2000
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// The mean epoch of the right ascension Julian Year in TCB. Note if there are proper motions the actual position will be at J2000 to have a consistent catalog and this is provided if the user wishes to add new information or find the best position.
 ///
 /// Unit: yr
-pub const RA_EPOCH: crate::Column<Table, f32> = crate::Column::new("ra_epoch");
+///
+/// Type: `f32`
+pub const RA_EPOCH: crate::Column<RaEpoch> = crate::Column::new();
+
+/// Identifies the column [`RA_EPOCH`](const@RA_EPOCH).
+pub enum RaEpoch {}
+
+impl crate::ColumnSpec for RaEpoch {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra_epoch";
+}
 
 /// The mean error in the right ascension at mean epoch
 ///
 /// Unit: mas
-pub const RA_ERROR: crate::Column<Table, f32> = crate::Column::new("ra_error");
+///
+/// Type: `f32`
+pub const RA_ERROR: crate::Column<RaError> = crate::Column::new();
+
+/// Identifies the column [`RA_ERROR`](const@RA_ERROR).
+pub enum RaError {}
+
+impl crate::ColumnSpec for RaError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra_error";
+}
 
 /// The data in the MDB will be described by means of a "Solution identifier" parameter. This will be a numeric field attached to each table row that can be used to unequivocally identify the version of all the subsystems that where used in the generation of the data as well as the input data used.Each DPC generating the data will have the freedom to choose the Solution identifier number, but they must ensure that given the Solution identifier they can provide detailed information about the "conditions" used to generate the data: versions of the software, version of the data used,...
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Code in IgslReferences that describes where this datapoint comes from.
-pub const SOURCE_CLASSIFICATION: crate::Column<Table, i16> =
-    crate::Column::new("source_classification");
+///
+/// Type: `i16`
+pub const SOURCE_CLASSIFICATION: crate::Column<SourceClassification> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_CLASSIFICATION`](const@SOURCE_CLASSIFICATION).
+pub enum SourceClassification {}
+
+impl crate::ColumnSpec for SourceClassification {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "source_classification";
+}
 
 /// Source identifier as defined in GAIA-CD-TN-ARI-BAS-020-01
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Code in IgslReferences that describes where this magnitude comes from.
-pub const SOURCE_MAG_BJ: crate::Column<Table, i16> = crate::Column::new("source_mag_bj");
+///
+/// Type: `i16`
+pub const SOURCE_MAG_BJ: crate::Column<SourceMagBj> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_MAG_BJ`](const@SOURCE_MAG_BJ).
+pub enum SourceMagBj {}
+
+impl crate::ColumnSpec for SourceMagBj {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "source_mag_bj";
+}
 
 /// Code in IgslReferences that describes which transformation used.
-pub const SOURCE_MAG_G: crate::Column<Table, i16> = crate::Column::new("source_mag_g");
+///
+/// Type: `i16`
+pub const SOURCE_MAG_G: crate::Column<SourceMagG> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_MAG_G`](const@SOURCE_MAG_G).
+pub enum SourceMagG {}
+
+impl crate::ColumnSpec for SourceMagG {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "source_mag_g";
+}
 
 /// Code in SourceCatalogIDs that describes where base magnitudes came from
-pub const SOURCE_MAG_GRVS: crate::Column<Table, i16> = crate::Column::new("source_mag_grvs");
+///
+/// Type: `i16`
+pub const SOURCE_MAG_GRVS: crate::Column<SourceMagGrvs> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_MAG_GRVS`](const@SOURCE_MAG_GRVS).
+pub enum SourceMagGrvs {}
+
+impl crate::ColumnSpec for SourceMagGrvs {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "source_mag_grvs";
+}
 
 /// Code in IgslReferences that describes where this magnitude comes from.
-pub const SOURCE_MAG_RF: crate::Column<Table, i16> = crate::Column::new("source_mag_rf");
+///
+/// Type: `i16`
+pub const SOURCE_MAG_RF: crate::Column<SourceMagRf> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_MAG_RF`](const@SOURCE_MAG_RF).
+pub enum SourceMagRf {}
+
+impl crate::ColumnSpec for SourceMagRf {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "source_mag_rf";
+}
 
 /// The code that appears in the IgslReferences that describes where this data point comes from.
-pub const SOURCE_MU: crate::Column<Table, i16> = crate::Column::new("source_mu");
+///
+/// Type: `i16`
+pub const SOURCE_MU: crate::Column<SourceMu> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_MU`](const@SOURCE_MU).
+pub enum SourceMu {}
+
+impl crate::ColumnSpec for SourceMu {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "source_mu";
+}
 
 /// The code that appears in the IgslReferences that describes where the positional information comes from.
-pub const SOURCE_POSITION: crate::Column<Table, i16> = crate::Column::new("source_position");
+///
+/// Type: `i16`
+pub const SOURCE_POSITION: crate::Column<SourcePosition> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_POSITION`](const@SOURCE_POSITION).
+pub enum SourcePosition {}
+
+impl crate::ColumnSpec for SourcePosition {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "source_position";
+}
 
 /// A boolean that indicates if the objects is to be used for the Atittude Star Catalog.
-pub const TOGGLE_ASC: crate::Column<Table, bool> = crate::Column::new("toggle_asc");
+///
+/// Type: `bool`
+pub const TOGGLE_ASC: crate::Column<ToggleAsc> = crate::Column::new();
+
+/// Identifies the column [`TOGGLE_ASC`](const@TOGGLE_ASC).
+pub enum ToggleAsc {}
+
+impl crate::ColumnSpec for ToggleAsc {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "toggle_asc";
+}

@@ -18,8 +18,10 @@ let stars = gs::query()
     .top(3)
     .fetch()?;
 
-for (name, ra, temperature) in stars {
-    // name: String, ra: f64, temperature: Option<f32>
+for star in stars {
+    let name: String = star.get(gs::DESIGNATION);
+    let ra: f64 = star.get(gs::RA);
+    let temperature: Option<f32> = star.get(gs::TEFF_GSPPHOT);
 }
 ```
 
@@ -69,7 +71,7 @@ for (name, ra, temperature) in stars {
 
 ### Generated code
 
-One module per table, containing a marker type, a `query()` function and one constant per column:
+One module per table, containing a marker type, a `query()` function, and a constant and a type per column:
 
 ```rust
 pub mod gaia_source {
@@ -79,9 +81,24 @@ pub mod gaia_source {
     /// Right ascension
     ///
     /// Unit: deg
-    pub const RA: Column<Table, f64> = Column::new("ra");
+    ///
+    /// Type: `f64`
+    pub const RA: Column<Ra> = Column::new();
+
+    /// Identifies the column `RA`.
+    pub enum Ra {}
+
+    impl ColumnSpec for Ra {
+        type Table = Table;
+        type Value = f64;
+        const NAME: &'static str = "ra";
+    }
 }
 ```
+
+- **Every column has a type of its own**, so that the compiler can tell `RA` and `DEC` apart when a row is read. It is
+  an enum without variants, because it then cannot be confused with the constant, and columns such as `g` need the same
+  name for both.
 
 - **Upper case** is idiomatic and removes the lint exceptions and the special names (`type_col`). Lower-case
   constants would also break `let ra = …` for anyone who glob-imports a module.
@@ -98,11 +115,16 @@ pub mod gaia_source {
 
 ### Selecting and reading
 
-- `select` takes a column or a tuple of columns. The row type follows from it.
+- `select` takes a column or a tuple of columns. The result consists of `Row`s of this selection.
+- `row.get(gs::RA)` reads a value. Columns cannot be swapped, and the order and nesting of the selection do not matter.
+  Reading a column that was not selected, or was selected twice, does not compile.
 - A column yields `Option<T>`, because the archive does not say which columns can be null.
 - `.required()` yields `T`, and a null becomes an error naming the column. This is the distinction
   `astro_utils` makes by hand today.
+- `get` returns a copy, so that reading a number needs no `*`. Copying text costs little compared to the download.
 - Tuples can be nested for long selections. `fetch` is only available after `select`.
+- Functions that take rows name their type: `Row<(Required<gs::Ra>, Column<gs::TeffGspphot>)>`. Only this crate can create
+  rows, so functions that should be tested without the archive better take a struct of the user.
 
 ### Conditions
 
@@ -137,7 +159,7 @@ pub mod gaia_source {
 
 ```rust
 for batch in query.fetch_batched(gs::SOURCE_ID) {
-    for (name, ra, temperature) in batch? { … }
+    for star in batch? { … }
 }
 ```
 
@@ -208,8 +230,12 @@ With the finished crate, `fetch_batched` returned all 174,390 stars of DR4 brigh
 - **Extending the current design** (new cell variants, `get_int`, `get_bool`). It is less work and fixes
   precision and booleans, but not items 5 to 8. Fixing those later means another breaking release.
 - **A struct per table with all fields.** `gaia_source` has over 100 columns and queries usually need five.
-- **A derive macro for row structs.** It needs a second crate, and `.map()` on a tuple does the job. It can be
-  added later.
+- **Tuples as rows.** Swapping two columns of the same type, such as `RA` and `DEC`, would compile.
+- **A macro for row structs.** A derive macro needs a second crate, and both kinds are harder to understand than `get`.
+  One can be added later.
+- **A closure that builds a struct and also determines the columns**, `.select(|row| Star { ra: row.get(gs::RA) })`. It
+  names each column only once, but has to be called with invented values to find the columns. A closure that depends on
+  the values would then compile and fail when it runs.
 - **Async Rust.** No known user needs it, and it would add dependencies.
 
 ## Can follow later without a breaking change
@@ -218,7 +244,7 @@ See [future-ideas.md](future-ideas.md).
 
 ## Decided
 
-1. Columns are typed constants.
+1. Columns are typed constants, each with a type of its own. Rows are read by column.
 2. Value types are exactly the archive's, without implicit conversions.
 3. Truncated results are never returned silently.
 4. `fetch_batched` is part of 0.3.0.

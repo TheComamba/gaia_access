@@ -33,44 +33,142 @@ pub fn query() -> crate::Query<Table> {
 /// The Galaxy Bayesian Prior is defined in , where it is denoted \\sigma\_{\\varpi,F90} (for the parallax) and \\sigma\_{\\mu,F90}={\\cal R}\\sigma\_{\\varpi,F90}, with {\\cal R}=10 yr^{-1} (for proper motion). The Galaxy Bayesian Prior relaxed by a factor 10 is 10\\sigma\_{\\varpi,F90} and 10\\sigma\_{\\mu,F90}, respectively.
 ///
 /// For Gaia DR1 the only types of priors used are 2 (for the secondary data set), 3 (for the Hipparcos subset of the primary data set), or 5 (for the non-Hipparcos subset of the primary data set). Type 6 was used for internal calibration purposes and alignment of the reference frame.
-pub const ASTROMETRIC_PRIORS_USED: crate::Column<Table, i32> =
-    crate::Column::new("astrometric_priors_used");
+///
+/// Type: `i32`
+pub const ASTROMETRIC_PRIORS_USED: crate::Column<AstrometricPriorsUsed> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_PRIORS_USED`](const@ASTROMETRIC_PRIORS_USED).
+pub enum AstrometricPriorsUsed {}
+
+impl crate::ColumnSpec for AstrometricPriorsUsed {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "astrometric_priors_used";
+}
 
 /// Barycentric declination \\delta of the source in ICRS at the reference epoch refEpoch
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Standard error \\sigma\_\\delta of the declination of the source in ICRS at the reference epoch refEpoch
 ///
 /// Unit: mas
-pub const DEC_ERROR: crate::Column<Table, f64> = crate::Column::new("dec_error");
+///
+/// Type: `f64`
+pub const DEC_ERROR: crate::Column<DecError> = crate::Column::new();
+
+/// Identifies the column [`DEC_ERROR`](const@DEC_ERROR).
+pub enum DecError {}
+
+impl crate::ColumnSpec for DecError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec_error";
+}
 
 /// ICRF2 designation of the source matched to this Gaia source.
-pub const ICRF2_MATCH: crate::Column<Table, String> = crate::Column::new("icrf2_match");
+///
+/// Type: `String`
+pub const ICRF2_MATCH: crate::Column<Icrf2Match> = crate::Column::new();
+
+/// Identifies the column [`ICRF2_MATCH`](const@ICRF2_MATCH).
+pub enum Icrf2Match {}
+
+impl crate::ColumnSpec for Icrf2Match {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "icrf2_match";
+}
 
 /// Mean magnitude in the G band. This is computed from the G-band mean flux applying the magnitude zero-point in the Vega scale.
 ///
 /// Unit: mag
-pub const PHOT_G_MEAN_MAG: crate::Column<Table, f64> = crate::Column::new("phot_g_mean_mag");
+///
+/// Type: `f64`
+pub const PHOT_G_MEAN_MAG: crate::Column<PhotGMeanMag> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_MEAN_MAG`](const@PHOT_G_MEAN_MAG).
+pub enum PhotGMeanMag {}
+
+impl crate::ColumnSpec for PhotGMeanMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "phot_g_mean_mag";
+}
 
 /// Barycentric right ascension \\alpha of the source in ICRS at the reference epoch refEpoch
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Correlation between right ascension and declination, in dimensionless units \[-1:+1\]
-pub const RA_DEC_CORR: crate::Column<Table, f32> = crate::Column::new("ra_dec_corr");
+///
+/// Type: `f32`
+pub const RA_DEC_CORR: crate::Column<RaDecCorr> = crate::Column::new();
+
+/// Identifies the column [`RA_DEC_CORR`](const@RA_DEC_CORR).
+pub enum RaDecCorr {}
+
+impl crate::ColumnSpec for RaDecCorr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra_dec_corr";
+}
 
 /// Standard error \\sigma\_{\\alpha \*} \\equiv \\sigma\_\\alpha\\cos\\delta of the right ascension of the source in ICRS at the reference epoch refEpoch.
 ///
 /// Unit: mas
-pub const RA_ERROR: crate::Column<Table, f64> = crate::Column::new("ra_error");
+///
+/// Type: `f64`
+pub const RA_ERROR: crate::Column<RaError> = crate::Column::new();
+
+/// Identifies the column [`RA_ERROR`](const@RA_ERROR).
+pub enum RaError {}
+
+impl crate::ColumnSpec for RaError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_error";
+}
 
 /// Reference epoch to which the astrometic source parameters are referred, expressed as a Julian Year in TCB.
 ///
 /// Unit: yr
-pub const REF_EPOCH: crate::Column<Table, f64> = crate::Column::new("ref_epoch");
+///
+/// Type: `f64`
+pub const REF_EPOCH: crate::Column<RefEpoch> = crate::Column::new();
+
+/// Identifies the column [`REF_EPOCH`](const@REF_EPOCH).
+pub enum RefEpoch {}
+
+impl crate::ColumnSpec for RefEpoch {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ref_epoch";
+}
 
 /// Flag indicating how this source was used to fix the orientation of the reference frame of the Gaia DR1 solution:
 ///
@@ -81,10 +179,32 @@ pub const REF_EPOCH: crate::Column<Table, f64> = crate::Column::new("ref_epoch")
 /// - 2: Only declination is used
 ///
 /// - 3: Both right ascention and declination are used
-pub const ROT_FLAG: crate::Column<Table, i32> = crate::Column::new("rot_flag");
+///
+/// Type: `i32`
+pub const ROT_FLAG: crate::Column<RotFlag> = crate::Column::new();
+
+/// Identifies the column [`ROT_FLAG`](const@ROT_FLAG).
+pub enum RotFlag {}
+
+impl crate::ColumnSpec for RotFlag {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "rot_flag";
+}
 
 /// All Gaia data processed by the Data Processing and Analysis Consortium comes tagged with a solution identifier. This is a numeric field attached to each table row that can be used to unequivocally identify the version of all the subsystems that where used in the generation of the data as well as the input data used. It is mainly for internal DPAC use but is included in the published data releases to enable end users to examine the provenance of processed data products. To decode a given solution ID visit
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// A unique single numerical identifier of the source.
 ///
@@ -113,4 +233,15 @@ pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_
 /// - HEALpix level n = source_id / 2 ^ 35 \* 4 ^ (12 - level).
 ///
 /// Additional details can be found in the Gaia DPAC public document Source Identifiers — Assignment and Usage throughout DPAC (document code GAIA–C3–TN–ARI–BAS–020) available from
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

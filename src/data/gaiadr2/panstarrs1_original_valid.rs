@@ -43,112 +43,393 @@ pub fn query() -> crate::Query<Table> {
 /// DEC Mean
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f32> = crate::Column::new("dec");
+///
+/// Type: `f32`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dec";
+}
 
 /// DEC Mean standard deviation
 ///
 /// Unit: arcsec
-pub const DEC_ERROR: crate::Column<Table, f64> = crate::Column::new("dec_error");
+///
+/// Type: `f64`
+pub const DEC_ERROR: crate::Column<DecError> = crate::Column::new();
+
+/// Identifies the column [`DEC_ERROR`](const@DEC_ERROR).
+pub enum DecError {}
+
+impl crate::ColumnSpec for DecError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec_error";
+}
 
 /// Epoch Mean
 ///
 /// Unit: d
-pub const EPOCH_MEAN: crate::Column<Table, f32> = crate::Column::new("epoch_mean");
+///
+/// Type: `f32`
+pub const EPOCH_MEAN: crate::Column<EpochMean> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_MEAN`](const@EPOCH_MEAN).
+pub enum EpochMean {}
+
+impl crate::ColumnSpec for EpochMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "epoch_mean";
+}
 
 /// g filter flags
 ///
 /// Unit: mag
-pub const G_FLAGS: crate::Column<Table, i32> = crate::Column::new("g_flags");
+///
+/// Type: `i32`
+pub const G_FLAGS: crate::Column<GFlags> = crate::Column::new();
+
+/// Identifies the column [`G_FLAGS`](const@G_FLAGS).
+pub enum GFlags {}
+
+impl crate::ColumnSpec for GFlags {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "g_flags";
+}
 
 /// Mean magnitude in g filter
-pub const G_MEAN_PSF_MAG: crate::Column<Table, f64> = crate::Column::new("g_mean_psf_mag");
+///
+/// Type: `f64`
+pub const G_MEAN_PSF_MAG: crate::Column<GMeanPsfMag> = crate::Column::new();
+
+/// Identifies the column [`G_MEAN_PSF_MAG`](const@G_MEAN_PSF_MAG).
+pub enum GMeanPsfMag {}
+
+impl crate::ColumnSpec for GMeanPsfMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_mean_psf_mag";
+}
 
 /// Error in Mean magnitude in g filter
 ///
 /// Unit: mag
-pub const G_MEAN_PSF_MAG_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("g_mean_psf_mag_error");
+///
+/// Type: `f64`
+pub const G_MEAN_PSF_MAG_ERROR: crate::Column<GMeanPsfMagError> = crate::Column::new();
+
+/// Identifies the column [`G_MEAN_PSF_MAG_ERROR`](const@G_MEAN_PSF_MAG_ERROR).
+pub enum GMeanPsfMagError {}
+
+impl crate::ColumnSpec for GMeanPsfMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_mean_psf_mag_error";
+}
 
 /// i filter flags
-pub const I_FLAGS: crate::Column<Table, i32> = crate::Column::new("i_flags");
+///
+/// Type: `i32`
+pub const I_FLAGS: crate::Column<IFlags> = crate::Column::new();
+
+/// Identifies the column [`I_FLAGS`](const@I_FLAGS).
+pub enum IFlags {}
+
+impl crate::ColumnSpec for IFlags {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "i_flags";
+}
 
 /// Mean magnitude in i filter
 ///
 /// Unit: mag
-pub const I_MEAN_PSF_MAG: crate::Column<Table, f64> = crate::Column::new("i_mean_psf_mag");
+///
+/// Type: `f64`
+pub const I_MEAN_PSF_MAG: crate::Column<IMeanPsfMag> = crate::Column::new();
+
+/// Identifies the column [`I_MEAN_PSF_MAG`](const@I_MEAN_PSF_MAG).
+pub enum IMeanPsfMag {}
+
+impl crate::ColumnSpec for IMeanPsfMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "i_mean_psf_mag";
+}
 
 /// Error in Mean magnitude in i filter
 ///
 /// Unit: mag
-pub const I_MEAN_PSF_MAG_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("i_mean_psf_mag_error");
+///
+/// Type: `f64`
+pub const I_MEAN_PSF_MAG_ERROR: crate::Column<IMeanPsfMagError> = crate::Column::new();
+
+/// Identifies the column [`I_MEAN_PSF_MAG_ERROR`](const@I_MEAN_PSF_MAG_ERROR).
+pub enum IMeanPsfMagError {}
+
+impl crate::ColumnSpec for IMeanPsfMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "i_mean_psf_mag_error";
+}
 
 /// Number of detections
-pub const N_DETECTIONS: crate::Column<Table, i16> = crate::Column::new("n_detections");
+///
+/// Type: `i16`
+pub const N_DETECTIONS: crate::Column<NDetections> = crate::Column::new();
+
+/// Identifies the column [`N_DETECTIONS`](const@N_DETECTIONS).
+pub enum NDetections {}
+
+impl crate::ColumnSpec for NDetections {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "n_detections";
+}
 
 /// Unique Object Identifier
-pub const OBJ_ID: crate::Column<Table, i64> = crate::Column::new("obj_id");
+///
+/// Type: `i64`
+pub const OBJ_ID: crate::Column<ObjId> = crate::Column::new();
+
+/// Identifies the column [`OBJ_ID`](const@OBJ_ID).
+pub enum ObjId {}
+
+impl crate::ColumnSpec for ObjId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "obj_id";
+}
 
 /// Object information flags
-pub const OBJ_INFO_FLAG: crate::Column<Table, i32> = crate::Column::new("obj_info_flag");
+///
+/// Type: `i32`
+pub const OBJ_INFO_FLAG: crate::Column<ObjInfoFlag> = crate::Column::new();
+
+/// Identifies the column [`OBJ_INFO_FLAG`](const@OBJ_INFO_FLAG).
+pub enum ObjInfoFlag {}
+
+impl crate::ColumnSpec for ObjInfoFlag {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "obj_info_flag";
+}
 
 /// IAU name
-pub const OBJ_NAME: crate::Column<Table, String> = crate::Column::new("obj_name");
+///
+/// Type: `String`
+pub const OBJ_NAME: crate::Column<ObjName> = crate::Column::new();
+
+/// Identifies the column [`OBJ_NAME`](const@OBJ_NAME).
+pub enum ObjName {}
+
+impl crate::ColumnSpec for ObjName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "obj_name";
+}
 
 /// Object quality flags
-pub const QUALITY_FLAG: crate::Column<Table, i16> = crate::Column::new("quality_flag");
+///
+/// Type: `i16`
+pub const QUALITY_FLAG: crate::Column<QualityFlag> = crate::Column::new();
+
+/// Identifies the column [`QUALITY_FLAG`](const@QUALITY_FLAG).
+pub enum QualityFlag {}
+
+impl crate::ColumnSpec for QualityFlag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "quality_flag";
+}
 
 /// RA Mean
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f32> = crate::Column::new("ra");
+///
+/// Type: `f32`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra";
+}
 
 /// RA Mean standard deviation
 ///
 /// Unit: arcsec
-pub const RA_ERROR: crate::Column<Table, f64> = crate::Column::new("ra_error");
+///
+/// Type: `f64`
+pub const RA_ERROR: crate::Column<RaError> = crate::Column::new();
+
+/// Identifies the column [`RA_ERROR`](const@RA_ERROR).
+pub enum RaError {}
+
+impl crate::ColumnSpec for RaError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_error";
+}
 
 /// r filter flags
-pub const R_FLAGS: crate::Column<Table, i32> = crate::Column::new("r_flags");
+///
+/// Type: `i32`
+pub const R_FLAGS: crate::Column<RFlags> = crate::Column::new();
+
+/// Identifies the column [`R_FLAGS`](const@R_FLAGS).
+pub enum RFlags {}
+
+impl crate::ColumnSpec for RFlags {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "r_flags";
+}
 
 /// Mean magnitude in r filter
 ///
 /// Unit: mag
-pub const R_MEAN_PSF_MAG: crate::Column<Table, f64> = crate::Column::new("r_mean_psf_mag");
+///
+/// Type: `f64`
+pub const R_MEAN_PSF_MAG: crate::Column<RMeanPsfMag> = crate::Column::new();
+
+/// Identifies the column [`R_MEAN_PSF_MAG`](const@R_MEAN_PSF_MAG).
+pub enum RMeanPsfMag {}
+
+impl crate::ColumnSpec for RMeanPsfMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_mean_psf_mag";
+}
 
 /// Error in Mean magnitude in r filter
 ///
 /// Unit: mag
-pub const R_MEAN_PSF_MAG_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("r_mean_psf_mag_error");
+///
+/// Type: `f64`
+pub const R_MEAN_PSF_MAG_ERROR: crate::Column<RMeanPsfMagError> = crate::Column::new();
+
+/// Identifies the column [`R_MEAN_PSF_MAG_ERROR`](const@R_MEAN_PSF_MAG_ERROR).
+pub enum RMeanPsfMagError {}
+
+impl crate::ColumnSpec for RMeanPsfMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_mean_psf_mag_error";
+}
 
 /// y filter flags
-pub const Y_FLAGS: crate::Column<Table, i32> = crate::Column::new("y_flags");
+///
+/// Type: `i32`
+pub const Y_FLAGS: crate::Column<YFlags> = crate::Column::new();
+
+/// Identifies the column [`Y_FLAGS`](const@Y_FLAGS).
+pub enum YFlags {}
+
+impl crate::ColumnSpec for YFlags {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "y_flags";
+}
 
 /// Mean magnitude in y filter
 ///
 /// Unit: mag
-pub const Y_MEAN_PSF_MAG: crate::Column<Table, f64> = crate::Column::new("y_mean_psf_mag");
+///
+/// Type: `f64`
+pub const Y_MEAN_PSF_MAG: crate::Column<YMeanPsfMag> = crate::Column::new();
+
+/// Identifies the column [`Y_MEAN_PSF_MAG`](const@Y_MEAN_PSF_MAG).
+pub enum YMeanPsfMag {}
+
+impl crate::ColumnSpec for YMeanPsfMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "y_mean_psf_mag";
+}
 
 /// Error in Mean magnitude in y filter
 ///
 /// Unit: mag
-pub const Y_MEAN_PSF_MAG_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("y_mean_psf_mag_error");
+///
+/// Type: `f64`
+pub const Y_MEAN_PSF_MAG_ERROR: crate::Column<YMeanPsfMagError> = crate::Column::new();
+
+/// Identifies the column [`Y_MEAN_PSF_MAG_ERROR`](const@Y_MEAN_PSF_MAG_ERROR).
+pub enum YMeanPsfMagError {}
+
+impl crate::ColumnSpec for YMeanPsfMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "y_mean_psf_mag_error";
+}
 
 /// Local zone index
-pub const ZONE_ID: crate::Column<Table, i32> = crate::Column::new("zone_id");
+///
+/// Type: `i32`
+pub const ZONE_ID: crate::Column<ZoneId> = crate::Column::new();
+
+/// Identifies the column [`ZONE_ID`](const@ZONE_ID).
+pub enum ZoneId {}
+
+impl crate::ColumnSpec for ZoneId {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "zone_id";
+}
 
 /// z filter flags
-pub const Z_FLAGS: crate::Column<Table, i32> = crate::Column::new("z_flags");
+///
+/// Type: `i32`
+pub const Z_FLAGS: crate::Column<ZFlags> = crate::Column::new();
+
+/// Identifies the column [`Z_FLAGS`](const@Z_FLAGS).
+pub enum ZFlags {}
+
+impl crate::ColumnSpec for ZFlags {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "z_flags";
+}
 
 /// Mean magnitude in z filter
 ///
 /// Unit: mag
-pub const Z_MEAN_PSF_MAG: crate::Column<Table, f64> = crate::Column::new("z_mean_psf_mag");
+///
+/// Type: `f64`
+pub const Z_MEAN_PSF_MAG: crate::Column<ZMeanPsfMag> = crate::Column::new();
+
+/// Identifies the column [`Z_MEAN_PSF_MAG`](const@Z_MEAN_PSF_MAG).
+pub enum ZMeanPsfMag {}
+
+impl crate::ColumnSpec for ZMeanPsfMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "z_mean_psf_mag";
+}
 
 /// Error in Mean magnitude in z filter
 ///
 /// Unit: mag
-pub const Z_MEAN_PSF_MAG_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("z_mean_psf_mag_error");
+///
+/// Type: `f64`
+pub const Z_MEAN_PSF_MAG_ERROR: crate::Column<ZMeanPsfMagError> = crate::Column::new();
+
+/// Identifies the column [`Z_MEAN_PSF_MAG_ERROR`](const@Z_MEAN_PSF_MAG_ERROR).
+pub enum ZMeanPsfMagError {}
+
+impl crate::ColumnSpec for ZMeanPsfMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "z_mean_psf_mag_error";
+}

@@ -20,7 +20,8 @@
 //! contains data on almost two billion stars.
 //!
 //! Every column of the archive is a typed constant, a [`Column`]. A [`Query`] selects columns and filters rows by
-//! [`Condition`]s on them. The types of the columns determine the type of the resulting rows.
+//! [`Condition`]s on them. Each resulting [`Row`] is read by column as well, and the compiler checks that the column was
+//! selected and which type it has.
 //!
 //! Every schema of the archive is a module behind a feature of the same name, which contains a module for each table.
 //!
@@ -40,6 +41,21 @@
 //! # }
 //! # Ok::<(), gaia_access::Error>(())
 //! ```
+//!
+//! [`Query::fetch`] sends the query. The values are read with the same constants, so they cannot be mixed up:
+//!
+//! ```no_run
+//! # #[cfg(feature = "gaiadr3")]
+//! # {
+//! # use gaia_access::gaiadr3::gaia_source as gs;
+//! # let query = gs::query().select((gs::DESIGNATION.required(), gs::TEFF_GSPPHOT));
+//! for star in query.fetch()? {
+//!     let name: String = star.get(gs::DESIGNATION);
+//!     let temperature: Option<f32> = star.get(gs::TEFF_GSPPHOT);
+//! }
+//! # }
+//! # Ok::<(), gaia_access::Error>(())
+//! ```
 
 mod batches;
 mod client;
@@ -50,6 +66,7 @@ mod error;
 mod explanation;
 mod query;
 mod response;
+mod row;
 mod selection;
 mod table;
 mod untyped;
@@ -62,13 +79,14 @@ mod test_table;
 
 pub use batches::Batches;
 pub use client::Client;
-pub use column::{Column, Required};
+pub use column::{Column, ColumnSpec, Required};
 pub use condition::Condition;
 // Without any feature, there are no tables to export.
 #[allow(unused_imports)]
 pub use data::*;
 pub use error::{Error, HttpError};
 pub use query::Query;
+pub use row::{Contains, Row};
 pub use selection::Selection;
 pub use table::Table;
 pub use untyped::{UntypedRows, UntypedValue};

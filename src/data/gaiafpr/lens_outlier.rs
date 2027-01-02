@@ -17,38 +17,137 @@ pub fn query() -> crate::Query<Table> {
 /// Declination of each individual outlier observation
 ///
 /// Unit: deg
-pub const DEC_OBS: crate::Column<Table, f64> = crate::Column::new("dec_obs");
+///
+/// Type: `f64`
+pub const DEC_OBS: crate::Column<DecObs> = crate::Column::new();
+
+/// Identifies the column [`DEC_OBS`](const@DEC_OBS).
+pub enum DecObs {}
+
+impl crate::ColumnSpec for DecObs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec_obs";
+}
 
 /// Epoch of the individual outlier observation
 ///
 /// Unit: d
-pub const EPOCH_OBS: crate::Column<Table, f64> = crate::Column::new("epoch_obs");
+///
+/// Type: `f64`
+pub const EPOCH_OBS: crate::Column<EpochObs> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_OBS`](const@EPOCH_OBS).
+pub enum EpochObs {}
+
+impl crate::ColumnSpec for EpochObs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch_obs";
+}
 
 /// Flux value of each individual outlier observation
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const G_FLUX_OBS: crate::Column<Table, f64> = crate::Column::new("g_flux_obs");
+///
+/// Type: `f64`
+pub const G_FLUX_OBS: crate::Column<GFluxObs> = crate::Column::new();
+
+/// Identifies the column [`G_FLUX_OBS`](const@G_FLUX_OBS).
+pub enum GFluxObs {}
+
+impl crate::ColumnSpec for GFluxObs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_flux_obs";
+}
 
 /// Flux error value of each individual outlier observation
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const G_FLUX_OBS_ERROR: crate::Column<Table, f32> = crate::Column::new("g_flux_obs_error");
+///
+/// Type: `f32`
+pub const G_FLUX_OBS_ERROR: crate::Column<GFluxObsError> = crate::Column::new();
+
+/// Identifies the column [`G_FLUX_OBS_ERROR`](const@G_FLUX_OBS_ERROR).
+pub enum GFluxObsError {}
+
+impl crate::ColumnSpec for GFluxObsError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_flux_obs_error";
+}
 
 /// Onboard G magnitudes of each individual outlier observation
 ///
 /// Unit: mag
-pub const G_MAG_OBS: crate::Column<Table, f32> = crate::Column::new("g_mag_obs");
+///
+/// Type: `f32`
+pub const G_MAG_OBS: crate::Column<GMagObs> = crate::Column::new();
+
+/// Identifies the column [`G_MAG_OBS`](const@G_MAG_OBS).
+pub enum GMagObs {}
+
+impl crate::ColumnSpec for GMagObs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_mag_obs";
+}
 
 /// Counter for the outliers of each component
-pub const OUTLIER_ID: crate::Column<Table, i32> = crate::Column::new("outlier_id");
+///
+/// Type: `i32`
+pub const OUTLIER_ID: crate::Column<OutlierId> = crate::Column::new();
+
+/// Identifies the column [`OUTLIER_ID`](const@OUTLIER_ID).
+pub enum OutlierId {}
+
+impl crate::ColumnSpec for OutlierId {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "outlier_id";
+}
 
 /// Right ascension of each individual outlier observation
 ///
 /// Unit: deg
-pub const RA_OBS: crate::Column<Table, f64> = crate::Column::new("ra_obs");
+///
+/// Type: `f64`
+pub const RA_OBS: crate::Column<RaObs> = crate::Column::new();
+
+/// Identifies the column [`RA_OBS`](const@RA_OBS).
+pub enum RaObs {}
+
+impl crate::ColumnSpec for RaObs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_obs";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

@@ -15,308 +15,1089 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// \[0DHOP\] Two character (W1 W2) artifact flag (ab_flags) (8)
-pub const ABF: crate::Column<Table, String> = crate::Column::new("abf");
+///
+/// Type: `String`
+pub const ABF: crate::Column<Abf> = crate::Column::new();
+
+/// Identifies the column [`ABF`](const@ABF).
+pub enum Abf {}
+
+impl crate::ColumnSpec for Abf {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "abf";
+}
 
 /// \[0DHOPdhop\] Worst case 4 character cc_flag from AllWISE (cc_flags) (8)
-pub const CCF: crate::Column<Table, String> = crate::Column::new("ccf");
+///
+/// Type: `String`
+pub const CCF: crate::Column<Ccf> = crate::Column::new();
+
+/// Identifies the column [`CCF`](const@CCF).
+pub enum Ccf {}
+
+impl crate::ColumnSpec for Ccf {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "ccf";
+}
 
 /// \[0/100\]? Chi-square for dw1mag (1 DF) (rch2w1)
-pub const CHI2D_W1MPRO: crate::Column<Table, f64> = crate::Column::new("chi2d_w1mpro");
+///
+/// Type: `f64`
+pub const CHI2D_W1MPRO: crate::Column<Chi2dW1mpro> = crate::Column::new();
+
+/// Identifies the column [`CHI2D_W1MPRO`](const@CHI2D_W1MPRO).
+pub enum Chi2dW1mpro {}
+
+impl crate::ColumnSpec for Chi2dW1mpro {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "chi2d_w1mpro";
+}
 
 /// \[0/100\]? Chi-square for dw2mag (1 DF) (rch2w2)
-pub const CHI2D_W2MPRO: crate::Column<Table, f64> = crate::Column::new("chi2d_w2mpro");
+///
+/// Type: `f64`
+pub const CHI2D_W2MPRO: crate::Column<Chi2dW2mpro> = crate::Column::new();
+
+/// Identifies the column [`CHI2D_W2MPRO`](const@CHI2D_W2MPRO).
+pub enum Chi2dW2mpro {}
+
+impl crate::ColumnSpec for Chi2dW2mpro {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "chi2d_w2mpro";
+}
 
 /// \[8.3e-7/92260\]? Reduced chi squared; total (rchi2_pm)
-pub const CHI2PM: crate::Column<Table, f64> = crate::Column::new("chi2pm");
+///
+/// Type: `f64`
+pub const CHI2PM: crate::Column<Chi2pm> = crate::Column::new();
+
+/// Identifies the column [`CHI2PM`](const@CHI2PM).
+pub enum Chi2pm {}
+
+impl crate::ColumnSpec for Chi2pm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "chi2pm";
+}
 
 /// \[0/2.2e8\]? Chi-square for PMRA difference (1 DF) (chi2pmdec)
-pub const CHI2PM_DE: crate::Column<Table, f64> = crate::Column::new("chi2pm_de");
+///
+/// Type: `f64`
+pub const CHI2PM_DE: crate::Column<Chi2pmDe> = crate::Column::new();
+
+/// Identifies the column [`CHI2PM_DE`](const@CHI2PM_DE).
+pub enum Chi2pmDe {}
+
+impl crate::ColumnSpec for Chi2pmDe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "chi2pm_de";
+}
 
 /// \[0/7.3e7\]? Chi-square for PMRA difference (1 DF) (chi2pmra)
-pub const CHI2PM_RA: crate::Column<Table, f64> = crate::Column::new("chi2pm_ra");
+///
+/// Type: `f64`
+pub const CHI2PM_RA: crate::Column<Chi2pmRa> = crate::Column::new();
+
+/// Identifies the column [`CHI2PM_RA`](const@CHI2PM_RA).
+pub enum Chi2pmRa {}
+
+impl crate::ColumnSpec for Chi2pmRa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "chi2pm_ra";
+}
 
 /// \[8.3e-7/6.4e21\]? WPRO reduced chi^2^; band-1 (w1rchi2_pm)
-pub const CHI2_W1PM: crate::Column<Table, f64> = crate::Column::new("chi2_w1pm");
+///
+/// Type: `f64`
+pub const CHI2_W1PM: crate::Column<Chi2W1pm> = crate::Column::new();
+
+/// Identifies the column [`CHI2_W1PM`](const@CHI2_W1PM).
+pub enum Chi2W1pm {}
+
+impl crate::ColumnSpec for Chi2W1pm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "chi2_w1pm";
+}
 
 /// \[2.6e-6/375600\]? WPRO reduced chi^2^; band-2 (w2rchi2_pm)
-pub const CHI2_W2PM: crate::Column<Table, f64> = crate::Column::new("chi2_w2pm");
+///
+/// Type: `f64`
+pub const CHI2_W2PM: crate::Column<Chi2W2pm> = crate::Column::new();
+
+/// Identifies the column [`CHI2_W2PM`](const@CHI2_W2PM).
+pub enum Chi2W2pm {}
+
+impl crate::ColumnSpec for Chi2W2pm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "chi2_w2pm";
+}
 
 /// \[0/999\]? Frame sky confusion based on the UNC images; in dn units (w1conf) (2)
 ///
 /// Unit: ct
-pub const CONF_W1: crate::Column<Table, f64> = crate::Column::new("conf_w1");
+///
+/// Type: `f64`
+pub const CONF_W1: crate::Column<ConfW1> = crate::Column::new();
+
+/// Identifies the column [`CONF_W1`](const@CONF_W1).
+pub enum ConfW1 {}
+
+impl crate::ColumnSpec for ConfW1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "conf_w1";
+}
 
 /// \[0/999\]? Frame sky confusion based on the UNC images; in dn units (w2conf) (2)
 ///
 /// Unit: ct
-pub const CONF_W2: crate::Column<Table, f64> = crate::Column::new("conf_w2");
+///
+/// Type: `f64`
+pub const CONF_W2: crate::Column<ConfW2> = crate::Column::new();
+
+/// Identifies the column [`CONF_W2`](const@CONF_W2).
+pub enum ConfW2 {}
+
+impl crate::ColumnSpec for ConfW2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "conf_w2";
+}
 
 /// Declination (ICRS) (1)
 ///
 /// Unit: deg
-pub const DE_ICRS: crate::Column<Table, f64> = crate::Column::new("de_icrs");
+///
+/// Type: `f64`
+pub const DE_ICRS: crate::Column<DeIcrs> = crate::Column::new();
+
+/// Identifies the column [`DE_ICRS`](const@DE_ICRS).
+pub enum DeIcrs {}
+
+impl crate::ColumnSpec for DeIcrs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "de_icrs";
+}
 
 /// Declination (ICRS) at Ep=2015.4 (dec_pm) (3)
 ///
 /// Unit: deg
-pub const DE_PM_DEG: crate::Column<Table, f64> = crate::Column::new("de_pm_deg");
+///
+/// Type: `f64`
+pub const DE_PM_DEG: crate::Column<DePmDeg> = crate::Column::new();
+
+/// Identifies the column [`DE_PM_DEG`](const@DE_PM_DEG).
+pub enum DePmDeg {}
+
+impl crate::ColumnSpec for DePmDeg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "de_pm_deg";
+}
 
 /// \[0/20\]? Radial distance between apparitions (dist)
 ///
 /// Unit: arcsec
-pub const DIST: crate::Column<Table, f64> = crate::Column::new("dist");
+///
+/// Type: `f64`
+pub const DIST: crate::Column<Dist> = crate::Column::new();
+
+/// Identifies the column [`DIST`](const@DIST).
+pub enum Dist {}
+
+impl crate::ColumnSpec for Dist {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dist";
+}
 
 /// ? Descending-ascending ecliptic latitude (Delat)
 ///
 /// Unit: arcsec
-pub const D_ELAT: crate::Column<Table, f64> = crate::Column::new("d_elat");
+///
+/// Type: `f64`
+pub const D_ELAT: crate::Column<DElat> = crate::Column::new();
+
+/// Identifies the column [`D_ELAT`](const@D_ELAT).
+pub enum DElat {}
+
+impl crate::ColumnSpec for DElat {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "d_elat";
+}
 
 /// ? Descending-ascending ecliptic longitude (Delon) (6)
 ///
 /// Unit: arcsec
-pub const D_ELON: crate::Column<Table, f64> = crate::Column::new("d_elon");
+///
+/// Type: `f64`
+pub const D_ELON: crate::Column<DElon> = crate::Column::new();
+
+/// Identifies the column [`D_ELON`](const@D_ELON).
+pub enum DElon {}
+
+impl crate::ColumnSpec for DElon {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "d_elon";
+}
 
 /// \[-9.2/9.3\]? W1mpro difference (dw1mag)
 ///
 /// Unit: mag
-pub const D_W1MPRO: crate::Column<Table, f64> = crate::Column::new("d_w1mpro");
+///
+/// Type: `f64`
+pub const D_W1MPRO: crate::Column<DW1mpro> = crate::Column::new();
+
+/// Identifies the column [`D_W1MPRO`](const@D_W1MPRO).
+pub enum DW1mpro {}
+
+impl crate::ColumnSpec for DW1mpro {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "d_w1mpro";
+}
 
 /// \[-9.4/10.2\]? W2mpro difference (dw2mag)
 ///
 /// Unit: mag
-pub const D_W2MPRO: crate::Column<Table, f64> = crate::Column::new("d_w2mpro");
+///
+/// Type: `f64`
+pub const D_W2MPRO: crate::Column<DW2mpro> = crate::Column::new();
+
+/// Identifies the column [`D_W2MPRO`](const@D_W2MPRO).
+pub enum DW2mpro {}
+
+impl crate::ColumnSpec for DW2mpro {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "d_w2mpro";
+}
 
 /// ? Averaged ecliptic latitude (elat_avg)
 ///
 /// Unit: deg
-pub const ELAT_AVG: crate::Column<Table, f64> = crate::Column::new("elat_avg");
+///
+/// Type: `f64`
+pub const ELAT_AVG: crate::Column<ElatAvg> = crate::Column::new();
+
+/// Identifies the column [`ELAT_AVG`](const@ELAT_AVG).
+pub enum ElatAvg {}
+
+impl crate::ColumnSpec for ElatAvg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "elat_avg";
+}
 
 /// ? Averaged ecliptic longitude (elon_avg)
 ///
 /// Unit: deg
-pub const ELON_AVG: crate::Column<Table, f64> = crate::Column::new("elon_avg");
+///
+/// Type: `f64`
+pub const ELON_AVG: crate::Column<ElonAvg> = crate::Column::new();
+
+/// Identifies the column [`ELON_AVG`](const@ELON_AVG).
+pub enum ElonAvg {}
+
+impl crate::ColumnSpec for ElonAvg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "elon_avg";
+}
 
 /// \[0/83.3\] Uncertainty in dec (sigdec)
 ///
 /// Unit: arcsec
-pub const E_DE_ICRS: crate::Column<Table, f64> = crate::Column::new("e_de_icrs");
+///
+/// Type: `f64`
+pub const E_DE_ICRS: crate::Column<EDeIcrs> = crate::Column::new();
+
+/// Identifies the column [`E_DE_ICRS`](const@E_DE_ICRS).
+pub enum EDeIcrs {}
+
+impl crate::ColumnSpec for EDeIcrs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_de_icrs";
+}
 
 /// \[0/99.8\]? Uncertainty in dec_pm (sigdec_pm)
 ///
 /// Unit: arcsec
-pub const E_DE_PM_DEG: crate::Column<Table, f64> = crate::Column::new("e_de_pm_deg");
+///
+/// Type: `f64`
+pub const E_DE_PM_DEG: crate::Column<EDePmDeg> = crate::Column::new();
+
+/// Identifies the column [`E_DE_PM_DEG`](const@E_DE_PM_DEG).
+pub enum EDePmDeg {}
+
+impl crate::ColumnSpec for EDePmDeg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_de_pm_deg";
+}
 
 /// \[0.001/105.8\]? One-sigma uncertainty in Delat (DelatSig)
 ///
 /// Unit: arcsec
-pub const E_D_ELAT: crate::Column<Table, f64> = crate::Column::new("e_d_elat");
+///
+/// Type: `f64`
+pub const E_D_ELAT: crate::Column<EDElat> = crate::Column::new();
+
+/// Identifies the column [`E_D_ELAT`](const@E_D_ELAT).
+pub enum EDElat {}
+
+impl crate::ColumnSpec for EDElat {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_d_elat";
+}
 
 /// \[0.001/101.5\]? One-sigma uncertainty in Delon (DelonSig)
 ///
 /// Unit: arcsec
-pub const E_D_ELON: crate::Column<Table, f64> = crate::Column::new("e_d_elon");
+///
+/// Type: `f64`
+pub const E_D_ELON: crate::Column<EDElon> = crate::Column::new();
+
+/// Identifies the column [`E_D_ELON`](const@E_D_ELON).
+pub enum EDElon {}
+
+impl crate::ColumnSpec for EDElon {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_d_elon";
+}
 
 /// \[0.001/1.7\]? One-sigma uncertainty in elat (elatSig)
 ///
 /// Unit: arcsec
-pub const E_ELAT_AVG: crate::Column<Table, f64> = crate::Column::new("e_elat_avg");
+///
+/// Type: `f64`
+pub const E_ELAT_AVG: crate::Column<EElatAvg> = crate::Column::new();
+
+/// Identifies the column [`E_ELAT_AVG`](const@E_ELAT_AVG).
+pub enum EElatAvg {}
+
+impl crate::ColumnSpec for EElatAvg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_elat_avg";
+}
 
 /// \[0.001/1.6\]? One-sigma uncertainty in elon (elonSig)
 ///
 /// Unit: arcsec
-pub const E_ELON_AVG: crate::Column<Table, f64> = crate::Column::new("e_elon_avg");
+///
+/// Type: `f64`
+pub const E_ELON_AVG: crate::Column<EElonAvg> = crate::Column::new();
+
+/// Identifies the column [`E_ELON_AVG`](const@E_ELON_AVG).
+pub enum EElonAvg {}
+
+impl crate::ColumnSpec for EElonAvg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_elon_avg";
+}
 
 /// \[3.7e-4/3.5e12\]? WPRO raw flux uncertainty; band-1 (w1sigflux_pm)
 ///
 /// Unit: ct
-pub const E_FW1PM: crate::Column<Table, f64> = crate::Column::new("e_fw1pm");
+///
+/// Type: `f64`
+pub const E_FW1PM: crate::Column<EFw1pm> = crate::Column::new();
+
+/// Identifies the column [`E_FW1PM`](const@E_FW1PM).
+pub enum EFw1pm {}
+
+impl crate::ColumnSpec for EFw1pm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_fw1pm";
+}
 
 /// \[1e-4/3.2e13\]? Fit WPRO raw flux uncertainty; band-2 (w2sigflux_pm)
 ///
 /// Unit: ct
-pub const E_FW2PM: crate::Column<Table, f64> = crate::Column::new("e_fw2pm");
+///
+/// Type: `f64`
+pub const E_FW2PM: crate::Column<EFw2pm> = crate::Column::new();
+
+/// Identifies the column [`E_FW2PM`](const@E_FW2PM).
+pub enum EFw2pm {}
+
+impl crate::ColumnSpec for EFw2pm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_fw2pm";
+}
 
 /// \[0.001/53\]? One-sigma uncertainty in par_pm (par_pmSig)
 ///
 /// Unit: arcsec
-pub const E_PLX1: crate::Column<Table, f64> = crate::Column::new("e_plx1");
+///
+/// Type: `f64`
+pub const E_PLX1: crate::Column<EPlx1> = crate::Column::new();
+
+/// Identifies the column [`E_PLX1`](const@E_PLX1).
+pub enum EPlx1 {}
+
+impl crate::ColumnSpec for EPlx1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_plx1";
+}
 
 /// \[0.001/189\]? One-sigma uncertainty in par_stat (par_sigma)
 ///
 /// Unit: arcsec
-pub const E_PLX2: crate::Column<Table, f64> = crate::Column::new("e_plx2");
+///
+/// Type: `f64`
+pub const E_PLX2: crate::Column<EPlx2> = crate::Column::new();
+
+/// Identifies the column [`E_PLX2`](const@E_PLX2).
+pub enum EPlx2 {}
+
+impl crate::ColumnSpec for EPlx2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_plx2";
+}
 
 /// \[7e-4/1000\] Uncertainty in PMDec (sigPMDec)
 ///
 /// Unit: arcsec/yr
-pub const E_PM_DE: crate::Column<Table, f64> = crate::Column::new("e_pm_de");
+///
+/// Type: `f64`
+pub const E_PM_DE: crate::Column<EPmDe> = crate::Column::new();
+
+/// Identifies the column [`E_PM_DE`](const@E_PM_DE).
+pub enum EPmDe {}
+
+impl crate::ColumnSpec for EPmDe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_pm_de";
+}
 
 /// \[7e-4/1000\] Uncertainty in PMRA (sigPMRA)
 ///
 /// Unit: arcsec/yr
-pub const E_PM_RA: crate::Column<Table, f64> = crate::Column::new("e_pm_ra");
+///
+/// Type: `f64`
+pub const E_PM_RA: crate::Column<EPmRa> = crate::Column::new();
+
+/// Identifies the column [`E_PM_RA`](const@E_PM_RA).
+pub enum EPmRa {}
+
+impl crate::ColumnSpec for EPmRa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_pm_ra";
+}
 
 /// \[-25.7/44.2\] Uncertainty cross-term (sigradec)
 ///
 /// Unit: arcsec
-pub const E_POS: crate::Column<Table, f64> = crate::Column::new("e_pos");
+///
+/// Type: `f64`
+pub const E_POS: crate::Column<EPos> = crate::Column::new();
+
+/// Identifies the column [`E_POS`](const@E_POS).
+pub enum EPos {}
+
+impl crate::ColumnSpec for EPos {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_pos";
+}
 
 /// \[-99.2/99.9\]? Uncertainty cross-term (sigradec_pm)
 ///
 /// Unit: arcsec
-pub const E_POS_PM: crate::Column<Table, f64> = crate::Column::new("e_pos_pm");
+///
+/// Type: `f64`
+pub const E_POS_PM: crate::Column<EPosPm> = crate::Column::new();
+
+/// Identifies the column [`E_POS_PM`](const@E_POS_PM).
+pub enum EPosPm {}
+
+impl crate::ColumnSpec for EPosPm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_pos_pm";
+}
 
 /// \[0/74.3\] Uncertainty in ra (sigra)
 ///
 /// Unit: arcsec
-pub const E_RA_ICRS: crate::Column<Table, f64> = crate::Column::new("e_ra_icrs");
+///
+/// Type: `f64`
+pub const E_RA_ICRS: crate::Column<ERaIcrs> = crate::Column::new();
+
+/// Identifies the column [`E_RA_ICRS`](const@E_RA_ICRS).
+pub enum ERaIcrs {}
+
+impl crate::ColumnSpec for ERaIcrs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_ra_icrs";
+}
 
 /// \[1e-4/99.94\]? Uncertainty in ra_pm (sigra_pm)
 ///
 /// Unit: arcsec
-pub const E_RA_PM_DEG: crate::Column<Table, f64> = crate::Column::new("e_ra_pm_deg");
+///
+/// Type: `f64`
+pub const E_RA_PM_DEG: crate::Column<ERaPmDeg> = crate::Column::new();
+
+/// Identifies the column [`E_RA_PM_DEG`](const@E_RA_PM_DEG).
+pub enum ERaPmDeg {}
+
+impl crate::ColumnSpec for ERaPmDeg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_ra_pm_deg";
+}
 
 /// \[0.4/999\]? Frame sky background value uncertainty; band-1 (w1sigsk) (2)
 ///
 /// Unit: ct
-pub const E_SKY_W1: crate::Column<Table, f64> = crate::Column::new("e_sky_w1");
+///
+/// Type: `f64`
+pub const E_SKY_W1: crate::Column<ESkyW1> = crate::Column::new();
+
+/// Identifies the column [`E_SKY_W1`](const@E_SKY_W1).
+pub enum ESkyW1 {}
+
+impl crate::ColumnSpec for ESkyW1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_sky_w1";
+}
 
 /// \[0.7/999\]? Frame sky background value uncertainty; band-2 (w2sigsk) (2)
 ///
 /// Unit: ct
-pub const E_SKY_W2: crate::Column<Table, f64> = crate::Column::new("e_sky_w2");
+///
+/// Type: `f64`
+pub const E_SKY_W2: crate::Column<ESkyW2> = crate::Column::new();
+
+/// Identifies the column [`E_SKY_W2`](const@E_SKY_W2).
+pub enum ESkyW2 {}
+
+impl crate::ColumnSpec for ESkyW2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_sky_w2";
+}
 
 /// \[0/0.6\]? W1mproPM uncertainty (w1sigmpro_pm)
 ///
 /// Unit: mag
-pub const E_W1MPRO_PM: crate::Column<Table, f64> = crate::Column::new("e_w1mpro_pm");
+///
+/// Type: `f64`
+pub const E_W1MPRO_PM: crate::Column<EW1mproPm> = crate::Column::new();
+
+/// Identifies the column [`E_W1MPRO_PM`](const@E_W1MPRO_PM).
+pub enum EW1mproPm {}
+
+impl crate::ColumnSpec for EW1mproPm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_w1mpro_pm";
+}
 
 /// \[0/0.6\]? W2mproPM uncertainty (w2sigmpro_pm)
 ///
 /// Unit: mag
-pub const E_W2MPRO_PM: crate::Column<Table, f64> = crate::Column::new("e_w2mpro_pm");
+///
+/// Type: `f64`
+pub const E_W2MPRO_PM: crate::Column<EW2mproPm> = crate::Column::new();
+
+/// Identifies the column [`E_W2MPRO_PM`](const@E_W2MPRO_PM).
+pub enum EW2mproPm {}
+
+impl crate::ColumnSpec for EW2mproPm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_w2mpro_pm";
+}
 
 /// \[-1.2e8/2e14\]? WPRO raw flux, band-1 (W1, 3.35um) in dn units (w1flux_pm)
 ///
 /// Unit: ct
-pub const FW1PM: crate::Column<Table, f64> = crate::Column::new("fw1pm");
+///
+/// Type: `f64`
+pub const FW1PM: crate::Column<Fw1pm> = crate::Column::new();
+
+/// Identifies the column [`FW1PM`](const@FW1PM).
+pub enum Fw1pm {}
+
+impl crate::ColumnSpec for Fw1pm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "fw1pm";
+}
 
 /// \[-4.8e8/2e10\]? WPRO raw flux, band-2 (W2, 4.6um); in dn units (w2flux_pm)
 ///
 /// Unit: ct
-pub const FW2PM: crate::Column<Table, f64> = crate::Column::new("fw2pm");
+///
+/// Type: `f64`
+pub const FW2PM: crate::Column<Fw2pm> = crate::Column::new();
+
+/// Identifies the column [`FW2PM`](const@FW2PM).
+pub enum Fw2pm {}
+
+impl crate::ColumnSpec for Fw2pm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "fw2pm";
+}
 
 /// \[0123n\] W1 photometry usage code (7)
-pub const K1: crate::Column<Table, String> = crate::Column::new("k1");
+///
+/// Type: `String`
+pub const K1: crate::Column<K1> = crate::Column::new();
+
+/// Identifies the column [`K1`](const@K1).
+pub enum K1 {}
+
+impl crate::ColumnSpec for K1 {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "k1";
+}
 
 /// \[0123n\] W2 photometry usage code (7)
-pub const K2: crate::Column<Table, String> = crate::Column::new("k2");
+///
+/// Type: `String`
+pub const K2: crate::Column<K2> = crate::Column::new();
+
+/// Identifies the column [`K2`](const@K2).
+pub enum K2 {}
+
+impl crate::ColumnSpec for K2 {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "k2";
+}
 
 /// \[0123n\] Astrometry usage code (7)
-pub const KA: crate::Column<Table, String> = crate::Column::new("ka");
+///
+/// Type: `String`
+pub const KA: crate::Column<Ka> = crate::Column::new();
+
+/// Identifies the column [`KA`](const@KA).
+pub enum Ka {}
+
+impl crate::ColumnSpec for Ka {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "ka";
+}
 
 /// \[0123n\] Proper motion usage code (7)
-pub const KM: crate::Column<Table, String> = crate::Column::new("km");
+///
+/// Type: `String`
+pub const KM: crate::Column<Km> = crate::Column::new();
+
+/// Identifies the column [`KM`](const@KM).
+pub enum Km {}
+
+impl crate::ColumnSpec for Km {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "km";
+}
 
 /// \[55205/58465\] Mean observation epoch (MeanObsMJD)
 ///
 /// Unit: d
-pub const MJD: crate::Column<Table, f64> = crate::Column::new("mjd");
+///
+/// Type: `f64`
+pub const MJD: crate::Column<Mjd> = crate::Column::new();
+
+/// Identifies the column [`MJD`](const@MJD).
+pub enum Mjd {}
+
+impl crate::ColumnSpec for Mjd {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mjd";
+}
 
 /// \[0/221\]? Number of profile-fit flux measurements for source, band-1 (w1M)
-pub const M_W1: crate::Column<Table, i16> = crate::Column::new("m_w1");
+///
+/// Type: `i16`
+pub const M_W1: crate::Column<MW1> = crate::Column::new();
+
+/// Identifies the column [`M_W1`](const@M_W1).
+pub enum MW1 {}
+
+impl crate::ColumnSpec for MW1 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "m_w1";
+}
 
 /// \[0/221\]? Number of profile-fit flux measurements for source, band-2 (w2M)
-pub const M_W2: crate::Column<Table, i16> = crate::Column::new("m_w2");
+///
+/// Type: `i16`
+pub const M_W2: crate::Column<MW2> = crate::Column::new();
+
+/// Identifies the column [`M_W2`](const@M_W2).
+pub enum MW2 {}
+
+impl crate::ColumnSpec for MW2 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "m_w2";
+}
 
 /// Source name (JHHMMSS.ss+DDMMSS.s; \<CWISE JHHMMSS.ss+DDMMSS.s\> in Simbad) (source_name)
-pub const NAME: crate::Column<Table, String> = crate::Column::new("name");
+///
+/// Type: `String`
+pub const NAME: crate::Column<Name> = crate::Column::new();
+
+/// Identifies the column [`NAME`](const@NAME).
+pub enum Name {}
+
+impl crate::ColumnSpec for Name {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "name";
+}
 
 /// \[0/221\]? Number of profile-fit flux measurements for source with SNR\>=3, band 1 (w1NM)
-pub const N_W1: crate::Column<Table, i16> = crate::Column::new("n_w1");
+///
+/// Type: `i16`
+pub const N_W1: crate::Column<NW1> = crate::Column::new();
+
+/// Identifies the column [`N_W1`](const@N_W1).
+pub enum NW1 {}
+
+impl crate::ColumnSpec for NW1 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "n_w1";
+}
 
 /// \[0/221\]? Number of profile-fit flux measurements for source with SNR\>=3, band-2 (w2NM)
-pub const N_W2: crate::Column<Table, i16> = crate::Column::new("n_w2");
+///
+/// Type: `i16`
+pub const N_W2: crate::Column<NW2> = crate::Column::new();
+
+/// Identifies the column [`N_W2`](const@N_W2).
+pub enum NW2 {}
+
+impl crate::ColumnSpec for NW2 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "n_w2";
+}
 
 /// Tile name + processing code + wphot index (source_id)
-pub const OBJ_ID: crate::Column<Table, String> = crate::Column::new("obj_id");
+///
+/// Type: `String`
+pub const OBJ_ID: crate::Column<ObjId> = crate::Column::new();
+
+/// Identifies the column [`OBJ_ID`](const@OBJ_ID).
+pub enum ObjId {}
+
+impl crate::ColumnSpec for ObjId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "obj_id";
+}
 
 /// \[-831/569\]? Parallax from PM desc-asce elon (par_pm)
 ///
 /// Unit: arcsec
-pub const PLX1: crate::Column<Table, f64> = crate::Column::new("plx1");
+///
+/// Type: `f64`
+pub const PLX1: crate::Column<Plx1> = crate::Column::new();
+
+/// Identifies the column [`PLX1`](const@PLX1).
+pub enum Plx1 {}
+
+impl crate::ColumnSpec for Plx1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "plx1";
+}
 
 /// \[-831/504\]? Parallax estimate from stationary solution (par_stat)
 ///
 /// Unit: arcsec
-pub const PLX2: crate::Column<Table, f64> = crate::Column::new("plx2");
+///
+/// Type: `f64`
+pub const PLX2: crate::Column<Plx2> = crate::Column::new();
+
+/// Identifies the column [`PLX2`](const@PLX2).
+pub enum Plx2 {}
+
+impl crate::ColumnSpec for Plx2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "plx2";
+}
 
 /// \[-100/100\] Proper motion in dec (PMDec) (1)
 ///
 /// Unit: arcsec/yr
-pub const PM_DE: crate::Column<Table, f64> = crate::Column::new("pm_de");
+///
+/// Type: `f64`
+pub const PM_DE: crate::Column<PmDe> = crate::Column::new();
+
+/// Identifies the column [`PM_DE`](const@PM_DE).
+pub enum PmDe {}
+
+impl crate::ColumnSpec for PmDe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pm_de";
+}
 
 /// Quality of the PM solution (pmcode) (5)
-pub const PM_QUAL: crate::Column<Table, String> = crate::Column::new("pm_qual");
+///
+/// Type: `String`
+pub const PM_QUAL: crate::Column<PmQual> = crate::Column::new();
+
+/// Identifies the column [`PM_QUAL`](const@PM_QUAL).
+pub enum PmQual {}
+
+impl crate::ColumnSpec for PmQual {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "pm_qual";
+}
 
 /// \[-100/100\] Proper motion in ra (PMRA) (1)
 ///
 /// Unit: arcsec/yr
-pub const PM_RA: crate::Column<Table, f64> = crate::Column::new("pm_ra");
+///
+/// Type: `f64`
+pub const PM_RA: crate::Column<PmRa> = crate::Column::new();
+
+/// Identifies the column [`PM_RA`](const@PM_RA).
+pub enum PmRa {}
+
+impl crate::ColumnSpec for PmRa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pm_ra";
+}
 
 /// Right ascension (ICRS) (1)
 ///
 /// Unit: deg
-pub const RA_ICRS: crate::Column<Table, f64> = crate::Column::new("ra_icrs");
+///
+/// Type: `f64`
+pub const RA_ICRS: crate::Column<RaIcrs> = crate::Column::new();
+
+/// Identifies the column [`RA_ICRS`](const@RA_ICRS).
+pub enum RaIcrs {}
+
+impl crate::ColumnSpec for RaIcrs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_icrs";
+}
 
 /// Right ascension (ICRS) at Ep=2015.4 (ra_pm) (3)
 ///
 /// Unit: deg
-pub const RA_PM_DEG: crate::Column<Table, f64> = crate::Column::new("ra_pm_deg");
+///
+/// Type: `f64`
+pub const RA_PM_DEG: crate::Column<RaPmDeg> = crate::Column::new();
+
+/// Identifies the column [`RA_PM_DEG`](const@RA_PM_DEG).
+pub enum RaPmDeg {}
+
+impl crate::ColumnSpec for RaPmDeg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_pm_deg";
+}
 
 /// \[0/2.75\]? Distance between CatWISE and AllWISE source (dist_x)
 ///
 /// Unit: arcsec
-pub const SEP: crate::Column<Table, f64> = crate::Column::new("sep");
+///
+/// Type: `f64`
+pub const SEP: crate::Column<Sep> = crate::Column::new();
+
+/// Identifies the column [`SEP`](const@SEP).
+pub enum Sep {}
+
+impl crate::ColumnSpec for Sep {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "sep";
+}
 
 /// \[-98.2/4997\]? Frame sky background value, band-1; in dn units (w1sky) (2)
 ///
 /// Unit: ct
-pub const SKY_W1: crate::Column<Table, f64> = crate::Column::new("sky_w1");
+///
+/// Type: `f64`
+pub const SKY_W1: crate::Column<SkyW1> = crate::Column::new();
+
+/// Identifies the column [`SKY_W1`](const@SKY_W1).
+pub enum SkyW1 {}
+
+impl crate::ColumnSpec for SkyW1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "sky_w1";
+}
 
 /// \[-99/5000\]? Frame sky background value, band-2; in dn (w2sky) (2)
 ///
 /// Unit: ct
-pub const SKY_W2: crate::Column<Table, f64> = crate::Column::new("sky_w2");
+///
+/// Type: `f64`
+pub const SKY_W2: crate::Column<SkyW2> = crate::Column::new();
+
+/// Identifies the column [`SKY_W2`](const@SKY_W2).
+pub enum SkyW2 {}
+
+impl crate::ColumnSpec for SkyW2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "sky_w2";
+}
 
 /// \[0/475\]? \|Delat\|/DelatSig (DelatSNR)
-pub const SNRD_ELAT: crate::Column<Table, f64> = crate::Column::new("snrd_elat");
+///
+/// Type: `f64`
+pub const SNRD_ELAT: crate::Column<SnrdElat> = crate::Column::new();
+
+/// Identifies the column [`SNRD_ELAT`](const@SNRD_ELAT).
+pub enum SnrdElat {}
+
+impl crate::ColumnSpec for SnrdElat {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "snrd_elat";
+}
 
 /// \[0/1065\]? \|Delon\|/DelonSig (DelonSNR)
-pub const SNRD_ELON: crate::Column<Table, f64> = crate::Column::new("snrd_elon");
+///
+/// Type: `f64`
+pub const SNRD_ELON: crate::Column<SnrdElon> = crate::Column::new();
+
+/// Identifies the column [`SNRD_ELON`](const@SNRD_ELON).
+pub enum SnrdElon {}
+
+impl crate::ColumnSpec for SnrdElon {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "snrd_elon";
+}
 
 /// \[0/1000\]? Flux S/N ratio; band-1 (w1snr_pm)
-pub const SNR_W1PM: crate::Column<Table, f64> = crate::Column::new("snr_w1pm");
+///
+/// Type: `f64`
+pub const SNR_W1PM: crate::Column<SnrW1pm> = crate::Column::new();
+
+/// Identifies the column [`SNR_W1PM`](const@SNR_W1PM).
+pub enum SnrW1pm {}
+
+impl crate::ColumnSpec for SnrW1pm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "snr_w1pm";
+}
 
 /// \[0/1000\]? Flux S/N ratio; band-2 (w2snr_pm)
-pub const SNR_W2PM: crate::Column<Table, f64> = crate::Column::new("snr_w2pm");
+///
+/// Type: `f64`
+pub const SNR_W2PM: crate::Column<SnrW2pm> = crate::Column::new();
+
+/// Identifies the column [`SNR_W2PM`](const@SNR_W2PM).
+pub enum SnrW2pm {}
+
+impl crate::ColumnSpec for SnrW2pm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "snr_w2pm";
+}
 
 /// \[-10/27\]? WPRO magnitude in band-1 (W1: 3.35um) (w1mpro_pm) (4)
 ///
 /// Unit: mag
-pub const W1MPRO_PM: crate::Column<Table, f64> = crate::Column::new("w1mpro_pm");
+///
+/// Type: `f64`
+pub const W1MPRO_PM: crate::Column<W1mproPm> = crate::Column::new();
+
+/// Identifies the column [`W1MPRO_PM`](const@W1MPRO_PM).
+pub enum W1mproPm {}
+
+impl crate::ColumnSpec for W1mproPm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w1mpro_pm";
+}
 
 /// \[-10/25.5\]? WPRO magnitude in band-2 (W2: 4.6um) (w2mpro_pm) (4)
 ///
 /// Unit: mag
-pub const W2MPRO_PM: crate::Column<Table, f64> = crate::Column::new("w2mpro_pm");
+///
+/// Type: `f64`
+pub const W2MPRO_PM: crate::Column<W2mproPm> = crate::Column::new();
+
+/// Identifies the column [`W2MPRO_PM`](const@W2MPRO_PM).
+pub enum W2mproPm {}
+
+impl crate::ColumnSpec for W2mproPm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2mpro_pm";
+}
 
 /// X-pixel coordinate in the unWISE full depth coadd (wx)
 ///
 /// Unit: pix
-pub const XPOS: crate::Column<Table, f64> = crate::Column::new("xpos");
+///
+/// Type: `f64`
+pub const XPOS: crate::Column<Xpos> = crate::Column::new();
+
+/// Identifies the column [`XPOS`](const@XPOS).
+pub enum Xpos {}
+
+impl crate::ColumnSpec for Xpos {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "xpos";
+}
 
 /// Y-pixel coordinate in the unWISE full depth coadd (wy)
 ///
 /// Unit: pix
-pub const YPOS: crate::Column<Table, f64> = crate::Column::new("ypos");
+///
+/// Type: `f64`
+pub const YPOS: crate::Column<Ypos> = crate::Column::new();
+
+/// Identifies the column [`YPOS`](const@YPOS).
+pub enum Ypos {}
+
+impl crate::ColumnSpec for Ypos {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ypos";
+}

@@ -15,10 +15,43 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// The probability for the source to be a galaxy
-pub const GALAXY_PROBABILITY: crate::Column<Table, f32> = crate::Column::new("galaxy_probability");
+///
+/// Type: `f32`
+pub const GALAXY_PROBABILITY: crate::Column<GalaxyProbability> = crate::Column::new();
+
+/// Identifies the column [`GALAXY_PROBABILITY`](const@GALAXY_PROBABILITY).
+pub enum GalaxyProbability {}
+
+impl crate::ColumnSpec for GalaxyProbability {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "galaxy_probability";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier (unique within a particular Data Release)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

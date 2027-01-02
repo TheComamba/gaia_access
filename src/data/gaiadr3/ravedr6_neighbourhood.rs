@@ -21,20 +21,85 @@ pub fn query() -> crate::Query<Table> {
 /// Angular Distance between the two sources
 ///
 /// Unit: arcsec
-pub const ANGULAR_DISTANCE: crate::Column<Table, f32> = crate::Column::new("angular_distance");
+///
+/// Type: `f32`
+pub const ANGULAR_DISTANCE: crate::Column<AngularDistance> = crate::Column::new();
+
+/// Identifies the column [`ANGULAR_DISTANCE`](const@ANGULAR_DISTANCE).
+pub enum AngularDistance {}
+
+impl crate::ColumnSpec for AngularDistance {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "angular_distance";
+}
 
 /// Original External Catalogue source identifier
-pub const ORIGINAL_EXT_SOURCE_ID: crate::Column<Table, String> =
-    crate::Column::new("original_ext_source_id");
+///
+/// Type: `String`
+pub const ORIGINAL_EXT_SOURCE_ID: crate::Column<OriginalExtSourceId> = crate::Column::new();
+
+/// Identifies the column [`ORIGINAL_EXT_SOURCE_ID`](const@ORIGINAL_EXT_SOURCE_ID).
+pub enum OriginalExtSourceId {}
+
+impl crate::ColumnSpec for OriginalExtSourceId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "original_ext_source_id";
+}
 
 /// External Catalogue source identifier
-pub const RAVEDR6_OID: crate::Column<Table, i32> = crate::Column::new("ravedr6_oid");
+///
+/// Type: `i32`
+pub const RAVEDR6_OID: crate::Column<Ravedr6Oid> = crate::Column::new();
+
+/// Identifies the column [`RAVEDR6_OID`](const@RAVEDR6_OID).
+pub enum Ravedr6Oid {}
+
+impl crate::ColumnSpec for Ravedr6Oid {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "ravedr6_oid";
+}
 
 /// Score of neighbours
-pub const SCORE: crate::Column<Table, f64> = crate::Column::new("score");
+///
+/// Type: `f64`
+pub const SCORE: crate::Column<Score> = crate::Column::new();
+
+/// Identifies the column [`SCORE`](const@SCORE).
+pub enum Score {}
+
+impl crate::ColumnSpec for Score {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "score";
+}
 
 /// Unique Gaia source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Cross-match algorithm flag
-pub const XM_FLAG: crate::Column<Table, i16> = crate::Column::new("xm_flag");
+///
+/// Type: `i16`
+pub const XM_FLAG: crate::Column<XmFlag> = crate::Column::new();
+
+/// Identifies the column [`XM_FLAG`](const@XM_FLAG).
+pub enum XmFlag {}
+
+impl crate::ColumnSpec for XmFlag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "xm_flag";
+}

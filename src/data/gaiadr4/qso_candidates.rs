@@ -15,234 +15,854 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Angular coverage of AF transits used for the morphological analysis
-pub const ANGULAR_COVERAGE_AF: crate::Column<Table, f32> =
-    crate::Column::new("angular_coverage_af");
+///
+/// Type: `f32`
+pub const ANGULAR_COVERAGE_AF: crate::Column<AngularCoverageAf> = crate::Column::new();
+
+/// Identifies the column [`ANGULAR_COVERAGE_AF`](const@ANGULAR_COVERAGE_AF).
+pub enum AngularCoverageAf {}
+
+impl crate::ColumnSpec for AngularCoverageAf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "angular_coverage_af";
+}
 
 /// Angular coverage of SM transits used for the morphological analysis
-pub const ANGULAR_COVERAGE_SM: crate::Column<Table, f32> =
-    crate::Column::new("angular_coverage_sm");
+///
+/// Type: `f32`
+pub const ANGULAR_COVERAGE_SM: crate::Column<AngularCoverageSm> = crate::Column::new();
+
+/// Identifies the column [`ANGULAR_COVERAGE_SM`](const@ANGULAR_COVERAGE_SM).
+pub enum AngularCoverageSm {}
+
+impl crate::ColumnSpec for AngularCoverageSm {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "angular_coverage_sm";
+}
 
 /// Value of the cross-correlation function used to derive the redshift from QSOC, relative to its maximum value
-pub const CCFRATIO_QSOC: crate::Column<Table, f32> = crate::Column::new("ccfratio_qsoc");
+///
+/// Type: `f32`
+pub const CCFRATIO_QSOC: crate::Column<CcfratioQsoc> = crate::Column::new();
+
+/// Identifies the column [`CCFRATIO_QSOC`](const@CCFRATIO_QSOC).
+pub enum CcfratioQsoc {}
+
+impl crate::ColumnSpec for CcfratioQsoc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ccfratio_qsoc";
+}
 
 /// Class assigned by DSC based on the probability from its Combmod classifier
-pub const CLASSLABEL_DSC: crate::Column<Table, String> = crate::Column::new("classlabel_dsc");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC: crate::Column<ClasslabelDsc> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC`](const@CLASSLABEL_DSC).
+pub enum ClasslabelDsc {}
+
+impl crate::ColumnSpec for ClasslabelDsc {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc";
+}
 
 /// Class assigned by DSC based on the probability from its Allosmod classifier
-pub const CLASSLABEL_DSC_ALLOS: crate::Column<Table, String> =
-    crate::Column::new("classlabel_dsc_allos");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC_ALLOS: crate::Column<ClasslabelDscAllos> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC_ALLOS`](const@CLASSLABEL_DSC_ALLOS).
+pub enum ClasslabelDscAllos {}
+
+impl crate::ColumnSpec for ClasslabelDscAllos {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc_allos";
+}
 
 /// Class assigned by DSC based on the probability from its CombmodAlpha classifier
-pub const CLASSLABEL_DSC_ALPHA: crate::Column<Table, String> =
-    crate::Column::new("classlabel_dsc_alpha");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC_ALPHA: crate::Column<ClasslabelDscAlpha> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC_ALPHA`](const@CLASSLABEL_DSC_ALPHA).
+pub enum ClasslabelDscAlpha {}
+
+impl crate::ColumnSpec for ClasslabelDscAlpha {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc_alpha";
+}
 
 /// Class assigned by DSC based on the probability from its Specmod and Allosmod classifiers
-pub const CLASSLABEL_DSC_JOINT: crate::Column<Table, String> =
-    crate::Column::new("classlabel_dsc_joint");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC_JOINT: crate::Column<ClasslabelDscJoint> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC_JOINT`](const@CLASSLABEL_DSC_JOINT).
+pub enum ClasslabelDscJoint {}
+
+impl crate::ColumnSpec for ClasslabelDscJoint {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc_joint";
+}
 
 /// Class assigned by DSC based on the probability from its Specmod classifier
-pub const CLASSLABEL_DSC_SPEC: crate::Column<Table, String> =
-    crate::Column::new("classlabel_dsc_spec");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC_SPEC: crate::Column<ClasslabelDscSpec> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC_SPEC`](const@CLASSLABEL_DSC_SPEC).
+pub enum ClasslabelDscSpec {}
+
+impl crate::ColumnSpec for ClasslabelDscSpec {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc_spec";
+}
 
 /// Class assigned by DSC based on the probability from its SpecmodSupp classifier
-pub const CLASSLABEL_DSC_SPEC_SUPP: crate::Column<Table, String> =
-    crate::Column::new("classlabel_dsc_spec_supp");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC_SPEC_SUPP: crate::Column<ClasslabelDscSpecSupp> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC_SPEC_SUPP`](const@CLASSLABEL_DSC_SPEC_SUPP).
+pub enum ClasslabelDscSpecSupp {}
+
+impl crate::ColumnSpec for ClasslabelDscSpecSupp {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc_spec_supp";
+}
 
 /// Class assigned by DSC based on the probability from its CombmodSupp classifier
-pub const CLASSLABEL_DSC_SUPP: crate::Column<Table, String> =
-    crate::Column::new("classlabel_dsc_supp");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC_SUPP: crate::Column<ClasslabelDscSupp> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC_SUPP`](const@CLASSLABEL_DSC_SUPP).
+pub enum ClasslabelDscSupp {}
+
+impl crate::ColumnSpec for ClasslabelDscSupp {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc_supp";
+}
 
 /// Class assigned by OA in the neuron that represents the source
-pub const CLASSLABEL_OA: crate::Column<Table, String> = crate::Column::new("classlabel_oa");
+///
+/// Type: `String`
+pub const CLASSLABEL_OA: crate::Column<ClasslabelOa> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_OA`](const@CLASSLABEL_OA).
+pub enum ClasslabelOa {}
+
+impl crate::ColumnSpec for ClasslabelOa {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_oa";
+}
 
 /// Class assigned by UCA in the neuron that represents the source
-pub const CLASSLABEL_UCA: crate::Column<Table, String> = crate::Column::new("classlabel_uca");
+///
+/// Type: `String`
+pub const CLASSLABEL_UCA: crate::Column<ClasslabelUca> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_UCA`](const@CLASSLABEL_UCA).
+pub enum ClasslabelUca {}
+
+impl crate::ColumnSpec for ClasslabelUca {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_uca";
+}
 
 /// Probability from DSC-Combmod of being a galaxy (data used: BP/RP spectrum, photometry, astrometry)
-pub const CLASSPROB_DSC_COMBMOD_GALAXY: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmod_galaxy");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMOD_GALAXY: crate::Column<ClassprobDscCombmodGalaxy> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMOD_GALAXY`](const@CLASSPROB_DSC_COMBMOD_GALAXY).
+pub enum ClassprobDscCombmodGalaxy {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodGalaxy {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmod_galaxy";
+}
 
 /// Probability from DSC-Combmod of being a quasar (data used: BP/RP spectrum, photometry, astrometry)
-pub const CLASSPROB_DSC_COMBMOD_QUASAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmod_quasar");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMOD_QUASAR: crate::Column<ClassprobDscCombmodQuasar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMOD_QUASAR`](const@CLASSPROB_DSC_COMBMOD_QUASAR).
+pub enum ClassprobDscCombmodQuasar {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodQuasar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmod_quasar";
+}
 
 /// Fitted ellipticity of the host galaxy
-pub const ELLIPTICITY_HOSTGALAXY: crate::Column<Table, f64> =
-    crate::Column::new("ellipticity_hostgalaxy");
+///
+/// Type: `f64`
+pub const ELLIPTICITY_HOSTGALAXY: crate::Column<EllipticityHostgalaxy> = crate::Column::new();
+
+/// Identifies the column [`ELLIPTICITY_HOSTGALAXY`](const@ELLIPTICITY_HOSTGALAXY).
+pub enum EllipticityHostgalaxy {}
+
+impl crate::ColumnSpec for EllipticityHostgalaxy {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ellipticity_hostgalaxy";
+}
 
 /// Error on the fitted ellipticity of the host galaxy
-pub const ELLIPTICITY_HOSTGALAXY_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("ellipticity_hostgalaxy_error");
+///
+/// Type: `f64`
+pub const ELLIPTICITY_HOSTGALAXY_ERROR: crate::Column<EllipticityHostgalaxyError> =
+    crate::Column::new();
+
+/// Identifies the column [`ELLIPTICITY_HOSTGALAXY_ERROR`](const@ELLIPTICITY_HOSTGALAXY_ERROR).
+pub enum EllipticityHostgalaxyError {}
+
+impl crate::ColumnSpec for EllipticityHostgalaxyError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ellipticity_hostgalaxy_error";
+}
 
 /// Flag reporting the DSC processing status per source
-pub const FLAGS_DSC: crate::Column<Table, String> = crate::Column::new("flags_dsc");
+///
+/// Type: `String`
+pub const FLAGS_DSC: crate::Column<FlagsDsc> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_DSC`](const@FLAGS_DSC).
+pub enum FlagsDsc {}
+
+impl crate::ColumnSpec for FlagsDsc {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flags_dsc";
+}
 
 /// Processing flags from QSOC
-pub const FLAGS_QSOC: crate::Column<Table, i64> = crate::Column::new("flags_qsoc");
+///
+/// Type: `i64`
+pub const FLAGS_QSOC: crate::Column<FlagsQsoc> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_QSOC`](const@FLAGS_QSOC).
+pub enum FlagsQsoc {}
+
+impl crate::ColumnSpec for FlagsQsoc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "flags_qsoc";
+}
 
 /// Fractional variability in the G band
-pub const FRACTIONAL_VARIABILITY_G: crate::Column<Table, f32> =
-    crate::Column::new("fractional_variability_g");
+///
+/// Type: `f32`
+pub const FRACTIONAL_VARIABILITY_G: crate::Column<FractionalVariabilityG> = crate::Column::new();
+
+/// Identifies the column [`FRACTIONAL_VARIABILITY_G`](const@FRACTIONAL_VARIABILITY_G).
+pub enum FractionalVariabilityG {}
+
+impl crate::ColumnSpec for FractionalVariabilityG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fractional_variability_g";
+}
 
 /// Flag indicative of whether the source was used define the Gaia-CRF4
-pub const GAIA_CRF_SOURCE: crate::Column<Table, bool> = crate::Column::new("gaia_crf_source");
+///
+/// Type: `bool`
+pub const GAIA_CRF_SOURCE: crate::Column<GaiaCrfSource> = crate::Column::new();
+
+/// Identifies the column [`GAIA_CRF_SOURCE`](const@GAIA_CRF_SOURCE).
+pub enum GaiaCrfSource {}
+
+impl crate::ColumnSpec for GaiaCrfSource {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "gaia_crf_source";
+}
 
 /// The absolute G magnitude of the quasar
 ///
 /// Unit: mag
-pub const GMAG_QSOC: crate::Column<Table, f32> = crate::Column::new("gmag_qsoc");
+///
+/// Type: `f32`
+pub const GMAG_QSOC: crate::Column<GmagQsoc> = crate::Column::new();
+
+/// Identifies the column [`GMAG_QSOC`](const@GMAG_QSOC).
+pub enum GmagQsoc {}
+
+impl crate::ColumnSpec for GmagQsoc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gmag_qsoc";
+}
 
 /// The absolute G magnitude of the quasar lower confidence level
 ///
 /// Unit: mag
-pub const GMAG_QSOC_LOWER: crate::Column<Table, f32> = crate::Column::new("gmag_qsoc_lower");
+///
+/// Type: `f32`
+pub const GMAG_QSOC_LOWER: crate::Column<GmagQsocLower> = crate::Column::new();
+
+/// Identifies the column [`GMAG_QSOC_LOWER`](const@GMAG_QSOC_LOWER).
+pub enum GmagQsocLower {}
+
+impl crate::ColumnSpec for GmagQsocLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gmag_qsoc_lower";
+}
 
 /// The absolute G magnitude of the quasar upper confidence level
 ///
 /// Unit: mag
-pub const GMAG_QSOC_UPPER: crate::Column<Table, f32> = crate::Column::new("gmag_qsoc_upper");
+///
+/// Type: `f32`
+pub const GMAG_QSOC_UPPER: crate::Column<GmagQsocUpper> = crate::Column::new();
+
+/// Identifies the column [`GMAG_QSOC_UPPER`](const@GMAG_QSOC_UPPER).
+pub enum GmagQsocUpper {}
+
+impl crate::ColumnSpec for GmagQsocUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gmag_qsoc_upper";
+}
 
 /// Flag indicating whether a host galaxy has been detected
-pub const HOST_GALAXY_DETECTED: crate::Column<Table, bool> =
-    crate::Column::new("host_galaxy_detected");
+///
+/// Type: `bool`
+pub const HOST_GALAXY_DETECTED: crate::Column<HostGalaxyDetected> = crate::Column::new();
+
+/// Identifies the column [`HOST_GALAXY_DETECTED`](const@HOST_GALAXY_DETECTED).
+pub enum HostGalaxyDetected {}
+
+impl crate::ColumnSpec for HostGalaxyDetected {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "host_galaxy_detected";
+}
 
 /// Flag indicative of processing or scientific quality for the morphological parameters fitting
-pub const HOST_GALAXY_FLAG: crate::Column<Table, i16> = crate::Column::new("host_galaxy_flag");
+///
+/// Type: `i16`
+pub const HOST_GALAXY_FLAG: crate::Column<HostGalaxyFlag> = crate::Column::new();
+
+/// Identifies the column [`HOST_GALAXY_FLAG`](const@HOST_GALAXY_FLAG).
+pub enum HostGalaxyFlag {}
+
+impl crate::ColumnSpec for HostGalaxyFlag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "host_galaxy_flag";
+}
 
 /// Fitted intensity of the host galaxy at the effective radius
 ///
 /// Unit: 'electron'.s\*\*-1.pixel\*\*-1
-pub const INTENSITY_HOSTGALAXY: crate::Column<Table, f64> =
-    crate::Column::new("intensity_hostgalaxy");
+///
+/// Type: `f64`
+pub const INTENSITY_HOSTGALAXY: crate::Column<IntensityHostgalaxy> = crate::Column::new();
+
+/// Identifies the column [`INTENSITY_HOSTGALAXY`](const@INTENSITY_HOSTGALAXY).
+pub enum IntensityHostgalaxy {}
+
+impl crate::ColumnSpec for IntensityHostgalaxy {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "intensity_hostgalaxy";
+}
 
 /// Error on the fitted intensity of the host galaxy at effective radius
 ///
 /// Unit: 'electron'.s\*\*-1.pixel\*\*-1
-pub const INTENSITY_HOSTGALAXY_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("intensity_hostgalaxy_error");
+///
+/// Type: `f64`
+pub const INTENSITY_HOSTGALAXY_ERROR: crate::Column<IntensityHostgalaxyError> =
+    crate::Column::new();
+
+/// Identifies the column [`INTENSITY_HOSTGALAXY_ERROR`](const@INTENSITY_HOSTGALAXY_ERROR).
+pub enum IntensityHostgalaxyError {}
+
+impl crate::ColumnSpec for IntensityHostgalaxyError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "intensity_hostgalaxy_error";
+}
 
 /// Fitted intensity of the quasar at its centre
 ///
 /// Unit: 'electron'.s\*\*-1.pixel\*\*-1
-pub const INTENSITY_QUASAR: crate::Column<Table, f64> = crate::Column::new("intensity_quasar");
+///
+/// Type: `f64`
+pub const INTENSITY_QUASAR: crate::Column<IntensityQuasar> = crate::Column::new();
+
+/// Identifies the column [`INTENSITY_QUASAR`](const@INTENSITY_QUASAR).
+pub enum IntensityQuasar {}
+
+impl crate::ColumnSpec for IntensityQuasar {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "intensity_quasar";
+}
 
 /// Error on the fitted intensity of the quasar at its centre
 ///
 /// Unit: 'electron'.s\*\*-1.pixel\*\*-1
-pub const INTENSITY_QUASAR_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("intensity_quasar_error");
+///
+/// Type: `f64`
+pub const INTENSITY_QUASAR_ERROR: crate::Column<IntensityQuasarError> = crate::Column::new();
+
+/// Identifies the column [`INTENSITY_QUASAR_ERROR`](const@INTENSITY_QUASAR_ERROR).
+pub enum IntensityQuasarError {}
+
+impl crate::ColumnSpec for IntensityQuasarError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "intensity_quasar_error";
+}
 
 /// L2 norm for the fitted exponential + Sérsic profile
-pub const L2_NORM: crate::Column<Table, f64> = crate::Column::new("l2_norm");
+///
+/// Type: `f64`
+pub const L2_NORM: crate::Column<L2Norm> = crate::Column::new();
+
+/// Identifies the column [`L2_NORM`](const@L2_NORM).
+pub enum L2Norm {}
+
+impl crate::ColumnSpec for L2Norm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "l2_norm";
+}
 
 /// Non-quasar variability metric in the G band
-pub const NON_QSO_VARIABILITY: crate::Column<Table, f32> =
-    crate::Column::new("non_qso_variability");
+///
+/// Type: `f32`
+pub const NON_QSO_VARIABILITY: crate::Column<NonQsoVariability> = crate::Column::new();
+
+/// Identifies the column [`NON_QSO_VARIABILITY`](const@NON_QSO_VARIABILITY).
+pub enum NonQsoVariability {}
+
+impl crate::ColumnSpec for NonQsoVariability {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "non_qso_variability";
+}
 
 /// Fitted Sérsic index
-pub const N_SERSIC: crate::Column<Table, f32> = crate::Column::new("n_sersic");
+///
+/// Type: `f32`
+pub const N_SERSIC: crate::Column<NSersic> = crate::Column::new();
+
+/// Identifies the column [`N_SERSIC`](const@N_SERSIC).
+pub enum NSersic {}
+
+impl crate::ColumnSpec for NSersic {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "n_sersic";
+}
 
 /// Error on the fitted Sérsic index
-pub const N_SERSIC_ERROR: crate::Column<Table, f32> = crate::Column::new("n_sersic_error");
+///
+/// Type: `f32`
+pub const N_SERSIC_ERROR: crate::Column<NSersicError> = crate::Column::new();
+
+/// Identifies the column [`N_SERSIC_ERROR`](const@N_SERSIC_ERROR).
+pub enum NSersicError {}
+
+impl crate::ColumnSpec for NSersicError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "n_sersic_error";
+}
 
 /// Number of AF transits used for the morphological analysis
-pub const N_TRANSITS_AF: crate::Column<Table, i32> = crate::Column::new("n_transits_af");
+///
+/// Type: `i32`
+pub const N_TRANSITS_AF: crate::Column<NTransitsAf> = crate::Column::new();
+
+/// Identifies the column [`N_TRANSITS_AF`](const@N_TRANSITS_AF).
+pub enum NTransitsAf {}
+
+impl crate::ColumnSpec for NTransitsAf {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "n_transits_af";
+}
 
 /// Number of SM transits used for the morphological analysis
-pub const N_TRANSITS_SM: crate::Column<Table, i32> = crate::Column::new("n_transits_sm");
+///
+/// Type: `i32`
+pub const N_TRANSITS_SM: crate::Column<NTransitsSm> = crate::Column::new();
+
+/// Identifies the column [`N_TRANSITS_SM`](const@N_TRANSITS_SM).
+pub enum NTransitsSm {}
+
+impl crate::ColumnSpec for NTransitsSm {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "n_transits_sm";
+}
 
 /// Fitted position angle of the host galaxy
 ///
 /// Unit: deg
-pub const POSANGLE_HOSTGALAXY: crate::Column<Table, f64> =
-    crate::Column::new("posangle_hostgalaxy");
+///
+/// Type: `f64`
+pub const POSANGLE_HOSTGALAXY: crate::Column<PosangleHostgalaxy> = crate::Column::new();
+
+/// Identifies the column [`POSANGLE_HOSTGALAXY`](const@POSANGLE_HOSTGALAXY).
+pub enum PosangleHostgalaxy {}
+
+impl crate::ColumnSpec for PosangleHostgalaxy {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "posangle_hostgalaxy";
+}
 
 /// Error on the fitted position angle of the host galaxy
 ///
 /// Unit: deg
-pub const POSANGLE_HOSTGALAXY_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("posangle_hostgalaxy_error");
+///
+/// Type: `f64`
+pub const POSANGLE_HOSTGALAXY_ERROR: crate::Column<PosangleHostgalaxyError> = crate::Column::new();
+
+/// Identifies the column [`POSANGLE_HOSTGALAXY_ERROR`](const@POSANGLE_HOSTGALAXY_ERROR).
+pub enum PosangleHostgalaxyError {}
+
+impl crate::ColumnSpec for PosangleHostgalaxyError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "posangle_hostgalaxy_error";
+}
 
 /// Quasar variability metric in the G band
-pub const QSO_VARIABILITY: crate::Column<Table, f32> = crate::Column::new("qso_variability");
+///
+/// Type: `f32`
+pub const QSO_VARIABILITY: crate::Column<QsoVariability> = crate::Column::new();
+
+/// Identifies the column [`QSO_VARIABILITY`](const@QSO_VARIABILITY).
+pub enum QsoVariability {}
+
+impl crate::ColumnSpec for QsoVariability {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "qso_variability";
+}
 
 /// Fitted effective radius of the host galaxy
 ///
 /// Unit: mas
-pub const RADIUS_HOSTGALAXY: crate::Column<Table, f64> = crate::Column::new("radius_hostgalaxy");
+///
+/// Type: `f64`
+pub const RADIUS_HOSTGALAXY: crate::Column<RadiusHostgalaxy> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_HOSTGALAXY`](const@RADIUS_HOSTGALAXY).
+pub enum RadiusHostgalaxy {}
+
+impl crate::ColumnSpec for RadiusHostgalaxy {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "radius_hostgalaxy";
+}
 
 /// Error on the fitted effective radius of the host galaxy
 ///
 /// Unit: mas
-pub const RADIUS_HOSTGALAXY_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("radius_hostgalaxy_error");
+///
+/// Type: `f64`
+pub const RADIUS_HOSTGALAXY_ERROR: crate::Column<RadiusHostgalaxyError> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_HOSTGALAXY_ERROR`](const@RADIUS_HOSTGALAXY_ERROR).
+pub enum RadiusHostgalaxyError {}
+
+impl crate::ColumnSpec for RadiusHostgalaxyError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "radius_hostgalaxy_error";
+}
 
 /// Alternative redshift from QSOC
-pub const REDSHIFTALT_QSOC: crate::Column<Table, f32> = crate::Column::new("redshiftalt_qsoc");
+///
+/// Type: `f32`
+pub const REDSHIFTALT_QSOC: crate::Column<RedshiftaltQsoc> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFTALT_QSOC`](const@REDSHIFTALT_QSOC).
+pub enum RedshiftaltQsoc {}
+
+impl crate::ColumnSpec for RedshiftaltQsoc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshiftalt_qsoc";
+}
 
 /// Log-probability of redshiftaltQsoc
-pub const REDSHIFTALT_QSOC_LOGPROB: crate::Column<Table, f64> =
-    crate::Column::new("redshiftalt_qsoc_logprob");
+///
+/// Type: `f64`
+pub const REDSHIFTALT_QSOC_LOGPROB: crate::Column<RedshiftaltQsocLogprob> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFTALT_QSOC_LOGPROB`](const@REDSHIFTALT_QSOC_LOGPROB).
+pub enum RedshiftaltQsocLogprob {}
+
+impl crate::ColumnSpec for RedshiftaltQsocLogprob {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "redshiftalt_qsoc_logprob";
+}
 
 /// Alternative redshift lower confidence level from QSOC
-pub const REDSHIFTALT_QSOC_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("redshiftalt_qsoc_lower");
+///
+/// Type: `f32`
+pub const REDSHIFTALT_QSOC_LOWER: crate::Column<RedshiftaltQsocLower> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFTALT_QSOC_LOWER`](const@REDSHIFTALT_QSOC_LOWER).
+pub enum RedshiftaltQsocLower {}
+
+impl crate::ColumnSpec for RedshiftaltQsocLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshiftalt_qsoc_lower";
+}
 
 /// The probability that the alternative redshift stands within its confidence intervals
-pub const REDSHIFTALT_QSOC_PROB: crate::Column<Table, f64> =
-    crate::Column::new("redshiftalt_qsoc_prob");
+///
+/// Type: `f64`
+pub const REDSHIFTALT_QSOC_PROB: crate::Column<RedshiftaltQsocProb> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFTALT_QSOC_PROB`](const@REDSHIFTALT_QSOC_PROB).
+pub enum RedshiftaltQsocProb {}
+
+impl crate::ColumnSpec for RedshiftaltQsocProb {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "redshiftalt_qsoc_prob";
+}
 
 /// Alternative redshift upper confidence level from QSOC
-pub const REDSHIFTALT_QSOC_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("redshiftalt_qsoc_upper");
+///
+/// Type: `f32`
+pub const REDSHIFTALT_QSOC_UPPER: crate::Column<RedshiftaltQsocUpper> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFTALT_QSOC_UPPER`](const@REDSHIFTALT_QSOC_UPPER).
+pub enum RedshiftaltQsocUpper {}
+
+impl crate::ColumnSpec for RedshiftaltQsocUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshiftalt_qsoc_upper";
+}
 
 /// Redshift from QSOC
-pub const REDSHIFT_QSOC: crate::Column<Table, f32> = crate::Column::new("redshift_qsoc");
+///
+/// Type: `f32`
+pub const REDSHIFT_QSOC: crate::Column<RedshiftQsoc> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_QSOC`](const@REDSHIFT_QSOC).
+pub enum RedshiftQsoc {}
+
+impl crate::ColumnSpec for RedshiftQsoc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshift_qsoc";
+}
 
 /// Log-probability of redshiftQsoc
-pub const REDSHIFT_QSOC_LOGPROB: crate::Column<Table, f64> =
-    crate::Column::new("redshift_qsoc_logprob");
+///
+/// Type: `f64`
+pub const REDSHIFT_QSOC_LOGPROB: crate::Column<RedshiftQsocLogprob> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_QSOC_LOGPROB`](const@REDSHIFT_QSOC_LOGPROB).
+pub enum RedshiftQsocLogprob {}
+
+impl crate::ColumnSpec for RedshiftQsocLogprob {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "redshift_qsoc_logprob";
+}
 
 /// Redshift lower confidence level from QSOC
-pub const REDSHIFT_QSOC_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("redshift_qsoc_lower");
+///
+/// Type: `f32`
+pub const REDSHIFT_QSOC_LOWER: crate::Column<RedshiftQsocLower> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_QSOC_LOWER`](const@REDSHIFT_QSOC_LOWER).
+pub enum RedshiftQsocLower {}
+
+impl crate::ColumnSpec for RedshiftQsocLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshift_qsoc_lower";
+}
 
 /// The probability that the redshift stands within its confidence intervals
-pub const REDSHIFT_QSOC_PROB: crate::Column<Table, f64> = crate::Column::new("redshift_qsoc_prob");
+///
+/// Type: `f64`
+pub const REDSHIFT_QSOC_PROB: crate::Column<RedshiftQsocProb> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_QSOC_PROB`](const@REDSHIFT_QSOC_PROB).
+pub enum RedshiftQsocProb {}
+
+impl crate::ColumnSpec for RedshiftQsocProb {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "redshift_qsoc_prob";
+}
 
 /// Redshift upper confidence level from QSOC
-pub const REDSHIFT_QSOC_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("redshift_qsoc_upper");
+///
+/// Type: `f32`
+pub const REDSHIFT_QSOC_UPPER: crate::Column<RedshiftQsocUpper> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_QSOC_UPPER`](const@REDSHIFT_QSOC_UPPER).
+pub enum RedshiftQsocUpper {}
+
+impl crate::ColumnSpec for RedshiftQsocUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshift_qsoc_upper";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier (unique within a particular Data Release)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Bit indicative of whether the input data from a given module met the source list eligibility criteria for the source of interest
-pub const SOURCE_SELECTION_FLAGS: crate::Column<Table, i32> =
-    crate::Column::new("source_selection_flags");
+///
+/// Type: `i32`
+pub const SOURCE_SELECTION_FLAGS: crate::Column<SourceSelectionFlags> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_SELECTION_FLAGS`](const@SOURCE_SELECTION_FLAGS).
+pub enum SourceSelectionFlags {}
+
+impl crate::ColumnSpec for SourceSelectionFlags {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "source_selection_flags";
+}
 
 /// Index of the first-order structure function in the G band
-pub const STRUCTURE_FUNCTION_INDEX: crate::Column<Table, f32> =
-    crate::Column::new("structure_function_index");
+///
+/// Type: `f32`
+pub const STRUCTURE_FUNCTION_INDEX: crate::Column<StructureFunctionIndex> = crate::Column::new();
+
+/// Identifies the column [`STRUCTURE_FUNCTION_INDEX`](const@STRUCTURE_FUNCTION_INDEX).
+pub enum StructureFunctionIndex {}
+
+impl crate::ColumnSpec for StructureFunctionIndex {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "structure_function_index";
+}
 
 /// Standard deviation of the index of the structure function
-pub const STRUCTURE_FUNCTION_INDEX_SCATTER: crate::Column<Table, f64> =
-    crate::Column::new("structure_function_index_scatter");
+///
+/// Type: `f64`
+pub const STRUCTURE_FUNCTION_INDEX_SCATTER: crate::Column<StructureFunctionIndexScatter> =
+    crate::Column::new();
+
+/// Identifies the column [`STRUCTURE_FUNCTION_INDEX_SCATTER`](const@STRUCTURE_FUNCTION_INDEX_SCATTER).
+pub enum StructureFunctionIndexScatter {}
+
+impl crate::ColumnSpec for StructureFunctionIndexScatter {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "structure_function_index_scatter";
+}
 
 /// Membership score (0=lowest,1=highest) of source to be of AGN type
-pub const VARI_AGN_MEMBERSHIP_SCORE: crate::Column<Table, f64> =
-    crate::Column::new("vari_agn_membership_score");
+///
+/// Type: `f64`
+pub const VARI_AGN_MEMBERSHIP_SCORE: crate::Column<VariAgnMembershipScore> = crate::Column::new();
+
+/// Identifies the column [`VARI_AGN_MEMBERSHIP_SCORE`](const@VARI_AGN_MEMBERSHIP_SCORE).
+pub enum VariAgnMembershipScore {}
+
+impl crate::ColumnSpec for VariAgnMembershipScore {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "vari_agn_membership_score";
+}
 
 /// Name of photometric variability best class as listed in Gaia source
-pub const VARI_BEST_CLASS_NAME: crate::Column<Table, String> =
-    crate::Column::new("vari_best_class_name");
+///
+/// Type: `String`
+pub const VARI_BEST_CLASS_NAME: crate::Column<VariBestClassName> = crate::Column::new();
+
+/// Identifies the column [`VARI_BEST_CLASS_NAME`](const@VARI_BEST_CLASS_NAME).
+pub enum VariBestClassName {}
+
+impl crate::ColumnSpec for VariBestClassName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "vari_best_class_name";
+}
 
 /// Probability from the variability classification result corresponding to the variability best class, when available
-pub const VARI_BEST_CLASS_PROB: crate::Column<Table, f32> =
-    crate::Column::new("vari_best_class_prob");
+///
+/// Type: `f32`
+pub const VARI_BEST_CLASS_PROB: crate::Column<VariBestClassProb> = crate::Column::new();
+
+/// Identifies the column [`VARI_BEST_CLASS_PROB`](const@VARI_BEST_CLASS_PROB).
+pub enum VariBestClassProb {}
+
+impl crate::ColumnSpec for VariBestClassProb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vari_best_class_prob";
+}
 
 /// Redshift zscore from QSOC
-pub const ZSCORE_QSOC: crate::Column<Table, f32> = crate::Column::new("zscore_qsoc");
+///
+/// Type: `f32`
+pub const ZSCORE_QSOC: crate::Column<ZscoreQsoc> = crate::Column::new();
+
+/// Identifies the column [`ZSCORE_QSOC`](const@ZSCORE_QSOC).
+pub enum ZscoreQsoc {}
+
+impl crate::ColumnSpec for ZscoreQsoc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zscore_qsoc";
+}

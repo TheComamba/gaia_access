@@ -15,77 +15,285 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Chi squared for the BP spectrum representation
-pub const BP_CHI_SQUARED: crate::Column<Table, f32> = crate::Column::new("bp_chi_squared");
+///
+/// Type: `f32`
+pub const BP_CHI_SQUARED: crate::Column<BpChiSquared> = crate::Column::new();
+
+/// Identifies the column [`BP_CHI_SQUARED`](const@BP_CHI_SQUARED).
+pub enum BpChiSquared {}
+
+impl crate::ColumnSpec for BpChiSquared {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_chi_squared";
+}
 
 /// Number of blended transits in BP
-pub const BP_N_BLENDED_TRANSITS: crate::Column<Table, i16> =
-    crate::Column::new("bp_n_blended_transits");
+///
+/// Type: `i16`
+pub const BP_N_BLENDED_TRANSITS: crate::Column<BpNBlendedTransits> = crate::Column::new();
+
+/// Identifies the column [`BP_N_BLENDED_TRANSITS`](const@BP_N_BLENDED_TRANSITS).
+pub enum BpNBlendedTransits {}
+
+impl crate::ColumnSpec for BpNBlendedTransits {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "bp_n_blended_transits";
+}
 
 /// Number of contaminated transits in BP
-pub const BP_N_CONTAMINATED_TRANSITS: crate::Column<Table, i16> =
-    crate::Column::new("bp_n_contaminated_transits");
+///
+/// Type: `i16`
+pub const BP_N_CONTAMINATED_TRANSITS: crate::Column<BpNContaminatedTransits> = crate::Column::new();
+
+/// Identifies the column [`BP_N_CONTAMINATED_TRANSITS`](const@BP_N_CONTAMINATED_TRANSITS).
+pub enum BpNContaminatedTransits {}
+
+impl crate::ColumnSpec for BpNContaminatedTransits {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "bp_n_contaminated_transits";
+}
 
 /// Number of measurements used for the BP spectrum generation
-pub const BP_N_MEASUREMENTS: crate::Column<Table, i16> = crate::Column::new("bp_n_measurements");
+///
+/// Type: `i16`
+pub const BP_N_MEASUREMENTS: crate::Column<BpNMeasurements> = crate::Column::new();
+
+/// Identifies the column [`BP_N_MEASUREMENTS`](const@BP_N_MEASUREMENTS).
+pub enum BpNMeasurements {}
+
+impl crate::ColumnSpec for BpNMeasurements {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "bp_n_measurements";
+}
 
 /// Number of rejected measurements in the BP spectrum generation
-pub const BP_N_REJECTED_MEASUREMENTS: crate::Column<Table, i16> =
-    crate::Column::new("bp_n_rejected_measurements");
+///
+/// Type: `i16`
+pub const BP_N_REJECTED_MEASUREMENTS: crate::Column<BpNRejectedMeasurements> = crate::Column::new();
+
+/// Identifies the column [`BP_N_REJECTED_MEASUREMENTS`](const@BP_N_REJECTED_MEASUREMENTS).
+pub enum BpNRejectedMeasurements {}
+
+impl crate::ColumnSpec for BpNRejectedMeasurements {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "bp_n_rejected_measurements";
+}
 
 /// Number of bases that are relevant for the representation of this mean BP spectrum
-pub const BP_N_RELEVANT_BASES: crate::Column<Table, i16> =
-    crate::Column::new("bp_n_relevant_bases");
+///
+/// Type: `i16`
+pub const BP_N_RELEVANT_BASES: crate::Column<BpNRelevantBases> = crate::Column::new();
+
+/// Identifies the column [`BP_N_RELEVANT_BASES`](const@BP_N_RELEVANT_BASES).
+pub enum BpNRelevantBases {}
+
+impl crate::ColumnSpec for BpNRelevantBases {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "bp_n_relevant_bases";
+}
 
 /// Number of transits contributing to the mean in BP
-pub const BP_N_TRANSITS: crate::Column<Table, i16> = crate::Column::new("bp_n_transits");
+///
+/// Type: `i16`
+pub const BP_N_TRANSITS: crate::Column<BpNTransits> = crate::Column::new();
+
+/// Identifies the column [`BP_N_TRANSITS`](const@BP_N_TRANSITS).
+pub enum BpNTransits {}
+
+impl crate::ColumnSpec for BpNTransits {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "bp_n_transits";
+}
 
 /// Measure of the relative shrinking of the coefficient vector when truncation is applied for the mean BP spectrum
-pub const BP_RELATIVE_SHRINKING: crate::Column<Table, f32> =
-    crate::Column::new("bp_relative_shrinking");
+///
+/// Type: `f32`
+pub const BP_RELATIVE_SHRINKING: crate::Column<BpRelativeShrinking> = crate::Column::new();
+
+/// Identifies the column [`BP_RELATIVE_SHRINKING`](const@BP_RELATIVE_SHRINKING).
+pub enum BpRelativeShrinking {}
+
+impl crate::ColumnSpec for BpRelativeShrinking {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_relative_shrinking";
+}
 
 /// Standard deviation for the BP spectrum representation
 ///
 /// Unit: 'electron'.s\*\*-1.pixel\*\*-1
-pub const BP_STANDARD_DEVIATION: crate::Column<Table, f32> =
-    crate::Column::new("bp_standard_deviation");
+///
+/// Type: `f32`
+pub const BP_STANDARD_DEVIATION: crate::Column<BpStandardDeviation> = crate::Column::new();
+
+/// Identifies the column [`BP_STANDARD_DEVIATION`](const@BP_STANDARD_DEVIATION).
+pub enum BpStandardDeviation {}
+
+impl crate::ColumnSpec for BpStandardDeviation {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_standard_deviation";
+}
 
 /// Chi squared for the RP spectrum representation
-pub const RP_CHI_SQUARED: crate::Column<Table, f32> = crate::Column::new("rp_chi_squared");
+///
+/// Type: `f32`
+pub const RP_CHI_SQUARED: crate::Column<RpChiSquared> = crate::Column::new();
+
+/// Identifies the column [`RP_CHI_SQUARED`](const@RP_CHI_SQUARED).
+pub enum RpChiSquared {}
+
+impl crate::ColumnSpec for RpChiSquared {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_chi_squared";
+}
 
 /// Number of blended transits in RP
-pub const RP_N_BLENDED_TRANSITS: crate::Column<Table, i16> =
-    crate::Column::new("rp_n_blended_transits");
+///
+/// Type: `i16`
+pub const RP_N_BLENDED_TRANSITS: crate::Column<RpNBlendedTransits> = crate::Column::new();
+
+/// Identifies the column [`RP_N_BLENDED_TRANSITS`](const@RP_N_BLENDED_TRANSITS).
+pub enum RpNBlendedTransits {}
+
+impl crate::ColumnSpec for RpNBlendedTransits {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rp_n_blended_transits";
+}
 
 /// Number of contaminated transits in RP
-pub const RP_N_CONTAMINATED_TRANSITS: crate::Column<Table, i16> =
-    crate::Column::new("rp_n_contaminated_transits");
+///
+/// Type: `i16`
+pub const RP_N_CONTAMINATED_TRANSITS: crate::Column<RpNContaminatedTransits> = crate::Column::new();
+
+/// Identifies the column [`RP_N_CONTAMINATED_TRANSITS`](const@RP_N_CONTAMINATED_TRANSITS).
+pub enum RpNContaminatedTransits {}
+
+impl crate::ColumnSpec for RpNContaminatedTransits {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rp_n_contaminated_transits";
+}
 
 /// Number of measurements used for the RP spectrum generation
-pub const RP_N_MEASUREMENTS: crate::Column<Table, i16> = crate::Column::new("rp_n_measurements");
+///
+/// Type: `i16`
+pub const RP_N_MEASUREMENTS: crate::Column<RpNMeasurements> = crate::Column::new();
+
+/// Identifies the column [`RP_N_MEASUREMENTS`](const@RP_N_MEASUREMENTS).
+pub enum RpNMeasurements {}
+
+impl crate::ColumnSpec for RpNMeasurements {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rp_n_measurements";
+}
 
 /// Number of rejected measurements in the RP spectrum generation
-pub const RP_N_REJECTED_MEASUREMENTS: crate::Column<Table, i16> =
-    crate::Column::new("rp_n_rejected_measurements");
+///
+/// Type: `i16`
+pub const RP_N_REJECTED_MEASUREMENTS: crate::Column<RpNRejectedMeasurements> = crate::Column::new();
+
+/// Identifies the column [`RP_N_REJECTED_MEASUREMENTS`](const@RP_N_REJECTED_MEASUREMENTS).
+pub enum RpNRejectedMeasurements {}
+
+impl crate::ColumnSpec for RpNRejectedMeasurements {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rp_n_rejected_measurements";
+}
 
 /// Number of bases that are relevant for the representation of this mean RP spectrum
-pub const RP_N_RELEVANT_BASES: crate::Column<Table, i16> =
-    crate::Column::new("rp_n_relevant_bases");
+///
+/// Type: `i16`
+pub const RP_N_RELEVANT_BASES: crate::Column<RpNRelevantBases> = crate::Column::new();
+
+/// Identifies the column [`RP_N_RELEVANT_BASES`](const@RP_N_RELEVANT_BASES).
+pub enum RpNRelevantBases {}
+
+impl crate::ColumnSpec for RpNRelevantBases {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rp_n_relevant_bases";
+}
 
 /// Number of transits contributing to the mean in RP
-pub const RP_N_TRANSITS: crate::Column<Table, i16> = crate::Column::new("rp_n_transits");
+///
+/// Type: `i16`
+pub const RP_N_TRANSITS: crate::Column<RpNTransits> = crate::Column::new();
+
+/// Identifies the column [`RP_N_TRANSITS`](const@RP_N_TRANSITS).
+pub enum RpNTransits {}
+
+impl crate::ColumnSpec for RpNTransits {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rp_n_transits";
+}
 
 /// Measure of the relative shrinking of the coefficient vector when truncation is applied for the mean RP spectrum
-pub const RP_RELATIVE_SHRINKING: crate::Column<Table, f32> =
-    crate::Column::new("rp_relative_shrinking");
+///
+/// Type: `f32`
+pub const RP_RELATIVE_SHRINKING: crate::Column<RpRelativeShrinking> = crate::Column::new();
+
+/// Identifies the column [`RP_RELATIVE_SHRINKING`](const@RP_RELATIVE_SHRINKING).
+pub enum RpRelativeShrinking {}
+
+impl crate::ColumnSpec for RpRelativeShrinking {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_relative_shrinking";
+}
 
 /// Standard deviation for the RP spectrum representation
 ///
 /// Unit: 'electron'.s\*\*-1.pixel\*\*-1
-pub const RP_STANDARD_DEVIATION: crate::Column<Table, f32> =
-    crate::Column::new("rp_standard_deviation");
+///
+/// Type: `f32`
+pub const RP_STANDARD_DEVIATION: crate::Column<RpStandardDeviation> = crate::Column::new();
+
+/// Identifies the column [`RP_STANDARD_DEVIATION`](const@RP_STANDARD_DEVIATION).
+pub enum RpStandardDeviation {}
+
+impl crate::ColumnSpec for RpStandardDeviation {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_standard_deviation";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier (unique within a particular Data Release)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

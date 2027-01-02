@@ -17,599 +17,1977 @@ pub fn query() -> crate::Query<Table> {
 /// Mean radial velocity
 ///
 /// Unit: km.s\*\*-1
-pub const AVERAGE_RV: crate::Column<Table, f32> = crate::Column::new("average_rv");
+///
+/// Type: `f32`
+pub const AVERAGE_RV: crate::Column<AverageRv> = crate::Column::new();
+
+/// Identifies the column [`AVERAGE_RV`](const@AVERAGE_RV).
+pub enum AverageRv {}
+
+impl crate::ColumnSpec for AverageRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "average_rv";
+}
 
 /// Uncertainty on the mean radial velocity
 ///
 /// Unit: km.s\*\*-1
-pub const AVERAGE_RV_ERROR: crate::Column<Table, f32> = crate::Column::new("average_rv_error");
+///
+/// Type: `f32`
+pub const AVERAGE_RV_ERROR: crate::Column<AverageRvError> = crate::Column::new();
+
+/// Identifies the column [`AVERAGE_RV_ERROR`](const@AVERAGE_RV_ERROR).
+pub enum AverageRvError {}
+
+impl crate::ColumnSpec for AverageRvError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "average_rv_error";
+}
 
 /// Epoch of the maximum of the light curve in the BP band
 ///
 /// Unit: d
-pub const EPOCH_BP: crate::Column<Table, f64> = crate::Column::new("epoch_bp");
+///
+/// Type: `f64`
+pub const EPOCH_BP: crate::Column<EpochBp> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_BP`](const@EPOCH_BP).
+pub enum EpochBp {}
+
+impl crate::ColumnSpec for EpochBp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch_bp";
+}
 
 /// Uncertainty on the epoch of the maximum in the BP band
 ///
 /// Unit: d
-pub const EPOCH_BP_ERROR: crate::Column<Table, f32> = crate::Column::new("epoch_bp_error");
+///
+/// Type: `f32`
+pub const EPOCH_BP_ERROR: crate::Column<EpochBpError> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_BP_ERROR`](const@EPOCH_BP_ERROR).
+pub enum EpochBpError {}
+
+impl crate::ColumnSpec for EpochBpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "epoch_bp_error";
+}
 
 /// Epoch of the maximum of the light curve in the G band
 ///
 /// Unit: d
-pub const EPOCH_G: crate::Column<Table, f64> = crate::Column::new("epoch_g");
+///
+/// Type: `f64`
+pub const EPOCH_G: crate::Column<EpochG> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_G`](const@EPOCH_G).
+pub enum EpochG {}
+
+impl crate::ColumnSpec for EpochG {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch_g";
+}
 
 /// Epoch of the maximum of the light curve in the Grvs band
 ///
 /// Unit: d
-pub const EPOCH_GRVS: crate::Column<Table, f64> = crate::Column::new("epoch_grvs");
+///
+/// Type: `f64`
+pub const EPOCH_GRVS: crate::Column<EpochGrvs> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_GRVS`](const@EPOCH_GRVS).
+pub enum EpochGrvs {}
+
+impl crate::ColumnSpec for EpochGrvs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch_grvs";
+}
 
 /// Uncertainty on the epoch of the maximum in the Grvs band
 ///
 /// Unit: d
-pub const EPOCH_GRVS_ERROR: crate::Column<Table, f32> = crate::Column::new("epoch_grvs_error");
+///
+/// Type: `f32`
+pub const EPOCH_GRVS_ERROR: crate::Column<EpochGrvsError> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_GRVS_ERROR`](const@EPOCH_GRVS_ERROR).
+pub enum EpochGrvsError {}
+
+impl crate::ColumnSpec for EpochGrvsError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "epoch_grvs_error";
+}
 
 /// Uncertainty on the epoch of the maximum in the G band
 ///
 /// Unit: d
-pub const EPOCH_G_ERROR: crate::Column<Table, f32> = crate::Column::new("epoch_g_error");
+///
+/// Type: `f32`
+pub const EPOCH_G_ERROR: crate::Column<EpochGError> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_G_ERROR`](const@EPOCH_G_ERROR).
+pub enum EpochGError {}
+
+impl crate::ColumnSpec for EpochGError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "epoch_g_error";
+}
 
 /// Epoch of the maximum of the light curve in the RP band
 ///
 /// Unit: d
-pub const EPOCH_RP: crate::Column<Table, f64> = crate::Column::new("epoch_rp");
+///
+/// Type: `f64`
+pub const EPOCH_RP: crate::Column<EpochRp> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_RP`](const@EPOCH_RP).
+pub enum EpochRp {}
+
+impl crate::ColumnSpec for EpochRp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch_rp";
+}
 
 /// Uncertainty on the epoch of the maximum in the RP band
 ///
 /// Unit: d
-pub const EPOCH_RP_ERROR: crate::Column<Table, f32> = crate::Column::new("epoch_rp_error");
+///
+/// Type: `f32`
+pub const EPOCH_RP_ERROR: crate::Column<EpochRpError> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_RP_ERROR`](const@EPOCH_RP_ERROR).
+pub enum EpochRpError {}
+
+impl crate::ColumnSpec for EpochRpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "epoch_rp_error";
+}
 
 /// Epoch of the minimum of the radial velocity curve
 ///
 /// Unit: d
-pub const EPOCH_RV: crate::Column<Table, f64> = crate::Column::new("epoch_rv");
+///
+/// Type: `f64`
+pub const EPOCH_RV: crate::Column<EpochRv> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_RV`](const@EPOCH_RV).
+pub enum EpochRv {}
+
+impl crate::ColumnSpec for EpochRv {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch_rv";
+}
 
 /// Uncertainty on the epoch of the maximum in the radial velocity curve
 ///
 /// Unit: d
-pub const EPOCH_RV_ERROR: crate::Column<Table, f32> = crate::Column::new("epoch_rv_error");
+///
+/// Type: `f32`
+pub const EPOCH_RV_ERROR: crate::Column<EpochRvError> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_RV_ERROR`](const@EPOCH_RV_ERROR).
+pub enum EpochRvError {}
+
+impl crate::ColumnSpec for EpochRvError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "epoch_rv_error";
+}
 
 /// First frequency of the non-linear Fourier modelling
 ///
 /// Unit: d\*\*-1
-pub const FUND_FREQ1: crate::Column<Table, f64> = crate::Column::new("fund_freq1");
+///
+/// Type: `f64`
+pub const FUND_FREQ1: crate::Column<FundFreq1> = crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ1`](const@FUND_FREQ1).
+pub enum FundFreq1 {}
+
+impl crate::ColumnSpec for FundFreq1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "fund_freq1";
+}
 
 /// Error of the first frequency of the non-linear Fourier modelling
 ///
 /// Unit: d\*\*-1
-pub const FUND_FREQ1_ERROR: crate::Column<Table, f32> = crate::Column::new("fund_freq1_error");
+///
+/// Type: `f32`
+pub const FUND_FREQ1_ERROR: crate::Column<FundFreq1Error> = crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ1_ERROR`](const@FUND_FREQ1_ERROR).
+pub enum FundFreq1Error {}
+
+impl crate::ColumnSpec for FundFreq1Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fund_freq1_error";
+}
 
 /// Amplitudes of the Fourier model for the first frequency in the G band
 ///
 /// Unit: mag
-pub const FUND_FREQ1_HARMONIC_AMPL_G: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("fund_freq1_harmonic_ampl_g");
+///
+/// Type: `Vec<f32>`
+pub const FUND_FREQ1_HARMONIC_AMPL_G: crate::Column<FundFreq1HarmonicAmplG> = crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ1_HARMONIC_AMPL_G`](const@FUND_FREQ1_HARMONIC_AMPL_G).
+pub enum FundFreq1HarmonicAmplG {}
+
+impl crate::ColumnSpec for FundFreq1HarmonicAmplG {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "fund_freq1_harmonic_ampl_g";
+}
 
 /// Amplitudes of the Fourier model for the first frequency in the Grvs band
 ///
 /// Unit: mag
-pub const FUND_FREQ1_HARMONIC_AMPL_GRVS: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("fund_freq1_harmonic_ampl_grvs");
+///
+/// Type: `Vec<f32>`
+pub const FUND_FREQ1_HARMONIC_AMPL_GRVS: crate::Column<FundFreq1HarmonicAmplGrvs> =
+    crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ1_HARMONIC_AMPL_GRVS`](const@FUND_FREQ1_HARMONIC_AMPL_GRVS).
+pub enum FundFreq1HarmonicAmplGrvs {}
+
+impl crate::ColumnSpec for FundFreq1HarmonicAmplGrvs {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "fund_freq1_harmonic_ampl_grvs";
+}
 
 /// Errors of the amplitudes of the Fourier model for the first frequency in the Grvs band
 ///
 /// Unit: mag
-pub const FUND_FREQ1_HARMONIC_AMPL_GRVS_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("fund_freq1_harmonic_ampl_grvs_error");
+///
+/// Type: `Vec<f32>`
+pub const FUND_FREQ1_HARMONIC_AMPL_GRVS_ERROR: crate::Column<FundFreq1HarmonicAmplGrvsError> =
+    crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ1_HARMONIC_AMPL_GRVS_ERROR`](const@FUND_FREQ1_HARMONIC_AMPL_GRVS_ERROR).
+pub enum FundFreq1HarmonicAmplGrvsError {}
+
+impl crate::ColumnSpec for FundFreq1HarmonicAmplGrvsError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "fund_freq1_harmonic_ampl_grvs_error";
+}
 
 /// Errors of the amplitudes of the Fourier model for the first frequency in the G band
 ///
 /// Unit: mag
-pub const FUND_FREQ1_HARMONIC_AMPL_G_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("fund_freq1_harmonic_ampl_g_error");
+///
+/// Type: `Vec<f32>`
+pub const FUND_FREQ1_HARMONIC_AMPL_G_ERROR: crate::Column<FundFreq1HarmonicAmplGError> =
+    crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ1_HARMONIC_AMPL_G_ERROR`](const@FUND_FREQ1_HARMONIC_AMPL_G_ERROR).
+pub enum FundFreq1HarmonicAmplGError {}
+
+impl crate::ColumnSpec for FundFreq1HarmonicAmplGError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "fund_freq1_harmonic_ampl_g_error";
+}
 
 /// Amplitudes of the Fourier model for the first frequency of the radial velocity curve
 ///
 /// Unit: km.s\*\*-1
-pub const FUND_FREQ1_HARMONIC_AMPL_RV: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("fund_freq1_harmonic_ampl_rv");
+///
+/// Type: `Vec<f32>`
+pub const FUND_FREQ1_HARMONIC_AMPL_RV: crate::Column<FundFreq1HarmonicAmplRv> =
+    crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ1_HARMONIC_AMPL_RV`](const@FUND_FREQ1_HARMONIC_AMPL_RV).
+pub enum FundFreq1HarmonicAmplRv {}
+
+impl crate::ColumnSpec for FundFreq1HarmonicAmplRv {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "fund_freq1_harmonic_ampl_rv";
+}
 
 /// Errors of the amplitudes of the Fourier model for the first frequency of the radial velocity curve
 ///
 /// Unit: km.s\*\*-1
-pub const FUND_FREQ1_HARMONIC_AMPL_RV_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("fund_freq1_harmonic_ampl_rv_error");
+///
+/// Type: `Vec<f32>`
+pub const FUND_FREQ1_HARMONIC_AMPL_RV_ERROR: crate::Column<FundFreq1HarmonicAmplRvError> =
+    crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ1_HARMONIC_AMPL_RV_ERROR`](const@FUND_FREQ1_HARMONIC_AMPL_RV_ERROR).
+pub enum FundFreq1HarmonicAmplRvError {}
+
+impl crate::ColumnSpec for FundFreq1HarmonicAmplRvError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "fund_freq1_harmonic_ampl_rv_error";
+}
 
 /// Phases of the Fourier model for the first frequency in the G band
 ///
 /// Unit: rad
-pub const FUND_FREQ1_HARMONIC_PHASE_G: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("fund_freq1_harmonic_phase_g");
+///
+/// Type: `Vec<f32>`
+pub const FUND_FREQ1_HARMONIC_PHASE_G: crate::Column<FundFreq1HarmonicPhaseG> =
+    crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ1_HARMONIC_PHASE_G`](const@FUND_FREQ1_HARMONIC_PHASE_G).
+pub enum FundFreq1HarmonicPhaseG {}
+
+impl crate::ColumnSpec for FundFreq1HarmonicPhaseG {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "fund_freq1_harmonic_phase_g";
+}
 
 /// Phases of the Fourier model for the first frequency in the Grvs band
 ///
 /// Unit: rad
-pub const FUND_FREQ1_HARMONIC_PHASE_GRVS: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("fund_freq1_harmonic_phase_grvs");
+///
+/// Type: `Vec<f32>`
+pub const FUND_FREQ1_HARMONIC_PHASE_GRVS: crate::Column<FundFreq1HarmonicPhaseGrvs> =
+    crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ1_HARMONIC_PHASE_GRVS`](const@FUND_FREQ1_HARMONIC_PHASE_GRVS).
+pub enum FundFreq1HarmonicPhaseGrvs {}
+
+impl crate::ColumnSpec for FundFreq1HarmonicPhaseGrvs {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "fund_freq1_harmonic_phase_grvs";
+}
 
 /// Errors of the phases of the Fourier model for the first frequency in the Grvs band
 ///
 /// Unit: rad
-pub const FUND_FREQ1_HARMONIC_PHASE_GRVS_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("fund_freq1_harmonic_phase_grvs_error");
+///
+/// Type: `Vec<f32>`
+pub const FUND_FREQ1_HARMONIC_PHASE_GRVS_ERROR: crate::Column<FundFreq1HarmonicPhaseGrvsError> =
+    crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ1_HARMONIC_PHASE_GRVS_ERROR`](const@FUND_FREQ1_HARMONIC_PHASE_GRVS_ERROR).
+pub enum FundFreq1HarmonicPhaseGrvsError {}
+
+impl crate::ColumnSpec for FundFreq1HarmonicPhaseGrvsError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "fund_freq1_harmonic_phase_grvs_error";
+}
 
 /// Errors of the phases of the Fourier model for the first frequency in the G band
 ///
 /// Unit: rad
-pub const FUND_FREQ1_HARMONIC_PHASE_G_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("fund_freq1_harmonic_phase_g_error");
+///
+/// Type: `Vec<f32>`
+pub const FUND_FREQ1_HARMONIC_PHASE_G_ERROR: crate::Column<FundFreq1HarmonicPhaseGError> =
+    crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ1_HARMONIC_PHASE_G_ERROR`](const@FUND_FREQ1_HARMONIC_PHASE_G_ERROR).
+pub enum FundFreq1HarmonicPhaseGError {}
+
+impl crate::ColumnSpec for FundFreq1HarmonicPhaseGError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "fund_freq1_harmonic_phase_g_error";
+}
 
 /// Phases of the Fourier model for the first frequency of the radial velocity curve
 ///
 /// Unit: rad
-pub const FUND_FREQ1_HARMONIC_PHASE_RV: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("fund_freq1_harmonic_phase_rv");
+///
+/// Type: `Vec<f32>`
+pub const FUND_FREQ1_HARMONIC_PHASE_RV: crate::Column<FundFreq1HarmonicPhaseRv> =
+    crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ1_HARMONIC_PHASE_RV`](const@FUND_FREQ1_HARMONIC_PHASE_RV).
+pub enum FundFreq1HarmonicPhaseRv {}
+
+impl crate::ColumnSpec for FundFreq1HarmonicPhaseRv {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "fund_freq1_harmonic_phase_rv";
+}
 
 /// Errors of the phases of the Fourier model for the first frequency of the radial velocity curve
 ///
 /// Unit: rad
-pub const FUND_FREQ1_HARMONIC_PHASE_RV_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("fund_freq1_harmonic_phase_rv_error");
+///
+/// Type: `Vec<f32>`
+pub const FUND_FREQ1_HARMONIC_PHASE_RV_ERROR: crate::Column<FundFreq1HarmonicPhaseRvError> =
+    crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ1_HARMONIC_PHASE_RV_ERROR`](const@FUND_FREQ1_HARMONIC_PHASE_RV_ERROR).
+pub enum FundFreq1HarmonicPhaseRvError {}
+
+impl crate::ColumnSpec for FundFreq1HarmonicPhaseRvError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "fund_freq1_harmonic_phase_rv_error";
+}
 
 /// Second frequency of the non-linear Fourier modelling in the G band
 ///
 /// Unit: d\*\*-1
-pub const FUND_FREQ2: crate::Column<Table, f64> = crate::Column::new("fund_freq2");
+///
+/// Type: `f64`
+pub const FUND_FREQ2: crate::Column<FundFreq2> = crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ2`](const@FUND_FREQ2).
+pub enum FundFreq2 {}
+
+impl crate::ColumnSpec for FundFreq2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "fund_freq2";
+}
 
 /// Error of the second frequency of the non-linear Fourier modelling in the G band
 ///
 /// Unit: d\*\*-1
-pub const FUND_FREQ2_ERROR: crate::Column<Table, f32> = crate::Column::new("fund_freq2_error");
+///
+/// Type: `f32`
+pub const FUND_FREQ2_ERROR: crate::Column<FundFreq2Error> = crate::Column::new();
+
+/// Identifies the column [`FUND_FREQ2_ERROR`](const@FUND_FREQ2_ERROR).
+pub enum FundFreq2Error {}
+
+impl crate::ColumnSpec for FundFreq2Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fund_freq2_error";
+}
 
 /// Interstellar absorption in the G band
 ///
 /// Unit: mag
-pub const G_ABSORPTION: crate::Column<Table, f32> = crate::Column::new("g_absorption");
+///
+/// Type: `f32`
+pub const G_ABSORPTION: crate::Column<GAbsorption> = crate::Column::new();
+
+/// Identifies the column [`G_ABSORPTION`](const@G_ABSORPTION).
+pub enum GAbsorption {}
+
+impl crate::ColumnSpec for GAbsorption {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_absorption";
+}
 
 /// Error on the interstellar absorption in the G band
 ///
 /// Unit: mag
-pub const G_ABSORPTION_ERROR: crate::Column<Table, f32> = crate::Column::new("g_absorption_error");
+///
+/// Type: `f32`
+pub const G_ABSORPTION_ERROR: crate::Column<GAbsorptionError> = crate::Column::new();
+
+/// Identifies the column [`G_ABSORPTION_ERROR`](const@G_ABSORPTION_ERROR).
+pub enum GAbsorptionError {}
+
+impl crate::ColumnSpec for GAbsorptionError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_absorption_error";
+}
 
 /// Intensity-averaged magnitude in the BP band
 ///
 /// Unit: mag
-pub const INT_AVERAGE_BP: crate::Column<Table, f32> = crate::Column::new("int_average_bp");
+///
+/// Type: `f32`
+pub const INT_AVERAGE_BP: crate::Column<IntAverageBp> = crate::Column::new();
+
+/// Identifies the column [`INT_AVERAGE_BP`](const@INT_AVERAGE_BP).
+pub enum IntAverageBp {}
+
+impl crate::ColumnSpec for IntAverageBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "int_average_bp";
+}
 
 /// Uncertainty on intensity-average magnitude in the BP band
 ///
 /// Unit: mag
-pub const INT_AVERAGE_BP_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("int_average_bp_error");
+///
+/// Type: `f32`
+pub const INT_AVERAGE_BP_ERROR: crate::Column<IntAverageBpError> = crate::Column::new();
+
+/// Identifies the column [`INT_AVERAGE_BP_ERROR`](const@INT_AVERAGE_BP_ERROR).
+pub enum IntAverageBpError {}
+
+impl crate::ColumnSpec for IntAverageBpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "int_average_bp_error";
+}
 
 /// Intensity-averaged magnitude in the G band
 ///
 /// Unit: mag
-pub const INT_AVERAGE_G: crate::Column<Table, f32> = crate::Column::new("int_average_g");
+///
+/// Type: `f32`
+pub const INT_AVERAGE_G: crate::Column<IntAverageG> = crate::Column::new();
+
+/// Identifies the column [`INT_AVERAGE_G`](const@INT_AVERAGE_G).
+pub enum IntAverageG {}
+
+impl crate::ColumnSpec for IntAverageG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "int_average_g";
+}
 
 /// Intensity-averaged magnitude in the Grvs band
 ///
 /// Unit: mag
-pub const INT_AVERAGE_GRVS: crate::Column<Table, f32> = crate::Column::new("int_average_grvs");
+///
+/// Type: `f32`
+pub const INT_AVERAGE_GRVS: crate::Column<IntAverageGrvs> = crate::Column::new();
+
+/// Identifies the column [`INT_AVERAGE_GRVS`](const@INT_AVERAGE_GRVS).
+pub enum IntAverageGrvs {}
+
+impl crate::ColumnSpec for IntAverageGrvs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "int_average_grvs";
+}
 
 /// Uncertainty on intensity-average magnitude in the Grvs band
 ///
 /// Unit: mag
-pub const INT_AVERAGE_GRVS_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("int_average_grvs_error");
+///
+/// Type: `f32`
+pub const INT_AVERAGE_GRVS_ERROR: crate::Column<IntAverageGrvsError> = crate::Column::new();
+
+/// Identifies the column [`INT_AVERAGE_GRVS_ERROR`](const@INT_AVERAGE_GRVS_ERROR).
+pub enum IntAverageGrvsError {}
+
+impl crate::ColumnSpec for IntAverageGrvsError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "int_average_grvs_error";
+}
 
 /// Uncertainty on the intensity-average magnitude in the G band
 ///
 /// Unit: mag
-pub const INT_AVERAGE_G_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("int_average_g_error");
+///
+/// Type: `f32`
+pub const INT_AVERAGE_G_ERROR: crate::Column<IntAverageGError> = crate::Column::new();
+
+/// Identifies the column [`INT_AVERAGE_G_ERROR`](const@INT_AVERAGE_G_ERROR).
+pub enum IntAverageGError {}
+
+impl crate::ColumnSpec for IntAverageGError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "int_average_g_error";
+}
 
 /// Intensity-averaged magnitude in the RP band
 ///
 /// Unit: mag
-pub const INT_AVERAGE_RP: crate::Column<Table, f32> = crate::Column::new("int_average_rp");
+///
+/// Type: `f32`
+pub const INT_AVERAGE_RP: crate::Column<IntAverageRp> = crate::Column::new();
+
+/// Identifies the column [`INT_AVERAGE_RP`](const@INT_AVERAGE_RP).
+pub enum IntAverageRp {}
+
+impl crate::ColumnSpec for IntAverageRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "int_average_rp";
+}
 
 /// Uncertainty on intensity-average magnitude in the RP band
 ///
 /// Unit: mag
-pub const INT_AVERAGE_RP_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("int_average_rp_error");
+///
+/// Type: `f32`
+pub const INT_AVERAGE_RP_ERROR: crate::Column<IntAverageRpError> = crate::Column::new();
+
+/// Identifies the column [`INT_AVERAGE_RP_ERROR`](const@INT_AVERAGE_RP_ERROR).
+pub enum IntAverageRpError {}
+
+impl crate::ColumnSpec for IntAverageRpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "int_average_rp_error";
+}
 
 /// Photometry quality flags for the BP band
-pub const LC_QUALITY_FLAG_BP: crate::Column<Table, f32> = crate::Column::new("lc_quality_flag_bp");
+///
+/// Type: `f32`
+pub const LC_QUALITY_FLAG_BP: crate::Column<LcQualityFlagBp> = crate::Column::new();
+
+/// Identifies the column [`LC_QUALITY_FLAG_BP`](const@LC_QUALITY_FLAG_BP).
+pub enum LcQualityFlagBp {}
+
+impl crate::ColumnSpec for LcQualityFlagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lc_quality_flag_bp";
+}
 
 /// Photometry quality flags for the G band
-pub const LC_QUALITY_FLAG_G: crate::Column<Table, f32> = crate::Column::new("lc_quality_flag_g");
+///
+/// Type: `f32`
+pub const LC_QUALITY_FLAG_G: crate::Column<LcQualityFlagG> = crate::Column::new();
+
+/// Identifies the column [`LC_QUALITY_FLAG_G`](const@LC_QUALITY_FLAG_G).
+pub enum LcQualityFlagG {}
+
+impl crate::ColumnSpec for LcQualityFlagG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lc_quality_flag_g";
+}
 
 /// Photometry quality flags for the Grvs band
-pub const LC_QUALITY_FLAG_GRVS: crate::Column<Table, f32> =
-    crate::Column::new("lc_quality_flag_grvs");
+///
+/// Type: `f32`
+pub const LC_QUALITY_FLAG_GRVS: crate::Column<LcQualityFlagGrvs> = crate::Column::new();
+
+/// Identifies the column [`LC_QUALITY_FLAG_GRVS`](const@LC_QUALITY_FLAG_GRVS).
+pub enum LcQualityFlagGrvs {}
+
+impl crate::ColumnSpec for LcQualityFlagGrvs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lc_quality_flag_grvs";
+}
 
 /// Photometry quality flags for the RP band
-pub const LC_QUALITY_FLAG_RP: crate::Column<Table, f32> = crate::Column::new("lc_quality_flag_rp");
+///
+/// Type: `f32`
+pub const LC_QUALITY_FLAG_RP: crate::Column<LcQualityFlagRp> = crate::Column::new();
+
+/// Identifies the column [`LC_QUALITY_FLAG_RP`](const@LC_QUALITY_FLAG_RP).
+pub enum LcQualityFlagRp {}
+
+impl crate::ColumnSpec for LcQualityFlagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lc_quality_flag_rp";
+}
 
 /// Metallicity of the star from the Fourier parameters of the light curve
 ///
 /// Unit: 'dex'
-pub const METALLICITY: crate::Column<Table, f32> = crate::Column::new("metallicity");
+///
+/// Type: `f32`
+pub const METALLICITY: crate::Column<Metallicity> = crate::Column::new();
+
+/// Identifies the column [`METALLICITY`](const@METALLICITY).
+pub enum Metallicity {}
+
+impl crate::ColumnSpec for Metallicity {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "metallicity";
+}
 
 /// Uncertainty of the metallicity parameter
 ///
 /// Unit: 'dex'
-pub const METALLICITY_ERROR: crate::Column<Table, f32> = crate::Column::new("metallicity_error");
+///
+/// Type: `f32`
+pub const METALLICITY_ERROR: crate::Column<MetallicityError> = crate::Column::new();
+
+/// Identifies the column [`METALLICITY_ERROR`](const@METALLICITY_ERROR).
+pub enum MetallicityError {}
+
+impl crate::ColumnSpec for MetallicityError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "metallicity_error";
+}
 
 /// Best mode classification estimate
-pub const MODE_BEST_CLASSIFICATION: crate::Column<Table, String> =
-    crate::Column::new("mode_best_classification");
+///
+/// Type: `String`
+pub const MODE_BEST_CLASSIFICATION: crate::Column<ModeBestClassification> = crate::Column::new();
+
+/// Identifies the column [`MODE_BEST_CLASSIFICATION`](const@MODE_BEST_CLASSIFICATION).
+pub enum ModeBestClassification {}
+
+impl crate::ColumnSpec for ModeBestClassification {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "mode_best_classification";
+}
 
 /// Best multi mode DCEP classification
-pub const MULTI_MODE_BEST_CLASSIFICATION: crate::Column<Table, String> =
-    crate::Column::new("multi_mode_best_classification");
+///
+/// Type: `String`
+pub const MULTI_MODE_BEST_CLASSIFICATION: crate::Column<MultiModeBestClassification> =
+    crate::Column::new();
+
+/// Identifies the column [`MULTI_MODE_BEST_CLASSIFICATION`](const@MULTI_MODE_BEST_CLASSIFICATION).
+pub enum MultiModeBestClassification {}
+
+impl crate::ColumnSpec for MultiModeBestClassification {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "multi_mode_best_classification";
+}
 
 /// Number of BP epochs used in the fitting algorithm
-pub const NUM_CLEAN_EPOCHS_BP: crate::Column<Table, i16> =
-    crate::Column::new("num_clean_epochs_bp");
+///
+/// Type: `i16`
+pub const NUM_CLEAN_EPOCHS_BP: crate::Column<NumCleanEpochsBp> = crate::Column::new();
+
+/// Identifies the column [`NUM_CLEAN_EPOCHS_BP`](const@NUM_CLEAN_EPOCHS_BP).
+pub enum NumCleanEpochsBp {}
+
+impl crate::ColumnSpec for NumCleanEpochsBp {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_clean_epochs_bp";
+}
 
 /// Number of G FoV epochs used in the fitting algorithm
-pub const NUM_CLEAN_EPOCHS_G: crate::Column<Table, i16> = crate::Column::new("num_clean_epochs_g");
+///
+/// Type: `i16`
+pub const NUM_CLEAN_EPOCHS_G: crate::Column<NumCleanEpochsG> = crate::Column::new();
+
+/// Identifies the column [`NUM_CLEAN_EPOCHS_G`](const@NUM_CLEAN_EPOCHS_G).
+pub enum NumCleanEpochsG {}
+
+impl crate::ColumnSpec for NumCleanEpochsG {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_clean_epochs_g";
+}
 
 /// Number of Grvs epochs used in the fitting algorithm
-pub const NUM_CLEAN_EPOCHS_GRVS: crate::Column<Table, i16> =
-    crate::Column::new("num_clean_epochs_grvs");
+///
+/// Type: `i16`
+pub const NUM_CLEAN_EPOCHS_GRVS: crate::Column<NumCleanEpochsGrvs> = crate::Column::new();
+
+/// Identifies the column [`NUM_CLEAN_EPOCHS_GRVS`](const@NUM_CLEAN_EPOCHS_GRVS).
+pub enum NumCleanEpochsGrvs {}
+
+impl crate::ColumnSpec for NumCleanEpochsGrvs {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_clean_epochs_grvs";
+}
 
 /// Number of RP epochs used in the fitting algorithm
-pub const NUM_CLEAN_EPOCHS_RP: crate::Column<Table, i16> =
-    crate::Column::new("num_clean_epochs_rp");
+///
+/// Type: `i16`
+pub const NUM_CLEAN_EPOCHS_RP: crate::Column<NumCleanEpochsRp> = crate::Column::new();
+
+/// Identifies the column [`NUM_CLEAN_EPOCHS_RP`](const@NUM_CLEAN_EPOCHS_RP).
+pub enum NumCleanEpochsRp {}
+
+impl crate::ColumnSpec for NumCleanEpochsRp {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_clean_epochs_rp";
+}
 
 /// Number of radial velocity epochs used in the fitting algorithm
-pub const NUM_CLEAN_EPOCHS_RV: crate::Column<Table, i16> =
-    crate::Column::new("num_clean_epochs_rv");
+///
+/// Type: `i16`
+pub const NUM_CLEAN_EPOCHS_RV: crate::Column<NumCleanEpochsRv> = crate::Column::new();
+
+/// Identifies the column [`NUM_CLEAN_EPOCHS_RV`](const@NUM_CLEAN_EPOCHS_RV).
+pub enum NumCleanEpochsRv {}
+
+impl crate::ColumnSpec for NumCleanEpochsRv {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_clean_epochs_rv";
+}
 
 /// Number of harmonics used to model the first periodicity of the G-band light curve
-pub const NUM_HARMONICS_FOR_P1_G: crate::Column<Table, i16> =
-    crate::Column::new("num_harmonics_for_p1_g");
+///
+/// Type: `i16`
+pub const NUM_HARMONICS_FOR_P1_G: crate::Column<NumHarmonicsForP1G> = crate::Column::new();
+
+/// Identifies the column [`NUM_HARMONICS_FOR_P1_G`](const@NUM_HARMONICS_FOR_P1_G).
+pub enum NumHarmonicsForP1G {}
+
+impl crate::ColumnSpec for NumHarmonicsForP1G {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_harmonics_for_p1_g";
+}
 
 /// Number of harmonics used to model the first periodicity of the Grvs-band light curve
-pub const NUM_HARMONICS_FOR_P1_GRVS: crate::Column<Table, i16> =
-    crate::Column::new("num_harmonics_for_p1_grvs");
+///
+/// Type: `i16`
+pub const NUM_HARMONICS_FOR_P1_GRVS: crate::Column<NumHarmonicsForP1Grvs> = crate::Column::new();
+
+/// Identifies the column [`NUM_HARMONICS_FOR_P1_GRVS`](const@NUM_HARMONICS_FOR_P1_GRVS).
+pub enum NumHarmonicsForP1Grvs {}
+
+impl crate::ColumnSpec for NumHarmonicsForP1Grvs {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_harmonics_for_p1_grvs";
+}
 
 /// Number of harmonics used to model the first periodicity of the radial velocity curve
-pub const NUM_HARMONICS_FOR_P1_RV: crate::Column<Table, i16> =
-    crate::Column::new("num_harmonics_for_p1_rv");
+///
+/// Type: `i16`
+pub const NUM_HARMONICS_FOR_P1_RV: crate::Column<NumHarmonicsForP1Rv> = crate::Column::new();
+
+/// Identifies the column [`NUM_HARMONICS_FOR_P1_RV`](const@NUM_HARMONICS_FOR_P1_RV).
+pub enum NumHarmonicsForP1Rv {}
+
+impl crate::ColumnSpec for NumHarmonicsForP1Rv {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_harmonics_for_p1_rv";
+}
 
 /// Number of harmonics used to model the second periodicity of the G-band light curve
-pub const NUM_HARMONICS_FOR_P2_G: crate::Column<Table, i16> =
-    crate::Column::new("num_harmonics_for_p2_g");
+///
+/// Type: `i16`
+pub const NUM_HARMONICS_FOR_P2_G: crate::Column<NumHarmonicsForP2G> = crate::Column::new();
+
+/// Identifies the column [`NUM_HARMONICS_FOR_P2_G`](const@NUM_HARMONICS_FOR_P2_G).
+pub enum NumHarmonicsForP2G {}
+
+impl crate::ColumnSpec for NumHarmonicsForP2G {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_harmonics_for_p2_g";
+}
 
 /// Number of harmonics used to model the second periodicity of the Grvs-band light curve
-pub const NUM_HARMONICS_FOR_P2_GRVS: crate::Column<Table, i16> =
-    crate::Column::new("num_harmonics_for_p2_grvs");
+///
+/// Type: `i16`
+pub const NUM_HARMONICS_FOR_P2_GRVS: crate::Column<NumHarmonicsForP2Grvs> = crate::Column::new();
+
+/// Identifies the column [`NUM_HARMONICS_FOR_P2_GRVS`](const@NUM_HARMONICS_FOR_P2_GRVS).
+pub enum NumHarmonicsForP2Grvs {}
+
+impl crate::ColumnSpec for NumHarmonicsForP2Grvs {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_harmonics_for_p2_grvs";
+}
 
 /// Number of harmonics used to model the second periodicity of the radial velocity curve
-pub const NUM_HARMONICS_FOR_P2_RV: crate::Column<Table, i16> =
-    crate::Column::new("num_harmonics_for_p2_rv");
+///
+/// Type: `i16`
+pub const NUM_HARMONICS_FOR_P2_RV: crate::Column<NumHarmonicsForP2Rv> = crate::Column::new();
+
+/// Identifies the column [`NUM_HARMONICS_FOR_P2_RV`](const@NUM_HARMONICS_FOR_P2_RV).
+pub enum NumHarmonicsForP2Rv {}
+
+impl crate::ColumnSpec for NumHarmonicsForP2Rv {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_harmonics_for_p2_rv";
+}
 
 /// Eccentricity of the fitted orbit
-pub const ORBIT_ECCENTRICITY: crate::Column<Table, f32> = crate::Column::new("orbit_eccentricity");
+///
+/// Type: `f32`
+pub const ORBIT_ECCENTRICITY: crate::Column<OrbitEccentricity> = crate::Column::new();
+
+/// Identifies the column [`ORBIT_ECCENTRICITY`](const@ORBIT_ECCENTRICITY).
+pub enum OrbitEccentricity {}
+
+impl crate::ColumnSpec for OrbitEccentricity {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "orbit_eccentricity";
+}
 
 /// Error on the fitted orbital eccentricity
-pub const ORBIT_ECCENTRICITY_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("orbit_eccentricity_error");
+///
+/// Type: `f32`
+pub const ORBIT_ECCENTRICITY_ERROR: crate::Column<OrbitEccentricityError> = crate::Column::new();
+
+/// Identifies the column [`ORBIT_ECCENTRICITY_ERROR`](const@ORBIT_ECCENTRICITY_ERROR).
+pub enum OrbitEccentricityError {}
+
+impl crate::ColumnSpec for OrbitEccentricityError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "orbit_eccentricity_error";
+}
 
 /// Semi-amplitude of the orbit
 ///
 /// Unit: km.s\*\*-1
-pub const ORBIT_K: crate::Column<Table, f32> = crate::Column::new("orbit_k");
+///
+/// Type: `f32`
+pub const ORBIT_K: crate::Column<OrbitK> = crate::Column::new();
+
+/// Identifies the column [`ORBIT_K`](const@ORBIT_K).
+pub enum OrbitK {}
+
+impl crate::ColumnSpec for OrbitK {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "orbit_k";
+}
 
 /// Error on the semi-amplitude of the orbit
 ///
 /// Unit: km.s\*\*-1
-pub const ORBIT_K_ERROR: crate::Column<Table, f32> = crate::Column::new("orbit_k_error");
+///
+/// Type: `f32`
+pub const ORBIT_K_ERROR: crate::Column<OrbitKError> = crate::Column::new();
+
+/// Identifies the column [`ORBIT_K_ERROR`](const@ORBIT_K_ERROR).
+pub enum OrbitKError {}
+
+impl crate::ColumnSpec for OrbitKError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "orbit_k_error";
+}
 
 /// Argument of periastron
 ///
 /// Unit: deg
-pub const ORBIT_OMEGA: crate::Column<Table, f32> = crate::Column::new("orbit_omega");
+///
+/// Type: `f32`
+pub const ORBIT_OMEGA: crate::Column<OrbitOmega> = crate::Column::new();
+
+/// Identifies the column [`ORBIT_OMEGA`](const@ORBIT_OMEGA).
+pub enum OrbitOmega {}
+
+impl crate::ColumnSpec for OrbitOmega {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "orbit_omega";
+}
 
 /// Error on the argument of periastron
 ///
 /// Unit: deg
-pub const ORBIT_OMEGA_ERROR: crate::Column<Table, f32> = crate::Column::new("orbit_omega_error");
+///
+/// Type: `f32`
+pub const ORBIT_OMEGA_ERROR: crate::Column<OrbitOmegaError> = crate::Column::new();
+
+/// Identifies the column [`ORBIT_OMEGA_ERROR`](const@ORBIT_OMEGA_ERROR).
+pub enum OrbitOmegaError {}
+
+impl crate::ColumnSpec for OrbitOmegaError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "orbit_omega_error";
+}
 
 /// Epoch of periastron passage
 ///
 /// Unit: d
-pub const ORBIT_TP: crate::Column<Table, f64> = crate::Column::new("orbit_tp");
+///
+/// Type: `f64`
+pub const ORBIT_TP: crate::Column<OrbitTp> = crate::Column::new();
+
+/// Identifies the column [`ORBIT_TP`](const@ORBIT_TP).
+pub enum OrbitTp {}
+
+impl crate::ColumnSpec for OrbitTp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "orbit_tp";
+}
 
 /// Error on the epoch of periastron passage
 ///
 /// Unit: d
-pub const ORBIT_TP_ERROR: crate::Column<Table, f32> = crate::Column::new("orbit_tp_error");
+///
+/// Type: `f32`
+pub const ORBIT_TP_ERROR: crate::Column<OrbitTpError> = crate::Column::new();
+
+/// Identifies the column [`ORBIT_TP_ERROR`](const@ORBIT_TP_ERROR).
+pub enum OrbitTpError {}
+
+impl crate::ColumnSpec for OrbitTpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "orbit_tp_error";
+}
 
 /// Period corresponding to the first overtone pulsation mode in the G-band time series
 ///
 /// Unit: d
-pub const P1_O: crate::Column<Table, f64> = crate::Column::new("p1_o");
+///
+/// Type: `f64`
+pub const P1_O: crate::Column<P1O> = crate::Column::new();
+
+/// Identifies the column [`P1_O`](const@P1_O).
+pub enum P1O {}
+
+impl crate::ColumnSpec for P1O {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "p1_o";
+}
 
 /// Uncertainty of the first overtone period
 ///
 /// Unit: d
-pub const P1_O_ERROR: crate::Column<Table, f32> = crate::Column::new("p1_o_error");
+///
+/// Type: `f32`
+pub const P1_O_ERROR: crate::Column<P1OError> = crate::Column::new();
+
+/// Identifies the column [`P1_O_ERROR`](const@P1_O_ERROR).
+pub enum P1OError {}
+
+impl crate::ColumnSpec for P1OError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p1_o_error";
+}
 
 /// Period corresponding to the second overtone pulsation mode (for multi mode pulsators) in the G-band time series
 ///
 /// Unit: d
-pub const P2_O: crate::Column<Table, f64> = crate::Column::new("p2_o");
+///
+/// Type: `f64`
+pub const P2_O: crate::Column<P2O> = crate::Column::new();
+
+/// Identifies the column [`P2_O`](const@P2_O).
+pub enum P2O {}
+
+impl crate::ColumnSpec for P2O {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "p2_o";
+}
 
 /// Uncertainty on the period corresponding to the second overtone pulsation mode
 ///
 /// Unit: d
-pub const P2_O_ERROR: crate::Column<Table, f32> = crate::Column::new("p2_o_error");
+///
+/// Type: `f32`
+pub const P2_O_ERROR: crate::Column<P2OError> = crate::Column::new();
+
+/// Identifies the column [`P2_O_ERROR`](const@P2_O_ERROR).
+pub enum P2OError {}
+
+impl crate::ColumnSpec for P2OError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p2_o_error";
+}
 
 /// Peak-to-peak amplitude of the BP band light curve
 ///
 /// Unit: mag
-pub const PEAK_TO_PEAK_BP: crate::Column<Table, f32> = crate::Column::new("peak_to_peak_bp");
+///
+/// Type: `f32`
+pub const PEAK_TO_PEAK_BP: crate::Column<PeakToPeakBp> = crate::Column::new();
+
+/// Identifies the column [`PEAK_TO_PEAK_BP`](const@PEAK_TO_PEAK_BP).
+pub enum PeakToPeakBp {}
+
+impl crate::ColumnSpec for PeakToPeakBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "peak_to_peak_bp";
+}
 
 /// Uncertainty on the peak-to-peak amplitude in the BP band
 ///
 /// Unit: mag
-pub const PEAK_TO_PEAK_BP_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("peak_to_peak_bp_error");
+///
+/// Type: `f32`
+pub const PEAK_TO_PEAK_BP_ERROR: crate::Column<PeakToPeakBpError> = crate::Column::new();
+
+/// Identifies the column [`PEAK_TO_PEAK_BP_ERROR`](const@PEAK_TO_PEAK_BP_ERROR).
+pub enum PeakToPeakBpError {}
+
+impl crate::ColumnSpec for PeakToPeakBpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "peak_to_peak_bp_error";
+}
 
 /// Peak-to-peak amplitude of the G band light curve
 ///
 /// Unit: mag
-pub const PEAK_TO_PEAK_G: crate::Column<Table, f32> = crate::Column::new("peak_to_peak_g");
+///
+/// Type: `f32`
+pub const PEAK_TO_PEAK_G: crate::Column<PeakToPeakG> = crate::Column::new();
+
+/// Identifies the column [`PEAK_TO_PEAK_G`](const@PEAK_TO_PEAK_G).
+pub enum PeakToPeakG {}
+
+impl crate::ColumnSpec for PeakToPeakG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "peak_to_peak_g";
+}
 
 /// Peak-to-peak amplitude of the Grvs band light curve
 ///
 /// Unit: mag
-pub const PEAK_TO_PEAK_GRVS: crate::Column<Table, f32> = crate::Column::new("peak_to_peak_grvs");
+///
+/// Type: `f32`
+pub const PEAK_TO_PEAK_GRVS: crate::Column<PeakToPeakGrvs> = crate::Column::new();
+
+/// Identifies the column [`PEAK_TO_PEAK_GRVS`](const@PEAK_TO_PEAK_GRVS).
+pub enum PeakToPeakGrvs {}
+
+impl crate::ColumnSpec for PeakToPeakGrvs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "peak_to_peak_grvs";
+}
 
 /// Uncertainty on the peak-to-peak amplitude in the Grvs band
 ///
 /// Unit: mag
-pub const PEAK_TO_PEAK_GRVS_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("peak_to_peak_grvs_error");
+///
+/// Type: `f32`
+pub const PEAK_TO_PEAK_GRVS_ERROR: crate::Column<PeakToPeakGrvsError> = crate::Column::new();
+
+/// Identifies the column [`PEAK_TO_PEAK_GRVS_ERROR`](const@PEAK_TO_PEAK_GRVS_ERROR).
+pub enum PeakToPeakGrvsError {}
+
+impl crate::ColumnSpec for PeakToPeakGrvsError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "peak_to_peak_grvs_error";
+}
 
 /// Uncertainty on the peak-to-peak amplitude in the G band
 ///
 /// Unit: mag
-pub const PEAK_TO_PEAK_G_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("peak_to_peak_g_error");
+///
+/// Type: `f32`
+pub const PEAK_TO_PEAK_G_ERROR: crate::Column<PeakToPeakGError> = crate::Column::new();
+
+/// Identifies the column [`PEAK_TO_PEAK_G_ERROR`](const@PEAK_TO_PEAK_G_ERROR).
+pub enum PeakToPeakGError {}
+
+impl crate::ColumnSpec for PeakToPeakGError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "peak_to_peak_g_error";
+}
 
 /// Peak-to-peak amplitude of the RP band light curve
 ///
 /// Unit: mag
-pub const PEAK_TO_PEAK_RP: crate::Column<Table, f32> = crate::Column::new("peak_to_peak_rp");
+///
+/// Type: `f32`
+pub const PEAK_TO_PEAK_RP: crate::Column<PeakToPeakRp> = crate::Column::new();
+
+/// Identifies the column [`PEAK_TO_PEAK_RP`](const@PEAK_TO_PEAK_RP).
+pub enum PeakToPeakRp {}
+
+impl crate::ColumnSpec for PeakToPeakRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "peak_to_peak_rp";
+}
 
 /// Uncertainty on the peak-to-peak amplitude in the RP band
 ///
 /// Unit: mag
-pub const PEAK_TO_PEAK_RP_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("peak_to_peak_rp_error");
+///
+/// Type: `f32`
+pub const PEAK_TO_PEAK_RP_ERROR: crate::Column<PeakToPeakRpError> = crate::Column::new();
+
+/// Identifies the column [`PEAK_TO_PEAK_RP_ERROR`](const@PEAK_TO_PEAK_RP_ERROR).
+pub enum PeakToPeakRpError {}
+
+impl crate::ColumnSpec for PeakToPeakRpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "peak_to_peak_rp_error";
+}
 
 /// Peak-to-peak amplitude of the radial velocity curve
 ///
 /// Unit: km.s\*\*-1
-pub const PEAK_TO_PEAK_RV: crate::Column<Table, f32> = crate::Column::new("peak_to_peak_rv");
+///
+/// Type: `f32`
+pub const PEAK_TO_PEAK_RV: crate::Column<PeakToPeakRv> = crate::Column::new();
+
+/// Identifies the column [`PEAK_TO_PEAK_RV`](const@PEAK_TO_PEAK_RV).
+pub enum PeakToPeakRv {}
+
+impl crate::ColumnSpec for PeakToPeakRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "peak_to_peak_rv";
+}
 
 /// Uncertainty on the peak-to-peak amplitude in the radial velocity curve
 ///
 /// Unit: km.s\*\*-1
-pub const PEAK_TO_PEAK_RV_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("peak_to_peak_rv_error");
+///
+/// Type: `f32`
+pub const PEAK_TO_PEAK_RV_ERROR: crate::Column<PeakToPeakRvError> = crate::Column::new();
+
+/// Identifies the column [`PEAK_TO_PEAK_RV_ERROR`](const@PEAK_TO_PEAK_RV_ERROR).
+pub enum PeakToPeakRvError {}
+
+impl crate::ColumnSpec for PeakToPeakRvError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "peak_to_peak_rv_error";
+}
 
 /// Period corresponding to the fundamental pulsation mode in the G-band time series
 ///
 /// Unit: d
-pub const PF: crate::Column<Table, f64> = crate::Column::new("pf");
+///
+/// Type: `f64`
+pub const PF: crate::Column<Pf> = crate::Column::new();
+
+/// Identifies the column [`PF`](const@PF).
+pub enum Pf {}
+
+impl crate::ColumnSpec for Pf {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pf";
+}
 
 /// Uncertainty of the pf period
 ///
 /// Unit: d
-pub const PF_ERROR: crate::Column<Table, f32> = crate::Column::new("pf_error");
+///
+/// Type: `f32`
+pub const PF_ERROR: crate::Column<PfError> = crate::Column::new();
+
+/// Identifies the column [`PF_ERROR`](const@PF_ERROR).
+pub enum PfError {}
+
+impl crate::ColumnSpec for PfError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pf_error";
+}
 
 /// Fourier decomposition parameter phi2 - 2\*phi1 (for G band)
 ///
 /// Unit: rad
-pub const PHI21_G: crate::Column<Table, f32> = crate::Column::new("phi21_g");
+///
+/// Type: `f32`
+pub const PHI21_G: crate::Column<Phi21G> = crate::Column::new();
+
+/// Identifies the column [`PHI21_G`](const@PHI21_G).
+pub enum Phi21G {}
+
+impl crate::ColumnSpec for Phi21G {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phi21_g";
+}
 
 /// Fourier decomposition parameter phi2 - 2\*phi1 (for Grvs band)
 ///
 /// Unit: rad
-pub const PHI21_GRVS: crate::Column<Table, f32> = crate::Column::new("phi21_grvs");
+///
+/// Type: `f32`
+pub const PHI21_GRVS: crate::Column<Phi21Grvs> = crate::Column::new();
+
+/// Identifies the column [`PHI21_GRVS`](const@PHI21_GRVS).
+pub enum Phi21Grvs {}
+
+impl crate::ColumnSpec for Phi21Grvs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phi21_grvs";
+}
 
 /// Uncertainty on the parameter phi2 - 2\*phi1 (for Grvs band)
 ///
 /// Unit: rad
-pub const PHI21_GRVS_ERROR: crate::Column<Table, f32> = crate::Column::new("phi21_grvs_error");
+///
+/// Type: `f32`
+pub const PHI21_GRVS_ERROR: crate::Column<Phi21GrvsError> = crate::Column::new();
+
+/// Identifies the column [`PHI21_GRVS_ERROR`](const@PHI21_GRVS_ERROR).
+pub enum Phi21GrvsError {}
+
+impl crate::ColumnSpec for Phi21GrvsError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phi21_grvs_error";
+}
 
 /// Uncertainty on the phi21 parameter in the G band: phi2 - 2\*phi1 (for G band)
 ///
 /// Unit: rad
-pub const PHI21_G_ERROR: crate::Column<Table, f32> = crate::Column::new("phi21_g_error");
+///
+/// Type: `f32`
+pub const PHI21_G_ERROR: crate::Column<Phi21GError> = crate::Column::new();
+
+/// Identifies the column [`PHI21_G_ERROR`](const@PHI21_G_ERROR).
+pub enum Phi21GError {}
+
+impl crate::ColumnSpec for Phi21GError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phi21_g_error";
+}
 
 /// Fourier decomposition parameter phi2 - 2\*phi1 (for radial velocity curve)
 ///
 /// Unit: rad
-pub const PHI21_RV: crate::Column<Table, f32> = crate::Column::new("phi21_rv");
+///
+/// Type: `f32`
+pub const PHI21_RV: crate::Column<Phi21Rv> = crate::Column::new();
+
+/// Identifies the column [`PHI21_RV`](const@PHI21_RV).
+pub enum Phi21Rv {}
+
+impl crate::ColumnSpec for Phi21Rv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phi21_rv";
+}
 
 /// Uncertainty on the parameter phi2 - 2\*phi1 (for radial velocity curve)
 ///
 /// Unit: rad
-pub const PHI21_RV_ERROR: crate::Column<Table, f32> = crate::Column::new("phi21_rv_error");
+///
+/// Type: `f32`
+pub const PHI21_RV_ERROR: crate::Column<Phi21RvError> = crate::Column::new();
+
+/// Identifies the column [`PHI21_RV_ERROR`](const@PHI21_RV_ERROR).
+pub enum Phi21RvError {}
+
+impl crate::ColumnSpec for Phi21RvError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phi21_rv_error";
+}
 
 /// Fourier decomposition parameter phi3 - 3\*phi1 (for G band)
 ///
 /// Unit: rad
-pub const PHI31_G: crate::Column<Table, f32> = crate::Column::new("phi31_g");
+///
+/// Type: `f32`
+pub const PHI31_G: crate::Column<Phi31G> = crate::Column::new();
+
+/// Identifies the column [`PHI31_G`](const@PHI31_G).
+pub enum Phi31G {}
+
+impl crate::ColumnSpec for Phi31G {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phi31_g";
+}
 
 /// Fourier decomposition parameter phi3 - 3\*phi1 (for Grvs band)
 ///
 /// Unit: rad
-pub const PHI31_GRVS: crate::Column<Table, f32> = crate::Column::new("phi31_grvs");
+///
+/// Type: `f32`
+pub const PHI31_GRVS: crate::Column<Phi31Grvs> = crate::Column::new();
+
+/// Identifies the column [`PHI31_GRVS`](const@PHI31_GRVS).
+pub enum Phi31Grvs {}
+
+impl crate::ColumnSpec for Phi31Grvs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phi31_grvs";
+}
 
 /// Uncertainty on the parameter phi3 - 3\*phi1 (for Grvs band)
 ///
 /// Unit: rad
-pub const PHI31_GRVS_ERROR: crate::Column<Table, f32> = crate::Column::new("phi31_grvs_error");
+///
+/// Type: `f32`
+pub const PHI31_GRVS_ERROR: crate::Column<Phi31GrvsError> = crate::Column::new();
+
+/// Identifies the column [`PHI31_GRVS_ERROR`](const@PHI31_GRVS_ERROR).
+pub enum Phi31GrvsError {}
+
+impl crate::ColumnSpec for Phi31GrvsError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phi31_grvs_error";
+}
 
 /// Uncertainty on the phi31 parameter in the G band: phi3 - 3\*phi1 (for G band)
 ///
 /// Unit: rad
-pub const PHI31_G_ERROR: crate::Column<Table, f32> = crate::Column::new("phi31_g_error");
+///
+/// Type: `f32`
+pub const PHI31_G_ERROR: crate::Column<Phi31GError> = crate::Column::new();
+
+/// Identifies the column [`PHI31_G_ERROR`](const@PHI31_G_ERROR).
+pub enum Phi31GError {}
+
+impl crate::ColumnSpec for Phi31GError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phi31_g_error";
+}
 
 /// Fourier decomposition parameter phi3 - 3\*phi1 (for radial velocity curve)
 ///
 /// Unit: rad
-pub const PHI31_RV: crate::Column<Table, f32> = crate::Column::new("phi31_rv");
+///
+/// Type: `f32`
+pub const PHI31_RV: crate::Column<Phi31Rv> = crate::Column::new();
+
+/// Identifies the column [`PHI31_RV`](const@PHI31_RV).
+pub enum Phi31Rv {}
+
+impl crate::ColumnSpec for Phi31Rv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phi31_rv";
+}
 
 /// Uncertainty on the parameter phi3 - 3\*phi1 (for radial velocity curve)
 ///
 /// Unit: rad
-pub const PHI31_RV_ERROR: crate::Column<Table, f32> = crate::Column::new("phi31_rv_error");
+///
+/// Type: `f32`
+pub const PHI31_RV_ERROR: crate::Column<Phi31RvError> = crate::Column::new();
+
+/// Identifies the column [`PHI31_RV_ERROR`](const@PHI31_RV_ERROR).
+pub enum Phi31RvError {}
+
+impl crate::ColumnSpec for Phi31RvError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phi31_rv_error";
+}
 
 /// Parameter measuring the skewness of the light curve
-pub const PHI_RISE: crate::Column<Table, f32> = crate::Column::new("phi_rise");
+///
+/// Type: `f32`
+pub const PHI_RISE: crate::Column<PhiRise> = crate::Column::new();
+
+/// Identifies the column [`PHI_RISE`](const@PHI_RISE).
+pub enum PhiRise {}
+
+impl crate::ColumnSpec for PhiRise {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phi_rise";
+}
 
 /// Fourier decomposition parameter A2/A1 (for G band)
-pub const R21_G: crate::Column<Table, f32> = crate::Column::new("r21_g");
+///
+/// Type: `f32`
+pub const R21_G: crate::Column<R21G> = crate::Column::new();
+
+/// Identifies the column [`R21_G`](const@R21_G).
+pub enum R21G {}
+
+impl crate::ColumnSpec for R21G {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r21_g";
+}
 
 /// Fourier decomposition parameter A2/A1 (for Grvs band)
-pub const R21_GRVS: crate::Column<Table, f32> = crate::Column::new("r21_grvs");
+///
+/// Type: `f32`
+pub const R21_GRVS: crate::Column<R21Grvs> = crate::Column::new();
+
+/// Identifies the column [`R21_GRVS`](const@R21_GRVS).
+pub enum R21Grvs {}
+
+impl crate::ColumnSpec for R21Grvs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r21_grvs";
+}
 
 /// Uncertainty on the parameter A2/A1 (for Grvs band)
-pub const R21_GRVS_ERROR: crate::Column<Table, f32> = crate::Column::new("r21_grvs_error");
+///
+/// Type: `f32`
+pub const R21_GRVS_ERROR: crate::Column<R21GrvsError> = crate::Column::new();
+
+/// Identifies the column [`R21_GRVS_ERROR`](const@R21_GRVS_ERROR).
+pub enum R21GrvsError {}
+
+impl crate::ColumnSpec for R21GrvsError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r21_grvs_error";
+}
 
 /// Uncertainty on the r21 parameter A2/A1 (for G band)
-pub const R21_G_ERROR: crate::Column<Table, f32> = crate::Column::new("r21_g_error");
+///
+/// Type: `f32`
+pub const R21_G_ERROR: crate::Column<R21GError> = crate::Column::new();
+
+/// Identifies the column [`R21_G_ERROR`](const@R21_G_ERROR).
+pub enum R21GError {}
+
+impl crate::ColumnSpec for R21GError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r21_g_error";
+}
 
 /// Fourier decomposition parameter A2/A1 (for radial velocity curve)
-pub const R21_RV: crate::Column<Table, f32> = crate::Column::new("r21_rv");
+///
+/// Type: `f32`
+pub const R21_RV: crate::Column<R21Rv> = crate::Column::new();
+
+/// Identifies the column [`R21_RV`](const@R21_RV).
+pub enum R21Rv {}
+
+impl crate::ColumnSpec for R21Rv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r21_rv";
+}
 
 /// Uncertainty on the parameter A2/A1 (for radial velocity curve)
-pub const R21_RV_ERROR: crate::Column<Table, f32> = crate::Column::new("r21_rv_error");
+///
+/// Type: `f32`
+pub const R21_RV_ERROR: crate::Column<R21RvError> = crate::Column::new();
+
+/// Identifies the column [`R21_RV_ERROR`](const@R21_RV_ERROR).
+pub enum R21RvError {}
+
+impl crate::ColumnSpec for R21RvError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r21_rv_error";
+}
 
 /// Fourier decomposition parameter A3/A1 (for G band)
-pub const R31_G: crate::Column<Table, f32> = crate::Column::new("r31_g");
+///
+/// Type: `f32`
+pub const R31_G: crate::Column<R31G> = crate::Column::new();
+
+/// Identifies the column [`R31_G`](const@R31_G).
+pub enum R31G {}
+
+impl crate::ColumnSpec for R31G {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r31_g";
+}
 
 /// Fourier decomposition parameter A3/A1 (for Grvs band)
-pub const R31_GRVS: crate::Column<Table, f32> = crate::Column::new("r31_grvs");
+///
+/// Type: `f32`
+pub const R31_GRVS: crate::Column<R31Grvs> = crate::Column::new();
+
+/// Identifies the column [`R31_GRVS`](const@R31_GRVS).
+pub enum R31Grvs {}
+
+impl crate::ColumnSpec for R31Grvs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r31_grvs";
+}
 
 /// Uncertainty on the parameter A3/A1 (for Grvs band)
-pub const R31_GRVS_ERROR: crate::Column<Table, f32> = crate::Column::new("r31_grvs_error");
+///
+/// Type: `f32`
+pub const R31_GRVS_ERROR: crate::Column<R31GrvsError> = crate::Column::new();
+
+/// Identifies the column [`R31_GRVS_ERROR`](const@R31_GRVS_ERROR).
+pub enum R31GrvsError {}
+
+impl crate::ColumnSpec for R31GrvsError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r31_grvs_error";
+}
 
 /// Uncertainty on the r31 parameter A3/A1 (for G band)
-pub const R31_G_ERROR: crate::Column<Table, f32> = crate::Column::new("r31_g_error");
+///
+/// Type: `f32`
+pub const R31_G_ERROR: crate::Column<R31GError> = crate::Column::new();
+
+/// Identifies the column [`R31_G_ERROR`](const@R31_G_ERROR).
+pub enum R31GError {}
+
+impl crate::ColumnSpec for R31GError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r31_g_error";
+}
 
 /// Fourier decomposition parameter A3/A1 (for radial velocity curve)
-pub const R31_RV: crate::Column<Table, f32> = crate::Column::new("r31_rv");
+///
+/// Type: `f32`
+pub const R31_RV: crate::Column<R31Rv> = crate::Column::new();
+
+/// Identifies the column [`R31_RV`](const@R31_RV).
+pub enum R31Rv {}
+
+impl crate::ColumnSpec for R31Rv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r31_rv";
+}
 
 /// Uncertainty on the parameter A3/A1 (for radial velocity curve)
-pub const R31_RV_ERROR: crate::Column<Table, f32> = crate::Column::new("r31_rv_error");
+///
+/// Type: `f32`
+pub const R31_RV_ERROR: crate::Column<R31RvError> = crate::Column::new();
+
+/// Identifies the column [`R31_RV_ERROR`](const@R31_RV_ERROR).
+pub enum R31RvError {}
+
+impl crate::ColumnSpec for R31RvError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r31_rv_error";
+}
 
 /// Reference time of the Fourier modelled BP-band light curve
 ///
 /// Unit: d
-pub const REFERENCE_TIME_BP: crate::Column<Table, f64> = crate::Column::new("reference_time_bp");
+///
+/// Type: `f64`
+pub const REFERENCE_TIME_BP: crate::Column<ReferenceTimeBp> = crate::Column::new();
+
+/// Identifies the column [`REFERENCE_TIME_BP`](const@REFERENCE_TIME_BP).
+pub enum ReferenceTimeBp {}
+
+impl crate::ColumnSpec for ReferenceTimeBp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "reference_time_bp";
+}
 
 /// Reference time of the Fourier modelled G-band light curve
 ///
 /// Unit: d
-pub const REFERENCE_TIME_G: crate::Column<Table, f64> = crate::Column::new("reference_time_g");
+///
+/// Type: `f64`
+pub const REFERENCE_TIME_G: crate::Column<ReferenceTimeG> = crate::Column::new();
+
+/// Identifies the column [`REFERENCE_TIME_G`](const@REFERENCE_TIME_G).
+pub enum ReferenceTimeG {}
+
+impl crate::ColumnSpec for ReferenceTimeG {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "reference_time_g";
+}
 
 /// Reference time of the Fourier modelled Grvs-band light curve
 ///
 /// Unit: d
-pub const REFERENCE_TIME_GRVS: crate::Column<Table, f64> =
-    crate::Column::new("reference_time_grvs");
+///
+/// Type: `f64`
+pub const REFERENCE_TIME_GRVS: crate::Column<ReferenceTimeGrvs> = crate::Column::new();
+
+/// Identifies the column [`REFERENCE_TIME_GRVS`](const@REFERENCE_TIME_GRVS).
+pub enum ReferenceTimeGrvs {}
+
+impl crate::ColumnSpec for ReferenceTimeGrvs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "reference_time_grvs";
+}
 
 /// Reference time of the Fourier modelled RP-band light curve
 ///
 /// Unit: d
-pub const REFERENCE_TIME_RP: crate::Column<Table, f64> = crate::Column::new("reference_time_rp");
+///
+/// Type: `f64`
+pub const REFERENCE_TIME_RP: crate::Column<ReferenceTimeRp> = crate::Column::new();
+
+/// Identifies the column [`REFERENCE_TIME_RP`](const@REFERENCE_TIME_RP).
+pub enum ReferenceTimeRp {}
+
+impl crate::ColumnSpec for ReferenceTimeRp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "reference_time_rp";
+}
 
 /// Reference time of the Fourier modelled radial velocity curve
 ///
 /// Unit: d
-pub const REFERENCE_TIME_RV: crate::Column<Table, f64> = crate::Column::new("reference_time_rv");
+///
+/// Type: `f64`
+pub const REFERENCE_TIME_RV: crate::Column<ReferenceTimeRv> = crate::Column::new();
+
+/// Identifies the column [`REFERENCE_TIME_RV`](const@REFERENCE_TIME_RV).
+pub enum ReferenceTimeRv {}
+
+impl crate::ColumnSpec for ReferenceTimeRv {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "reference_time_rv";
+}
 
 /// Quality flags for the radial velocity
-pub const RV_QUALITY_FLAG: crate::Column<Table, f32> = crate::Column::new("rv_quality_flag");
+///
+/// Type: `f32`
+pub const RV_QUALITY_FLAG: crate::Column<RvQualityFlag> = crate::Column::new();
+
+/// Identifies the column [`RV_QUALITY_FLAG`](const@RV_QUALITY_FLAG).
+pub enum RvQualityFlag {}
+
+impl crate::ColumnSpec for RvQualityFlag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_quality_flag";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Orbital period for the binary Cepheid or RR Lyrae star
 ///
 /// Unit: d
-pub const SOURCE_ORBITAL_PERIOD: crate::Column<Table, f32> =
-    crate::Column::new("source_orbital_period");
+///
+/// Type: `f32`
+pub const SOURCE_ORBITAL_PERIOD: crate::Column<SourceOrbitalPeriod> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ORBITAL_PERIOD`](const@SOURCE_ORBITAL_PERIOD).
+pub enum SourceOrbitalPeriod {}
+
+impl crate::ColumnSpec for SourceOrbitalPeriod {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "source_orbital_period";
+}
 
 /// Orbital period error for the binary Cepheid or RR Lyrae star
 ///
 /// Unit: d
-pub const SOURCE_ORBITAL_PERIOD_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("source_orbital_period_error");
+///
+/// Type: `f32`
+pub const SOURCE_ORBITAL_PERIOD_ERROR: crate::Column<SourceOrbitalPeriodError> =
+    crate::Column::new();
+
+/// Identifies the column [`SOURCE_ORBITAL_PERIOD_ERROR`](const@SOURCE_ORBITAL_PERIOD_ERROR).
+pub enum SourceOrbitalPeriodError {}
+
+impl crate::ColumnSpec for SourceOrbitalPeriodError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "source_orbital_period_error";
+}
 
 /// Best subclassification estimate for the best type classification estimate
-pub const TYPE2_BEST_SUB_CLASSIFICATION: crate::Column<Table, String> =
-    crate::Column::new("type2_best_sub_classification");
+///
+/// Type: `String`
+pub const TYPE2_BEST_SUB_CLASSIFICATION: crate::Column<Type2BestSubClassification> =
+    crate::Column::new();
+
+/// Identifies the column [`TYPE2_BEST_SUB_CLASSIFICATION`](const@TYPE2_BEST_SUB_CLASSIFICATION).
+pub enum Type2BestSubClassification {}
+
+impl crate::ColumnSpec for Type2BestSubClassification {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "type2_best_sub_classification";
+}
 
 /// Best type classification estimate
-pub const TYPE_BEST_CLASSIFICATION: crate::Column<Table, String> =
-    crate::Column::new("type_best_classification");
+///
+/// Type: `String`
+pub const TYPE_BEST_CLASSIFICATION: crate::Column<TypeBestClassification> = crate::Column::new();
+
+/// Identifies the column [`TYPE_BEST_CLASSIFICATION`](const@TYPE_BEST_CLASSIFICATION).
+pub enum TypeBestClassification {}
+
+impl crate::ColumnSpec for TypeBestClassification {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "type_best_classification";
+}
 
 /// Uniformity index in the BP band
-pub const UNIFORMITY_INDEX_BP: crate::Column<Table, f32> =
-    crate::Column::new("uniformity_index_bp");
+///
+/// Type: `f32`
+pub const UNIFORMITY_INDEX_BP: crate::Column<UniformityIndexBp> = crate::Column::new();
+
+/// Identifies the column [`UNIFORMITY_INDEX_BP`](const@UNIFORMITY_INDEX_BP).
+pub enum UniformityIndexBp {}
+
+impl crate::ColumnSpec for UniformityIndexBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "uniformity_index_bp";
+}
 
 /// Uniformity index in the G band
-pub const UNIFORMITY_INDEX_G: crate::Column<Table, f32> = crate::Column::new("uniformity_index_g");
+///
+/// Type: `f32`
+pub const UNIFORMITY_INDEX_G: crate::Column<UniformityIndexG> = crate::Column::new();
+
+/// Identifies the column [`UNIFORMITY_INDEX_G`](const@UNIFORMITY_INDEX_G).
+pub enum UniformityIndexG {}
+
+impl crate::ColumnSpec for UniformityIndexG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "uniformity_index_g";
+}
 
 /// Uniformity index in the Grvs band
-pub const UNIFORMITY_INDEX_GRVS: crate::Column<Table, f32> =
-    crate::Column::new("uniformity_index_grvs");
+///
+/// Type: `f32`
+pub const UNIFORMITY_INDEX_GRVS: crate::Column<UniformityIndexGrvs> = crate::Column::new();
+
+/// Identifies the column [`UNIFORMITY_INDEX_GRVS`](const@UNIFORMITY_INDEX_GRVS).
+pub enum UniformityIndexGrvs {}
+
+impl crate::ColumnSpec for UniformityIndexGrvs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "uniformity_index_grvs";
+}
 
 /// Uniformity index in the RP band
-pub const UNIFORMITY_INDEX_RP: crate::Column<Table, f32> =
-    crate::Column::new("uniformity_index_rp");
+///
+/// Type: `f32`
+pub const UNIFORMITY_INDEX_RP: crate::Column<UniformityIndexRp> = crate::Column::new();
+
+/// Identifies the column [`UNIFORMITY_INDEX_RP`](const@UNIFORMITY_INDEX_RP).
+pub enum UniformityIndexRp {}
+
+impl crate::ColumnSpec for UniformityIndexRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "uniformity_index_rp";
+}
 
 /// Uniformity index in the radial velocity time series
-pub const UNIFORMITY_INDEX_RV: crate::Column<Table, f32> =
-    crate::Column::new("uniformity_index_rv");
+///
+/// Type: `f32`
+pub const UNIFORMITY_INDEX_RV: crate::Column<UniformityIndexRv> = crate::Column::new();
+
+/// Identifies the column [`UNIFORMITY_INDEX_RV`](const@UNIFORMITY_INDEX_RV).
+pub enum UniformityIndexRv {}
+
+impl crate::ColumnSpec for UniformityIndexRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "uniformity_index_rv";
+}
 
 /// Zero point (mag) of the final model of the BP band light curve
 ///
 /// Unit: mag
-pub const ZP_MAG_BP: crate::Column<Table, f32> = crate::Column::new("zp_mag_bp");
+///
+/// Type: `f32`
+pub const ZP_MAG_BP: crate::Column<ZpMagBp> = crate::Column::new();
+
+/// Identifies the column [`ZP_MAG_BP`](const@ZP_MAG_BP).
+pub enum ZpMagBp {}
+
+impl crate::ColumnSpec for ZpMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zp_mag_bp";
+}
 
 /// Zero point (mag) of the final model of the G band light curve
 ///
 /// Unit: mag
-pub const ZP_MAG_G: crate::Column<Table, f32> = crate::Column::new("zp_mag_g");
+///
+/// Type: `f32`
+pub const ZP_MAG_G: crate::Column<ZpMagG> = crate::Column::new();
+
+/// Identifies the column [`ZP_MAG_G`](const@ZP_MAG_G).
+pub enum ZpMagG {}
+
+impl crate::ColumnSpec for ZpMagG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zp_mag_g";
+}
 
 /// Zero point (mag) of the final model of the Grvs band light curve
 ///
 /// Unit: mag
-pub const ZP_MAG_GRVS: crate::Column<Table, f32> = crate::Column::new("zp_mag_grvs");
+///
+/// Type: `f32`
+pub const ZP_MAG_GRVS: crate::Column<ZpMagGrvs> = crate::Column::new();
+
+/// Identifies the column [`ZP_MAG_GRVS`](const@ZP_MAG_GRVS).
+pub enum ZpMagGrvs {}
+
+impl crate::ColumnSpec for ZpMagGrvs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zp_mag_grvs";
+}
 
 /// Zero point (mag) of the final model of the RP band light curve
 ///
 /// Unit: mag
-pub const ZP_MAG_RP: crate::Column<Table, f32> = crate::Column::new("zp_mag_rp");
+///
+/// Type: `f32`
+pub const ZP_MAG_RP: crate::Column<ZpMagRp> = crate::Column::new();
+
+/// Identifies the column [`ZP_MAG_RP`](const@ZP_MAG_RP).
+pub enum ZpMagRp {}
+
+impl crate::ColumnSpec for ZpMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zp_mag_rp";
+}
 
 /// Zero point (km/s) of the final model of the radial velocity curve
 ///
 /// Unit: km.s\*\*-1
-pub const ZP_RV: crate::Column<Table, f32> = crate::Column::new("zp_rv");
+///
+/// Type: `f32`
+pub const ZP_RV: crate::Column<ZpRv> = crate::Column::new();
+
+/// Identifies the column [`ZP_RV`](const@ZP_RV).
+pub enum ZpRv {}
+
+impl crate::ColumnSpec for ZpRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zp_rv";
+}

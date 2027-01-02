@@ -17,152 +17,559 @@ pub fn query() -> crate::Query<Table> {
 /// Central galactic latitude of voxel
 ///
 /// Unit: deg
-pub const BC: crate::Column<Table, f32> = crate::Column::new("bc");
+///
+/// Type: `f32`
+pub const BC: crate::Column<Bc> = crate::Column::new();
+
+/// Identifies the column [`BC`](const@BC).
+pub enum Bc {}
+
+impl crate::ColumnSpec for Bc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bc";
+}
 
 /// Central heliocentric distance of voxel
 ///
 /// Unit: kpc
-pub const DC: crate::Column<Table, f32> = crate::Column::new("dc");
+///
+/// Type: `f32`
+pub const DC: crate::Column<Dc> = crate::Column::new();
+
+/// Identifies the column [`DC`](const@DC).
+pub enum Dc {}
+
+impl crate::ColumnSpec for Dc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dc";
+}
 
 /// Slope a0 of the global continuum fit of the full stacked spectrum
-pub const DIBCONT_A0: crate::Column<Table, f32> = crate::Column::new("dibcont_a0");
+///
+/// Type: `f32`
+pub const DIBCONT_A0: crate::Column<DibcontA0> = crate::Column::new();
+
+/// Identifies the column [`DIBCONT_A0`](const@DIBCONT_A0).
+pub enum DibcontA0 {}
+
+impl crate::ColumnSpec for DibcontA0 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dibcont_a0";
+}
 
 /// Lower confidence level (16%) of the slope a0 of the global continuum fit
-pub const DIBCONT_A0_LOWER: crate::Column<Table, f32> = crate::Column::new("dibcont_a0_lower");
+///
+/// Type: `f32`
+pub const DIBCONT_A0_LOWER: crate::Column<DibcontA0Lower> = crate::Column::new();
+
+/// Identifies the column [`DIBCONT_A0_LOWER`](const@DIBCONT_A0_LOWER).
+pub enum DibcontA0Lower {}
+
+impl crate::ColumnSpec for DibcontA0Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dibcont_a0_lower";
+}
 
 /// Upper confidence level (84%) of the slope a0 of the global continuum fit
-pub const DIBCONT_A0_UPPER: crate::Column<Table, f32> = crate::Column::new("dibcont_a0_upper");
+///
+/// Type: `f32`
+pub const DIBCONT_A0_UPPER: crate::Column<DibcontA0Upper> = crate::Column::new();
+
+/// Identifies the column [`DIBCONT_A0_UPPER`](const@DIBCONT_A0_UPPER).
+pub enum DibcontA0Upper {}
+
+impl crate::ColumnSpec for DibcontA0Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dibcont_a0_upper";
+}
 
 /// Intercept a1 of the global continuum fit of the full stacked spectrum
-pub const DIBCONT_A1: crate::Column<Table, f32> = crate::Column::new("dibcont_a1");
+///
+/// Type: `f32`
+pub const DIBCONT_A1: crate::Column<DibcontA1> = crate::Column::new();
+
+/// Identifies the column [`DIBCONT_A1`](const@DIBCONT_A1).
+pub enum DibcontA1 {}
+
+impl crate::ColumnSpec for DibcontA1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dibcont_a1";
+}
 
 /// DIB equivalent width at 862.0 nm
 ///
 /// Unit: nm
-pub const EW8620: crate::Column<Table, f32> = crate::Column::new("ew8620");
+///
+/// Type: `f32`
+pub const EW8620: crate::Column<Ew8620> = crate::Column::new();
+
+/// Identifies the column [`EW8620`](const@EW8620).
+pub enum Ew8620 {}
+
+impl crate::ColumnSpec for Ew8620 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ew8620";
+}
 
 /// Lower confidence level (16%) of DIB equivalent width at 862.0 nm
 ///
 /// Unit: nm
-pub const EW8620_LOWER: crate::Column<Table, f32> = crate::Column::new("ew8620_lower");
+///
+/// Type: `f32`
+pub const EW8620_LOWER: crate::Column<Ew8620Lower> = crate::Column::new();
+
+/// Identifies the column [`EW8620_LOWER`](const@EW8620_LOWER).
+pub enum Ew8620Lower {}
+
+impl crate::ColumnSpec for Ew8620Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ew8620_lower";
+}
 
 /// Upper confidence level (84%) of DIB equivalent width at 862.0 nm
 ///
 /// Unit: nm
-pub const EW8620_UPPER: crate::Column<Table, f32> = crate::Column::new("ew8620_upper");
+///
+/// Type: `f32`
+pub const EW8620_UPPER: crate::Column<Ew8620Upper> = crate::Column::new();
+
+/// Identifies the column [`EW8620_UPPER`](const@EW8620_UPPER).
+pub enum Ew8620Upper {}
+
+impl crate::ColumnSpec for Ew8620Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ew8620_upper";
+}
 
 /// DIB equivalent width at 864.8 nm
 ///
 /// Unit: nm
-pub const EW8648: crate::Column<Table, f32> = crate::Column::new("ew8648");
+///
+/// Type: `f32`
+pub const EW8648: crate::Column<Ew8648> = crate::Column::new();
+
+/// Identifies the column [`EW8648`](const@EW8648).
+pub enum Ew8648 {}
+
+impl crate::ColumnSpec for Ew8648 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ew8648";
+}
 
 /// Lower confidence level (16%) of DIB equivalent width at 864.8 nm
 ///
 /// Unit: nm
-pub const EW8648_LOWER: crate::Column<Table, f32> = crate::Column::new("ew8648_lower");
+///
+/// Type: `f32`
+pub const EW8648_LOWER: crate::Column<Ew8648Lower> = crate::Column::new();
+
+/// Identifies the column [`EW8648_LOWER`](const@EW8648_LOWER).
+pub enum Ew8648Lower {}
+
+impl crate::ColumnSpec for Ew8648Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ew8648_lower";
+}
 
 /// Upper confidence level (84%) of DIB equivalent width at 864.8 nm
 ///
 /// Unit: nm
-pub const EW8648_UPPER: crate::Column<Table, f32> = crate::Column::new("ew8648_upper");
+///
+/// Type: `f32`
+pub const EW8648_UPPER: crate::Column<Ew8648Upper> = crate::Column::new();
+
+/// Identifies the column [`EW8648_UPPER`](const@EW8648_UPPER).
+pub enum Ew8648Upper {}
+
+impl crate::ColumnSpec for Ew8648Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ew8648_upper";
+}
 
 /// Quality flag of DIB parameters at 862.0 nm
-pub const FLAGS8620: crate::Column<Table, i32> = crate::Column::new("flags8620");
+///
+/// Type: `i32`
+pub const FLAGS8620: crate::Column<Flags8620> = crate::Column::new();
+
+/// Identifies the column [`FLAGS8620`](const@FLAGS8620).
+pub enum Flags8620 {}
+
+impl crate::ColumnSpec for Flags8620 {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "flags8620";
+}
 
 /// Quality flag of DIB parameters at 864.8 nm
-pub const FLAGS8648: crate::Column<Table, i32> = crate::Column::new("flags8648");
+///
+/// Type: `i32`
+pub const FLAGS8648: crate::Column<Flags8648> = crate::Column::new();
+
+/// Identifies the column [`FLAGS8648`](const@FLAGS8648).
+pub enum Flags8648 {}
+
+impl crate::ColumnSpec for Flags8648 {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "flags8648";
+}
 
 /// HEALPix identification
-pub const HEALPIX: crate::Column<Table, i32> = crate::Column::new("healpix");
+///
+/// Type: `i32`
+pub const HEALPIX: crate::Column<Healpix> = crate::Column::new();
+
+/// Identifies the column [`HEALPIX`](const@HEALPIX).
+pub enum Healpix {}
+
+impl crate::ColumnSpec for Healpix {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "healpix";
+}
 
 /// Central galactic longitude of voxel
 ///
 /// Unit: deg
-pub const LC: crate::Column<Table, f32> = crate::Column::new("lc");
+///
+/// Type: `f32`
+pub const LC: crate::Column<Lc> = crate::Column::new();
+
+/// Identifies the column [`LC`](const@LC).
+pub enum Lc {}
+
+impl crate::ColumnSpec for Lc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lc";
+}
 
 /// Number of target stars in a voxel
-pub const N_TARGETS: crate::Column<Table, i32> = crate::Column::new("n_targets");
+///
+/// Type: `i32`
+pub const N_TARGETS: crate::Column<NTargets> = crate::Column::new();
+
+/// Identifies the column [`N_TARGETS`](const@N_TARGETS).
+pub enum NTargets {}
+
+impl crate::ColumnSpec for NTargets {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "n_targets";
+}
 
 /// p0 parameter at 862.0 nm
-pub const P08620: crate::Column<Table, f32> = crate::Column::new("p08620");
+///
+/// Type: `f32`
+pub const P08620: crate::Column<P08620> = crate::Column::new();
+
+/// Identifies the column [`P08620`](const@P08620).
+pub enum P08620 {}
+
+impl crate::ColumnSpec for P08620 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p08620";
+}
 
 /// Lower confidence level (16%) of p0 parameter at 862.0 nm
-pub const P08620_LOWER: crate::Column<Table, f32> = crate::Column::new("p08620_lower");
+///
+/// Type: `f32`
+pub const P08620_LOWER: crate::Column<P08620Lower> = crate::Column::new();
+
+/// Identifies the column [`P08620_LOWER`](const@P08620_LOWER).
+pub enum P08620Lower {}
+
+impl crate::ColumnSpec for P08620Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p08620_lower";
+}
 
 /// Upper confidence level (84%) of p0 parameter at 862.0 nm
-pub const P08620_UPPER: crate::Column<Table, f32> = crate::Column::new("p08620_upper");
+///
+/// Type: `f32`
+pub const P08620_UPPER: crate::Column<P08620Upper> = crate::Column::new();
+
+/// Identifies the column [`P08620_UPPER`](const@P08620_UPPER).
+pub enum P08620Upper {}
+
+impl crate::ColumnSpec for P08620Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p08620_upper";
+}
 
 /// p0 parameter at 864.8 nm
-pub const P08648: crate::Column<Table, f32> = crate::Column::new("p08648");
+///
+/// Type: `f32`
+pub const P08648: crate::Column<P08648> = crate::Column::new();
+
+/// Identifies the column [`P08648`](const@P08648).
+pub enum P08648 {}
+
+impl crate::ColumnSpec for P08648 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p08648";
+}
 
 /// Lower confidence level (16%) of p0 parameter at 864.8 nm
-pub const P08648_LOWER: crate::Column<Table, f32> = crate::Column::new("p08648_lower");
+///
+/// Type: `f32`
+pub const P08648_LOWER: crate::Column<P08648Lower> = crate::Column::new();
+
+/// Identifies the column [`P08648_LOWER`](const@P08648_LOWER).
+pub enum P08648Lower {}
+
+impl crate::ColumnSpec for P08648Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p08648_lower";
+}
 
 /// Upper confidence level (84%) of p0 parameter at 864.8 nm
-pub const P08648_UPPER: crate::Column<Table, f32> = crate::Column::new("p08648_upper");
+///
+/// Type: `f32`
+pub const P08648_UPPER: crate::Column<P08648Upper> = crate::Column::new();
+
+/// Identifies the column [`P08648_UPPER`](const@P08648_UPPER).
+pub enum P08648Upper {}
+
+impl crate::ColumnSpec for P08648Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p08648_upper";
+}
 
 /// p1 parameter at 862.0 nm
 ///
 /// Unit: nm
-pub const P18620: crate::Column<Table, f32> = crate::Column::new("p18620");
+///
+/// Type: `f32`
+pub const P18620: crate::Column<P18620> = crate::Column::new();
+
+/// Identifies the column [`P18620`](const@P18620).
+pub enum P18620 {}
+
+impl crate::ColumnSpec for P18620 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p18620";
+}
 
 /// Lower confidence level (16%) of p1 parameter at 862.0 nm
 ///
 /// Unit: nm
-pub const P18620_LOWER: crate::Column<Table, f32> = crate::Column::new("p18620_lower");
+///
+/// Type: `f32`
+pub const P18620_LOWER: crate::Column<P18620Lower> = crate::Column::new();
+
+/// Identifies the column [`P18620_LOWER`](const@P18620_LOWER).
+pub enum P18620Lower {}
+
+impl crate::ColumnSpec for P18620Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p18620_lower";
+}
 
 /// Upper confidence level (84%) of p1 parameter at 862.0 nm
 ///
 /// Unit: nm
-pub const P18620_UPPER: crate::Column<Table, f32> = crate::Column::new("p18620_upper");
+///
+/// Type: `f32`
+pub const P18620_UPPER: crate::Column<P18620Upper> = crate::Column::new();
+
+/// Identifies the column [`P18620_UPPER`](const@P18620_UPPER).
+pub enum P18620Upper {}
+
+impl crate::ColumnSpec for P18620Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p18620_upper";
+}
 
 /// p1 parameter at 864.8 nm
 ///
 /// Unit: nm
-pub const P18648: crate::Column<Table, f32> = crate::Column::new("p18648");
+///
+/// Type: `f32`
+pub const P18648: crate::Column<P18648> = crate::Column::new();
+
+/// Identifies the column [`P18648`](const@P18648).
+pub enum P18648 {}
+
+impl crate::ColumnSpec for P18648 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p18648";
+}
 
 /// Lower confidence level (16%) of p1 parameter at 864.8 nm
 ///
 /// Unit: nm
-pub const P18648_LOWER: crate::Column<Table, f32> = crate::Column::new("p18648_lower");
+///
+/// Type: `f32`
+pub const P18648_LOWER: crate::Column<P18648Lower> = crate::Column::new();
+
+/// Identifies the column [`P18648_LOWER`](const@P18648_LOWER).
+pub enum P18648Lower {}
+
+impl crate::ColumnSpec for P18648Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p18648_lower";
+}
 
 /// Upper confidence level (84%) of p1 parameter at 864.8 nm
 ///
 /// Unit: nm
-pub const P18648_UPPER: crate::Column<Table, f32> = crate::Column::new("p18648_upper");
+///
+/// Type: `f32`
+pub const P18648_UPPER: crate::Column<P18648Upper> = crate::Column::new();
+
+/// Identifies the column [`P18648_UPPER`](const@P18648_UPPER).
+pub enum P18648Upper {}
+
+impl crate::ColumnSpec for P18648Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p18648_upper";
+}
 
 /// p2 parameter at 862.0 nm
 ///
 /// Unit: nm
-pub const P28620: crate::Column<Table, f32> = crate::Column::new("p28620");
+///
+/// Type: `f32`
+pub const P28620: crate::Column<P28620> = crate::Column::new();
+
+/// Identifies the column [`P28620`](const@P28620).
+pub enum P28620 {}
+
+impl crate::ColumnSpec for P28620 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p28620";
+}
 
 /// Lower confidence level (16%) of p2 parameter at 862.0 nm
 ///
 /// Unit: nm
-pub const P28620_LOWER: crate::Column<Table, f32> = crate::Column::new("p28620_lower");
+///
+/// Type: `f32`
+pub const P28620_LOWER: crate::Column<P28620Lower> = crate::Column::new();
+
+/// Identifies the column [`P28620_LOWER`](const@P28620_LOWER).
+pub enum P28620Lower {}
+
+impl crate::ColumnSpec for P28620Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p28620_lower";
+}
 
 /// Upper confidence level (84%) of p2 parameter at 862.0 nm
 ///
 /// Unit: nm
-pub const P28620_UPPER: crate::Column<Table, f32> = crate::Column::new("p28620_upper");
+///
+/// Type: `f32`
+pub const P28620_UPPER: crate::Column<P28620Upper> = crate::Column::new();
+
+/// Identifies the column [`P28620_UPPER`](const@P28620_UPPER).
+pub enum P28620Upper {}
+
+impl crate::ColumnSpec for P28620Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p28620_upper";
+}
 
 /// p2 parameter at 864.8 nm
 ///
 /// Unit: nm
-pub const P28648: crate::Column<Table, f32> = crate::Column::new("p28648");
+///
+/// Type: `f32`
+pub const P28648: crate::Column<P28648> = crate::Column::new();
+
+/// Identifies the column [`P28648`](const@P28648).
+pub enum P28648 {}
+
+impl crate::ColumnSpec for P28648 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p28648";
+}
 
 /// Lower confidence level (16%) of p2 parameter at 864.8 nm
 ///
 /// Unit: nm
-pub const P28648_LOWER: crate::Column<Table, f32> = crate::Column::new("p28648_lower");
+///
+/// Type: `f32`
+pub const P28648_LOWER: crate::Column<P28648Lower> = crate::Column::new();
+
+/// Identifies the column [`P28648_LOWER`](const@P28648_LOWER).
+pub enum P28648Lower {}
+
+impl crate::ColumnSpec for P28648Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p28648_lower";
+}
 
 /// Upper confidence level (84%) of p2 parameter at 864.8 nm
 ///
 /// Unit: nm
-pub const P28648_UPPER: crate::Column<Table, f32> = crate::Column::new("p28648_upper");
+///
+/// Type: `f32`
+pub const P28648_UPPER: crate::Column<P28648Upper> = crate::Column::new();
+
+/// Identifies the column [`P28648_UPPER`](const@P28648_UPPER).
+pub enum P28648Upper {}
+
+impl crate::ColumnSpec for P28648Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p28648_upper";
+}
 
 /// SNR of the stacked ISM spectrum at 862.0 nm
-pub const SNR: crate::Column<Table, f32> = crate::Column::new("snr");
+///
+/// Type: `f32`
+pub const SNR: crate::Column<Snr> = crate::Column::new();
+
+/// Identifies the column [`SNR`](const@SNR).
+pub enum Snr {}
+
+impl crate::ColumnSpec for Snr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "snr";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}

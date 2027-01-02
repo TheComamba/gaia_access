@@ -17,161 +17,596 @@ pub fn query() -> crate::Query<Table> {
 /// Orbital arc length spanned by the observations
 ///
 /// Unit: d
-pub const ARC_LENGTH: crate::Column<Table, f64> = crate::Column::new("arc_length");
+///
+/// Type: `f64`
+pub const ARC_LENGTH: crate::Column<ArcLength> = crate::Column::new();
+
+/// Identifies the column [`ARC_LENGTH`](const@ARC_LENGTH).
+pub enum ArcLength {}
+
+impl crate::ColumnSpec for ArcLength {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "arc_length";
+}
 
 /// b/a axial ratio
-pub const BA_RATIO: crate::Column<Table, f64> = crate::Column::new("ba_ratio");
+///
+/// Type: `f64`
+pub const BA_RATIO: crate::Column<BaRatio> = crate::Column::new();
+
+/// Identifies the column [`BA_RATIO`](const@BA_RATIO).
+pub enum BaRatio {}
+
+impl crate::ColumnSpec for BaRatio {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ba_ratio";
+}
 
 /// b/a axial ratio second solution
-pub const BA_RATIO2: crate::Column<Table, f64> = crate::Column::new("ba_ratio2");
+///
+/// Type: `f64`
+pub const BA_RATIO2: crate::Column<BaRatio2> = crate::Column::new();
+
+/// Identifies the column [`BA_RATIO2`](const@BA_RATIO2).
+pub enum BaRatio2 {}
+
+impl crate::ColumnSpec for BaRatio2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ba_ratio2";
+}
 
 /// Error in b/a axial ratio
-pub const BA_RATIO_ERROR: crate::Column<Table, f64> = crate::Column::new("ba_ratio_error");
+///
+/// Type: `f64`
+pub const BA_RATIO_ERROR: crate::Column<BaRatioError> = crate::Column::new();
+
+/// Identifies the column [`BA_RATIO_ERROR`](const@BA_RATIO_ERROR).
+pub enum BaRatioError {}
+
+impl crate::ColumnSpec for BaRatioError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ba_ratio_error";
+}
 
 /// c/a axial ratio
-pub const CA_RATIO: crate::Column<Table, f64> = crate::Column::new("ca_ratio");
+///
+/// Type: `f64`
+pub const CA_RATIO: crate::Column<CaRatio> = crate::Column::new();
+
+/// Identifies the column [`CA_RATIO`](const@CA_RATIO).
+pub enum CaRatio {}
+
+impl crate::ColumnSpec for CaRatio {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ca_ratio";
+}
 
 /// c/a axial ratio second solution
-pub const CA_RATIO2: crate::Column<Table, f64> = crate::Column::new("ca_ratio2");
+///
+/// Type: `f64`
+pub const CA_RATIO2: crate::Column<CaRatio2> = crate::Column::new();
+
+/// Identifies the column [`CA_RATIO2`](const@CA_RATIO2).
+pub enum CaRatio2 {}
+
+impl crate::ColumnSpec for CaRatio2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ca_ratio2";
+}
 
 /// Error in c/a axial ratio
-pub const CA_RATIO_ERROR: crate::Column<Table, f64> = crate::Column::new("ca_ratio_error");
+///
+/// Type: `f64`
+pub const CA_RATIO_ERROR: crate::Column<CaRatioError> = crate::Column::new();
+
+/// Identifies the column [`CA_RATIO_ERROR`](const@CA_RATIO_ERROR).
+pub enum CaRatioError {}
+
+impl crate::ColumnSpec for CaRatioError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ca_ratio_error";
+}
 
 /// Standard MPC denomination
-pub const DENOMINATION: crate::Column<Table, String> = crate::Column::new("denomination");
+///
+/// Type: `String`
+pub const DENOMINATION: crate::Column<Denomination> = crate::Column::new();
+
+/// Identifies the column [`DENOMINATION`](const@DENOMINATION).
+pub enum Denomination {}
+
+impl crate::ColumnSpec for Denomination {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "denomination";
+}
 
 /// TCB epoch for the state vector
 ///
 /// Unit: d
-pub const EPOCH_STATE_VECTOR: crate::Column<Table, f64> = crate::Column::new("epoch_state_vector");
+///
+/// Type: `f64`
+pub const EPOCH_STATE_VECTOR: crate::Column<EpochStateVector> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_STATE_VECTOR`](const@EPOCH_STATE_VECTOR).
+pub enum EpochStateVector {}
+
+impl crate::ColumnSpec for EpochStateVector {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch_state_vector";
+}
 
 /// Magnitude extrapolated at phase angle equal to zero
 ///
 /// Unit: mag
-pub const EXTRAPOLATED_MAG: crate::Column<Table, f64> = crate::Column::new("extrapolated_mag");
+///
+/// Type: `f64`
+pub const EXTRAPOLATED_MAG: crate::Column<ExtrapolatedMag> = crate::Column::new();
+
+/// Identifies the column [`EXTRAPOLATED_MAG`](const@EXTRAPOLATED_MAG).
+pub enum ExtrapolatedMag {}
+
+impl crate::ColumnSpec for ExtrapolatedMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "extrapolated_mag";
+}
 
 /// Error on the magnitude extrapolated at phase angle equal to zero
 ///
 /// Unit: mag
-pub const EXTRAPOLATED_MAG_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("extrapolated_mag_error");
+///
+/// Type: `f64`
+pub const EXTRAPOLATED_MAG_ERROR: crate::Column<ExtrapolatedMagError> = crate::Column::new();
+
+/// Identifies the column [`EXTRAPOLATED_MAG_ERROR`](const@EXTRAPOLATED_MAG_ERROR).
+pub enum ExtrapolatedMagError {}
+
+impl crate::ColumnSpec for ExtrapolatedMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "extrapolated_mag_error";
+}
 
 /// Heliocentric State Vector at reference Epoch
-pub const H_STATE_VECTOR: crate::Column<Table, Vec<f64>> = crate::Column::new("h_state_vector");
+///
+/// Type: `Vec<f64>`
+pub const H_STATE_VECTOR: crate::Column<HStateVector> = crate::Column::new();
+
+/// Identifies the column [`H_STATE_VECTOR`](const@H_STATE_VECTOR).
+pub enum HStateVector {}
+
+impl crate::ColumnSpec for HStateVector {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "h_state_vector";
+}
 
 /// Covariance matrix of the State Vector
-pub const H_STATE_VECTOR_VAR_COVAR_MATRIX: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("h_state_vector_var_covar_matrix");
+///
+/// Type: `Vec<f64>`
+pub const H_STATE_VECTOR_VAR_COVAR_MATRIX: crate::Column<HStateVectorVarCovarMatrix> =
+    crate::Column::new();
+
+/// Identifies the column [`H_STATE_VECTOR_VAR_COVAR_MATRIX`](const@H_STATE_VECTOR_VAR_COVAR_MATRIX).
+pub enum HStateVectorVarCovarMatrix {}
+
+impl crate::ColumnSpec for HStateVectorVarCovarMatrix {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "h_state_vector_var_covar_matrix";
+}
 
 /// Slope of mag-phase
 ///
 /// Unit: mag.deg\*\*-1
-pub const MAG_PHASE_SLOPE: crate::Column<Table, f64> = crate::Column::new("mag_phase_slope");
+///
+/// Type: `f64`
+pub const MAG_PHASE_SLOPE: crate::Column<MagPhaseSlope> = crate::Column::new();
+
+/// Identifies the column [`MAG_PHASE_SLOPE`](const@MAG_PHASE_SLOPE).
+pub enum MagPhaseSlope {}
+
+impl crate::ColumnSpec for MagPhaseSlope {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mag_phase_slope";
+}
 
 /// Slope of mag-phase second solution
 ///
 /// Unit: mag.deg\*\*-1
-pub const MAG_PHASE_SLOPE2: crate::Column<Table, f64> = crate::Column::new("mag_phase_slope2");
+///
+/// Type: `f64`
+pub const MAG_PHASE_SLOPE2: crate::Column<MagPhaseSlope2> = crate::Column::new();
+
+/// Identifies the column [`MAG_PHASE_SLOPE2`](const@MAG_PHASE_SLOPE2).
+pub enum MagPhaseSlope2 {}
+
+impl crate::ColumnSpec for MagPhaseSlope2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mag_phase_slope2";
+}
 
 /// Error in slope of mag-phase
 ///
 /// Unit: mag.deg\*\*-1
-pub const MAG_PHASE_SLOPE_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("mag_phase_slope_error");
+///
+/// Type: `f64`
+pub const MAG_PHASE_SLOPE_ERROR: crate::Column<MagPhaseSlopeError> = crate::Column::new();
+
+/// Identifies the column [`MAG_PHASE_SLOPE_ERROR`](const@MAG_PHASE_SLOPE_ERROR).
+pub enum MagPhaseSlopeError {}
+
+impl crate::ColumnSpec for MagPhaseSlopeError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mag_phase_slope_error";
+}
 
 /// Source number following MPC conventions
-pub const NUMBER_MP: crate::Column<Table, i64> = crate::Column::new("number_mp");
+///
+/// Type: `i64`
+pub const NUMBER_MP: crate::Column<NumberMp> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_MP`](const@NUMBER_MP).
+pub enum NumberMp {}
+
+impl crate::ColumnSpec for NumberMp {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "number_mp";
+}
 
 /// Number of observations
-pub const N_OBSERVATIONS: crate::Column<Table, i32> = crate::Column::new("n_observations");
+///
+/// Type: `i32`
+pub const N_OBSERVATIONS: crate::Column<NObservations> = crate::Column::new();
+
+/// Identifies the column [`N_OBSERVATIONS`](const@N_OBSERVATIONS).
+pub enum NObservations {}
+
+impl crate::ColumnSpec for NObservations {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "n_observations";
+}
 
 /// Number of observations used for the orbital fit
-pub const N_OBSERVATIONS_FIT: crate::Column<Table, i32> = crate::Column::new("n_observations_fit");
+///
+/// Type: `i32`
+pub const N_OBSERVATIONS_FIT: crate::Column<NObservationsFit> = crate::Column::new();
+
+/// Identifies the column [`N_OBSERVATIONS_FIT`](const@N_OBSERVATIONS_FIT).
+pub enum NObservationsFit {}
+
+impl crate::ColumnSpec for NObservationsFit {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "n_observations_fit";
+}
 
 /// Number of transits used for the photometric inversion
-pub const N_PHOTOMETRY_TRANSITS: crate::Column<Table, i32> =
-    crate::Column::new("n_photometry_transits");
+///
+/// Type: `i32`
+pub const N_PHOTOMETRY_TRANSITS: crate::Column<NPhotometryTransits> = crate::Column::new();
+
+/// Identifies the column [`N_PHOTOMETRY_TRANSITS`](const@N_PHOTOMETRY_TRANSITS).
+pub enum NPhotometryTransits {}
+
+impl crate::ColumnSpec for NPhotometryTransits {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "n_photometry_transits";
+}
 
 /// Number of epoch spectra used to compute the average
-pub const N_SPECTRA: crate::Column<Table, i32> = crate::Column::new("n_spectra");
+///
+/// Type: `i32`
+pub const N_SPECTRA: crate::Column<NSpectra> = crate::Column::new();
+
+/// Identifies the column [`N_SPECTRA`](const@N_SPECTRA).
+pub enum NSpectra {}
+
+impl crate::ColumnSpec for NSpectra {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "n_spectra";
+}
 
 /// Variance-covariance matrix on elliptical elements at reference Epoch
-pub const ORBITAL_ELEMENTS_VAR_COVAR_MATRIX: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("orbital_elements_var_covar_matrix");
+///
+/// Type: `Vec<f64>`
+pub const ORBITAL_ELEMENTS_VAR_COVAR_MATRIX: crate::Column<OrbitalElementsVarCovarMatrix> =
+    crate::Column::new();
+
+/// Identifies the column [`ORBITAL_ELEMENTS_VAR_COVAR_MATRIX`](const@ORBITAL_ELEMENTS_VAR_COVAR_MATRIX).
+pub enum OrbitalElementsVarCovarMatrix {}
+
+impl crate::ColumnSpec for OrbitalElementsVarCovarMatrix {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "orbital_elements_var_covar_matrix";
+}
 
 /// Reference rotational phase
-pub const PHI0: crate::Column<Table, f64> = crate::Column::new("phi0");
+///
+/// Type: `f64`
+pub const PHI0: crate::Column<Phi0> = crate::Column::new();
+
+/// Identifies the column [`PHI0`](const@PHI0).
+pub enum Phi0 {}
+
+impl crate::ColumnSpec for Phi0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "phi0";
+}
 
 /// Reference rotational phase second solution
-pub const PHI02: crate::Column<Table, f64> = crate::Column::new("phi02");
+///
+/// Type: `f64`
+pub const PHI02: crate::Column<Phi02> = crate::Column::new();
+
+/// Identifies the column [`PHI02`](const@PHI02).
+pub enum Phi02 {}
+
+impl crate::ColumnSpec for Phi02 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "phi02";
+}
 
 /// Flags on the results of the photometric inversion
-pub const PHOT_INVERSION_FLAGS: crate::Column<Table, i16> =
-    crate::Column::new("phot_inversion_flags");
+///
+/// Type: `i16`
+pub const PHOT_INVERSION_FLAGS: crate::Column<PhotInversionFlags> = crate::Column::new();
+
+/// Identifies the column [`PHOT_INVERSION_FLAGS`](const@PHOT_INVERSION_FLAGS).
+pub enum PhotInversionFlags {}
+
+impl crate::ColumnSpec for PhotInversionFlags {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "phot_inversion_flags";
+}
 
 /// Average residuals of photometry inversion solution
 ///
 /// Unit: mag
-pub const PHOT_INV_SOL_RESIDUALS: crate::Column<Table, f64> =
-    crate::Column::new("phot_inv_sol_residuals");
+///
+/// Type: `f64`
+pub const PHOT_INV_SOL_RESIDUALS: crate::Column<PhotInvSolResiduals> = crate::Column::new();
+
+/// Identifies the column [`PHOT_INV_SOL_RESIDUALS`](const@PHOT_INV_SOL_RESIDUALS).
+pub enum PhotInvSolResiduals {}
+
+impl crate::ColumnSpec for PhotInvSolResiduals {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "phot_inv_sol_residuals";
+}
 
 /// Pole latitude
 ///
 /// Unit: deg
-pub const POLE_LAT: crate::Column<Table, f64> = crate::Column::new("pole_lat");
+///
+/// Type: `f64`
+pub const POLE_LAT: crate::Column<PoleLat> = crate::Column::new();
+
+/// Identifies the column [`POLE_LAT`](const@POLE_LAT).
+pub enum PoleLat {}
+
+impl crate::ColumnSpec for PoleLat {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pole_lat";
+}
 
 /// Pole Latitude second solution
 ///
 /// Unit: deg
-pub const POLE_LAT2: crate::Column<Table, f64> = crate::Column::new("pole_lat2");
+///
+/// Type: `f64`
+pub const POLE_LAT2: crate::Column<PoleLat2> = crate::Column::new();
+
+/// Identifies the column [`POLE_LAT2`](const@POLE_LAT2).
+pub enum PoleLat2 {}
+
+impl crate::ColumnSpec for PoleLat2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pole_lat2";
+}
 
 /// Error in pole latitude
 ///
 /// Unit: deg
-pub const POLE_LAT_ERROR: crate::Column<Table, f64> = crate::Column::new("pole_lat_error");
+///
+/// Type: `f64`
+pub const POLE_LAT_ERROR: crate::Column<PoleLatError> = crate::Column::new();
+
+/// Identifies the column [`POLE_LAT_ERROR`](const@POLE_LAT_ERROR).
+pub enum PoleLatError {}
+
+impl crate::ColumnSpec for PoleLatError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pole_lat_error";
+}
 
 /// Pole longitude
 ///
 /// Unit: deg
-pub const POLE_LONG: crate::Column<Table, f64> = crate::Column::new("pole_long");
+///
+/// Type: `f64`
+pub const POLE_LONG: crate::Column<PoleLong> = crate::Column::new();
+
+/// Identifies the column [`POLE_LONG`](const@POLE_LONG).
+pub enum PoleLong {}
+
+impl crate::ColumnSpec for PoleLong {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pole_long";
+}
 
 /// Pole Longitude second solution
 ///
 /// Unit: deg
-pub const POLE_LONG2: crate::Column<Table, f64> = crate::Column::new("pole_long2");
+///
+/// Type: `f64`
+pub const POLE_LONG2: crate::Column<PoleLong2> = crate::Column::new();
+
+/// Identifies the column [`POLE_LONG2`](const@POLE_LONG2).
+pub enum PoleLong2 {}
+
+impl crate::ColumnSpec for PoleLong2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pole_long2";
+}
 
 /// Error in pole longitude
 ///
 /// Unit: deg
-pub const POLE_LONG_ERROR: crate::Column<Table, f64> = crate::Column::new("pole_long_error");
+///
+/// Type: `f64`
+pub const POLE_LONG_ERROR: crate::Column<PoleLongError> = crate::Column::new();
+
+/// Identifies the column [`POLE_LONG_ERROR`](const@POLE_LONG_ERROR).
+pub enum PoleLongError {}
+
+impl crate::ColumnSpec for PoleLongError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pole_long_error";
+}
 
 /// Epoch of the first accepted transit of the object selected for the computation of the photometric inversion
 ///
 /// Unit: d
-pub const REF_EPOCH_PHOT: crate::Column<Table, f64> = crate::Column::new("ref_epoch_phot");
+///
+/// Type: `f64`
+pub const REF_EPOCH_PHOT: crate::Column<RefEpochPhot> = crate::Column::new();
+
+/// Identifies the column [`REF_EPOCH_PHOT`](const@REF_EPOCH_PHOT).
+pub enum RefEpochPhot {}
+
+impl crate::ColumnSpec for RefEpochPhot {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ref_epoch_phot";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Rotation period
 ///
 /// Unit: h
-pub const SPIN_PERIOD: crate::Column<Table, f64> = crate::Column::new("spin_period");
+///
+/// Type: `f64`
+pub const SPIN_PERIOD: crate::Column<SpinPeriod> = crate::Column::new();
+
+/// Identifies the column [`SPIN_PERIOD`](const@SPIN_PERIOD).
+pub enum SpinPeriod {}
+
+impl crate::ColumnSpec for SpinPeriod {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "spin_period";
+}
 
 /// Error in rotation period
 ///
 /// Unit: h
-pub const SPIN_PERIOD_ERROR: crate::Column<Table, f64> = crate::Column::new("spin_period_error");
+///
+/// Type: `f64`
+pub const SPIN_PERIOD_ERROR: crate::Column<SpinPeriodError> = crate::Column::new();
+
+/// Identifies the column [`SPIN_PERIOD_ERROR`](const@SPIN_PERIOD_ERROR).
+pub enum SpinPeriodError {}
+
+impl crate::ColumnSpec for SpinPeriodError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "spin_period_error";
+}
 
 /// Asteroid taxonomic classification
-pub const TAXONOMIC_CLASS: crate::Column<Table, i16> = crate::Column::new("taxonomic_class");
+///
+/// Type: `i16`
+pub const TAXONOMIC_CLASS: crate::Column<TaxonomicClass> = crate::Column::new();
+
+/// Identifies the column [`TAXONOMIC_CLASS`](const@TAXONOMIC_CLASS).
+pub enum TaxonomicClass {}
+
+impl crate::ColumnSpec for TaxonomicClass {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "taxonomic_class";
+}
 
 /// Probability of alternative classifications
-pub const TAXONOMIC_CLASS_PROBABILITIES: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("taxonomic_class_probabilities");
+///
+/// Type: `Vec<f64>`
+pub const TAXONOMIC_CLASS_PROBABILITIES: crate::Column<TaxonomicClassProbabilities> =
+    crate::Column::new();
+
+/// Identifies the column [`TAXONOMIC_CLASS_PROBABILITIES`](const@TAXONOMIC_CLASS_PROBABILITIES).
+pub enum TaxonomicClassProbabilities {}
+
+impl crate::ColumnSpec for TaxonomicClassProbabilities {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "taxonomic_class_probabilities";
+}
 
 /// Object type
-pub const TYPE: crate::Column<Table, i16> = crate::Column::new("type");
+///
+/// Type: `i16`
+pub const TYPE: crate::Column<Type> = crate::Column::new();
+
+/// Identifies the column [`TYPE`](const@TYPE).
+pub enum Type {}
+
+impl crate::ColumnSpec for Type {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "type";
+}

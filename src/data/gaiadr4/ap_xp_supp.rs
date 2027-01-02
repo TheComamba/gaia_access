@@ -17,1359 +17,3862 @@ pub fn query() -> crate::Query<Table> {
 /// Extinction in BP band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABP_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("abp_gspphot_a");
+///
+/// Type: `f32`
+pub const ABP_GSPPHOT_A: crate::Column<AbpGspphotA> = crate::Column::new();
+
+/// Identifies the column [`ABP_GSPPHOT_A`](const@ABP_GSPPHOT_A).
+pub enum AbpGspphotA {}
+
+impl crate::ColumnSpec for AbpGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abp_gspphot_a";
+}
 
 /// Lower confidence level (16%) of extinction in BP band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABP_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("abp_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const ABP_GSPPHOT_A_LOWER: crate::Column<AbpGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`ABP_GSPPHOT_A_LOWER`](const@ABP_GSPPHOT_A_LOWER).
+pub enum AbpGspphotALower {}
+
+impl crate::ColumnSpec for AbpGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abp_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of extinction in BP band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABP_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("abp_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const ABP_GSPPHOT_A_UPPER: crate::Column<AbpGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`ABP_GSPPHOT_A_UPPER`](const@ABP_GSPPHOT_A_UPPER).
+pub enum AbpGspphotAUpper {}
+
+impl crate::ColumnSpec for AbpGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abp_gspphot_a_upper";
+}
 
 /// Extinction in BP band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABP_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("abp_gspphot_marcs");
+///
+/// Type: `f32`
+pub const ABP_GSPPHOT_MARCS: crate::Column<AbpGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`ABP_GSPPHOT_MARCS`](const@ABP_GSPPHOT_MARCS).
+pub enum AbpGspphotMarcs {}
+
+impl crate::ColumnSpec for AbpGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abp_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of extinction in BP band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABP_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("abp_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const ABP_GSPPHOT_MARCS_LOWER: crate::Column<AbpGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`ABP_GSPPHOT_MARCS_LOWER`](const@ABP_GSPPHOT_MARCS_LOWER).
+pub enum AbpGspphotMarcsLower {}
+
+impl crate::ColumnSpec for AbpGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abp_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of extinction in BP band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABP_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("abp_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const ABP_GSPPHOT_MARCS_UPPER: crate::Column<AbpGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`ABP_GSPPHOT_MARCS_UPPER`](const@ABP_GSPPHOT_MARCS_UPPER).
+pub enum AbpGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for AbpGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abp_gspphot_marcs_upper";
+}
 
 /// Extinction in BP band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABP_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("abp_gspphot_ob");
+///
+/// Type: `f32`
+pub const ABP_GSPPHOT_OB: crate::Column<AbpGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`ABP_GSPPHOT_OB`](const@ABP_GSPPHOT_OB).
+pub enum AbpGspphotOb {}
+
+impl crate::ColumnSpec for AbpGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abp_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of extinction in BP band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABP_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("abp_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const ABP_GSPPHOT_OB_LOWER: crate::Column<AbpGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`ABP_GSPPHOT_OB_LOWER`](const@ABP_GSPPHOT_OB_LOWER).
+pub enum AbpGspphotObLower {}
+
+impl crate::ColumnSpec for AbpGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abp_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of extinction in BP band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABP_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("abp_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const ABP_GSPPHOT_OB_UPPER: crate::Column<AbpGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`ABP_GSPPHOT_OB_UPPER`](const@ABP_GSPPHOT_OB_UPPER).
+pub enum AbpGspphotObUpper {}
+
+impl crate::ColumnSpec for AbpGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abp_gspphot_ob_upper";
+}
 
 /// Absolute magnitude in G band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_G_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("absmag_g_gspphot_a");
+///
+/// Type: `f32`
+pub const ABSMAG_G_GSPPHOT_A: crate::Column<AbsmagGGspphotA> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_G_GSPPHOT_A`](const@ABSMAG_G_GSPPHOT_A).
+pub enum AbsmagGGspphotA {}
+
+impl crate::ColumnSpec for AbsmagGGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_g_gspphot_a";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in G band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_G_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_g_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_G_GSPPHOT_A_LOWER: crate::Column<AbsmagGGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_G_GSPPHOT_A_LOWER`](const@ABSMAG_G_GSPPHOT_A_LOWER).
+pub enum AbsmagGGspphotALower {}
+
+impl crate::ColumnSpec for AbsmagGGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_g_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in G band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_G_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_g_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_G_GSPPHOT_A_UPPER: crate::Column<AbsmagGGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_G_GSPPHOT_A_UPPER`](const@ABSMAG_G_GSPPHOT_A_UPPER).
+pub enum AbsmagGGspphotAUpper {}
+
+impl crate::ColumnSpec for AbsmagGGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_g_gspphot_a_upper";
+}
 
 /// Absolute magnitude in G band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_G_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("absmag_g_gspphot_marcs");
+///
+/// Type: `f32`
+pub const ABSMAG_G_GSPPHOT_MARCS: crate::Column<AbsmagGGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_G_GSPPHOT_MARCS`](const@ABSMAG_G_GSPPHOT_MARCS).
+pub enum AbsmagGGspphotMarcs {}
+
+impl crate::ColumnSpec for AbsmagGGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_g_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in G band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_G_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_g_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_G_GSPPHOT_MARCS_LOWER: crate::Column<AbsmagGGspphotMarcsLower> =
+    crate::Column::new();
+
+/// Identifies the column [`ABSMAG_G_GSPPHOT_MARCS_LOWER`](const@ABSMAG_G_GSPPHOT_MARCS_LOWER).
+pub enum AbsmagGGspphotMarcsLower {}
+
+impl crate::ColumnSpec for AbsmagGGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_g_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in G band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_G_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_g_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_G_GSPPHOT_MARCS_UPPER: crate::Column<AbsmagGGspphotMarcsUpper> =
+    crate::Column::new();
+
+/// Identifies the column [`ABSMAG_G_GSPPHOT_MARCS_UPPER`](const@ABSMAG_G_GSPPHOT_MARCS_UPPER).
+pub enum AbsmagGGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for AbsmagGGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_g_gspphot_marcs_upper";
+}
 
 /// Absolute magnitude in G band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_G_GSPPHOT_OB: crate::Column<Table, f32> =
-    crate::Column::new("absmag_g_gspphot_ob");
+///
+/// Type: `f32`
+pub const ABSMAG_G_GSPPHOT_OB: crate::Column<AbsmagGGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_G_GSPPHOT_OB`](const@ABSMAG_G_GSPPHOT_OB).
+pub enum AbsmagGGspphotOb {}
+
+impl crate::ColumnSpec for AbsmagGGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_g_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in G band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_G_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_g_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_G_GSPPHOT_OB_LOWER: crate::Column<AbsmagGGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_G_GSPPHOT_OB_LOWER`](const@ABSMAG_G_GSPPHOT_OB_LOWER).
+pub enum AbsmagGGspphotObLower {}
+
+impl crate::ColumnSpec for AbsmagGGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_g_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in G band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_G_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_g_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_G_GSPPHOT_OB_UPPER: crate::Column<AbsmagGGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_G_GSPPHOT_OB_UPPER`](const@ABSMAG_G_GSPPHOT_OB_UPPER).
+pub enum AbsmagGGspphotObUpper {}
+
+impl crate::ColumnSpec for AbsmagGGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_g_gspphot_ob_upper";
+}
 
 /// Absolute magnitude in 2MASS H band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_H_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("absmag_h_gspphot_a");
+///
+/// Type: `f32`
+pub const ABSMAG_H_GSPPHOT_A: crate::Column<AbsmagHGspphotA> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_H_GSPPHOT_A`](const@ABSMAG_H_GSPPHOT_A).
+pub enum AbsmagHGspphotA {}
+
+impl crate::ColumnSpec for AbsmagHGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_h_gspphot_a";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in 2MASS H band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_H_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_h_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_H_GSPPHOT_A_LOWER: crate::Column<AbsmagHGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_H_GSPPHOT_A_LOWER`](const@ABSMAG_H_GSPPHOT_A_LOWER).
+pub enum AbsmagHGspphotALower {}
+
+impl crate::ColumnSpec for AbsmagHGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_h_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in 2MASS H band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_H_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_h_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_H_GSPPHOT_A_UPPER: crate::Column<AbsmagHGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_H_GSPPHOT_A_UPPER`](const@ABSMAG_H_GSPPHOT_A_UPPER).
+pub enum AbsmagHGspphotAUpper {}
+
+impl crate::ColumnSpec for AbsmagHGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_h_gspphot_a_upper";
+}
 
 /// Absolute magnitude in 2MASS H band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_H_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("absmag_h_gspphot_marcs");
+///
+/// Type: `f32`
+pub const ABSMAG_H_GSPPHOT_MARCS: crate::Column<AbsmagHGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_H_GSPPHOT_MARCS`](const@ABSMAG_H_GSPPHOT_MARCS).
+pub enum AbsmagHGspphotMarcs {}
+
+impl crate::ColumnSpec for AbsmagHGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_h_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in 2MASS H band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_H_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_h_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_H_GSPPHOT_MARCS_LOWER: crate::Column<AbsmagHGspphotMarcsLower> =
+    crate::Column::new();
+
+/// Identifies the column [`ABSMAG_H_GSPPHOT_MARCS_LOWER`](const@ABSMAG_H_GSPPHOT_MARCS_LOWER).
+pub enum AbsmagHGspphotMarcsLower {}
+
+impl crate::ColumnSpec for AbsmagHGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_h_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in 2MASS H band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_H_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_h_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_H_GSPPHOT_MARCS_UPPER: crate::Column<AbsmagHGspphotMarcsUpper> =
+    crate::Column::new();
+
+/// Identifies the column [`ABSMAG_H_GSPPHOT_MARCS_UPPER`](const@ABSMAG_H_GSPPHOT_MARCS_UPPER).
+pub enum AbsmagHGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for AbsmagHGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_h_gspphot_marcs_upper";
+}
 
 /// Absolute magnitude in 2MASS H band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_H_GSPPHOT_OB: crate::Column<Table, f32> =
-    crate::Column::new("absmag_h_gspphot_ob");
+///
+/// Type: `f32`
+pub const ABSMAG_H_GSPPHOT_OB: crate::Column<AbsmagHGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_H_GSPPHOT_OB`](const@ABSMAG_H_GSPPHOT_OB).
+pub enum AbsmagHGspphotOb {}
+
+impl crate::ColumnSpec for AbsmagHGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_h_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in 2MASS H band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_H_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_h_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_H_GSPPHOT_OB_LOWER: crate::Column<AbsmagHGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_H_GSPPHOT_OB_LOWER`](const@ABSMAG_H_GSPPHOT_OB_LOWER).
+pub enum AbsmagHGspphotObLower {}
+
+impl crate::ColumnSpec for AbsmagHGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_h_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in 2MASS H band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_H_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_h_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_H_GSPPHOT_OB_UPPER: crate::Column<AbsmagHGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_H_GSPPHOT_OB_UPPER`](const@ABSMAG_H_GSPPHOT_OB_UPPER).
+pub enum AbsmagHGspphotObUpper {}
+
+impl crate::ColumnSpec for AbsmagHGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_h_gspphot_ob_upper";
+}
 
 /// Absolute magnitude in 2MASS J band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_J_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("absmag_j_gspphot_a");
+///
+/// Type: `f32`
+pub const ABSMAG_J_GSPPHOT_A: crate::Column<AbsmagJGspphotA> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_J_GSPPHOT_A`](const@ABSMAG_J_GSPPHOT_A).
+pub enum AbsmagJGspphotA {}
+
+impl crate::ColumnSpec for AbsmagJGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_j_gspphot_a";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in 2MASS J band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_J_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_j_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_J_GSPPHOT_A_LOWER: crate::Column<AbsmagJGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_J_GSPPHOT_A_LOWER`](const@ABSMAG_J_GSPPHOT_A_LOWER).
+pub enum AbsmagJGspphotALower {}
+
+impl crate::ColumnSpec for AbsmagJGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_j_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in 2MASS J band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_J_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_j_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_J_GSPPHOT_A_UPPER: crate::Column<AbsmagJGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_J_GSPPHOT_A_UPPER`](const@ABSMAG_J_GSPPHOT_A_UPPER).
+pub enum AbsmagJGspphotAUpper {}
+
+impl crate::ColumnSpec for AbsmagJGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_j_gspphot_a_upper";
+}
 
 /// Absolute magnitude in 2MASS J band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_J_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("absmag_j_gspphot_marcs");
+///
+/// Type: `f32`
+pub const ABSMAG_J_GSPPHOT_MARCS: crate::Column<AbsmagJGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_J_GSPPHOT_MARCS`](const@ABSMAG_J_GSPPHOT_MARCS).
+pub enum AbsmagJGspphotMarcs {}
+
+impl crate::ColumnSpec for AbsmagJGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_j_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in 2MASS J band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_J_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_j_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_J_GSPPHOT_MARCS_LOWER: crate::Column<AbsmagJGspphotMarcsLower> =
+    crate::Column::new();
+
+/// Identifies the column [`ABSMAG_J_GSPPHOT_MARCS_LOWER`](const@ABSMAG_J_GSPPHOT_MARCS_LOWER).
+pub enum AbsmagJGspphotMarcsLower {}
+
+impl crate::ColumnSpec for AbsmagJGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_j_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in 2MASS J band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_J_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_j_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_J_GSPPHOT_MARCS_UPPER: crate::Column<AbsmagJGspphotMarcsUpper> =
+    crate::Column::new();
+
+/// Identifies the column [`ABSMAG_J_GSPPHOT_MARCS_UPPER`](const@ABSMAG_J_GSPPHOT_MARCS_UPPER).
+pub enum AbsmagJGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for AbsmagJGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_j_gspphot_marcs_upper";
+}
 
 /// Absolute magnitude in 2MASS J band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_J_GSPPHOT_OB: crate::Column<Table, f32> =
-    crate::Column::new("absmag_j_gspphot_ob");
+///
+/// Type: `f32`
+pub const ABSMAG_J_GSPPHOT_OB: crate::Column<AbsmagJGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_J_GSPPHOT_OB`](const@ABSMAG_J_GSPPHOT_OB).
+pub enum AbsmagJGspphotOb {}
+
+impl crate::ColumnSpec for AbsmagJGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_j_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in 2MASS J band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_J_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_j_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_J_GSPPHOT_OB_LOWER: crate::Column<AbsmagJGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_J_GSPPHOT_OB_LOWER`](const@ABSMAG_J_GSPPHOT_OB_LOWER).
+pub enum AbsmagJGspphotObLower {}
+
+impl crate::ColumnSpec for AbsmagJGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_j_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in 2MASS J band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_J_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_j_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_J_GSPPHOT_OB_UPPER: crate::Column<AbsmagJGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_J_GSPPHOT_OB_UPPER`](const@ABSMAG_J_GSPPHOT_OB_UPPER).
+pub enum AbsmagJGspphotObUpper {}
+
+impl crate::ColumnSpec for AbsmagJGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_j_gspphot_ob_upper";
+}
 
 /// Absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_KS_GSPPHOT_A: crate::Column<Table, f32> =
-    crate::Column::new("absmag_ks_gspphot_a");
+///
+/// Type: `f32`
+pub const ABSMAG_KS_GSPPHOT_A: crate::Column<AbsmagKsGspphotA> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_KS_GSPPHOT_A`](const@ABSMAG_KS_GSPPHOT_A).
+pub enum AbsmagKsGspphotA {}
+
+impl crate::ColumnSpec for AbsmagKsGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_ks_gspphot_a";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_KS_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_ks_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_KS_GSPPHOT_A_LOWER: crate::Column<AbsmagKsGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_KS_GSPPHOT_A_LOWER`](const@ABSMAG_KS_GSPPHOT_A_LOWER).
+pub enum AbsmagKsGspphotALower {}
+
+impl crate::ColumnSpec for AbsmagKsGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_ks_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_KS_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_ks_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_KS_GSPPHOT_A_UPPER: crate::Column<AbsmagKsGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_KS_GSPPHOT_A_UPPER`](const@ABSMAG_KS_GSPPHOT_A_UPPER).
+pub enum AbsmagKsGspphotAUpper {}
+
+impl crate::ColumnSpec for AbsmagKsGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_ks_gspphot_a_upper";
+}
 
 /// Absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_KS_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("absmag_ks_gspphot_marcs");
+///
+/// Type: `f32`
+pub const ABSMAG_KS_GSPPHOT_MARCS: crate::Column<AbsmagKsGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_KS_GSPPHOT_MARCS`](const@ABSMAG_KS_GSPPHOT_MARCS).
+pub enum AbsmagKsGspphotMarcs {}
+
+impl crate::ColumnSpec for AbsmagKsGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_ks_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_KS_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_ks_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_KS_GSPPHOT_MARCS_LOWER: crate::Column<AbsmagKsGspphotMarcsLower> =
+    crate::Column::new();
+
+/// Identifies the column [`ABSMAG_KS_GSPPHOT_MARCS_LOWER`](const@ABSMAG_KS_GSPPHOT_MARCS_LOWER).
+pub enum AbsmagKsGspphotMarcsLower {}
+
+impl crate::ColumnSpec for AbsmagKsGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_ks_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_KS_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_ks_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_KS_GSPPHOT_MARCS_UPPER: crate::Column<AbsmagKsGspphotMarcsUpper> =
+    crate::Column::new();
+
+/// Identifies the column [`ABSMAG_KS_GSPPHOT_MARCS_UPPER`](const@ABSMAG_KS_GSPPHOT_MARCS_UPPER).
+pub enum AbsmagKsGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for AbsmagKsGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_ks_gspphot_marcs_upper";
+}
 
 /// Absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_KS_GSPPHOT_OB: crate::Column<Table, f32> =
-    crate::Column::new("absmag_ks_gspphot_ob");
+///
+/// Type: `f32`
+pub const ABSMAG_KS_GSPPHOT_OB: crate::Column<AbsmagKsGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_KS_GSPPHOT_OB`](const@ABSMAG_KS_GSPPHOT_OB).
+pub enum AbsmagKsGspphotOb {}
+
+impl crate::ColumnSpec for AbsmagKsGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_ks_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_KS_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_ks_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_KS_GSPPHOT_OB_LOWER: crate::Column<AbsmagKsGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_KS_GSPPHOT_OB_LOWER`](const@ABSMAG_KS_GSPPHOT_OB_LOWER).
+pub enum AbsmagKsGspphotObLower {}
+
+impl crate::ColumnSpec for AbsmagKsGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_ks_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_KS_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_ks_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_KS_GSPPHOT_OB_UPPER: crate::Column<AbsmagKsGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_KS_GSPPHOT_OB_UPPER`](const@ABSMAG_KS_GSPPHOT_OB_UPPER).
+pub enum AbsmagKsGspphotObUpper {}
+
+impl crate::ColumnSpec for AbsmagKsGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_ks_gspphot_ob_upper";
+}
 
 /// Absolute magnitude in WISE W1 band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W1_GSPPHOT_A: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w1_gspphot_a");
+///
+/// Type: `f32`
+pub const ABSMAG_W1_GSPPHOT_A: crate::Column<AbsmagW1GspphotA> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W1_GSPPHOT_A`](const@ABSMAG_W1_GSPPHOT_A).
+pub enum AbsmagW1GspphotA {}
+
+impl crate::ColumnSpec for AbsmagW1GspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w1_gspphot_a";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in WISE W1 band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W1_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w1_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_W1_GSPPHOT_A_LOWER: crate::Column<AbsmagW1GspphotALower> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W1_GSPPHOT_A_LOWER`](const@ABSMAG_W1_GSPPHOT_A_LOWER).
+pub enum AbsmagW1GspphotALower {}
+
+impl crate::ColumnSpec for AbsmagW1GspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w1_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in WISE W1 band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W1_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w1_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_W1_GSPPHOT_A_UPPER: crate::Column<AbsmagW1GspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W1_GSPPHOT_A_UPPER`](const@ABSMAG_W1_GSPPHOT_A_UPPER).
+pub enum AbsmagW1GspphotAUpper {}
+
+impl crate::ColumnSpec for AbsmagW1GspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w1_gspphot_a_upper";
+}
 
 /// Absolute magnitude in WISE W1 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W1_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w1_gspphot_marcs");
+///
+/// Type: `f32`
+pub const ABSMAG_W1_GSPPHOT_MARCS: crate::Column<AbsmagW1GspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W1_GSPPHOT_MARCS`](const@ABSMAG_W1_GSPPHOT_MARCS).
+pub enum AbsmagW1GspphotMarcs {}
+
+impl crate::ColumnSpec for AbsmagW1GspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w1_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in WISE W1 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W1_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w1_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_W1_GSPPHOT_MARCS_LOWER: crate::Column<AbsmagW1GspphotMarcsLower> =
+    crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W1_GSPPHOT_MARCS_LOWER`](const@ABSMAG_W1_GSPPHOT_MARCS_LOWER).
+pub enum AbsmagW1GspphotMarcsLower {}
+
+impl crate::ColumnSpec for AbsmagW1GspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w1_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in WISE W1 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W1_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w1_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_W1_GSPPHOT_MARCS_UPPER: crate::Column<AbsmagW1GspphotMarcsUpper> =
+    crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W1_GSPPHOT_MARCS_UPPER`](const@ABSMAG_W1_GSPPHOT_MARCS_UPPER).
+pub enum AbsmagW1GspphotMarcsUpper {}
+
+impl crate::ColumnSpec for AbsmagW1GspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w1_gspphot_marcs_upper";
+}
 
 /// Absolute magnitude in WISE W1 band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W1_GSPPHOT_OB: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w1_gspphot_ob");
+///
+/// Type: `f32`
+pub const ABSMAG_W1_GSPPHOT_OB: crate::Column<AbsmagW1GspphotOb> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W1_GSPPHOT_OB`](const@ABSMAG_W1_GSPPHOT_OB).
+pub enum AbsmagW1GspphotOb {}
+
+impl crate::ColumnSpec for AbsmagW1GspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w1_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in WISE W1 band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W1_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w1_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_W1_GSPPHOT_OB_LOWER: crate::Column<AbsmagW1GspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W1_GSPPHOT_OB_LOWER`](const@ABSMAG_W1_GSPPHOT_OB_LOWER).
+pub enum AbsmagW1GspphotObLower {}
+
+impl crate::ColumnSpec for AbsmagW1GspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w1_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in WISE W1 band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W1_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w1_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_W1_GSPPHOT_OB_UPPER: crate::Column<AbsmagW1GspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W1_GSPPHOT_OB_UPPER`](const@ABSMAG_W1_GSPPHOT_OB_UPPER).
+pub enum AbsmagW1GspphotObUpper {}
+
+impl crate::ColumnSpec for AbsmagW1GspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w1_gspphot_ob_upper";
+}
 
 /// Absolute magnitude in WISE W2 band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W2_GSPPHOT_A: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w2_gspphot_a");
+///
+/// Type: `f32`
+pub const ABSMAG_W2_GSPPHOT_A: crate::Column<AbsmagW2GspphotA> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W2_GSPPHOT_A`](const@ABSMAG_W2_GSPPHOT_A).
+pub enum AbsmagW2GspphotA {}
+
+impl crate::ColumnSpec for AbsmagW2GspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w2_gspphot_a";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in WISE W2 band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W2_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w2_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_W2_GSPPHOT_A_LOWER: crate::Column<AbsmagW2GspphotALower> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W2_GSPPHOT_A_LOWER`](const@ABSMAG_W2_GSPPHOT_A_LOWER).
+pub enum AbsmagW2GspphotALower {}
+
+impl crate::ColumnSpec for AbsmagW2GspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w2_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in WISE W2 band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W2_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w2_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_W2_GSPPHOT_A_UPPER: crate::Column<AbsmagW2GspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W2_GSPPHOT_A_UPPER`](const@ABSMAG_W2_GSPPHOT_A_UPPER).
+pub enum AbsmagW2GspphotAUpper {}
+
+impl crate::ColumnSpec for AbsmagW2GspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w2_gspphot_a_upper";
+}
 
 /// Absolute magnitude in WISE W2 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W2_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w2_gspphot_marcs");
+///
+/// Type: `f32`
+pub const ABSMAG_W2_GSPPHOT_MARCS: crate::Column<AbsmagW2GspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W2_GSPPHOT_MARCS`](const@ABSMAG_W2_GSPPHOT_MARCS).
+pub enum AbsmagW2GspphotMarcs {}
+
+impl crate::ColumnSpec for AbsmagW2GspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w2_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in WISE W2 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W2_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w2_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_W2_GSPPHOT_MARCS_LOWER: crate::Column<AbsmagW2GspphotMarcsLower> =
+    crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W2_GSPPHOT_MARCS_LOWER`](const@ABSMAG_W2_GSPPHOT_MARCS_LOWER).
+pub enum AbsmagW2GspphotMarcsLower {}
+
+impl crate::ColumnSpec for AbsmagW2GspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w2_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in WISE W2 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W2_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w2_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_W2_GSPPHOT_MARCS_UPPER: crate::Column<AbsmagW2GspphotMarcsUpper> =
+    crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W2_GSPPHOT_MARCS_UPPER`](const@ABSMAG_W2_GSPPHOT_MARCS_UPPER).
+pub enum AbsmagW2GspphotMarcsUpper {}
+
+impl crate::ColumnSpec for AbsmagW2GspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w2_gspphot_marcs_upper";
+}
 
 /// Absolute magnitude in WISE W2 band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W2_GSPPHOT_OB: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w2_gspphot_ob");
+///
+/// Type: `f32`
+pub const ABSMAG_W2_GSPPHOT_OB: crate::Column<AbsmagW2GspphotOb> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W2_GSPPHOT_OB`](const@ABSMAG_W2_GSPPHOT_OB).
+pub enum AbsmagW2GspphotOb {}
+
+impl crate::ColumnSpec for AbsmagW2GspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w2_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of absolute magnitude in WISE W2 band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W2_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w2_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const ABSMAG_W2_GSPPHOT_OB_LOWER: crate::Column<AbsmagW2GspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W2_GSPPHOT_OB_LOWER`](const@ABSMAG_W2_GSPPHOT_OB_LOWER).
+pub enum AbsmagW2GspphotObLower {}
+
+impl crate::ColumnSpec for AbsmagW2GspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w2_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude in WISE W2 band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABSMAG_W2_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("absmag_w2_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const ABSMAG_W2_GSPPHOT_OB_UPPER: crate::Column<AbsmagW2GspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`ABSMAG_W2_GSPPHOT_OB_UPPER`](const@ABSMAG_W2_GSPPHOT_OB_UPPER).
+pub enum AbsmagW2GspphotObUpper {}
+
+impl crate::ColumnSpec for AbsmagW2GspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "absmag_w2_gspphot_ob_upper";
+}
 
 /// Age from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: Gyr
-pub const AGE_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("age_gspphot_a");
+///
+/// Type: `f32`
+pub const AGE_GSPPHOT_A: crate::Column<AgeGspphotA> = crate::Column::new();
+
+/// Identifies the column [`AGE_GSPPHOT_A`](const@AGE_GSPPHOT_A).
+pub enum AgeGspphotA {}
+
+impl crate::ColumnSpec for AgeGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_gspphot_a";
+}
 
 /// Lower confidence level (16%) of age from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: Gyr
-pub const AGE_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("age_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const AGE_GSPPHOT_A_LOWER: crate::Column<AgeGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`AGE_GSPPHOT_A_LOWER`](const@AGE_GSPPHOT_A_LOWER).
+pub enum AgeGspphotALower {}
+
+impl crate::ColumnSpec for AgeGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of age from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: Gyr
-pub const AGE_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("age_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const AGE_GSPPHOT_A_UPPER: crate::Column<AgeGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`AGE_GSPPHOT_A_UPPER`](const@AGE_GSPPHOT_A_UPPER).
+pub enum AgeGspphotAUpper {}
+
+impl crate::ColumnSpec for AgeGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_gspphot_a_upper";
+}
 
 /// Age from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: Gyr
-pub const AGE_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("age_gspphot_marcs");
+///
+/// Type: `f32`
+pub const AGE_GSPPHOT_MARCS: crate::Column<AgeGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`AGE_GSPPHOT_MARCS`](const@AGE_GSPPHOT_MARCS).
+pub enum AgeGspphotMarcs {}
+
+impl crate::ColumnSpec for AgeGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of age from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: Gyr
-pub const AGE_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("age_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const AGE_GSPPHOT_MARCS_LOWER: crate::Column<AgeGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`AGE_GSPPHOT_MARCS_LOWER`](const@AGE_GSPPHOT_MARCS_LOWER).
+pub enum AgeGspphotMarcsLower {}
+
+impl crate::ColumnSpec for AgeGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of age from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: Gyr
-pub const AGE_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("age_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const AGE_GSPPHOT_MARCS_UPPER: crate::Column<AgeGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`AGE_GSPPHOT_MARCS_UPPER`](const@AGE_GSPPHOT_MARCS_UPPER).
+pub enum AgeGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for AgeGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_gspphot_marcs_upper";
+}
 
 /// Age from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: Gyr
-pub const AGE_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("age_gspphot_ob");
+///
+/// Type: `f32`
+pub const AGE_GSPPHOT_OB: crate::Column<AgeGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`AGE_GSPPHOT_OB`](const@AGE_GSPPHOT_OB).
+pub enum AgeGspphotOb {}
+
+impl crate::ColumnSpec for AgeGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of age from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: Gyr
-pub const AGE_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("age_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const AGE_GSPPHOT_OB_LOWER: crate::Column<AgeGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`AGE_GSPPHOT_OB_LOWER`](const@AGE_GSPPHOT_OB_LOWER).
+pub enum AgeGspphotObLower {}
+
+impl crate::ColumnSpec for AgeGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of age from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: Gyr
-pub const AGE_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("age_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const AGE_GSPPHOT_OB_UPPER: crate::Column<AgeGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`AGE_GSPPHOT_OB_UPPER`](const@AGE_GSPPHOT_OB_UPPER).
+pub enum AgeGspphotObUpper {}
+
+impl crate::ColumnSpec for AgeGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_gspphot_ob_upper";
+}
 
 /// Extinction in G band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AG_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("ag_gspphot_a");
+///
+/// Type: `f32`
+pub const AG_GSPPHOT_A: crate::Column<AgGspphotA> = crate::Column::new();
+
+/// Identifies the column [`AG_GSPPHOT_A`](const@AG_GSPPHOT_A).
+pub enum AgGspphotA {}
+
+impl crate::ColumnSpec for AgGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_gspphot_a";
+}
 
 /// Lower confidence level (16%) of extinction in G band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AG_GSPPHOT_A_LOWER: crate::Column<Table, f32> = crate::Column::new("ag_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const AG_GSPPHOT_A_LOWER: crate::Column<AgGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`AG_GSPPHOT_A_LOWER`](const@AG_GSPPHOT_A_LOWER).
+pub enum AgGspphotALower {}
+
+impl crate::ColumnSpec for AgGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of extinction in G band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AG_GSPPHOT_A_UPPER: crate::Column<Table, f32> = crate::Column::new("ag_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const AG_GSPPHOT_A_UPPER: crate::Column<AgGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`AG_GSPPHOT_A_UPPER`](const@AG_GSPPHOT_A_UPPER).
+pub enum AgGspphotAUpper {}
+
+impl crate::ColumnSpec for AgGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_gspphot_a_upper";
+}
 
 /// Extinction in G band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AG_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("ag_gspphot_marcs");
+///
+/// Type: `f32`
+pub const AG_GSPPHOT_MARCS: crate::Column<AgGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`AG_GSPPHOT_MARCS`](const@AG_GSPPHOT_MARCS).
+pub enum AgGspphotMarcs {}
+
+impl crate::ColumnSpec for AgGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of extinction in G band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AG_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("ag_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const AG_GSPPHOT_MARCS_LOWER: crate::Column<AgGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`AG_GSPPHOT_MARCS_LOWER`](const@AG_GSPPHOT_MARCS_LOWER).
+pub enum AgGspphotMarcsLower {}
+
+impl crate::ColumnSpec for AgGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of extinction in G band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AG_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("ag_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const AG_GSPPHOT_MARCS_UPPER: crate::Column<AgGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`AG_GSPPHOT_MARCS_UPPER`](const@AG_GSPPHOT_MARCS_UPPER).
+pub enum AgGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for AgGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_gspphot_marcs_upper";
+}
 
 /// Extinction in G band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AG_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("ag_gspphot_ob");
+///
+/// Type: `f32`
+pub const AG_GSPPHOT_OB: crate::Column<AgGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`AG_GSPPHOT_OB`](const@AG_GSPPHOT_OB).
+pub enum AgGspphotOb {}
+
+impl crate::ColumnSpec for AgGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of extinction in G band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AG_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("ag_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const AG_GSPPHOT_OB_LOWER: crate::Column<AgGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`AG_GSPPHOT_OB_LOWER`](const@AG_GSPPHOT_OB_LOWER).
+pub enum AgGspphotObLower {}
+
+impl crate::ColumnSpec for AgGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of extinction in G band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AG_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("ag_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const AG_GSPPHOT_OB_UPPER: crate::Column<AgGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`AG_GSPPHOT_OB_UPPER`](const@AG_GSPPHOT_OB_UPPER).
+pub enum AgGspphotObUpper {}
+
+impl crate::ColumnSpec for AgGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_gspphot_ob_upper";
+}
 
 /// Extinction in 2MASS H band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AH_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("ah_gspphot_a");
+///
+/// Type: `f32`
+pub const AH_GSPPHOT_A: crate::Column<AhGspphotA> = crate::Column::new();
+
+/// Identifies the column [`AH_GSPPHOT_A`](const@AH_GSPPHOT_A).
+pub enum AhGspphotA {}
+
+impl crate::ColumnSpec for AhGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ah_gspphot_a";
+}
 
 /// Lower confidence level (16%) of extinction in 2MASS H band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AH_GSPPHOT_A_LOWER: crate::Column<Table, f32> = crate::Column::new("ah_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const AH_GSPPHOT_A_LOWER: crate::Column<AhGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`AH_GSPPHOT_A_LOWER`](const@AH_GSPPHOT_A_LOWER).
+pub enum AhGspphotALower {}
+
+impl crate::ColumnSpec for AhGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ah_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of extinction in 2MASS H band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AH_GSPPHOT_A_UPPER: crate::Column<Table, f32> = crate::Column::new("ah_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const AH_GSPPHOT_A_UPPER: crate::Column<AhGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`AH_GSPPHOT_A_UPPER`](const@AH_GSPPHOT_A_UPPER).
+pub enum AhGspphotAUpper {}
+
+impl crate::ColumnSpec for AhGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ah_gspphot_a_upper";
+}
 
 /// Extinction in 2MASS H band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AH_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("ah_gspphot_marcs");
+///
+/// Type: `f32`
+pub const AH_GSPPHOT_MARCS: crate::Column<AhGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`AH_GSPPHOT_MARCS`](const@AH_GSPPHOT_MARCS).
+pub enum AhGspphotMarcs {}
+
+impl crate::ColumnSpec for AhGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ah_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of extinction in 2MASS H band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AH_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("ah_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const AH_GSPPHOT_MARCS_LOWER: crate::Column<AhGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`AH_GSPPHOT_MARCS_LOWER`](const@AH_GSPPHOT_MARCS_LOWER).
+pub enum AhGspphotMarcsLower {}
+
+impl crate::ColumnSpec for AhGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ah_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of extinction in 2MASS H band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AH_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("ah_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const AH_GSPPHOT_MARCS_UPPER: crate::Column<AhGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`AH_GSPPHOT_MARCS_UPPER`](const@AH_GSPPHOT_MARCS_UPPER).
+pub enum AhGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for AhGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ah_gspphot_marcs_upper";
+}
 
 /// Extinction in 2MASS H band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AH_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("ah_gspphot_ob");
+///
+/// Type: `f32`
+pub const AH_GSPPHOT_OB: crate::Column<AhGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`AH_GSPPHOT_OB`](const@AH_GSPPHOT_OB).
+pub enum AhGspphotOb {}
+
+impl crate::ColumnSpec for AhGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ah_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of extinction in 2MASS H band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AH_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("ah_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const AH_GSPPHOT_OB_LOWER: crate::Column<AhGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`AH_GSPPHOT_OB_LOWER`](const@AH_GSPPHOT_OB_LOWER).
+pub enum AhGspphotObLower {}
+
+impl crate::ColumnSpec for AhGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ah_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of extinction in 2MASS H band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AH_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("ah_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const AH_GSPPHOT_OB_UPPER: crate::Column<AhGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`AH_GSPPHOT_OB_UPPER`](const@AH_GSPPHOT_OB_UPPER).
+pub enum AhGspphotObUpper {}
+
+impl crate::ColumnSpec for AhGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ah_gspphot_ob_upper";
+}
 
 /// Extinction in 2MASS J band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AJ_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("aj_gspphot_a");
+///
+/// Type: `f32`
+pub const AJ_GSPPHOT_A: crate::Column<AjGspphotA> = crate::Column::new();
+
+/// Identifies the column [`AJ_GSPPHOT_A`](const@AJ_GSPPHOT_A).
+pub enum AjGspphotA {}
+
+impl crate::ColumnSpec for AjGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aj_gspphot_a";
+}
 
 /// Lower confidence level (16%) of extinction in 2MASS J band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AJ_GSPPHOT_A_LOWER: crate::Column<Table, f32> = crate::Column::new("aj_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const AJ_GSPPHOT_A_LOWER: crate::Column<AjGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`AJ_GSPPHOT_A_LOWER`](const@AJ_GSPPHOT_A_LOWER).
+pub enum AjGspphotALower {}
+
+impl crate::ColumnSpec for AjGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aj_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of extinction in 2MASS J band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AJ_GSPPHOT_A_UPPER: crate::Column<Table, f32> = crate::Column::new("aj_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const AJ_GSPPHOT_A_UPPER: crate::Column<AjGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`AJ_GSPPHOT_A_UPPER`](const@AJ_GSPPHOT_A_UPPER).
+pub enum AjGspphotAUpper {}
+
+impl crate::ColumnSpec for AjGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aj_gspphot_a_upper";
+}
 
 /// Extinction in 2MASS J band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AJ_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("aj_gspphot_marcs");
+///
+/// Type: `f32`
+pub const AJ_GSPPHOT_MARCS: crate::Column<AjGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`AJ_GSPPHOT_MARCS`](const@AJ_GSPPHOT_MARCS).
+pub enum AjGspphotMarcs {}
+
+impl crate::ColumnSpec for AjGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aj_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of extinction in 2MASS J band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AJ_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("aj_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const AJ_GSPPHOT_MARCS_LOWER: crate::Column<AjGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`AJ_GSPPHOT_MARCS_LOWER`](const@AJ_GSPPHOT_MARCS_LOWER).
+pub enum AjGspphotMarcsLower {}
+
+impl crate::ColumnSpec for AjGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aj_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of extinction in 2MASS J band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AJ_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("aj_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const AJ_GSPPHOT_MARCS_UPPER: crate::Column<AjGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`AJ_GSPPHOT_MARCS_UPPER`](const@AJ_GSPPHOT_MARCS_UPPER).
+pub enum AjGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for AjGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aj_gspphot_marcs_upper";
+}
 
 /// Extinction in 2MASS J band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AJ_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("aj_gspphot_ob");
+///
+/// Type: `f32`
+pub const AJ_GSPPHOT_OB: crate::Column<AjGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`AJ_GSPPHOT_OB`](const@AJ_GSPPHOT_OB).
+pub enum AjGspphotOb {}
+
+impl crate::ColumnSpec for AjGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aj_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of extinction in 2MASS J band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AJ_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("aj_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const AJ_GSPPHOT_OB_LOWER: crate::Column<AjGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`AJ_GSPPHOT_OB_LOWER`](const@AJ_GSPPHOT_OB_LOWER).
+pub enum AjGspphotObLower {}
+
+impl crate::ColumnSpec for AjGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aj_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of extinction in 2MASS J band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AJ_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("aj_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const AJ_GSPPHOT_OB_UPPER: crate::Column<AjGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`AJ_GSPPHOT_OB_UPPER`](const@AJ_GSPPHOT_OB_UPPER).
+pub enum AjGspphotObUpper {}
+
+impl crate::ColumnSpec for AjGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aj_gspphot_ob_upper";
+}
 
 /// Extinction in 2MASS Ks band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AKS_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("aks_gspphot_a");
+///
+/// Type: `f32`
+pub const AKS_GSPPHOT_A: crate::Column<AksGspphotA> = crate::Column::new();
+
+/// Identifies the column [`AKS_GSPPHOT_A`](const@AKS_GSPPHOT_A).
+pub enum AksGspphotA {}
+
+impl crate::ColumnSpec for AksGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aks_gspphot_a";
+}
 
 /// Lower confidence level (16%) of extinction in 2MASS Ks band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AKS_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("aks_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const AKS_GSPPHOT_A_LOWER: crate::Column<AksGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`AKS_GSPPHOT_A_LOWER`](const@AKS_GSPPHOT_A_LOWER).
+pub enum AksGspphotALower {}
+
+impl crate::ColumnSpec for AksGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aks_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of extinction in 2MASS Ks band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AKS_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("aks_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const AKS_GSPPHOT_A_UPPER: crate::Column<AksGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`AKS_GSPPHOT_A_UPPER`](const@AKS_GSPPHOT_A_UPPER).
+pub enum AksGspphotAUpper {}
+
+impl crate::ColumnSpec for AksGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aks_gspphot_a_upper";
+}
 
 /// Extinction in 2MASS Ks band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AKS_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("aks_gspphot_marcs");
+///
+/// Type: `f32`
+pub const AKS_GSPPHOT_MARCS: crate::Column<AksGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`AKS_GSPPHOT_MARCS`](const@AKS_GSPPHOT_MARCS).
+pub enum AksGspphotMarcs {}
+
+impl crate::ColumnSpec for AksGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aks_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of extinction in 2MASS Ks band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AKS_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("aks_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const AKS_GSPPHOT_MARCS_LOWER: crate::Column<AksGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`AKS_GSPPHOT_MARCS_LOWER`](const@AKS_GSPPHOT_MARCS_LOWER).
+pub enum AksGspphotMarcsLower {}
+
+impl crate::ColumnSpec for AksGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aks_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of extinction in 2MASS Ks band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AKS_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("aks_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const AKS_GSPPHOT_MARCS_UPPER: crate::Column<AksGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`AKS_GSPPHOT_MARCS_UPPER`](const@AKS_GSPPHOT_MARCS_UPPER).
+pub enum AksGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for AksGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aks_gspphot_marcs_upper";
+}
 
 /// Extinction in 2MASS Ks band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AKS_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("aks_gspphot_ob");
+///
+/// Type: `f32`
+pub const AKS_GSPPHOT_OB: crate::Column<AksGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`AKS_GSPPHOT_OB`](const@AKS_GSPPHOT_OB).
+pub enum AksGspphotOb {}
+
+impl crate::ColumnSpec for AksGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aks_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of extinction in 2MASS Ks band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AKS_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("aks_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const AKS_GSPPHOT_OB_LOWER: crate::Column<AksGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`AKS_GSPPHOT_OB_LOWER`](const@AKS_GSPPHOT_OB_LOWER).
+pub enum AksGspphotObLower {}
+
+impl crate::ColumnSpec for AksGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aks_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of extinction in 2MASS Ks band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AKS_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("aks_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const AKS_GSPPHOT_OB_UPPER: crate::Column<AksGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`AKS_GSPPHOT_OB_UPPER`](const@AKS_GSPPHOT_OB_UPPER).
+pub enum AksGspphotObUpper {}
+
+impl crate::ColumnSpec for AksGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aks_gspphot_ob_upper";
+}
 
 /// Extinction in RP band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ARP_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("arp_gspphot_a");
+///
+/// Type: `f32`
+pub const ARP_GSPPHOT_A: crate::Column<ArpGspphotA> = crate::Column::new();
+
+/// Identifies the column [`ARP_GSPPHOT_A`](const@ARP_GSPPHOT_A).
+pub enum ArpGspphotA {}
+
+impl crate::ColumnSpec for ArpGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "arp_gspphot_a";
+}
 
 /// Lower confidence level (16%) of extinction in RP band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ARP_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("arp_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const ARP_GSPPHOT_A_LOWER: crate::Column<ArpGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`ARP_GSPPHOT_A_LOWER`](const@ARP_GSPPHOT_A_LOWER).
+pub enum ArpGspphotALower {}
+
+impl crate::ColumnSpec for ArpGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "arp_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of extinction in RP band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ARP_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("arp_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const ARP_GSPPHOT_A_UPPER: crate::Column<ArpGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`ARP_GSPPHOT_A_UPPER`](const@ARP_GSPPHOT_A_UPPER).
+pub enum ArpGspphotAUpper {}
+
+impl crate::ColumnSpec for ArpGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "arp_gspphot_a_upper";
+}
 
 /// Extinction in RP band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ARP_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("arp_gspphot_marcs");
+///
+/// Type: `f32`
+pub const ARP_GSPPHOT_MARCS: crate::Column<ArpGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`ARP_GSPPHOT_MARCS`](const@ARP_GSPPHOT_MARCS).
+pub enum ArpGspphotMarcs {}
+
+impl crate::ColumnSpec for ArpGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "arp_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of extinction in RP band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ARP_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("arp_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const ARP_GSPPHOT_MARCS_LOWER: crate::Column<ArpGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`ARP_GSPPHOT_MARCS_LOWER`](const@ARP_GSPPHOT_MARCS_LOWER).
+pub enum ArpGspphotMarcsLower {}
+
+impl crate::ColumnSpec for ArpGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "arp_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of extinction in RP band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ARP_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("arp_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const ARP_GSPPHOT_MARCS_UPPER: crate::Column<ArpGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`ARP_GSPPHOT_MARCS_UPPER`](const@ARP_GSPPHOT_MARCS_UPPER).
+pub enum ArpGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for ArpGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "arp_gspphot_marcs_upper";
+}
 
 /// Extinction in RP band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ARP_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("arp_gspphot_ob");
+///
+/// Type: `f32`
+pub const ARP_GSPPHOT_OB: crate::Column<ArpGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`ARP_GSPPHOT_OB`](const@ARP_GSPPHOT_OB).
+pub enum ArpGspphotOb {}
+
+impl crate::ColumnSpec for ArpGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "arp_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of extinction in RP band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ARP_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("arp_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const ARP_GSPPHOT_OB_LOWER: crate::Column<ArpGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`ARP_GSPPHOT_OB_LOWER`](const@ARP_GSPPHOT_OB_LOWER).
+pub enum ArpGspphotObLower {}
+
+impl crate::ColumnSpec for ArpGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "arp_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of extinction in RP band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ARP_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("arp_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const ARP_GSPPHOT_OB_UPPER: crate::Column<ArpGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`ARP_GSPPHOT_OB_UPPER`](const@ARP_GSPPHOT_OB_UPPER).
+pub enum ArpGspphotObUpper {}
+
+impl crate::ColumnSpec for ArpGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "arp_gspphot_ob_upper";
+}
 
 /// Extinction in Johnson V band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AV_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("av_gspphot_a");
+///
+/// Type: `f32`
+pub const AV_GSPPHOT_A: crate::Column<AvGspphotA> = crate::Column::new();
+
+/// Identifies the column [`AV_GSPPHOT_A`](const@AV_GSPPHOT_A).
+pub enum AvGspphotA {}
+
+impl crate::ColumnSpec for AvGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "av_gspphot_a";
+}
 
 /// Lower confidence level (16%) of extinction in Johnson V band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AV_GSPPHOT_A_LOWER: crate::Column<Table, f32> = crate::Column::new("av_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const AV_GSPPHOT_A_LOWER: crate::Column<AvGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`AV_GSPPHOT_A_LOWER`](const@AV_GSPPHOT_A_LOWER).
+pub enum AvGspphotALower {}
+
+impl crate::ColumnSpec for AvGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "av_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of extinction in Johnson V band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AV_GSPPHOT_A_UPPER: crate::Column<Table, f32> = crate::Column::new("av_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const AV_GSPPHOT_A_UPPER: crate::Column<AvGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`AV_GSPPHOT_A_UPPER`](const@AV_GSPPHOT_A_UPPER).
+pub enum AvGspphotAUpper {}
+
+impl crate::ColumnSpec for AvGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "av_gspphot_a_upper";
+}
 
 /// Extinction in Johnson V band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AV_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("av_gspphot_marcs");
+///
+/// Type: `f32`
+pub const AV_GSPPHOT_MARCS: crate::Column<AvGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`AV_GSPPHOT_MARCS`](const@AV_GSPPHOT_MARCS).
+pub enum AvGspphotMarcs {}
+
+impl crate::ColumnSpec for AvGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "av_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of extinction in Johnson V band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AV_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("av_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const AV_GSPPHOT_MARCS_LOWER: crate::Column<AvGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`AV_GSPPHOT_MARCS_LOWER`](const@AV_GSPPHOT_MARCS_LOWER).
+pub enum AvGspphotMarcsLower {}
+
+impl crate::ColumnSpec for AvGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "av_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of extinction in Johnson V band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AV_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("av_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const AV_GSPPHOT_MARCS_UPPER: crate::Column<AvGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`AV_GSPPHOT_MARCS_UPPER`](const@AV_GSPPHOT_MARCS_UPPER).
+pub enum AvGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for AvGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "av_gspphot_marcs_upper";
+}
 
 /// Extinction in Johnson V band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AV_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("av_gspphot_ob");
+///
+/// Type: `f32`
+pub const AV_GSPPHOT_OB: crate::Column<AvGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`AV_GSPPHOT_OB`](const@AV_GSPPHOT_OB).
+pub enum AvGspphotOb {}
+
+impl crate::ColumnSpec for AvGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "av_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of extinction in Johnson V band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AV_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("av_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const AV_GSPPHOT_OB_LOWER: crate::Column<AvGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`AV_GSPPHOT_OB_LOWER`](const@AV_GSPPHOT_OB_LOWER).
+pub enum AvGspphotObLower {}
+
+impl crate::ColumnSpec for AvGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "av_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of extinction in Johnson V band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AV_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("av_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const AV_GSPPHOT_OB_UPPER: crate::Column<AvGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`AV_GSPPHOT_OB_UPPER`](const@AV_GSPPHOT_OB_UPPER).
+pub enum AvGspphotObUpper {}
+
+impl crate::ColumnSpec for AvGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "av_gspphot_ob_upper";
+}
 
 /// Extinction in WISE W1 band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW1_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("aw1_gspphot_a");
+///
+/// Type: `f32`
+pub const AW1_GSPPHOT_A: crate::Column<Aw1GspphotA> = crate::Column::new();
+
+/// Identifies the column [`AW1_GSPPHOT_A`](const@AW1_GSPPHOT_A).
+pub enum Aw1GspphotA {}
+
+impl crate::ColumnSpec for Aw1GspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw1_gspphot_a";
+}
 
 /// Lower confidence level (16%) of extinction in WISE W1 band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW1_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("aw1_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const AW1_GSPPHOT_A_LOWER: crate::Column<Aw1GspphotALower> = crate::Column::new();
+
+/// Identifies the column [`AW1_GSPPHOT_A_LOWER`](const@AW1_GSPPHOT_A_LOWER).
+pub enum Aw1GspphotALower {}
+
+impl crate::ColumnSpec for Aw1GspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw1_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of extinction in WISE W1 band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW1_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("aw1_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const AW1_GSPPHOT_A_UPPER: crate::Column<Aw1GspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`AW1_GSPPHOT_A_UPPER`](const@AW1_GSPPHOT_A_UPPER).
+pub enum Aw1GspphotAUpper {}
+
+impl crate::ColumnSpec for Aw1GspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw1_gspphot_a_upper";
+}
 
 /// Extinction in WISE W1 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW1_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("aw1_gspphot_marcs");
+///
+/// Type: `f32`
+pub const AW1_GSPPHOT_MARCS: crate::Column<Aw1GspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`AW1_GSPPHOT_MARCS`](const@AW1_GSPPHOT_MARCS).
+pub enum Aw1GspphotMarcs {}
+
+impl crate::ColumnSpec for Aw1GspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw1_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of extinction in WISE W1 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW1_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("aw1_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const AW1_GSPPHOT_MARCS_LOWER: crate::Column<Aw1GspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`AW1_GSPPHOT_MARCS_LOWER`](const@AW1_GSPPHOT_MARCS_LOWER).
+pub enum Aw1GspphotMarcsLower {}
+
+impl crate::ColumnSpec for Aw1GspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw1_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of extinction in WISE W1 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW1_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("aw1_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const AW1_GSPPHOT_MARCS_UPPER: crate::Column<Aw1GspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`AW1_GSPPHOT_MARCS_UPPER`](const@AW1_GSPPHOT_MARCS_UPPER).
+pub enum Aw1GspphotMarcsUpper {}
+
+impl crate::ColumnSpec for Aw1GspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw1_gspphot_marcs_upper";
+}
 
 /// Extinction in WISE W1 band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW1_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("aw1_gspphot_ob");
+///
+/// Type: `f32`
+pub const AW1_GSPPHOT_OB: crate::Column<Aw1GspphotOb> = crate::Column::new();
+
+/// Identifies the column [`AW1_GSPPHOT_OB`](const@AW1_GSPPHOT_OB).
+pub enum Aw1GspphotOb {}
+
+impl crate::ColumnSpec for Aw1GspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw1_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of extinction in WISE W1 band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW1_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("aw1_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const AW1_GSPPHOT_OB_LOWER: crate::Column<Aw1GspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`AW1_GSPPHOT_OB_LOWER`](const@AW1_GSPPHOT_OB_LOWER).
+pub enum Aw1GspphotObLower {}
+
+impl crate::ColumnSpec for Aw1GspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw1_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of extinction in WISE W1 band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW1_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("aw1_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const AW1_GSPPHOT_OB_UPPER: crate::Column<Aw1GspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`AW1_GSPPHOT_OB_UPPER`](const@AW1_GSPPHOT_OB_UPPER).
+pub enum Aw1GspphotObUpper {}
+
+impl crate::ColumnSpec for Aw1GspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw1_gspphot_ob_upper";
+}
 
 /// Extinction in WISE W2 band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW2_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("aw2_gspphot_a");
+///
+/// Type: `f32`
+pub const AW2_GSPPHOT_A: crate::Column<Aw2GspphotA> = crate::Column::new();
+
+/// Identifies the column [`AW2_GSPPHOT_A`](const@AW2_GSPPHOT_A).
+pub enum Aw2GspphotA {}
+
+impl crate::ColumnSpec for Aw2GspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw2_gspphot_a";
+}
 
 /// Lower confidence level (16%) of extinction in WISE W2 band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW2_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("aw2_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const AW2_GSPPHOT_A_LOWER: crate::Column<Aw2GspphotALower> = crate::Column::new();
+
+/// Identifies the column [`AW2_GSPPHOT_A_LOWER`](const@AW2_GSPPHOT_A_LOWER).
+pub enum Aw2GspphotALower {}
+
+impl crate::ColumnSpec for Aw2GspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw2_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of extinction in WISE W2 band from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW2_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("aw2_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const AW2_GSPPHOT_A_UPPER: crate::Column<Aw2GspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`AW2_GSPPHOT_A_UPPER`](const@AW2_GSPPHOT_A_UPPER).
+pub enum Aw2GspphotAUpper {}
+
+impl crate::ColumnSpec for Aw2GspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw2_gspphot_a_upper";
+}
 
 /// Extinction in WISE W2 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW2_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("aw2_gspphot_marcs");
+///
+/// Type: `f32`
+pub const AW2_GSPPHOT_MARCS: crate::Column<Aw2GspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`AW2_GSPPHOT_MARCS`](const@AW2_GSPPHOT_MARCS).
+pub enum Aw2GspphotMarcs {}
+
+impl crate::ColumnSpec for Aw2GspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw2_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of extinction in WISE W2 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW2_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("aw2_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const AW2_GSPPHOT_MARCS_LOWER: crate::Column<Aw2GspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`AW2_GSPPHOT_MARCS_LOWER`](const@AW2_GSPPHOT_MARCS_LOWER).
+pub enum Aw2GspphotMarcsLower {}
+
+impl crate::ColumnSpec for Aw2GspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw2_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of extinction in WISE W2 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW2_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("aw2_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const AW2_GSPPHOT_MARCS_UPPER: crate::Column<Aw2GspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`AW2_GSPPHOT_MARCS_UPPER`](const@AW2_GSPPHOT_MARCS_UPPER).
+pub enum Aw2GspphotMarcsUpper {}
+
+impl crate::ColumnSpec for Aw2GspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw2_gspphot_marcs_upper";
+}
 
 /// Extinction in WISE W2 band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW2_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("aw2_gspphot_ob");
+///
+/// Type: `f32`
+pub const AW2_GSPPHOT_OB: crate::Column<Aw2GspphotOb> = crate::Column::new();
+
+/// Identifies the column [`AW2_GSPPHOT_OB`](const@AW2_GSPPHOT_OB).
+pub enum Aw2GspphotOb {}
+
+impl crate::ColumnSpec for Aw2GspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw2_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of extinction in WISE W2 band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW2_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("aw2_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const AW2_GSPPHOT_OB_LOWER: crate::Column<Aw2GspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`AW2_GSPPHOT_OB_LOWER`](const@AW2_GSPPHOT_OB_LOWER).
+pub enum Aw2GspphotObLower {}
+
+impl crate::ColumnSpec for Aw2GspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw2_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of extinction in WISE W2 band from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AW2_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("aw2_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const AW2_GSPPHOT_OB_UPPER: crate::Column<Aw2GspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`AW2_GSPPHOT_OB_UPPER`](const@AW2_GSPPHOT_OB_UPPER).
+pub enum Aw2GspphotObUpper {}
+
+impl crate::ColumnSpec for Aw2GspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "aw2_gspphot_ob_upper";
+}
 
 /// Extinction parameter from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AZERO_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("azero_gspphot_a");
+///
+/// Type: `f32`
+pub const AZERO_GSPPHOT_A: crate::Column<AzeroGspphotA> = crate::Column::new();
+
+/// Identifies the column [`AZERO_GSPPHOT_A`](const@AZERO_GSPPHOT_A).
+pub enum AzeroGspphotA {}
+
+impl crate::ColumnSpec for AzeroGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_gspphot_a";
+}
 
 /// Lower confidence level (16%) of extinction parameter from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AZERO_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("azero_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const AZERO_GSPPHOT_A_LOWER: crate::Column<AzeroGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`AZERO_GSPPHOT_A_LOWER`](const@AZERO_GSPPHOT_A_LOWER).
+pub enum AzeroGspphotALower {}
+
+impl crate::ColumnSpec for AzeroGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of extinction parameter from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AZERO_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("azero_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const AZERO_GSPPHOT_A_UPPER: crate::Column<AzeroGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`AZERO_GSPPHOT_A_UPPER`](const@AZERO_GSPPHOT_A_UPPER).
+pub enum AzeroGspphotAUpper {}
+
+impl crate::ColumnSpec for AzeroGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_gspphot_a_upper";
+}
 
 /// Extinction parameter from GSP-Phot for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AZERO_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("azero_gspphot_marcs");
+///
+/// Type: `f32`
+pub const AZERO_GSPPHOT_MARCS: crate::Column<AzeroGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`AZERO_GSPPHOT_MARCS`](const@AZERO_GSPPHOT_MARCS).
+pub enum AzeroGspphotMarcs {}
+
+impl crate::ColumnSpec for AzeroGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of extinction parameter from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AZERO_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("azero_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const AZERO_GSPPHOT_MARCS_LOWER: crate::Column<AzeroGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`AZERO_GSPPHOT_MARCS_LOWER`](const@AZERO_GSPPHOT_MARCS_LOWER).
+pub enum AzeroGspphotMarcsLower {}
+
+impl crate::ColumnSpec for AzeroGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of extinction parameter from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AZERO_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("azero_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const AZERO_GSPPHOT_MARCS_UPPER: crate::Column<AzeroGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`AZERO_GSPPHOT_MARCS_UPPER`](const@AZERO_GSPPHOT_MARCS_UPPER).
+pub enum AzeroGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for AzeroGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_gspphot_marcs_upper";
+}
 
 /// Extinction parameter from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AZERO_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("azero_gspphot_ob");
+///
+/// Type: `f32`
+pub const AZERO_GSPPHOT_OB: crate::Column<AzeroGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`AZERO_GSPPHOT_OB`](const@AZERO_GSPPHOT_OB).
+pub enum AzeroGspphotOb {}
+
+impl crate::ColumnSpec for AzeroGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of extinction parameter from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AZERO_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("azero_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const AZERO_GSPPHOT_OB_LOWER: crate::Column<AzeroGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`AZERO_GSPPHOT_OB_LOWER`](const@AZERO_GSPPHOT_OB_LOWER).
+pub enum AzeroGspphotObLower {}
+
+impl crate::ColumnSpec for AzeroGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of extinction parameter from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AZERO_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("azero_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const AZERO_GSPPHOT_OB_UPPER: crate::Column<AzeroGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`AZERO_GSPPHOT_OB_UPPER`](const@AZERO_GSPPHOT_OB_UPPER).
+pub enum AzeroGspphotObUpper {}
+
+impl crate::ColumnSpec for AzeroGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_gspphot_ob_upper";
+}
 
 /// Distance from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: pc
-pub const DISTANCE_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("distance_gspphot_a");
+///
+/// Type: `f32`
+pub const DISTANCE_GSPPHOT_A: crate::Column<DistanceGspphotA> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_GSPPHOT_A`](const@DISTANCE_GSPPHOT_A).
+pub enum DistanceGspphotA {}
+
+impl crate::ColumnSpec for DistanceGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_gspphot_a";
+}
 
 /// Lower confidence level (16%) of distance from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: pc
-pub const DISTANCE_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("distance_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const DISTANCE_GSPPHOT_A_LOWER: crate::Column<DistanceGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_GSPPHOT_A_LOWER`](const@DISTANCE_GSPPHOT_A_LOWER).
+pub enum DistanceGspphotALower {}
+
+impl crate::ColumnSpec for DistanceGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of distance from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: pc
-pub const DISTANCE_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("distance_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const DISTANCE_GSPPHOT_A_UPPER: crate::Column<DistanceGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_GSPPHOT_A_UPPER`](const@DISTANCE_GSPPHOT_A_UPPER).
+pub enum DistanceGspphotAUpper {}
+
+impl crate::ColumnSpec for DistanceGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_gspphot_a_upper";
+}
 
 /// Distance from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: pc
-pub const DISTANCE_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("distance_gspphot_marcs");
+///
+/// Type: `f32`
+pub const DISTANCE_GSPPHOT_MARCS: crate::Column<DistanceGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_GSPPHOT_MARCS`](const@DISTANCE_GSPPHOT_MARCS).
+pub enum DistanceGspphotMarcs {}
+
+impl crate::ColumnSpec for DistanceGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of distance from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: pc
-pub const DISTANCE_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("distance_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const DISTANCE_GSPPHOT_MARCS_LOWER: crate::Column<DistanceGspphotMarcsLower> =
+    crate::Column::new();
+
+/// Identifies the column [`DISTANCE_GSPPHOT_MARCS_LOWER`](const@DISTANCE_GSPPHOT_MARCS_LOWER).
+pub enum DistanceGspphotMarcsLower {}
+
+impl crate::ColumnSpec for DistanceGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of distance from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: pc
-pub const DISTANCE_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("distance_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const DISTANCE_GSPPHOT_MARCS_UPPER: crate::Column<DistanceGspphotMarcsUpper> =
+    crate::Column::new();
+
+/// Identifies the column [`DISTANCE_GSPPHOT_MARCS_UPPER`](const@DISTANCE_GSPPHOT_MARCS_UPPER).
+pub enum DistanceGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for DistanceGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_gspphot_marcs_upper";
+}
 
 /// Distance from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: pc
-pub const DISTANCE_GSPPHOT_OB: crate::Column<Table, f32> =
-    crate::Column::new("distance_gspphot_ob");
+///
+/// Type: `f32`
+pub const DISTANCE_GSPPHOT_OB: crate::Column<DistanceGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_GSPPHOT_OB`](const@DISTANCE_GSPPHOT_OB).
+pub enum DistanceGspphotOb {}
+
+impl crate::ColumnSpec for DistanceGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of distance from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: pc
-pub const DISTANCE_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("distance_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const DISTANCE_GSPPHOT_OB_LOWER: crate::Column<DistanceGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_GSPPHOT_OB_LOWER`](const@DISTANCE_GSPPHOT_OB_LOWER).
+pub enum DistanceGspphotObLower {}
+
+impl crate::ColumnSpec for DistanceGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of distance from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: pc
-pub const DISTANCE_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("distance_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const DISTANCE_GSPPHOT_OB_UPPER: crate::Column<DistanceGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_GSPPHOT_OB_UPPER`](const@DISTANCE_GSPPHOT_OB_UPPER).
+pub enum DistanceGspphotObUpper {}
+
+impl crate::ColumnSpec for DistanceGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_gspphot_ob_upper";
+}
 
 /// Reddening in B minus V colour from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBMINV_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("ebminv_gspphot_a");
+///
+/// Type: `f32`
+pub const EBMINV_GSPPHOT_A: crate::Column<EbminvGspphotA> = crate::Column::new();
+
+/// Identifies the column [`EBMINV_GSPPHOT_A`](const@EBMINV_GSPPHOT_A).
+pub enum EbminvGspphotA {}
+
+impl crate::ColumnSpec for EbminvGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebminv_gspphot_a";
+}
 
 /// Lower confidence level (16%) of reddening in B minus V colour from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBMINV_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("ebminv_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const EBMINV_GSPPHOT_A_LOWER: crate::Column<EbminvGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`EBMINV_GSPPHOT_A_LOWER`](const@EBMINV_GSPPHOT_A_LOWER).
+pub enum EbminvGspphotALower {}
+
+impl crate::ColumnSpec for EbminvGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebminv_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of reddening in B minus V colour from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBMINV_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("ebminv_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const EBMINV_GSPPHOT_A_UPPER: crate::Column<EbminvGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`EBMINV_GSPPHOT_A_UPPER`](const@EBMINV_GSPPHOT_A_UPPER).
+pub enum EbminvGspphotAUpper {}
+
+impl crate::ColumnSpec for EbminvGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebminv_gspphot_a_upper";
+}
 
 /// Reddening in B minus V colour from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBMINV_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("ebminv_gspphot_marcs");
+///
+/// Type: `f32`
+pub const EBMINV_GSPPHOT_MARCS: crate::Column<EbminvGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`EBMINV_GSPPHOT_MARCS`](const@EBMINV_GSPPHOT_MARCS).
+pub enum EbminvGspphotMarcs {}
+
+impl crate::ColumnSpec for EbminvGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebminv_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of reddening in B minus V colour from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBMINV_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("ebminv_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const EBMINV_GSPPHOT_MARCS_LOWER: crate::Column<EbminvGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`EBMINV_GSPPHOT_MARCS_LOWER`](const@EBMINV_GSPPHOT_MARCS_LOWER).
+pub enum EbminvGspphotMarcsLower {}
+
+impl crate::ColumnSpec for EbminvGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebminv_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of reddening in B minus V colour from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBMINV_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("ebminv_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const EBMINV_GSPPHOT_MARCS_UPPER: crate::Column<EbminvGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`EBMINV_GSPPHOT_MARCS_UPPER`](const@EBMINV_GSPPHOT_MARCS_UPPER).
+pub enum EbminvGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for EbminvGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebminv_gspphot_marcs_upper";
+}
 
 /// Reddening in B minus V colour from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBMINV_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("ebminv_gspphot_ob");
+///
+/// Type: `f32`
+pub const EBMINV_GSPPHOT_OB: crate::Column<EbminvGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`EBMINV_GSPPHOT_OB`](const@EBMINV_GSPPHOT_OB).
+pub enum EbminvGspphotOb {}
+
+impl crate::ColumnSpec for EbminvGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebminv_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of reddening in B minus V colour from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBMINV_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("ebminv_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const EBMINV_GSPPHOT_OB_LOWER: crate::Column<EbminvGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`EBMINV_GSPPHOT_OB_LOWER`](const@EBMINV_GSPPHOT_OB_LOWER).
+pub enum EbminvGspphotObLower {}
+
+impl crate::ColumnSpec for EbminvGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebminv_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of reddening in B minus V colour from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBMINV_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("ebminv_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const EBMINV_GSPPHOT_OB_UPPER: crate::Column<EbminvGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`EBMINV_GSPPHOT_OB_UPPER`](const@EBMINV_GSPPHOT_OB_UPPER).
+pub enum EbminvGspphotObUpper {}
+
+impl crate::ColumnSpec for EbminvGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebminv_gspphot_ob_upper";
+}
 
 /// Reddening in BP minus RP colour from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBPMINRP_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("ebpminrp_gspphot_a");
+///
+/// Type: `f32`
+pub const EBPMINRP_GSPPHOT_A: crate::Column<EbpminrpGspphotA> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_GSPPHOT_A`](const@EBPMINRP_GSPPHOT_A).
+pub enum EbpminrpGspphotA {}
+
+impl crate::ColumnSpec for EbpminrpGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_gspphot_a";
+}
 
 /// Lower confidence level (16%) of reddening in BP minus RP colour from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBPMINRP_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("ebpminrp_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const EBPMINRP_GSPPHOT_A_LOWER: crate::Column<EbpminrpGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_GSPPHOT_A_LOWER`](const@EBPMINRP_GSPPHOT_A_LOWER).
+pub enum EbpminrpGspphotALower {}
+
+impl crate::ColumnSpec for EbpminrpGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of reddening in BP minus RP colour from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBPMINRP_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("ebpminrp_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const EBPMINRP_GSPPHOT_A_UPPER: crate::Column<EbpminrpGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_GSPPHOT_A_UPPER`](const@EBPMINRP_GSPPHOT_A_UPPER).
+pub enum EbpminrpGspphotAUpper {}
+
+impl crate::ColumnSpec for EbpminrpGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_gspphot_a_upper";
+}
 
 /// Reddening in BP minus RP colour from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBPMINRP_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("ebpminrp_gspphot_marcs");
+///
+/// Type: `f32`
+pub const EBPMINRP_GSPPHOT_MARCS: crate::Column<EbpminrpGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_GSPPHOT_MARCS`](const@EBPMINRP_GSPPHOT_MARCS).
+pub enum EbpminrpGspphotMarcs {}
+
+impl crate::ColumnSpec for EbpminrpGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of reddening in BP minus RP colour from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBPMINRP_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("ebpminrp_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const EBPMINRP_GSPPHOT_MARCS_LOWER: crate::Column<EbpminrpGspphotMarcsLower> =
+    crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_GSPPHOT_MARCS_LOWER`](const@EBPMINRP_GSPPHOT_MARCS_LOWER).
+pub enum EbpminrpGspphotMarcsLower {}
+
+impl crate::ColumnSpec for EbpminrpGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of reddening in BP minus RP colour from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBPMINRP_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("ebpminrp_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const EBPMINRP_GSPPHOT_MARCS_UPPER: crate::Column<EbpminrpGspphotMarcsUpper> =
+    crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_GSPPHOT_MARCS_UPPER`](const@EBPMINRP_GSPPHOT_MARCS_UPPER).
+pub enum EbpminrpGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for EbpminrpGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_gspphot_marcs_upper";
+}
 
 /// Reddening in BP minus RP colour from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBPMINRP_GSPPHOT_OB: crate::Column<Table, f32> =
-    crate::Column::new("ebpminrp_gspphot_ob");
+///
+/// Type: `f32`
+pub const EBPMINRP_GSPPHOT_OB: crate::Column<EbpminrpGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_GSPPHOT_OB`](const@EBPMINRP_GSPPHOT_OB).
+pub enum EbpminrpGspphotOb {}
+
+impl crate::ColumnSpec for EbpminrpGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of reddening in BP minus RP colour from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBPMINRP_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("ebpminrp_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const EBPMINRP_GSPPHOT_OB_LOWER: crate::Column<EbpminrpGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_GSPPHOT_OB_LOWER`](const@EBPMINRP_GSPPHOT_OB_LOWER).
+pub enum EbpminrpGspphotObLower {}
+
+impl crate::ColumnSpec for EbpminrpGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of reddening in BP minus RP colour from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBPMINRP_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("ebpminrp_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const EBPMINRP_GSPPHOT_OB_UPPER: crate::Column<EbpminrpGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_GSPPHOT_OB_UPPER`](const@EBPMINRP_GSPPHOT_OB_UPPER).
+pub enum EbpminrpGspphotObUpper {}
+
+impl crate::ColumnSpec for EbpminrpGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_gspphot_ob_upper";
+}
 
 /// Iron abundance from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const FEH_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("feh_gspphot_a");
+///
+/// Type: `f32`
+pub const FEH_GSPPHOT_A: crate::Column<FehGspphotA> = crate::Column::new();
+
+/// Identifies the column [`FEH_GSPPHOT_A`](const@FEH_GSPPHOT_A).
+pub enum FehGspphotA {}
+
+impl crate::ColumnSpec for FehGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_gspphot_a";
+}
 
 /// Lower confidence level (16%) of iron abundance from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const FEH_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("feh_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const FEH_GSPPHOT_A_LOWER: crate::Column<FehGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`FEH_GSPPHOT_A_LOWER`](const@FEH_GSPPHOT_A_LOWER).
+pub enum FehGspphotALower {}
+
+impl crate::ColumnSpec for FehGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of iron abundance from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const FEH_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("feh_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const FEH_GSPPHOT_A_UPPER: crate::Column<FehGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`FEH_GSPPHOT_A_UPPER`](const@FEH_GSPPHOT_A_UPPER).
+pub enum FehGspphotAUpper {}
+
+impl crate::ColumnSpec for FehGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_gspphot_a_upper";
+}
 
 /// Iron abundance from GSP-Phot Aeneas for MARCS library best library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const FEH_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("feh_gspphot_marcs");
+///
+/// Type: `f32`
+pub const FEH_GSPPHOT_MARCS: crate::Column<FehGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`FEH_GSPPHOT_MARCS`](const@FEH_GSPPHOT_MARCS).
+pub enum FehGspphotMarcs {}
+
+impl crate::ColumnSpec for FehGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of iron abundance from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const FEH_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("feh_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const FEH_GSPPHOT_MARCS_LOWER: crate::Column<FehGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`FEH_GSPPHOT_MARCS_LOWER`](const@FEH_GSPPHOT_MARCS_LOWER).
+pub enum FehGspphotMarcsLower {}
+
+impl crate::ColumnSpec for FehGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of iron abundance from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const FEH_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("feh_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const FEH_GSPPHOT_MARCS_UPPER: crate::Column<FehGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`FEH_GSPPHOT_MARCS_UPPER`](const@FEH_GSPPHOT_MARCS_UPPER).
+pub enum FehGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for FehGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_gspphot_marcs_upper";
+}
 
 /// Iron abundance from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const FEH_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("feh_gspphot_ob");
+///
+/// Type: `f32`
+pub const FEH_GSPPHOT_OB: crate::Column<FehGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`FEH_GSPPHOT_OB`](const@FEH_GSPPHOT_OB).
+pub enum FehGspphotOb {}
+
+impl crate::ColumnSpec for FehGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of iron abundance from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const FEH_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("feh_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const FEH_GSPPHOT_OB_LOWER: crate::Column<FehGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`FEH_GSPPHOT_OB_LOWER`](const@FEH_GSPPHOT_OB_LOWER).
+pub enum FehGspphotObLower {}
+
+impl crate::ColumnSpec for FehGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of iron abundance from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const FEH_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("feh_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const FEH_GSPPHOT_OB_UPPER: crate::Column<FehGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`FEH_GSPPHOT_OB_UPPER`](const@FEH_GSPPHOT_OB_UPPER).
+pub enum FehGspphotObUpper {}
+
+impl crate::ColumnSpec for FehGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_gspphot_ob_upper";
+}
 
 /// Surface gravity from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("logg_gspphot_a");
+///
+/// Type: `f32`
+pub const LOGG_GSPPHOT_A: crate::Column<LoggGspphotA> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPPHOT_A`](const@LOGG_GSPPHOT_A).
+pub enum LoggGspphotA {}
+
+impl crate::ColumnSpec for LoggGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspphot_a";
+}
 
 /// Lower confidence level (16%) of surface gravity from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("logg_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const LOGG_GSPPHOT_A_LOWER: crate::Column<LoggGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPPHOT_A_LOWER`](const@LOGG_GSPPHOT_A_LOWER).
+pub enum LoggGspphotALower {}
+
+impl crate::ColumnSpec for LoggGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of surface gravity from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("logg_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const LOGG_GSPPHOT_A_UPPER: crate::Column<LoggGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPPHOT_A_UPPER`](const@LOGG_GSPPHOT_A_UPPER).
+pub enum LoggGspphotAUpper {}
+
+impl crate::ColumnSpec for LoggGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspphot_a_upper";
+}
 
 /// Surface gravity from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("logg_gspphot_marcs");
+///
+/// Type: `f32`
+pub const LOGG_GSPPHOT_MARCS: crate::Column<LoggGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPPHOT_MARCS`](const@LOGG_GSPPHOT_MARCS).
+pub enum LoggGspphotMarcs {}
+
+impl crate::ColumnSpec for LoggGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of surface gravity from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("logg_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const LOGG_GSPPHOT_MARCS_LOWER: crate::Column<LoggGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPPHOT_MARCS_LOWER`](const@LOGG_GSPPHOT_MARCS_LOWER).
+pub enum LoggGspphotMarcsLower {}
+
+impl crate::ColumnSpec for LoggGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of surface gravity from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("logg_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const LOGG_GSPPHOT_MARCS_UPPER: crate::Column<LoggGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPPHOT_MARCS_UPPER`](const@LOGG_GSPPHOT_MARCS_UPPER).
+pub enum LoggGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for LoggGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspphot_marcs_upper";
+}
 
 /// Surface gravity from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("logg_gspphot_ob");
+///
+/// Type: `f32`
+pub const LOGG_GSPPHOT_OB: crate::Column<LoggGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPPHOT_OB`](const@LOGG_GSPPHOT_OB).
+pub enum LoggGspphotOb {}
+
+impl crate::ColumnSpec for LoggGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of surface gravity from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("logg_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const LOGG_GSPPHOT_OB_LOWER: crate::Column<LoggGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPPHOT_OB_LOWER`](const@LOGG_GSPPHOT_OB_LOWER).
+pub enum LoggGspphotObLower {}
+
+impl crate::ColumnSpec for LoggGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of surface gravity from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("logg_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const LOGG_GSPPHOT_OB_UPPER: crate::Column<LoggGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPPHOT_OB_UPPER`](const@LOGG_GSPPHOT_OB_UPPER).
+pub enum LoggGspphotObUpper {}
+
+impl crate::ColumnSpec for LoggGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspphot_ob_upper";
+}
 
 /// mean likelihood of MCMC of GSP-Phot Aeneas MCMC for A library
-pub const LOGLIKELIHOOD_GSPPHOT_A: crate::Column<Table, f32> =
-    crate::Column::new("loglikelihood_gspphot_a");
+///
+/// Type: `f32`
+pub const LOGLIKELIHOOD_GSPPHOT_A: crate::Column<LoglikelihoodGspphotA> = crate::Column::new();
+
+/// Identifies the column [`LOGLIKELIHOOD_GSPPHOT_A`](const@LOGLIKELIHOOD_GSPPHOT_A).
+pub enum LoglikelihoodGspphotA {}
+
+impl crate::ColumnSpec for LoglikelihoodGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "loglikelihood_gspphot_a";
+}
 
 /// mean likelihood of MCMC of GSP-Phot Aeneas MCMC for MARCS library
-pub const LOGLIKELIHOOD_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("loglikelihood_gspphot_marcs");
+///
+/// Type: `f32`
+pub const LOGLIKELIHOOD_GSPPHOT_MARCS: crate::Column<LoglikelihoodGspphotMarcs> =
+    crate::Column::new();
+
+/// Identifies the column [`LOGLIKELIHOOD_GSPPHOT_MARCS`](const@LOGLIKELIHOOD_GSPPHOT_MARCS).
+pub enum LoglikelihoodGspphotMarcs {}
+
+impl crate::ColumnSpec for LoglikelihoodGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "loglikelihood_gspphot_marcs";
+}
 
 /// mean likelihood of MCMC of GSP-Phot Aeneas MCMC for OB library
-pub const LOGLIKELIHOOD_GSPPHOT_OB: crate::Column<Table, f32> =
-    crate::Column::new("loglikelihood_gspphot_ob");
+///
+/// Type: `f32`
+pub const LOGLIKELIHOOD_GSPPHOT_OB: crate::Column<LoglikelihoodGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`LOGLIKELIHOOD_GSPPHOT_OB`](const@LOGLIKELIHOOD_GSPPHOT_OB).
+pub enum LoglikelihoodGspphotOb {}
+
+impl crate::ColumnSpec for LoglikelihoodGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "loglikelihood_gspphot_ob";
+}
 
 /// mean log-posterior of MCMC of GSP-Phot Aeneas MCMC for A library
-pub const LOGPOSTERIOR_GSPPHOT_A: crate::Column<Table, f32> =
-    crate::Column::new("logposterior_gspphot_a");
+///
+/// Type: `f32`
+pub const LOGPOSTERIOR_GSPPHOT_A: crate::Column<LogposteriorGspphotA> = crate::Column::new();
+
+/// Identifies the column [`LOGPOSTERIOR_GSPPHOT_A`](const@LOGPOSTERIOR_GSPPHOT_A).
+pub enum LogposteriorGspphotA {}
+
+impl crate::ColumnSpec for LogposteriorGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logposterior_gspphot_a";
+}
 
 /// mean log-posterior of MCMC of GSP-Phot Aeneas MCMC for MARCS library
-pub const LOGPOSTERIOR_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("logposterior_gspphot_marcs");
+///
+/// Type: `f32`
+pub const LOGPOSTERIOR_GSPPHOT_MARCS: crate::Column<LogposteriorGspphotMarcs> =
+    crate::Column::new();
+
+/// Identifies the column [`LOGPOSTERIOR_GSPPHOT_MARCS`](const@LOGPOSTERIOR_GSPPHOT_MARCS).
+pub enum LogposteriorGspphotMarcs {}
+
+impl crate::ColumnSpec for LogposteriorGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logposterior_gspphot_marcs";
+}
 
 /// mean log-posterior of MCMC of GSP-Phot Aeneas MCMC for OB library
-pub const LOGPOSTERIOR_GSPPHOT_OB: crate::Column<Table, f32> =
-    crate::Column::new("logposterior_gspphot_ob");
+///
+/// Type: `f32`
+pub const LOGPOSTERIOR_GSPPHOT_OB: crate::Column<LogposteriorGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`LOGPOSTERIOR_GSPPHOT_OB`](const@LOGPOSTERIOR_GSPPHOT_OB).
+pub enum LogposteriorGspphotOb {}
+
+impl crate::ColumnSpec for LogposteriorGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logposterior_gspphot_ob";
+}
 
 /// maximum minus minimum of log-posterior throughout MCMC chain for A library
-pub const LOGPOST_SPREAD_GSPPHOT_A: crate::Column<Table, f32> =
-    crate::Column::new("logpost_spread_gspphot_a");
+///
+/// Type: `f32`
+pub const LOGPOST_SPREAD_GSPPHOT_A: crate::Column<LogpostSpreadGspphotA> = crate::Column::new();
+
+/// Identifies the column [`LOGPOST_SPREAD_GSPPHOT_A`](const@LOGPOST_SPREAD_GSPPHOT_A).
+pub enum LogpostSpreadGspphotA {}
+
+impl crate::ColumnSpec for LogpostSpreadGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logpost_spread_gspphot_a";
+}
 
 /// maximum minus minimum of log-posterior throughout MCMC chain for MARCS library
-pub const LOGPOST_SPREAD_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("logpost_spread_gspphot_marcs");
+///
+/// Type: `f32`
+pub const LOGPOST_SPREAD_GSPPHOT_MARCS: crate::Column<LogpostSpreadGspphotMarcs> =
+    crate::Column::new();
+
+/// Identifies the column [`LOGPOST_SPREAD_GSPPHOT_MARCS`](const@LOGPOST_SPREAD_GSPPHOT_MARCS).
+pub enum LogpostSpreadGspphotMarcs {}
+
+impl crate::ColumnSpec for LogpostSpreadGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logpost_spread_gspphot_marcs";
+}
 
 /// maximum minus minimum of log-posterior throughout MCMC chain for OB library
-pub const LOGPOST_SPREAD_GSPPHOT_OB: crate::Column<Table, f32> =
-    crate::Column::new("logpost_spread_gspphot_ob");
+///
+/// Type: `f32`
+pub const LOGPOST_SPREAD_GSPPHOT_OB: crate::Column<LogpostSpreadGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`LOGPOST_SPREAD_GSPPHOT_OB`](const@LOGPOST_SPREAD_GSPPHOT_OB).
+pub enum LogpostSpreadGspphotOb {}
+
+impl crate::ColumnSpec for LogpostSpreadGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logpost_spread_gspphot_ob";
+}
 
 /// Mass from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: solMass
-pub const MASS_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("mass_gspphot_a");
+///
+/// Type: `f32`
+pub const MASS_GSPPHOT_A: crate::Column<MassGspphotA> = crate::Column::new();
+
+/// Identifies the column [`MASS_GSPPHOT_A`](const@MASS_GSPPHOT_A).
+pub enum MassGspphotA {}
+
+impl crate::ColumnSpec for MassGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_gspphot_a";
+}
 
 /// Lower confidence level (16%) of mass from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: solMass
-pub const MASS_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("mass_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const MASS_GSPPHOT_A_LOWER: crate::Column<MassGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`MASS_GSPPHOT_A_LOWER`](const@MASS_GSPPHOT_A_LOWER).
+pub enum MassGspphotALower {}
+
+impl crate::ColumnSpec for MassGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of mass from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: solMass
-pub const MASS_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("mass_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const MASS_GSPPHOT_A_UPPER: crate::Column<MassGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`MASS_GSPPHOT_A_UPPER`](const@MASS_GSPPHOT_A_UPPER).
+pub enum MassGspphotAUpper {}
+
+impl crate::ColumnSpec for MassGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_gspphot_a_upper";
+}
 
 /// Mass from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: solMass
-pub const MASS_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("mass_gspphot_marcs");
+///
+/// Type: `f32`
+pub const MASS_GSPPHOT_MARCS: crate::Column<MassGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`MASS_GSPPHOT_MARCS`](const@MASS_GSPPHOT_MARCS).
+pub enum MassGspphotMarcs {}
+
+impl crate::ColumnSpec for MassGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of mass from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: solMass
-pub const MASS_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("mass_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const MASS_GSPPHOT_MARCS_LOWER: crate::Column<MassGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`MASS_GSPPHOT_MARCS_LOWER`](const@MASS_GSPPHOT_MARCS_LOWER).
+pub enum MassGspphotMarcsLower {}
+
+impl crate::ColumnSpec for MassGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of mass from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: solMass
-pub const MASS_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("mass_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const MASS_GSPPHOT_MARCS_UPPER: crate::Column<MassGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`MASS_GSPPHOT_MARCS_UPPER`](const@MASS_GSPPHOT_MARCS_UPPER).
+pub enum MassGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for MassGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_gspphot_marcs_upper";
+}
 
 /// Mass from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: solMass
-pub const MASS_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("mass_gspphot_ob");
+///
+/// Type: `f32`
+pub const MASS_GSPPHOT_OB: crate::Column<MassGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`MASS_GSPPHOT_OB`](const@MASS_GSPPHOT_OB).
+pub enum MassGspphotOb {}
+
+impl crate::ColumnSpec for MassGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of mass from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: solMass
-pub const MASS_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("mass_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const MASS_GSPPHOT_OB_LOWER: crate::Column<MassGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`MASS_GSPPHOT_OB_LOWER`](const@MASS_GSPPHOT_OB_LOWER).
+pub enum MassGspphotObLower {}
+
+impl crate::ColumnSpec for MassGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of mass from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: solMass
-pub const MASS_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("mass_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const MASS_GSPPHOT_OB_UPPER: crate::Column<MassGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`MASS_GSPPHOT_OB_UPPER`](const@MASS_GSPPHOT_OB_UPPER).
+pub enum MassGspphotObUpper {}
+
+impl crate::ColumnSpec for MassGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_gspphot_ob_upper";
+}
 
 /// MCMC acceptance rate of GSP-Phot Aeneas MCMC for A library
-pub const MCMCACCEPT_GSPPHOT_A: crate::Column<Table, f32> =
-    crate::Column::new("mcmcaccept_gspphot_a");
+///
+/// Type: `f32`
+pub const MCMCACCEPT_GSPPHOT_A: crate::Column<McmcacceptGspphotA> = crate::Column::new();
+
+/// Identifies the column [`MCMCACCEPT_GSPPHOT_A`](const@MCMCACCEPT_GSPPHOT_A).
+pub enum McmcacceptGspphotA {}
+
+impl crate::ColumnSpec for McmcacceptGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mcmcaccept_gspphot_a";
+}
 
 /// MCMC acceptance rate of GSP-Phot Aeneas MCMC for MARCS library
-pub const MCMCACCEPT_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("mcmcaccept_gspphot_marcs");
+///
+/// Type: `f32`
+pub const MCMCACCEPT_GSPPHOT_MARCS: crate::Column<McmcacceptGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`MCMCACCEPT_GSPPHOT_MARCS`](const@MCMCACCEPT_GSPPHOT_MARCS).
+pub enum McmcacceptGspphotMarcs {}
+
+impl crate::ColumnSpec for McmcacceptGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mcmcaccept_gspphot_marcs";
+}
 
 /// MCMC acceptance rate of GSP-Phot Aeneas MCMC for OB library
-pub const MCMCACCEPT_GSPPHOT_OB: crate::Column<Table, f32> =
-    crate::Column::new("mcmcaccept_gspphot_ob");
+///
+/// Type: `f32`
+pub const MCMCACCEPT_GSPPHOT_OB: crate::Column<McmcacceptGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`MCMCACCEPT_GSPPHOT_OB`](const@MCMCACCEPT_GSPPHOT_OB).
+pub enum McmcacceptGspphotOb {}
+
+impl crate::ColumnSpec for McmcacceptGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mcmcaccept_gspphot_ob";
+}
 
 /// Global metallicity from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const MH_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("mh_gspphot_marcs");
+///
+/// Type: `f32`
+pub const MH_GSPPHOT_MARCS: crate::Column<MhGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`MH_GSPPHOT_MARCS`](const@MH_GSPPHOT_MARCS).
+pub enum MhGspphotMarcs {}
+
+impl crate::ColumnSpec for MhGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of global metallicity from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const MH_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("mh_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const MH_GSPPHOT_MARCS_LOWER: crate::Column<MhGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`MH_GSPPHOT_MARCS_LOWER`](const@MH_GSPPHOT_MARCS_LOWER).
+pub enum MhGspphotMarcsLower {}
+
+impl crate::ColumnSpec for MhGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of global metallicity from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const MH_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("mh_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const MH_GSPPHOT_MARCS_UPPER: crate::Column<MhGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`MH_GSPPHOT_MARCS_UPPER`](const@MH_GSPPHOT_MARCS_UPPER).
+pub enum MhGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for MhGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_gspphot_marcs_upper";
+}
 
 /// Radius from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: solRad
-pub const RADIUS_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("radius_gspphot_a");
+///
+/// Type: `f32`
+pub const RADIUS_GSPPHOT_A: crate::Column<RadiusGspphotA> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_GSPPHOT_A`](const@RADIUS_GSPPHOT_A).
+pub enum RadiusGspphotA {}
+
+impl crate::ColumnSpec for RadiusGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_gspphot_a";
+}
 
 /// Lower confidence level (16%) of radius from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: solRad
-pub const RADIUS_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("radius_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const RADIUS_GSPPHOT_A_LOWER: crate::Column<RadiusGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_GSPPHOT_A_LOWER`](const@RADIUS_GSPPHOT_A_LOWER).
+pub enum RadiusGspphotALower {}
+
+impl crate::ColumnSpec for RadiusGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of radius from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: solRad
-pub const RADIUS_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("radius_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const RADIUS_GSPPHOT_A_UPPER: crate::Column<RadiusGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_GSPPHOT_A_UPPER`](const@RADIUS_GSPPHOT_A_UPPER).
+pub enum RadiusGspphotAUpper {}
+
+impl crate::ColumnSpec for RadiusGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_gspphot_a_upper";
+}
 
 /// Radius from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: solRad
-pub const RADIUS_GSPPHOT_MARCS: crate::Column<Table, f32> =
-    crate::Column::new("radius_gspphot_marcs");
+///
+/// Type: `f32`
+pub const RADIUS_GSPPHOT_MARCS: crate::Column<RadiusGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_GSPPHOT_MARCS`](const@RADIUS_GSPPHOT_MARCS).
+pub enum RadiusGspphotMarcs {}
+
+impl crate::ColumnSpec for RadiusGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of radius from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: solRad
-pub const RADIUS_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("radius_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const RADIUS_GSPPHOT_MARCS_LOWER: crate::Column<RadiusGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_GSPPHOT_MARCS_LOWER`](const@RADIUS_GSPPHOT_MARCS_LOWER).
+pub enum RadiusGspphotMarcsLower {}
+
+impl crate::ColumnSpec for RadiusGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of radius from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: solRad
-pub const RADIUS_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("radius_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const RADIUS_GSPPHOT_MARCS_UPPER: crate::Column<RadiusGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_GSPPHOT_MARCS_UPPER`](const@RADIUS_GSPPHOT_MARCS_UPPER).
+pub enum RadiusGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for RadiusGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_gspphot_marcs_upper";
+}
 
 /// Radius from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: solRad
-pub const RADIUS_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("radius_gspphot_ob");
+///
+/// Type: `f32`
+pub const RADIUS_GSPPHOT_OB: crate::Column<RadiusGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_GSPPHOT_OB`](const@RADIUS_GSPPHOT_OB).
+pub enum RadiusGspphotOb {}
+
+impl crate::ColumnSpec for RadiusGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of radius from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: solRad
-pub const RADIUS_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("radius_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const RADIUS_GSPPHOT_OB_LOWER: crate::Column<RadiusGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_GSPPHOT_OB_LOWER`](const@RADIUS_GSPPHOT_OB_LOWER).
+pub enum RadiusGspphotObLower {}
+
+impl crate::ColumnSpec for RadiusGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of radius from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: solRad
-pub const RADIUS_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("radius_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const RADIUS_GSPPHOT_OB_UPPER: crate::Column<RadiusGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_GSPPHOT_OB_UPPER`](const@RADIUS_GSPPHOT_OB_UPPER).
+pub enum RadiusGspphotObUpper {}
+
+impl crate::ColumnSpec for RadiusGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_gspphot_ob_upper";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Effective temperature from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: K
-pub const TEFF_GSPPHOT_A: crate::Column<Table, f32> = crate::Column::new("teff_gspphot_a");
+///
+/// Type: `f32`
+pub const TEFF_GSPPHOT_A: crate::Column<TeffGspphotA> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPPHOT_A`](const@TEFF_GSPPHOT_A).
+pub enum TeffGspphotA {}
+
+impl crate::ColumnSpec for TeffGspphotA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspphot_a";
+}
 
 /// Lower confidence level (16%) of effective temperature from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: K
-pub const TEFF_GSPPHOT_A_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("teff_gspphot_a_lower");
+///
+/// Type: `f32`
+pub const TEFF_GSPPHOT_A_LOWER: crate::Column<TeffGspphotALower> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPPHOT_A_LOWER`](const@TEFF_GSPPHOT_A_LOWER).
+pub enum TeffGspphotALower {}
+
+impl crate::ColumnSpec for TeffGspphotALower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspphot_a_lower";
+}
 
 /// Upper confidence level (84%) of effective temperature from GSP-Phot Aeneas for A library using BP/RP spectra
 ///
 /// Unit: K
-pub const TEFF_GSPPHOT_A_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("teff_gspphot_a_upper");
+///
+/// Type: `f32`
+pub const TEFF_GSPPHOT_A_UPPER: crate::Column<TeffGspphotAUpper> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPPHOT_A_UPPER`](const@TEFF_GSPPHOT_A_UPPER).
+pub enum TeffGspphotAUpper {}
+
+impl crate::ColumnSpec for TeffGspphotAUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspphot_a_upper";
+}
 
 /// Effective temperature from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: K
-pub const TEFF_GSPPHOT_MARCS: crate::Column<Table, f32> = crate::Column::new("teff_gspphot_marcs");
+///
+/// Type: `f32`
+pub const TEFF_GSPPHOT_MARCS: crate::Column<TeffGspphotMarcs> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPPHOT_MARCS`](const@TEFF_GSPPHOT_MARCS).
+pub enum TeffGspphotMarcs {}
+
+impl crate::ColumnSpec for TeffGspphotMarcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspphot_marcs";
+}
 
 /// Lower confidence level (16%) of effective temperature from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: K
-pub const TEFF_GSPPHOT_MARCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("teff_gspphot_marcs_lower");
+///
+/// Type: `f32`
+pub const TEFF_GSPPHOT_MARCS_LOWER: crate::Column<TeffGspphotMarcsLower> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPPHOT_MARCS_LOWER`](const@TEFF_GSPPHOT_MARCS_LOWER).
+pub enum TeffGspphotMarcsLower {}
+
+impl crate::ColumnSpec for TeffGspphotMarcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspphot_marcs_lower";
+}
 
 /// Upper confidence level (84%) of effective temperature from GSP-Phot Aeneas for MARCS library using BP/RP spectra
 ///
 /// Unit: K
-pub const TEFF_GSPPHOT_MARCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("teff_gspphot_marcs_upper");
+///
+/// Type: `f32`
+pub const TEFF_GSPPHOT_MARCS_UPPER: crate::Column<TeffGspphotMarcsUpper> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPPHOT_MARCS_UPPER`](const@TEFF_GSPPHOT_MARCS_UPPER).
+pub enum TeffGspphotMarcsUpper {}
+
+impl crate::ColumnSpec for TeffGspphotMarcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspphot_marcs_upper";
+}
 
 /// Effective temperature from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: K
-pub const TEFF_GSPPHOT_OB: crate::Column<Table, f32> = crate::Column::new("teff_gspphot_ob");
+///
+/// Type: `f32`
+pub const TEFF_GSPPHOT_OB: crate::Column<TeffGspphotOb> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPPHOT_OB`](const@TEFF_GSPPHOT_OB).
+pub enum TeffGspphotOb {}
+
+impl crate::ColumnSpec for TeffGspphotOb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspphot_ob";
+}
 
 /// Lower confidence level (16%) of effective temperature from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: K
-pub const TEFF_GSPPHOT_OB_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("teff_gspphot_ob_lower");
+///
+/// Type: `f32`
+pub const TEFF_GSPPHOT_OB_LOWER: crate::Column<TeffGspphotObLower> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPPHOT_OB_LOWER`](const@TEFF_GSPPHOT_OB_LOWER).
+pub enum TeffGspphotObLower {}
+
+impl crate::ColumnSpec for TeffGspphotObLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspphot_ob_lower";
+}
 
 /// Upper confidence level (84%) of effective temperature from GSP-Phot Aeneas for OB library using BP/RP spectra
 ///
 /// Unit: K
-pub const TEFF_GSPPHOT_OB_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("teff_gspphot_ob_upper");
+///
+/// Type: `f32`
+pub const TEFF_GSPPHOT_OB_UPPER: crate::Column<TeffGspphotObUpper> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPPHOT_OB_UPPER`](const@TEFF_GSPPHOT_OB_UPPER).
+pub enum TeffGspphotObUpper {}
+
+impl crate::ColumnSpec for TeffGspphotObUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspphot_ob_upper";
+}

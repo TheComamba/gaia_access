@@ -1,0 +1,283 @@
+use std::fmt;
+
+use crate::{Column, ColumnSpec, Required, selection::sealed};
+
+/// A row of a result with the [selection](crate::Selection) `S`.
+///
+/// Its values are read by their columns, so the order of the selection does not matter:
+///
+/// ```no_run
+/// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+/// # fn main() -> Result<(), gaia_access::Error> {
+/// use gaia_source as gs;
+///
+/// struct Star {
+///     ra: f64,
+///     dec: f64,
+///     temperature: Option<f32>,
+/// }
+///
+/// let query = gs::query()
+///     .select((gs::RA.required(), gs::DEC.required(), gs::TEFF_GSPPHOT))
+///     .top(3);
+/// let stars: Vec<Star> = query
+///     .fetch()?
+///     .iter()
+///     .map(|row| Star {
+///         ra: row.get(gs::RA),
+///         dec: row.get(gs::DEC),
+///         temperature: row.get(gs::TEFF_GSPPHOT),
+///     })
+///     .collect();
+/// # Ok(())
+/// # }
+/// ```
+///
+/// # The type of a row
+///
+/// A function that takes a row needs the type of the selection. It consists of the types that identify the columns,
+/// which have the names of the constants in camel case:
+///
+/// ```
+/// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+/// # fn main() {
+/// use gaia_access::{Column, Query, Required, Row};
+/// use gaia_source as gs;
+///
+/// type Star = (Required<gs::Designation>, Column<gs::TeffGspphot>);
+///
+/// fn bright_stars() -> Query<gs::Table, Star> {
+///     gs::query()
+///         .select((gs::DESIGNATION.required(), gs::TEFF_GSPPHOT))
+///         .filter(gs::PHOT_G_MEAN_MAG.lt(5.0))
+/// }
+///
+/// fn describe(star: &Row<Star>) -> String {
+///     match star.get(gs::TEFF_GSPPHOT) {
+///         Some(temperature) => format!("{}: {temperature} K", star.get(gs::DESIGNATION)),
+///         None => star.get(gs::DESIGNATION),
+///     }
+/// }
+/// # }
+/// ```
+pub struct Row<S: sealed::Selection> {
+    values: S::Values,
+}
+
+impl<S: sealed::Selection> Row<S> {
+    pub(crate) fn new(values: S::Values) -> Self {
+        Row { values }
+    }
+
+    /// The value of a column: `V` if it was selected as [`required`](Column::required), otherwise `Option<V>`.
+    ///
+    /// The row keeps the value, so text and arrays are copied with every call.
+    ///
+    /// A column that was not selected does not compile:
+    ///
+    /// ```compile_fail,E0277
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() -> Result<(), gaia_access::Error> {
+    /// # use gaia_source as gs;
+    /// for row in gs::query().select((gs::RA, gs::DEC)).top(3).fetch()? {
+    ///     row.get(gs::TEFF_GSPPHOT);
+    /// }
+    /// # Ok(())
+    /// # }
+    /// ```
+    ///
+    /// Neither does a column that was selected twice, because it is not clear which of them to read:
+    ///
+    /// ```compile_fail,E0284
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() -> Result<(), gaia_access::Error> {
+    /// # use gaia_source as gs;
+    /// for row in gs::query().select((gs::RA, gs::RA.required())).top(3).fetch()? {
+    ///     row.get(gs::RA);
+    /// }
+    /// # Ok(())
+    /// # }
+    /// ```
+    pub fn get<C: ColumnSpec, I>(&self, _column: Column<C>) -> S::Output
+    where
+        S: Contains<C, I>,
+    {
+        S::get(&self.values)
+    }
+}
+
+// Derived implementations would require the same traits of S.
+impl<S: sealed::Selection> Clone for Row<S> {
+    fn clone(&self) -> Self {
+        Row {
+            values: self.values.clone(),
+        }
+    }
+}
+
+impl<S: sealed::Selection> fmt::Debug for Row<S> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let mut row = f.debug_struct("Row");
+        S::debug(&self.values, &mut row);
+        row.finish()
+    }
+}
+
+/// A [selection](crate::Selection) that contains the column `C`, exactly once.
+///
+/// Only functions that are generic over selections have to mention this trait. The compiler infers `I`, the position of
+/// the column:
+///
+/// ```
+/// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+/// # fn main() {
+/// use gaia_access::{Contains, Row, Selection};
+/// use gaia_source as gs;
+///
+/// /// Takes any row with a right ascension that is required.
+/// fn hours<S, I>(row: &Row<S>) -> f64
+/// where
+///     S: Selection<gs::Table> + Contains<gs::Ra, I, Output = f64>,
+/// {
+///     row.get(gs::RA) / 15.0
+/// }
+/// # }
+/// ```
+#[diagnostic::on_unimplemented(
+    message = "the column `{C}` is not part of the selection `{Self}`",
+    label = "this column was not selected",
+    note = "add the column to the `select` of the query"
+)]
+pub trait Contains<C: ColumnSpec, I>: sealed::Selection {
+    /// What [`Row::get`] returns: the type of the column if it is required, otherwise an `Option` of it.
+    type Output;
+
+    /// Copies the value of the column.
+    #[doc(hidden)]
+    fn get(values: &Self::Values) -> Self::Output;
+}
+
+/// The position of a column in itself.
+pub struct Here;
+
+/// The position `I` within element `N` of a tuple.
+pub struct Element<const N: usize, I>(std::marker::PhantomData<I>);
+
+impl<C: ColumnSpec> Contains<C, Here> for Column<C> {
+    type Output = Option<C::Value>;
+
+    fn get(value: &Option<C::Value>) -> Option<C::Value> {
+        value.clone()
+    }
+}
+
+impl<C: ColumnSpec> Contains<C, Here> for Required<C> {
+    type Output = C::Value;
+
+    fn get(value: &C::Value) -> C::Value {
+        value.clone()
+    }
+}
+
+/// Lets a tuple contain what its element `$index` of type `$element` contains.
+macro_rules! impl_contains {
+    (($($name:ident),*) $element:ident $index:tt) => {
+        #[diagnostic::do_not_recommend]
+        impl<Spec: ColumnSpec, Inner, $($name: sealed::Selection),*> Contains<Spec, Element<$index, Inner>> for ($($name,)*)
+        where
+            $element: Contains<Spec, Inner>,
+        {
+            type Output = $element::Output;
+
+            fn get(values: &Self::Values) -> Self::Output {
+                $element::get(&values.$index)
+            }
+        }
+    };
+}
+pub(crate) use impl_contains;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Selection, response::Cell, test_table::*};
+
+    fn row<S: Selection<TestTable>>(selection: S, cells: Vec<Cell>) -> Row<S> {
+        Row::new(selection.decode(&mut cells.into_iter()).unwrap())
+    }
+
+    #[test]
+    fn values_are_read_by_their_column() {
+        // Both columns have the same type, so mixing them up would compile.
+        let cells = || vec![Cell::Integer(1), Cell::Integer(2)];
+        let int_first = row((INT.required(), SIZE.required()), cells());
+        assert_eq!((int_first.get(INT), int_first.get(SIZE)), (1, 2));
+        let size_first = row((SIZE.required(), INT.required()), cells());
+        assert_eq!((size_first.get(INT), size_first.get(SIZE)), (2, 1));
+    }
+
+    #[test]
+    fn a_single_column_gives_a_row() {
+        let row = row(TEXT.required(), vec![Cell::Text("a".into())]);
+        // The row keeps its value.
+        assert_eq!(row.get(TEXT), "a");
+        assert_eq!(row.get(TEXT), "a");
+    }
+
+    #[test]
+    fn only_required_columns_have_no_option() {
+        let row = row((INT, LONG, TEXT.required()), {
+            vec![Cell::Integer(1), Cell::Null, Cell::Text("a".into())]
+        });
+        let (int, long, text): (Option<i32>, Option<i64>, String) =
+            (row.get(INT), row.get(LONG), row.get(TEXT));
+        assert_eq!((int, long, text), (Some(1), None, "a".to_string()));
+    }
+
+    #[test]
+    fn nesting_makes_no_difference() {
+        let row = row(
+            ((INT, TEXT.required()), LONG, ((BOOLEAN,),)),
+            vec![
+                Cell::Integer(1),
+                Cell::Text("a".into()),
+                Cell::Null,
+                Cell::Bool(true),
+            ],
+        );
+        assert_eq!(row.get(INT), Some(1));
+        assert_eq!(row.get(TEXT), "a");
+        assert_eq!(row.get(LONG), None);
+        assert_eq!(row.get(BOOLEAN), Some(true));
+    }
+
+    #[test]
+    fn functions_can_take_any_row_with_a_column() {
+        fn double<S, I>(row: &Row<S>) -> i32
+        where
+            S: Selection<TestTable> + Contains<Int, I, Output = i32>,
+        {
+            row.get(INT) * 2
+        }
+        let cells = vec![Cell::Null, Cell::Integer(4)];
+        assert_eq!(double(&row((LONG, INT.required()), cells)), 8);
+        assert_eq!(double(&row(INT.required(), vec![Cell::Integer(5)])), 10);
+    }
+
+    #[test]
+    fn rows_need_nothing_from_their_columns() {
+        fn check<X: Clone + fmt::Debug + Send + Sync + 'static>(_: X) {}
+        check(row((INT, TEXT), vec![Cell::Null, Cell::Null]));
+    }
+
+    #[test]
+    fn debug_shows_names_and_values() {
+        let cells = vec![Cell::Integer(1), Cell::Text("a".into()), Cell::Null];
+        let row = row((INT, (TEXT.required(), SIZE)), cells);
+        assert_eq!(
+            format!("{row:?}"),
+            r#"Row { int: Some(1), text: "a", size: None }"#
+        );
+        assert_eq!(format!("{:?}", row.clone()), format!("{row:?}"));
+    }
+}

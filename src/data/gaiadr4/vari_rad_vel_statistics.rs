@@ -15,84 +15,303 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Abbe value for radial velocity transits
-pub const ABBE_RV: crate::Column<Table, f32> = crate::Column::new("abbe_rv");
+///
+/// Type: `f32`
+pub const ABBE_RV: crate::Column<AbbeRv> = crate::Column::new();
+
+/// Identifies the column [`ABBE_RV`](const@ABBE_RV).
+pub enum AbbeRv {}
+
+impl crate::ColumnSpec for AbbeRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abbe_rv";
+}
 
 /// Interquartile range for radial velocity transits
 ///
 /// Unit: km.s\*\*-1
-pub const IQR_RV: crate::Column<Table, f32> = crate::Column::new("iqr_rv");
+///
+/// Type: `f32`
+pub const IQR_RV: crate::Column<IqrRv> = crate::Column::new();
+
+/// Identifies the column [`IQR_RV`](const@IQR_RV).
+pub enum IqrRv {}
+
+impl crate::ColumnSpec for IqrRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "iqr_rv";
+}
 
 /// Standardized unweighted radial velocity kurtosis
-pub const KURTOSIS_RV: crate::Column<Table, f32> = crate::Column::new("kurtosis_rv");
+///
+/// Type: `f32`
+pub const KURTOSIS_RV: crate::Column<KurtosisRv> = crate::Column::new();
+
+/// Identifies the column [`KURTOSIS_RV`](const@KURTOSIS_RV).
+pub enum KurtosisRv {}
+
+impl crate::ColumnSpec for KurtosisRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "kurtosis_rv";
+}
 
 /// Median Absolute Deviation (MAD) for radial velocity transits
 ///
 /// Unit: km.s\*\*-1
-pub const MAD_RV: crate::Column<Table, f32> = crate::Column::new("mad_rv");
+///
+/// Type: `f32`
+pub const MAD_RV: crate::Column<MadRv> = crate::Column::new();
+
+/// Identifies the column [`MAD_RV`](const@MAD_RV).
+pub enum MadRv {}
+
+impl crate::ColumnSpec for MadRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mad_rv";
+}
 
 /// Maximum radial velocity
 ///
 /// Unit: km.s\*\*-1
-pub const MAX_RV: crate::Column<Table, f32> = crate::Column::new("max_rv");
+///
+/// Type: `f32`
+pub const MAX_RV: crate::Column<MaxRv> = crate::Column::new();
+
+/// Identifies the column [`MAX_RV`](const@MAX_RV).
+pub enum MaxRv {}
+
+impl crate::ColumnSpec for MaxRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "max_rv";
+}
 
 /// Mean observation time for radial velocity transits
 ///
 /// Unit: d
-pub const MEAN_OBS_TIME_RV: crate::Column<Table, f64> = crate::Column::new("mean_obs_time_rv");
+///
+/// Type: `f64`
+pub const MEAN_OBS_TIME_RV: crate::Column<MeanObsTimeRv> = crate::Column::new();
+
+/// Identifies the column [`MEAN_OBS_TIME_RV`](const@MEAN_OBS_TIME_RV).
+pub enum MeanObsTimeRv {}
+
+impl crate::ColumnSpec for MeanObsTimeRv {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mean_obs_time_rv";
+}
 
 /// Mean radial velocity
 ///
 /// Unit: km.s\*\*-1
-pub const MEAN_RV: crate::Column<Table, f32> = crate::Column::new("mean_rv");
+///
+/// Type: `f32`
+pub const MEAN_RV: crate::Column<MeanRv> = crate::Column::new();
+
+/// Identifies the column [`MEAN_RV`](const@MEAN_RV).
+pub enum MeanRv {}
+
+impl crate::ColumnSpec for MeanRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mean_rv";
+}
 
 /// Median radial velocity
 ///
 /// Unit: km.s\*\*-1
-pub const MEDIAN_RV: crate::Column<Table, f32> = crate::Column::new("median_rv");
+///
+/// Type: `f32`
+pub const MEDIAN_RV: crate::Column<MedianRv> = crate::Column::new();
+
+/// Identifies the column [`MEDIAN_RV`](const@MEDIAN_RV).
+pub enum MedianRv {}
+
+impl crate::ColumnSpec for MedianRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_rv";
+}
 
 /// Minimum radial velocity
 ///
 /// Unit: km.s\*\*-1
-pub const MIN_RV: crate::Column<Table, f32> = crate::Column::new("min_rv");
+///
+/// Type: `f32`
+pub const MIN_RV: crate::Column<MinRv> = crate::Column::new();
+
+/// Identifies the column [`MIN_RV`](const@MIN_RV).
+pub enum MinRv {}
+
+impl crate::ColumnSpec for MinRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "min_rv";
+}
 
 /// Total number of radial velocity transits selected for variability analysis
-pub const NUM_SELECTED_RV: crate::Column<Table, i16> = crate::Column::new("num_selected_rv");
+///
+/// Type: `i16`
+pub const NUM_SELECTED_RV: crate::Column<NumSelectedRv> = crate::Column::new();
+
+/// Identifies the column [`NUM_SELECTED_RV`](const@NUM_SELECTED_RV).
+pub enum NumSelectedRv {}
+
+impl crate::ColumnSpec for NumSelectedRv {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_selected_rv";
+}
 
 /// Greatest absolute deviation from the radial velocity median normalized by the error
-pub const OUTLIER_MEDIAN_RV: crate::Column<Table, f32> = crate::Column::new("outlier_median_rv");
+///
+/// Type: `f32`
+pub const OUTLIER_MEDIAN_RV: crate::Column<OutlierMedianRv> = crate::Column::new();
+
+/// Identifies the column [`OUTLIER_MEDIAN_RV`](const@OUTLIER_MEDIAN_RV).
+pub enum OutlierMedianRv {}
+
+impl crate::ColumnSpec for OutlierMedianRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "outlier_median_rv";
+}
 
 /// Difference between the highest and lowest radial velocity transits
 ///
 /// Unit: km.s\*\*-1
-pub const RANGE_RV: crate::Column<Table, f32> = crate::Column::new("range_rv");
+///
+/// Type: `f32`
+pub const RANGE_RV: crate::Column<RangeRv> = crate::Column::new();
+
+/// Identifies the column [`RANGE_RV`](const@RANGE_RV).
+pub enum RangeRv {}
+
+impl crate::ColumnSpec for RangeRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "range_rv";
+}
 
 /// Standardized unweighted radial velocity skewness
-pub const SKEWNESS_RV: crate::Column<Table, f32> = crate::Column::new("skewness_rv");
+///
+/// Type: `f32`
+pub const SKEWNESS_RV: crate::Column<SkewnessRv> = crate::Column::new();
+
+/// Identifies the column [`SKEWNESS_RV`](const@SKEWNESS_RV).
+pub enum SkewnessRv {}
+
+impl crate::ColumnSpec for SkewnessRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "skewness_rv";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Signal-to-Noise radial velocity estimate
-pub const STD_DEV_OVER_RMS_ERR_RV: crate::Column<Table, f32> =
-    crate::Column::new("std_dev_over_rms_err_rv");
+///
+/// Type: `f32`
+pub const STD_DEV_OVER_RMS_ERR_RV: crate::Column<StdDevOverRmsErrRv> = crate::Column::new();
+
+/// Identifies the column [`STD_DEV_OVER_RMS_ERR_RV`](const@STD_DEV_OVER_RMS_ERR_RV).
+pub enum StdDevOverRmsErrRv {}
+
+impl crate::ColumnSpec for StdDevOverRmsErrRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "std_dev_over_rms_err_rv";
+}
 
 /// Square root of the unweighted radial velocity variance
 ///
 /// Unit: km.s\*\*-1
-pub const STD_DEV_RV: crate::Column<Table, f32> = crate::Column::new("std_dev_rv");
+///
+/// Type: `f32`
+pub const STD_DEV_RV: crate::Column<StdDevRv> = crate::Column::new();
+
+/// Identifies the column [`STD_DEV_RV`](const@STD_DEV_RV).
+pub enum StdDevRv {}
+
+impl crate::ColumnSpec for StdDevRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "std_dev_rv";
+}
 
 /// Stetson radial velocity variability index
-pub const STETSON_RV: crate::Column<Table, f32> = crate::Column::new("stetson_rv");
+///
+/// Type: `f32`
+pub const STETSON_RV: crate::Column<StetsonRv> = crate::Column::new();
+
+/// Identifies the column [`STETSON_RV`](const@STETSON_RV).
+pub enum StetsonRv {}
+
+impl crate::ColumnSpec for StetsonRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "stetson_rv";
+}
 
 /// Time duration of the time series for radial velocity transits
 ///
 /// Unit: d
-pub const TIME_DURATION_RV: crate::Column<Table, f32> = crate::Column::new("time_duration_rv");
+///
+/// Type: `f32`
+pub const TIME_DURATION_RV: crate::Column<TimeDurationRv> = crate::Column::new();
+
+/// Identifies the column [`TIME_DURATION_RV`](const@TIME_DURATION_RV).
+pub enum TimeDurationRv {}
+
+impl crate::ColumnSpec for TimeDurationRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "time_duration_rv";
+}
 
 /// Trimmed difference between the highest and lowest radial velocity transits
 ///
 /// Unit: km.s\*\*-1
-pub const TRIMMED_RANGE_RV: crate::Column<Table, f32> = crate::Column::new("trimmed_range_rv");
+///
+/// Type: `f32`
+pub const TRIMMED_RANGE_RV: crate::Column<TrimmedRangeRv> = crate::Column::new();
+
+/// Identifies the column [`TRIMMED_RANGE_RV`](const@TRIMMED_RANGE_RV).
+pub enum TrimmedRangeRv {}
+
+impl crate::ColumnSpec for TrimmedRangeRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "trimmed_range_rv";
+}

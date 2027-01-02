@@ -38,6 +38,9 @@ RUST_TYPES = {
     "double": "f64",
 }
 
+# Names that the generated modules use themselves, so no column can have a type of this name.
+RESERVED_TYPES = {"Self", "String", "Table", "Vec"}
+
 # Schemas and tables become modules. Constants are upper case, so they never collide with a keyword.
 RUST_KEYWORDS = set(
     "abstract as async await become box break const continue crate do dyn else enum extern false final fn for gen if "
@@ -214,6 +217,19 @@ def constant_name(column_name):
     return match.group(2).upper()
 
 
+def type_name(column_name):
+    """The name of the type that identifies a column, which is the one of its constant in camel case."""
+    words = constant_name(column_name).split("_")
+    name = ""
+    for word in words:
+        # Without the underscore, the digits of a_1_2 and a_12 could not be told apart.
+        separator = "_" if name[-1:].isdigit() and word[:1].isdigit() else ""
+        name += separator + word.capitalize()
+    if name in RESERVED_TYPES:
+        raise GaiaError(f"'{column_name}' cannot be used as the name of a Rust type.")
+    return name
+
+
 # Documentation
 
 
@@ -275,21 +291,32 @@ def generate_table(full_name, table):
         f"/// Starts a query of the table `{full_name}`.\n",
         "pub fn query() -> crate::Query<Table> {\ncrate::Query::new()\n}\n",
     ]
-    constants = {}
+    names = {}
     for column_name, column in sorted(table["columns"].items(), key=lambda item: constant_name(item[0])):
         constant = constant_name(column_name)
-        if constant in constants:
-            raise GaiaError(f"{full_name} has the columns {constants[constant]} and {column_name}.")
-        constants[constant] = column_name
+        identifier = type_name(column_name)
+        # A constant and a type can have the same name.
+        for key in [("constant", constant), ("type", identifier)]:
+            if key in names:
+                raise GaiaError(f"{full_name} has the columns {names[key]} and {column_name}, with the same {key[0]}.")
+            names[key] = column_name
 
         paragraphs = describe("column", column_name, column["description"])
         # Some units are the text "NULL".
         if column["unit"] not in (None, "NULL"):
             paragraphs.append(f"Unit: {escape_markdown(' '.join(column['unit'].split()))}")
+        paragraphs.append(f"Type: `{column['type']}`")
         adql_name = column_name.replace('"', '\\"')
         parts.append(
             f"\n{doc_comment('///', paragraphs)}"
-            f"pub const {constant}: crate::Column<Table, {column['type']}> = crate::Column::new(\"{adql_name}\");\n"
+            f"pub const {constant}: crate::Column<{identifier}> = crate::Column::new();\n\n"
+            f"/// Identifies the column [`{constant}`](const@{constant}).\n"
+            f"pub enum {identifier} {{}}\n\n"
+            f"impl crate::ColumnSpec for {identifier} {{\n"
+            "type Table = Table;\n"
+            f"type Value = {column['type']};\n"
+            f'const NAME: &\'static str = "{adql_name}";\n'
+            "}\n"
         )
     return "".join(parts)
 

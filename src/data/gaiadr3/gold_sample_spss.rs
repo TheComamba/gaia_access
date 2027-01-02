@@ -17,161 +17,545 @@ pub fn query() -> crate::Query<Table> {
 /// Extinction in the G band
 ///
 /// Unit: mag
-pub const AG: crate::Column<Table, f32> = crate::Column::new("ag");
+///
+/// Type: `f32`
+pub const AG: crate::Column<Ag> = crate::Column::new();
+
+/// Identifies the column [`AG`](const@AG).
+pub enum Ag {}
+
+impl crate::ColumnSpec for Ag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag";
+}
 
 /// Best age
 ///
 /// Unit: Gyr
-pub const AGE: crate::Column<Table, f32> = crate::Column::new("age");
+///
+/// Type: `f32`
+pub const AGE: crate::Column<Age> = crate::Column::new();
+
+/// Identifies the column [`AGE`](const@AGE).
+pub enum Age {}
+
+impl crate::ColumnSpec for Age {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age";
+}
 
 /// Uncertainty on the best age
 ///
 /// Unit: Gyr
-pub const AGE_ERROR: crate::Column<Table, f32> = crate::Column::new("age_error");
+///
+/// Type: `f32`
+pub const AGE_ERROR: crate::Column<AgeError> = crate::Column::new();
+
+/// Identifies the column [`AGE_ERROR`](const@AGE_ERROR).
+pub enum AgeError {}
+
+impl crate::ColumnSpec for AgeError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_error";
+}
 
 /// Uncertainty on the extinction in the G band
 ///
 /// Unit: mag
-pub const AG_ERROR: crate::Column<Table, f32> = crate::Column::new("ag_error");
+///
+/// Type: `f32`
+pub const AG_ERROR: crate::Column<AgError> = crate::Column::new();
+
+/// Identifies the column [`AG_ERROR`](const@AG_ERROR).
+pub enum AgError {}
+
+impl crate::ColumnSpec for AgError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_error";
+}
 
 /// Best alpha enhancement
 ///
 /// Unit: 'dex'
-pub const ALPHAFE: crate::Column<Table, f32> = crate::Column::new("alphafe");
+///
+/// Type: `f32`
+pub const ALPHAFE: crate::Column<Alphafe> = crate::Column::new();
+
+/// Identifies the column [`ALPHAFE`](const@ALPHAFE).
+pub enum Alphafe {}
+
+impl crate::ColumnSpec for Alphafe {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alphafe";
+}
 
 /// Uncertainty on the best alpha enhancement
 ///
 /// Unit: 'dex'
-pub const ALPHAFE_ERROR: crate::Column<Table, f32> = crate::Column::new("alphafe_error");
+///
+/// Type: `f32`
+pub const ALPHAFE_ERROR: crate::Column<AlphafeError> = crate::Column::new();
+
+/// Identifies the column [`ALPHAFE_ERROR`](const@ALPHAFE_ERROR).
+pub enum AlphafeError {}
+
+impl crate::ColumnSpec for AlphafeError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alphafe_error";
+}
 
 /// Best extinction at 547.7 nm
 ///
 /// Unit: mag
-pub const AZERO: crate::Column<Table, f32> = crate::Column::new("azero");
+///
+/// Type: `f32`
+pub const AZERO: crate::Column<Azero> = crate::Column::new();
+
+/// Identifies the column [`AZERO`](const@AZERO).
+pub enum Azero {}
+
+impl crate::ColumnSpec for Azero {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero";
+}
 
 /// Uncertainty on the best extinction at 547.7 nm
 ///
 /// Unit: mag
-pub const AZERO_ERROR: crate::Column<Table, f32> = crate::Column::new("azero_error");
+///
+/// Type: `f32`
+pub const AZERO_ERROR: crate::Column<AzeroError> = crate::Column::new();
+
+/// Identifies the column [`AZERO_ERROR`](const@AZERO_ERROR).
+pub enum AzeroError {}
+
+impl crate::ColumnSpec for AzeroError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_error";
+}
 
 /// Binary flag
-pub const BIN_FLAG: crate::Column<Table, i32> = crate::Column::new("bin_flag");
+///
+/// Type: `i32`
+pub const BIN_FLAG: crate::Column<BinFlag> = crate::Column::new();
+
+/// Identifies the column [`BIN_FLAG`](const@BIN_FLAG).
+pub enum BinFlag {}
+
+impl crate::ColumnSpec for BinFlag {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "bin_flag";
+}
 
 /// Best distance
 ///
 /// Unit: pc
-pub const DISTANCEPC: crate::Column<Table, f32> = crate::Column::new("distancepc");
+///
+/// Type: `f32`
+pub const DISTANCEPC: crate::Column<Distancepc> = crate::Column::new();
+
+/// Identifies the column [`DISTANCEPC`](const@DISTANCEPC).
+pub enum Distancepc {}
+
+impl crate::ColumnSpec for Distancepc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distancepc";
+}
 
 /// Uncertainty on the best distance
 ///
 /// Unit: pc
-pub const DISTANCEPC_ERROR: crate::Column<Table, f32> = crate::Column::new("distancepc_error");
+///
+/// Type: `f32`
+pub const DISTANCEPC_ERROR: crate::Column<DistancepcError> = crate::Column::new();
+
+/// Identifies the column [`DISTANCEPC_ERROR`](const@DISTANCEPC_ERROR).
+pub enum DistancepcError {}
+
+impl crate::ColumnSpec for DistancepcError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distancepc_error";
+}
 
 /// Reddening in BP-RP
 ///
 /// Unit: mag
-pub const EBPMINRP: crate::Column<Table, f32> = crate::Column::new("ebpminrp");
+///
+/// Type: `f32`
+pub const EBPMINRP: crate::Column<Ebpminrp> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP`](const@EBPMINRP).
+pub enum Ebpminrp {}
+
+impl crate::ColumnSpec for Ebpminrp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp";
+}
 
 /// Uncertainty on the reddening in BP-RP
 ///
 /// Unit: mag
-pub const EBPMINRP_ERROR: crate::Column<Table, f32> = crate::Column::new("ebpminrp_error");
+///
+/// Type: `f32`
+pub const EBPMINRP_ERROR: crate::Column<EbpminrpError> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_ERROR`](const@EBPMINRP_ERROR).
+pub enum EbpminrpError {}
+
+impl crate::ColumnSpec for EbpminrpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_error";
+}
 
 /// Best iron abundance
 ///
 /// Unit: 'dex'
-pub const FEH: crate::Column<Table, f32> = crate::Column::new("feh");
+///
+/// Type: `f32`
+pub const FEH: crate::Column<Feh> = crate::Column::new();
+
+/// Identifies the column [`FEH`](const@FEH).
+pub enum Feh {}
+
+impl crate::ColumnSpec for Feh {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh";
+}
 
 /// Uncertainty on the best iron abundance
 ///
 /// Unit: 'dex'
-pub const FEH_ERROR: crate::Column<Table, f32> = crate::Column::new("feh_error");
+///
+/// Type: `f32`
+pub const FEH_ERROR: crate::Column<FehError> = crate::Column::new();
+
+/// Identifies the column [`FEH_ERROR`](const@FEH_ERROR).
+pub enum FehError {}
+
+impl crate::ColumnSpec for FehError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_error";
+}
 
 /// Best surface gravity
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG: crate::Column<Table, f32> = crate::Column::new("logg");
+///
+/// Type: `f32`
+pub const LOGG: crate::Column<Logg> = crate::Column::new();
+
+/// Identifies the column [`LOGG`](const@LOGG).
+pub enum Logg {}
+
+impl crate::ColumnSpec for Logg {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg";
+}
 
 /// Uncertainty on the best surface gravity
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_ERROR: crate::Column<Table, f32> = crate::Column::new("logg_error");
+///
+/// Type: `f32`
+pub const LOGG_ERROR: crate::Column<LoggError> = crate::Column::new();
+
+/// Identifies the column [`LOGG_ERROR`](const@LOGG_ERROR).
+pub enum LoggError {}
+
+impl crate::ColumnSpec for LoggError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_error";
+}
 
 /// Best luminosity
 ///
 /// Unit: solLum
-pub const LUM: crate::Column<Table, f32> = crate::Column::new("lum");
+///
+/// Type: `f32`
+pub const LUM: crate::Column<Lum> = crate::Column::new();
+
+/// Identifies the column [`LUM`](const@LUM).
+pub enum Lum {}
+
+impl crate::ColumnSpec for Lum {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lum";
+}
 
 /// Uncertainty on the best luminosity
 ///
 /// Unit: solLum
-pub const LUM_ERROR: crate::Column<Table, f32> = crate::Column::new("lum_error");
+///
+/// Type: `f32`
+pub const LUM_ERROR: crate::Column<LumError> = crate::Column::new();
+
+/// Identifies the column [`LUM_ERROR`](const@LUM_ERROR).
+pub enum LumError {}
+
+impl crate::ColumnSpec for LumError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lum_error";
+}
 
 /// Best mass
 ///
 /// Unit: solMass
-pub const MASS: crate::Column<Table, f32> = crate::Column::new("mass");
+///
+/// Type: `f32`
+pub const MASS: crate::Column<Mass> = crate::Column::new();
+
+/// Identifies the column [`MASS`](const@MASS).
+pub enum Mass {}
+
+impl crate::ColumnSpec for Mass {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass";
+}
 
 /// Uncertainty on the best mass
 ///
 /// Unit: solMass
-pub const MASS_ERROR: crate::Column<Table, f32> = crate::Column::new("mass_error");
+///
+/// Type: `f32`
+pub const MASS_ERROR: crate::Column<MassError> = crate::Column::new();
+
+/// Identifies the column [`MASS_ERROR`](const@MASS_ERROR).
+pub enum MassError {}
+
+impl crate::ColumnSpec for MassError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_error";
+}
 
 /// Free text notes on this object
-pub const NOTES: crate::Column<Table, String> = crate::Column::new("notes");
+///
+/// Type: `String`
+pub const NOTES: crate::Column<Notes> = crate::Column::new();
+
+/// Identifies the column [`NOTES`](const@NOTES).
+pub enum Notes {}
+
+impl crate::ColumnSpec for Notes {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "notes";
+}
 
 /// Radial velocity
 ///
 /// Unit: km.s\*\*-1
-pub const RADIAL_VELOCITY: crate::Column<Table, f32> = crate::Column::new("radial_velocity");
+///
+/// Type: `f32`
+pub const RADIAL_VELOCITY: crate::Column<RadialVelocity> = crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY`](const@RADIAL_VELOCITY).
+pub enum RadialVelocity {}
+
+impl crate::ColumnSpec for RadialVelocity {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radial_velocity";
+}
 
 /// Uncertainty on the radial velocity
 ///
 /// Unit: km.s\*\*-1
-pub const RADIAL_VELOCITY_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("radial_velocity_error");
+///
+/// Type: `f32`
+pub const RADIAL_VELOCITY_ERROR: crate::Column<RadialVelocityError> = crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY_ERROR`](const@RADIAL_VELOCITY_ERROR).
+pub enum RadialVelocityError {}
+
+impl crate::ColumnSpec for RadialVelocityError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radial_velocity_error";
+}
 
 /// Best radius
 ///
 /// Unit: solRad
-pub const RADIUS: crate::Column<Table, f32> = crate::Column::new("radius");
+///
+/// Type: `f32`
+pub const RADIUS: crate::Column<Radius> = crate::Column::new();
+
+/// Identifies the column [`RADIUS`](const@RADIUS).
+pub enum Radius {}
+
+impl crate::ColumnSpec for Radius {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius";
+}
 
 /// Uncertainty on the best radius
 ///
 /// Unit: solRad
-pub const RADIUS_ERROR: crate::Column<Table, f32> = crate::Column::new("radius_error");
+///
+/// Type: `f32`
+pub const RADIUS_ERROR: crate::Column<RadiusError> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_ERROR`](const@RADIUS_ERROR).
+pub enum RadiusError {}
+
+impl crate::ColumnSpec for RadiusError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_error";
+}
 
 /// Unique source identifier (unique within a particular Data Release)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Spectral type
-pub const SPECTRALTYPE: crate::Column<Table, String> = crate::Column::new("spectraltype");
+///
+/// Type: `String`
+pub const SPECTRALTYPE: crate::Column<Spectraltype> = crate::Column::new();
+
+/// Identifies the column [`SPECTRALTYPE`](const@SPECTRALTYPE).
+pub enum Spectraltype {}
+
+impl crate::ColumnSpec for Spectraltype {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "spectraltype";
+}
 
 /// SPSS identifier
-pub const SPSS_ID: crate::Column<Table, i32> = crate::Column::new("spss_id");
+///
+/// Type: `i32`
+pub const SPSS_ID: crate::Column<SpssId> = crate::Column::new();
+
+/// Identifies the column [`SPSS_ID`](const@SPSS_ID).
+pub enum SpssId {}
+
+impl crate::ColumnSpec for SpssId {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "spss_id";
+}
 
 /// SPSS adopted name
-pub const SPSS_NAME: crate::Column<Table, String> = crate::Column::new("spss_name");
+///
+/// Type: `String`
+pub const SPSS_NAME: crate::Column<SpssName> = crate::Column::new();
+
+/// Identifies the column [`SPSS_NAME`](const@SPSS_NAME).
+pub enum SpssName {}
+
+impl crate::ColumnSpec for SpssName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "spss_name";
+}
 
 /// Best effective temperature
 ///
 /// Unit: K
-pub const TEFF: crate::Column<Table, f32> = crate::Column::new("teff");
+///
+/// Type: `f32`
+pub const TEFF: crate::Column<Teff> = crate::Column::new();
+
+/// Identifies the column [`TEFF`](const@TEFF).
+pub enum Teff {}
+
+impl crate::ColumnSpec for Teff {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff";
+}
 
 /// Uncertainty of the best effective temperature
 ///
 /// Unit: K
-pub const TEFF_ERROR: crate::Column<Table, f32> = crate::Column::new("teff_error");
+///
+/// Type: `f32`
+pub const TEFF_ERROR: crate::Column<TeffError> = crate::Column::new();
+
+/// Identifies the column [`TEFF_ERROR`](const@TEFF_ERROR).
+pub enum TeffError {}
+
+impl crate::ColumnSpec for TeffError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_error";
+}
 
 /// Variability flag
-pub const VAR_FLAG: crate::Column<Table, i32> = crate::Column::new("var_flag");
+///
+/// Type: `i32`
+pub const VAR_FLAG: crate::Column<VarFlag> = crate::Column::new();
+
+/// Identifies the column [`VAR_FLAG`](const@VAR_FLAG).
+pub enum VarFlag {}
+
+impl crate::ColumnSpec for VarFlag {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "var_flag";
+}
 
 /// Best projected rotation
 ///
 /// Unit: km.s\*\*-1
-pub const VSINI: crate::Column<Table, f32> = crate::Column::new("vsini");
+///
+/// Type: `f32`
+pub const VSINI: crate::Column<Vsini> = crate::Column::new();
+
+/// Identifies the column [`VSINI`](const@VSINI).
+pub enum Vsini {}
+
+impl crate::ColumnSpec for Vsini {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vsini";
+}
 
 /// Uncertainty on the best projected rotation
 ///
 /// Unit: km.s\*\*-1
-pub const VSIN_ERROR: crate::Column<Table, f32> = crate::Column::new("vsin_error");
+///
+/// Type: `f32`
+pub const VSIN_ERROR: crate::Column<VsinError> = crate::Column::new();
+
+/// Identifies the column [`VSIN_ERROR`](const@VSIN_ERROR).
+pub enum VsinError {}
+
+impl crate::ColumnSpec for VsinError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vsin_error";
+}

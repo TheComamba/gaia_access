@@ -15,7 +15,29 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Unique source identifier (unique within a particular Data Release)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Flag indicating whether the tangential velocity is above 180 km/s
-pub const VTAN_FLAG: crate::Column<Table, i32> = crate::Column::new("vtan_flag");
+///
+/// Type: `i32`
+pub const VTAN_FLAG: crate::Column<VtanFlag> = crate::Column::new();
+
+/// Identifies the column [`VTAN_FLAG`](const@VTAN_FLAG).
+pub enum VtanFlag {}
+
+impl crate::ColumnSpec for VtanFlag {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "vtan_flag";
+}

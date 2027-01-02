@@ -17,172 +17,565 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Normalised amplitude of the frequency identified by Generalised Least Squares period search on G FoV timeseries
-pub const GLS_FREQ_AMPL_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("gls_freq_ampl_g_fov");
+///
+/// Type: `f32`
+pub const GLS_FREQ_AMPL_G_FOV: crate::Column<GlsFreqAmplGFov> = crate::Column::new();
+
+/// Identifies the column [`GLS_FREQ_AMPL_G_FOV`](const@GLS_FREQ_AMPL_G_FOV).
+pub enum GlsFreqAmplGFov {}
+
+impl crate::ColumnSpec for GlsFreqAmplGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gls_freq_ampl_g_fov";
+}
 
 /// False Alarm Probability (FAP) of the frequency identified by Generalised Least Squares period search on G FoV timeseries
-pub const GLS_FREQ_FAP_G_FOV: crate::Column<Table, f64> = crate::Column::new("gls_freq_fap_g_fov");
+///
+/// Type: `f64`
+pub const GLS_FREQ_FAP_G_FOV: crate::Column<GlsFreqFapGFov> = crate::Column::new();
+
+/// Identifies the column [`GLS_FREQ_FAP_G_FOV`](const@GLS_FREQ_FAP_G_FOV).
+pub enum GlsFreqFapGFov {}
+
+impl crate::ColumnSpec for GlsFreqFapGFov {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "gls_freq_fap_g_fov";
+}
 
 /// Frequency identified by Generalised Least Squares period search on G FoV timeseries
 ///
 /// Unit: d\*\*-1
-pub const GLS_FREQ_G_FOV: crate::Column<Table, f64> = crate::Column::new("gls_freq_g_fov");
+///
+/// Type: `f64`
+pub const GLS_FREQ_G_FOV: crate::Column<GlsFreqGFov> = crate::Column::new();
+
+/// Identifies the column [`GLS_FREQ_G_FOV`](const@GLS_FREQ_G_FOV).
+pub enum GlsFreqGFov {}
+
+impl crate::ColumnSpec for GlsFreqGFov {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "gls_freq_g_fov";
+}
 
 /// Signal Detection Efficiency (SDE) of the frequency identified by Generalised Least Squares period search on G FoV timeseries
-pub const GLS_FREQ_SDE_G_FOV: crate::Column<Table, f32> = crate::Column::new("gls_freq_sde_g_fov");
+///
+/// Type: `f32`
+pub const GLS_FREQ_SDE_G_FOV: crate::Column<GlsFreqSdeGFov> = crate::Column::new();
+
+/// Identifies the column [`GLS_FREQ_SDE_G_FOV`](const@GLS_FREQ_SDE_G_FOV).
+pub enum GlsFreqSdeGFov {}
+
+impl crate::ColumnSpec for GlsFreqSdeGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gls_freq_sde_g_fov";
+}
 
 /// Flag indicating that the source is present in the Gaia Andromeda Photometric Survey (GAPS)
-pub const IN_ANDROMEDA_SURVEY: crate::Column<Table, bool> =
-    crate::Column::new("in_andromeda_survey");
+///
+/// Type: `bool`
+pub const IN_ANDROMEDA_SURVEY: crate::Column<InAndromedaSurvey> = crate::Column::new();
+
+/// Identifies the column [`IN_ANDROMEDA_SURVEY`](const@IN_ANDROMEDA_SURVEY).
+pub enum InAndromedaSurvey {}
+
+impl crate::ColumnSpec for InAndromedaSurvey {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_andromeda_survey";
+}
 
 /// Uncertainty of the fundamental frequency identified by non-linear harmonic modelling on G FoV timeseries
 ///
 /// Unit: d\*\*-1
-pub const NHM_FUND_FREQ_ERROR_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("nhm_fund_freq_error_g_fov");
+///
+/// Type: `f32`
+pub const NHM_FUND_FREQ_ERROR_G_FOV: crate::Column<NhmFundFreqErrorGFov> = crate::Column::new();
+
+/// Identifies the column [`NHM_FUND_FREQ_ERROR_G_FOV`](const@NHM_FUND_FREQ_ERROR_G_FOV).
+pub enum NhmFundFreqErrorGFov {}
+
+impl crate::ColumnSpec for NhmFundFreqErrorGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nhm_fund_freq_error_g_fov";
+}
 
 /// Fundamental frequency identified by non-linear harmonic modelling on G FoV timeseries, initialised by the Generalised Least Squares frequency
 ///
 /// Unit: d\*\*-1
-pub const NHM_FUND_FREQ_G_FOV: crate::Column<Table, f64> =
-    crate::Column::new("nhm_fund_freq_g_fov");
+///
+/// Type: `f64`
+pub const NHM_FUND_FREQ_G_FOV: crate::Column<NhmFundFreqGFov> = crate::Column::new();
+
+/// Identifies the column [`NHM_FUND_FREQ_G_FOV`](const@NHM_FUND_FREQ_G_FOV).
+pub enum NhmFundFreqGFov {}
+
+impl crate::ColumnSpec for NhmFundFreqGFov {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "nhm_fund_freq_g_fov";
+}
 
 /// Number of observations in common for G, BP and RP bands, used in computation of the Spearman correlation excess factor fields
-pub const NUM_OBS_COMMON_ALL_BANDS: crate::Column<Table, i16> =
-    crate::Column::new("num_obs_common_all_bands");
+///
+/// Type: `i16`
+pub const NUM_OBS_COMMON_ALL_BANDS: crate::Column<NumObsCommonAllBands> = crate::Column::new();
+
+/// Identifies the column [`NUM_OBS_COMMON_ALL_BANDS`](const@NUM_OBS_COMMON_ALL_BANDS).
+pub enum NumObsCommonAllBands {}
+
+impl crate::ColumnSpec for NumObsCommonAllBands {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_obs_common_all_bands";
+}
 
 /// Number of BP-band photometry observations excluding EPSL, used for the IPD correlation and scan angle modelling in the BP band
-pub const NUM_OBS_EXCL_EPSL_BP: crate::Column<Table, i16> =
-    crate::Column::new("num_obs_excl_epsl_bp");
+///
+/// Type: `i16`
+pub const NUM_OBS_EXCL_EPSL_BP: crate::Column<NumObsExclEpslBp> = crate::Column::new();
+
+/// Identifies the column [`NUM_OBS_EXCL_EPSL_BP`](const@NUM_OBS_EXCL_EPSL_BP).
+pub enum NumObsExclEpslBp {}
+
+impl crate::ColumnSpec for NumObsExclEpslBp {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_obs_excl_epsl_bp";
+}
 
 /// Number of G-band FoV photometry observations excluding EPSL, used for the IPD correlation and scan angle modelling in the G band
-pub const NUM_OBS_EXCL_EPSL_G_FOV: crate::Column<Table, i16> =
-    crate::Column::new("num_obs_excl_epsl_g_fov");
+///
+/// Type: `i16`
+pub const NUM_OBS_EXCL_EPSL_G_FOV: crate::Column<NumObsExclEpslGFov> = crate::Column::new();
+
+/// Identifies the column [`NUM_OBS_EXCL_EPSL_G_FOV`](const@NUM_OBS_EXCL_EPSL_G_FOV).
+pub enum NumObsExclEpslGFov {}
+
+impl crate::ColumnSpec for NumObsExclEpslGFov {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_obs_excl_epsl_g_fov";
+}
 
 /// Number of RP-band photometry observations excluding EPSL, used for the IPD correlation and scan angle modelling in the RP band
-pub const NUM_OBS_EXCL_EPSL_RP: crate::Column<Table, i16> =
-    crate::Column::new("num_obs_excl_epsl_rp");
+///
+/// Type: `i16`
+pub const NUM_OBS_EXCL_EPSL_RP: crate::Column<NumObsExclEpslRp> = crate::Column::new();
+
+/// Identifies the column [`NUM_OBS_EXCL_EPSL_RP`](const@NUM_OBS_EXCL_EPSL_RP).
+pub enum NumObsExclEpslRp {}
+
+impl crate::ColumnSpec for NumObsExclEpslRp {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_obs_excl_epsl_rp";
+}
 
 /// Number of selected observations of G FoV transits, used in the frequency fields
-pub const NUM_OBS_G_FOV: crate::Column<Table, i16> = crate::Column::new("num_obs_g_fov");
+///
+/// Type: `i16`
+pub const NUM_OBS_G_FOV: crate::Column<NumObsGFov> = crate::Column::new();
+
+/// Identifies the column [`NUM_OBS_G_FOV`](const@NUM_OBS_G_FOV).
+pub enum NumObsGFov {}
+
+impl crate::ColumnSpec for NumObsGFov {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_obs_g_fov";
+}
 
 /// Photometric variability flag
-pub const PHOT_VARIABLE_FLAG: crate::Column<Table, String> =
-    crate::Column::new("phot_variable_flag");
+///
+/// Type: `String`
+pub const PHOT_VARIABLE_FLAG: crate::Column<PhotVariableFlag> = crate::Column::new();
+
+/// Identifies the column [`PHOT_VARIABLE_FLAG`](const@PHOT_VARIABLE_FLAG).
+pub enum PhotVariableFlag {}
+
+impl crate::ColumnSpec for PhotVariableFlag {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "phot_variable_flag";
+}
 
 /// Amplitude of the scan angle model fit to BP-band photometry
 ///
 /// Unit: mag
-pub const SCAN_ANGLE_MODEL_AMPL_BP: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_ampl_bp");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_AMPL_BP: crate::Column<ScanAngleModelAmplBp> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_AMPL_BP`](const@SCAN_ANGLE_MODEL_AMPL_BP).
+pub enum ScanAngleModelAmplBp {}
+
+impl crate::ColumnSpec for ScanAngleModelAmplBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_ampl_bp";
+}
 
 /// Amplitude of the scan angle model fit to G-band FoV photometry
 ///
 /// Unit: mag
-pub const SCAN_ANGLE_MODEL_AMPL_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_ampl_g_fov");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_AMPL_G_FOV: crate::Column<ScanAngleModelAmplGFov> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_AMPL_G_FOV`](const@SCAN_ANGLE_MODEL_AMPL_G_FOV).
+pub enum ScanAngleModelAmplGFov {}
+
+impl crate::ColumnSpec for ScanAngleModelAmplGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_ampl_g_fov";
+}
 
 /// Amplitude of the scan angle model fit to RP-band photometry
 ///
 /// Unit: mag
-pub const SCAN_ANGLE_MODEL_AMPL_RP: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_ampl_rp");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_AMPL_RP: crate::Column<ScanAngleModelAmplRp> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_AMPL_RP`](const@SCAN_ANGLE_MODEL_AMPL_RP).
+pub enum ScanAngleModelAmplRp {}
+
+impl crate::ColumnSpec for ScanAngleModelAmplRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_ampl_rp";
+}
 
 /// Significance of the amplitude of the scan angle model fit to BP-band photometry
-pub const SCAN_ANGLE_MODEL_AMPL_SIG_BP: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_ampl_sig_bp");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_AMPL_SIG_BP: crate::Column<ScanAngleModelAmplSigBp> =
+    crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_AMPL_SIG_BP`](const@SCAN_ANGLE_MODEL_AMPL_SIG_BP).
+pub enum ScanAngleModelAmplSigBp {}
+
+impl crate::ColumnSpec for ScanAngleModelAmplSigBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_ampl_sig_bp";
+}
 
 /// Significance of the amplitude of the scan angle model fit to G-band FoV photometry
-pub const SCAN_ANGLE_MODEL_AMPL_SIG_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_ampl_sig_g_fov");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_AMPL_SIG_G_FOV: crate::Column<ScanAngleModelAmplSigGFov> =
+    crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_AMPL_SIG_G_FOV`](const@SCAN_ANGLE_MODEL_AMPL_SIG_G_FOV).
+pub enum ScanAngleModelAmplSigGFov {}
+
+impl crate::ColumnSpec for ScanAngleModelAmplSigGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_ampl_sig_g_fov";
+}
 
 /// Significance of the amplitude of the scan angle model fit to RP-band photometry
-pub const SCAN_ANGLE_MODEL_AMPL_SIG_RP: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_ampl_sig_rp");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_AMPL_SIG_RP: crate::Column<ScanAngleModelAmplSigRp> =
+    crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_AMPL_SIG_RP`](const@SCAN_ANGLE_MODEL_AMPL_SIG_RP).
+pub enum ScanAngleModelAmplSigRp {}
+
+impl crate::ColumnSpec for ScanAngleModelAmplSigRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_ampl_sig_rp";
+}
 
 /// F2 goodness-of-fit of the scan angle model fit to BP-band photometry
-pub const SCAN_ANGLE_MODEL_F2_BP: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_f2_bp");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_F2_BP: crate::Column<ScanAngleModelF2Bp> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_F2_BP`](const@SCAN_ANGLE_MODEL_F2_BP).
+pub enum ScanAngleModelF2Bp {}
+
+impl crate::ColumnSpec for ScanAngleModelF2Bp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_f2_bp";
+}
 
 /// F2 goodness-of-fit of the scan angle model fit to G-band FoV photometry
-pub const SCAN_ANGLE_MODEL_F2_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_f2_g_fov");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_F2_G_FOV: crate::Column<ScanAngleModelF2GFov> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_F2_G_FOV`](const@SCAN_ANGLE_MODEL_F2_G_FOV).
+pub enum ScanAngleModelF2GFov {}
+
+impl crate::ColumnSpec for ScanAngleModelF2GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_f2_g_fov";
+}
 
 /// F2 goodness-of-fit of the scan angle model fit to RP-band photometry
-pub const SCAN_ANGLE_MODEL_F2_RP: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_f2_rp");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_F2_RP: crate::Column<ScanAngleModelF2Rp> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_F2_RP`](const@SCAN_ANGLE_MODEL_F2_RP).
+pub enum ScanAngleModelF2Rp {}
+
+impl crate::ColumnSpec for ScanAngleModelF2Rp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_f2_rp";
+}
 
 /// Magnitude offset of the scan angle model fit to BP-band photometry
 ///
 /// Unit: mag
-pub const SCAN_ANGLE_MODEL_OFFSET_BP: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_offset_bp");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_OFFSET_BP: crate::Column<ScanAngleModelOffsetBp> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_OFFSET_BP`](const@SCAN_ANGLE_MODEL_OFFSET_BP).
+pub enum ScanAngleModelOffsetBp {}
+
+impl crate::ColumnSpec for ScanAngleModelOffsetBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_offset_bp";
+}
 
 /// Magnitude offset of the scan angle model fit to G-band FoV photometry
 ///
 /// Unit: mag
-pub const SCAN_ANGLE_MODEL_OFFSET_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_offset_g_fov");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_OFFSET_G_FOV: crate::Column<ScanAngleModelOffsetGFov> =
+    crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_OFFSET_G_FOV`](const@SCAN_ANGLE_MODEL_OFFSET_G_FOV).
+pub enum ScanAngleModelOffsetGFov {}
+
+impl crate::ColumnSpec for ScanAngleModelOffsetGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_offset_g_fov";
+}
 
 /// Magnitude offset of the scan angle model fit to RP-band photometry
 ///
 /// Unit: mag
-pub const SCAN_ANGLE_MODEL_OFFSET_RP: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_offset_rp");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_OFFSET_RP: crate::Column<ScanAngleModelOffsetRp> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_OFFSET_RP`](const@SCAN_ANGLE_MODEL_OFFSET_RP).
+pub enum ScanAngleModelOffsetRp {}
+
+impl crate::ColumnSpec for ScanAngleModelOffsetRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_offset_rp";
+}
 
 /// Phase of the scan angle model fit to BP-band photometry
 ///
 /// Unit: deg
-pub const SCAN_ANGLE_MODEL_PHASE_BP: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_phase_bp");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_PHASE_BP: crate::Column<ScanAngleModelPhaseBp> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_PHASE_BP`](const@SCAN_ANGLE_MODEL_PHASE_BP).
+pub enum ScanAngleModelPhaseBp {}
+
+impl crate::ColumnSpec for ScanAngleModelPhaseBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_phase_bp";
+}
 
 /// Phase of the scan angle model fit to G-band FoV photometry
 ///
 /// Unit: deg
-pub const SCAN_ANGLE_MODEL_PHASE_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_phase_g_fov");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_PHASE_G_FOV: crate::Column<ScanAngleModelPhaseGFov> =
+    crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_PHASE_G_FOV`](const@SCAN_ANGLE_MODEL_PHASE_G_FOV).
+pub enum ScanAngleModelPhaseGFov {}
+
+impl crate::ColumnSpec for ScanAngleModelPhaseGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_phase_g_fov";
+}
 
 /// Phase of the scan angle model fit to RP-band photometry
 ///
 /// Unit: deg
-pub const SCAN_ANGLE_MODEL_PHASE_RP: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_phase_rp");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_PHASE_RP: crate::Column<ScanAngleModelPhaseRp> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_PHASE_RP`](const@SCAN_ANGLE_MODEL_PHASE_RP).
+pub enum ScanAngleModelPhaseRp {}
+
+impl crate::ColumnSpec for ScanAngleModelPhaseRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_phase_rp";
+}
 
 /// Reduced Chi2 of the scan angle model fit to BP-band photometry
-pub const SCAN_ANGLE_MODEL_RED_CHI2_BP: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_red_chi2_bp");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_RED_CHI2_BP: crate::Column<ScanAngleModelRedChi2Bp> =
+    crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_RED_CHI2_BP`](const@SCAN_ANGLE_MODEL_RED_CHI2_BP).
+pub enum ScanAngleModelRedChi2Bp {}
+
+impl crate::ColumnSpec for ScanAngleModelRedChi2Bp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_red_chi2_bp";
+}
 
 /// Reduced Chi2 of the scan angle model fit to G-band FoV photometry
-pub const SCAN_ANGLE_MODEL_RED_CHI2_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_red_chi2_g_fov");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_RED_CHI2_G_FOV: crate::Column<ScanAngleModelRedChi2GFov> =
+    crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_RED_CHI2_G_FOV`](const@SCAN_ANGLE_MODEL_RED_CHI2_G_FOV).
+pub enum ScanAngleModelRedChi2GFov {}
+
+impl crate::ColumnSpec for ScanAngleModelRedChi2GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_red_chi2_g_fov";
+}
 
 /// Reduced Chi2 of the scan angle model fit to RP-band photometry
-pub const SCAN_ANGLE_MODEL_RED_CHI2_RP: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_model_red_chi2_rp");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_MODEL_RED_CHI2_RP: crate::Column<ScanAngleModelRedChi2Rp> =
+    crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_MODEL_RED_CHI2_RP`](const@SCAN_ANGLE_MODEL_RED_CHI2_RP).
+pub enum ScanAngleModelRedChi2Rp {}
+
+impl crate::ColumnSpec for ScanAngleModelRedChi2Rp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_model_red_chi2_rp";
+}
 
 /// Source Identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// BP-band photometry Spearman correlation with corrected flux excess factor
-pub const SPEARMAN_CORR_EXF_BP: crate::Column<Table, f32> =
-    crate::Column::new("spearman_corr_exf_bp");
+///
+/// Type: `f32`
+pub const SPEARMAN_CORR_EXF_BP: crate::Column<SpearmanCorrExfBp> = crate::Column::new();
+
+/// Identifies the column [`SPEARMAN_CORR_EXF_BP`](const@SPEARMAN_CORR_EXF_BP).
+pub enum SpearmanCorrExfBp {}
+
+impl crate::ColumnSpec for SpearmanCorrExfBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "spearman_corr_exf_bp";
+}
 
 /// G-band FoV photometry Spearman correlation with corrected flux excess factor
-pub const SPEARMAN_CORR_EXF_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("spearman_corr_exf_g_fov");
+///
+/// Type: `f32`
+pub const SPEARMAN_CORR_EXF_G_FOV: crate::Column<SpearmanCorrExfGFov> = crate::Column::new();
+
+/// Identifies the column [`SPEARMAN_CORR_EXF_G_FOV`](const@SPEARMAN_CORR_EXF_G_FOV).
+pub enum SpearmanCorrExfGFov {}
+
+impl crate::ColumnSpec for SpearmanCorrExfGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "spearman_corr_exf_g_fov";
+}
 
 /// RP-band photometry Spearman correlation with corrected flux excess factor
-pub const SPEARMAN_CORR_EXF_RP: crate::Column<Table, f32> =
-    crate::Column::new("spearman_corr_exf_rp");
+///
+/// Type: `f32`
+pub const SPEARMAN_CORR_EXF_RP: crate::Column<SpearmanCorrExfRp> = crate::Column::new();
+
+/// Identifies the column [`SPEARMAN_CORR_EXF_RP`](const@SPEARMAN_CORR_EXF_RP).
+pub enum SpearmanCorrExfRp {}
+
+impl crate::ColumnSpec for SpearmanCorrExfRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "spearman_corr_exf_rp";
+}
 
 /// BP-band Spearman correlation with IPD model
-pub const SPEARMAN_CORR_IPD_BP: crate::Column<Table, f32> =
-    crate::Column::new("spearman_corr_ipd_bp");
+///
+/// Type: `f32`
+pub const SPEARMAN_CORR_IPD_BP: crate::Column<SpearmanCorrIpdBp> = crate::Column::new();
+
+/// Identifies the column [`SPEARMAN_CORR_IPD_BP`](const@SPEARMAN_CORR_IPD_BP).
+pub enum SpearmanCorrIpdBp {}
+
+impl crate::ColumnSpec for SpearmanCorrIpdBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "spearman_corr_ipd_bp";
+}
 
 /// G-band FoV photometry Spearman correlation with IPD model
-pub const SPEARMAN_CORR_IPD_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("spearman_corr_ipd_g_fov");
+///
+/// Type: `f32`
+pub const SPEARMAN_CORR_IPD_G_FOV: crate::Column<SpearmanCorrIpdGFov> = crate::Column::new();
+
+/// Identifies the column [`SPEARMAN_CORR_IPD_G_FOV`](const@SPEARMAN_CORR_IPD_G_FOV).
+pub enum SpearmanCorrIpdGFov {}
+
+impl crate::ColumnSpec for SpearmanCorrIpdGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "spearman_corr_ipd_g_fov";
+}
 
 /// RP-band Spearman correlation with IPD model
-pub const SPEARMAN_CORR_IPD_RP: crate::Column<Table, f32> =
-    crate::Column::new("spearman_corr_ipd_rp");
+///
+/// Type: `f32`
+pub const SPEARMAN_CORR_IPD_RP: crate::Column<SpearmanCorrIpdRp> = crate::Column::new();
+
+/// Identifies the column [`SPEARMAN_CORR_IPD_RP`](const@SPEARMAN_CORR_IPD_RP).
+pub enum SpearmanCorrIpdRp {}
+
+impl crate::ColumnSpec for SpearmanCorrIpdRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "spearman_corr_ipd_rp";
+}

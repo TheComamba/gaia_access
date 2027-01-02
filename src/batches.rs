@@ -1,6 +1,8 @@
 use std::{fmt, iter::FusedIterator};
 
-use crate::{Client, Column, Error, Query, Selection, Table, client::ROW_LIMIT, selection::Keyed};
+use crate::{
+    Client, Condition, Error, Query, Row, Selection, Table, client::ROW_LIMIT, selection::Keyed,
+};
 
 /// Downloads the result of a query in several requests, and so returns more rows than the archive does at once.
 /// Created by [`Client::fetch_batched`] and [`Query::fetch_batched`].
@@ -19,17 +21,8 @@ use crate::{Client, Column, Error, Query, Selection, Table, client::ROW_LIMIT, s
 /// [repeats](Client::retry) requests:
 ///
 /// ```no_run
-/// # mod gaia_source {
-/// #     use gaia_access::Column;
-/// #     pub struct Table;
-/// #     impl gaia_access::Table for Table {
-/// #         const NAME: &'static str = "gaiadr3.gaia_source";
-/// #     }
-/// #     pub fn query() -> gaia_access::Query<Table> { gaia_access::Query::new() }
-/// #     pub const SOURCE_ID: Column<Table, i64> = Column::new("source_id");
-/// #     pub const RA: Column<Table, f64> = Column::new("ra");
-/// #     pub const PHOT_G_MEAN_MAG: Column<Table, f32> = Column::new("phot_g_mean_mag");
-/// # }
+/// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+/// # fn main() -> Result<(), gaia_access::Error> {
 /// use std::time::Duration;
 ///
 /// use gaia_access::Client;
@@ -43,7 +36,8 @@ use crate::{Client, Column, Error, Query, Selection, Table, client::ROW_LIMIT, s
 /// for batch in client.fetch_batched(&query, gs::SOURCE_ID) {
 ///     stars.extend(batch?);
 /// }
-/// # Ok::<(), gaia_access::Error>(())
+/// # Ok(())
+/// # }
 /// ```
 ///
 /// If an error that can go away is returned all the same, the next step repeats the failed request. No rows are lost or
@@ -64,13 +58,13 @@ use crate::{Client, Column, Error, Query, Selection, Table, client::ROW_LIMIT, s
 ///
 /// [`Error::Truncated`] means that the rows with the same key, or those with none, fill a whole batch, so that this key
 /// cannot divide them. Use another key, or leave out the latter with a filter on
-/// [`is_not_null`](Column::is_not_null).
+/// [`is_not_null`](crate::Column::is_not_null).
 #[must_use = "an iterator sends nothing until it is used"]
 pub struct Batches<T, S> {
     client: Client,
     query: Query<T, S>,
-    /// Integers of every size are read as `i64`.
-    key: Column<T, i64>,
+    /// The name of the key. Integers of every size are read as `i64`.
+    key: &'static str,
     /// The largest number of rows in a request. Only checked when it is used.
     batch_size: usize,
     /// How many rows the query's `top` still allows.
@@ -98,7 +92,7 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
             client,
             remaining: query.top,
             query,
-            key: Column::new(key),
+            key,
             batch_size: ROW_LIMIT,
             next: Page::First,
             failed: false,
@@ -126,7 +120,7 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
     }
 
     /// Sends one request and returns its rows, which can be none.
-    fn fetch_page(&mut self) -> Result<Vec<S::Row>, Error> {
+    fn fetch_page(&mut self) -> Result<Vec<Row<S>>, Error> {
         if !(1..=ROW_LIMIT).contains(&self.batch_size) {
             return Err(Error::InvalidQuery(format!(
                 "the size of a batch has to be between 1 and {ROW_LIMIT}, not {}",
@@ -137,9 +131,9 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
             .remaining
             .map_or(self.batch_size, |rows| rows.min(self.batch_size));
         let condition = match self.next {
-            Page::First => self.key.is_not_null(),
-            Page::After(key) => self.key.gt(key),
-            Page::WithoutKey => self.key.is_null(),
+            Page::First => format!("{} IS NOT NULL", self.key),
+            Page::After(key) => format!("{} > {key}", self.key),
+            Page::WithoutKey => format!("{} IS NULL", self.key),
             Page::End => return Ok(Vec::new()),
         };
         // The archive accepts the key twice, so it does not matter if the user selects it as well.
@@ -147,11 +141,11 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
             selection: &self.query.selection,
             key: self.key,
         };
-        let page = self.query.part(selection, condition, limit);
+        let page = self.query.part(selection, Condition::new(condition), limit);
         let mut adql = page.to_adql()?;
         if self.next != Page::WithoutKey {
             adql.push_str(" ORDER BY ");
-            adql.push_str(self.key.name());
+            adql.push_str(self.key);
         }
         if limit == 0 {
             self.next = Page::End;
@@ -165,7 +159,7 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
                 response.row_count()
             )));
         }
-        let mut rows = response.into_rows(&page.selection)?;
+        let mut rows = response.into_values(&page.selection)?;
         self.check_keys(rows.iter().map(|(_, key)| *key))?;
 
         let next = if self.remaining == Some(rows.len()) {
@@ -191,13 +185,16 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
         self.remaining = self
             .remaining
             .map(|remaining| remaining.saturating_sub(rows.len()));
-        Ok(rows.into_iter().map(|(row, _)| row).collect())
+        Ok(rows
+            .into_iter()
+            .map(|(values, _)| Row::new(values))
+            .collect())
     }
 
     /// Fails if the rows are not the requested ones or not sorted. Going on would lose or repeat rows.
     fn check_keys(&self, keys: impl Iterator<Item = Option<i64>>) -> Result<(), Error> {
         let invalid = |message| {
-            let name = self.key.name();
+            let name = self.key;
             Err(Error::InvalidResponse(format!("column {name}: {message}")))
         };
         let mut previous = None;
@@ -224,7 +221,7 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
 }
 
 impl<T: Table, S: Selection<T>> Iterator for Batches<T, S> {
-    type Item = Result<Vec<S::Row>, Error>;
+    type Item = Result<Vec<Row<S>>, Error>;
 
     fn next(&mut self) -> Option<Self::Item> {
         while !self.failed && self.next != Page::End {
@@ -264,6 +261,7 @@ mod tests {
 
     use super::*;
     use crate::{
+        Column, ColumnSpec, Required,
         test_server::{Answer, Server},
         test_table::*,
     };
@@ -278,6 +276,12 @@ mod tests {
             })
             .collect();
         Answer::table(2, &rows.join(","))
+    }
+
+    /// The values of `INT` in each batch.
+    fn ints(batches: impl IntoIterator<Item = Vec<Row<Required<Int>>>>) -> Vec<Vec<i32>> {
+        let batches = batches.into_iter();
+        batches.map(|batch| values(&batch, INT)).collect()
     }
 
     fn overloaded() -> Answer {
@@ -300,7 +304,7 @@ mod tests {
         let client = server.client();
         let batches = client.fetch_batched(&query, LONG).batch_size(batch_size);
         let batches: Result<Vec<_>, _> = batches.collect();
-        assert_eq!(batches.unwrap(), expected);
+        assert_eq!(ints(batches.unwrap()), expected);
         assert_requests(&server, &requests);
     }
 
@@ -452,13 +456,13 @@ mod tests {
         let query = query().select(INT.required());
         let client = server.client();
         let mut batches = client.fetch_batched(&query, LONG).batch_size(3);
-        assert_eq!(batches.next().unwrap().unwrap(), [1]);
+        assert_eq!(values(&batches.next().unwrap().unwrap(), INT), [1]);
         let result = batches.next();
         assert!(matches!(result, Some(Err(Error::Truncated { limit: 3 }))));
         assert!(batches.next().is_none());
         // Larger batches solve it, and nothing is lost.
         let batches: Vec<_> = batches.batch_size(4).map(Result::unwrap).collect();
-        assert_eq!(batches, [[2, 3, 4]]);
+        assert_eq!(ints(batches), [[2, 3, 4]]);
         assert_requests(
             &server,
             &[FIRST, "3 long > 1", "4 long > 1", "4 long IS NULL"],
@@ -543,7 +547,8 @@ mod tests {
         let client = server.client();
         let batches = client.fetch_batched(&query, LONG).batch_size(3);
         // An iterator that does not recover would never end.
-        let results: Vec<_> = batches.map(Result::ok).take(20).collect();
+        let results = batches.map(|batch| batch.ok().map(|rows| values(&rows, INT)));
+        let results: Vec<_> = results.take(20).collect();
         let (failure, batch) = (None, |rows: &[i32]| Some(rows.to_vec()));
         assert_eq!(
             results,
@@ -579,7 +584,7 @@ mod tests {
         let client = server.client().retry(1, Duration::ZERO);
         let batches = client.fetch_batched(&query, LONG).batch_size(3);
         let batches: Result<Vec<_>, _> = batches.collect();
-        assert_eq!(batches.unwrap(), [[1], [2]]);
+        assert_eq!(ints(batches.unwrap()), [[1], [2]]);
         assert_requests(&server, &[FIRST, FIRST, NULL, NULL]);
     }
 
@@ -649,10 +654,9 @@ mod tests {
         let client = server.client();
         let batches = client.fetch_batched(&query, SIZE).batch_size(2);
         let rows: Vec<_> = batches.flat_map(Result::unwrap).collect();
-        assert_eq!(
-            rows,
-            [(1, (Some("a".to_string()), Some(1))), (2, (None, Some(2)))]
-        );
+        assert_eq!(values(&rows, INT), [1, 2]);
+        assert_eq!(values(&rows, TEXT), [Some("a".to_string()), None]);
+        assert_eq!(values(&rows, SIZE), [Some(1), Some(2)]);
         let start = "SELECT TOP 2 int, text, \"size\", \"size\" FROM test.table WHERE \
                      ((\"size\" > 0) OR (text IS NULL)) AND (\"size\" <> 5) AND";
         let requests = server.requests();
@@ -695,17 +699,20 @@ mod tests {
             assert!(batches.next().is_none());
             // Nothing was sent until the size was corrected.
             let batches: Result<Vec<_>, _> = batches.batch_size(50_000).collect();
-            assert_eq!(batches.unwrap(), [[1]]);
+            assert_eq!(ints(batches.unwrap()), [[1]]);
             assert_requests(&server, &["50000 long IS NOT NULL", "50000 long IS NULL"]);
         }
     }
 
     #[test]
     fn integers_of_every_size_can_be_the_key() {
-        fn check<V: crate::Integer>(key: Column<TestTable, V>, name: &str) {
+        fn check<K>(key: Column<K>, name: &str)
+        where
+            K: ColumnSpec<Table = TestTable, Value: crate::Integer>,
+        {
             let query = query().select(INT);
             let batches = query.fetch_batched(key);
-            assert_eq!(batches.key.name(), name);
+            assert_eq!(batches.key, name);
         }
         check(LONG, "long");
         check(INT, "int");
@@ -723,7 +730,7 @@ mod tests {
         {
             found.extend(batch.unwrap());
         }
-        assert_eq!(found, [1]);
+        assert_eq!(values(&found, INT), [1]);
         // The shortcut always uses the archive, so this is a query that sends nothing.
         let batch = query().select(INT).top(0).fetch_batched(LONG).next();
         assert!(batch.is_none());
@@ -737,7 +744,7 @@ mod tests {
         // The query does not exist any more when its batches are used.
         let batches = check(query().select(INT).top(5).fetch_batched(LONG));
         let shown = format!("{batches:?}");
-        for part in ["Column(\"int\")", "Column(\"long\")", "Some(5)", "First"] {
+        for part in ["Column(\"int\")", "key: \"long\"", "Some(5)", "First"] {
             assert!(shown.contains(part), "{shown}");
         }
         // This needs a copy of the selection, which is possible for the largest tuple, too.
@@ -830,7 +837,7 @@ mod tests {
                         match batches.next() {
                             Some(Ok(batch)) => {
                                 assert!((1..=batch_size).contains(&batch.len()), "{case}");
-                                found.extend(batch);
+                                found.extend(values(&batch, INT));
                             }
                             Some(Err(Error::Service { status: 503, .. })) => {}
                             Some(Err(Error::Truncated { .. })) => break true,

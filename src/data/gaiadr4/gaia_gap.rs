@@ -15,35 +15,145 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// CCD Row in which the FOV observation occurred
-pub const CCD_ROW: crate::Column<Table, i16> = crate::Column::new("ccd_row");
+///
+/// Type: `i16`
+pub const CCD_ROW: crate::Column<CcdRow> = crate::Column::new();
+
+/// Identifies the column [`CCD_ROW`](const@CCD_ROW).
+pub enum CcdRow {}
+
+impl crate::ColumnSpec for CcdRow {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "ccd_row";
+}
 
 /// End OBMT of the interval
 ///
 /// Unit: ns
-pub const END_TIME: crate::Column<Table, i64> = crate::Column::new("end_time");
+///
+/// Type: `i64`
+pub const END_TIME: crate::Column<EndTime> = crate::Column::new();
+
+/// Identifies the column [`END_TIME`](const@END_TIME).
+pub enum EndTime {}
+
+impl crate::ColumnSpec for EndTime {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "end_time";
+}
 
 /// Field of view affected by the gap
-pub const FOV: crate::Column<Table, i16> = crate::Column::new("fov");
+///
+/// Type: `i16`
+pub const FOV: crate::Column<Fov> = crate::Column::new();
+
+/// Identifies the column [`FOV`](const@FOV).
+pub enum Fov {}
+
+impl crate::ColumnSpec for Fov {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "fov";
+}
 
 /// Gate configuration affected by the gap
-pub const GATE: crate::Column<Table, i16> = crate::Column::new("gate");
+///
+/// Type: `i16`
+pub const GATE: crate::Column<Gate> = crate::Column::new();
+
+/// Identifies the column [`GATE`](const@GATE).
+pub enum Gate {}
+
+impl crate::ColumnSpec for Gate {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "gate";
+}
 
 /// The pipeline to which the gap is applicable
-pub const PROCESSING_MODULE: crate::Column<Table, String> = crate::Column::new("processing_module");
+///
+/// Type: `String`
+pub const PROCESSING_MODULE: crate::Column<ProcessingModule> = crate::Column::new();
+
+/// Identifies the column [`PROCESSING_MODULE`](const@PROCESSING_MODULE).
+pub enum ProcessingModule {}
+
+impl crate::ColumnSpec for ProcessingModule {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "processing_module";
+}
 
 /// The reason why this time interval was excluded
-pub const REASON: crate::Column<Table, String> = crate::Column::new("reason");
+///
+/// Type: `String`
+pub const REASON: crate::Column<Reason> = crate::Column::new();
+
+/// Identifies the column [`REASON`](const@REASON).
+pub enum Reason {}
+
+impl crate::ColumnSpec for Reason {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "reason";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Start OBMT of the interval
 ///
 /// Unit: ns
-pub const START_TIME: crate::Column<Table, i64> = crate::Column::new("start_time");
+///
+/// Type: `i64`
+pub const START_TIME: crate::Column<StartTime> = crate::Column::new();
+
+/// Identifies the column [`START_TIME`](const@START_TIME).
+pub enum StartTime {}
+
+impl crate::ColumnSpec for StartTime {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "start_time";
+}
 
 /// Strip affected by the gap
-pub const STRIP: crate::Column<Table, i16> = crate::Column::new("strip");
+///
+/// Type: `i16`
+pub const STRIP: crate::Column<Strip> = crate::Column::new();
+
+/// Identifies the column [`STRIP`](const@STRIP).
+pub enum Strip {}
+
+impl crate::ColumnSpec for Strip {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "strip";
+}
 
 /// Window class affected by the gap
-pub const WINDOW_CLASS: crate::Column<Table, i16> = crate::Column::new("window_class");
+///
+/// Type: `i16`
+pub const WINDOW_CLASS: crate::Column<WindowClass> = crate::Column::new();
+
+/// Identifies the column [`WINDOW_CLASS`](const@WINDOW_CLASS).
+pub enum WindowClass {}
+
+impl crate::ColumnSpec for WindowClass {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "window_class";
+}

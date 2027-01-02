@@ -15,146 +15,619 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// ? Abundance of Al (Al) (2)
-pub const AL_H: crate::Column<Table, f64> = crate::Column::new("al_h");
+///
+/// Type: `f64`
+pub const AL_H: crate::Column<AlH> = crate::Column::new();
+
+/// Identifies the column [`AL_H`](const@AL_H).
+pub enum AlH {}
+
+impl crate::ColumnSpec for AlH {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "al_h";
+}
 
 /// ? Total extinction in V-band from Schlegel et al. (1998ApJ...500..525S) (AV_Schlegel)
 ///
 /// Unit: mag
-pub const AVSCHL: crate::Column<Table, f64> = crate::Column::new("avschl");
+///
+/// Type: `f64`
+pub const AVSCHL: crate::Column<Avschl> = crate::Column::new();
+
+/// Identifies the column [`AVSCHL`](const@AVSCHL).
+pub enum Avschl {}
+
+impl crate::ColumnSpec for Avschl {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "avschl";
+}
 
 /// ? Alpha-enhancement from chemical pipeline (Alpha_c)
-pub const A_FE_C: crate::Column<Table, f64> = crate::Column::new("a_fe_c");
+///
+/// Type: `f64`
+pub const A_FE_C: crate::Column<AFeC> = crate::Column::new();
+
+/// Identifies the column [`A_FE_C`](const@A_FE_C).
+pub enum AFeC {}
+
+impl crate::ColumnSpec for AFeC {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_fe_c";
+}
 
 /// ? Chi-square of chemical pipeline (CHISQ_c) (2)
-pub const CHISQC: crate::Column<Table, f64> = crate::Column::new("chisqc");
+///
+/// Type: `f64`
+pub const CHISQC: crate::Column<Chisqc> = crate::Column::new();
+
+/// Identifies the column [`CHISQC`](const@CHISQC).
+pub enum Chisqc {}
+
+impl crate::ColumnSpec for Chisqc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "chisqc";
+}
 
 /// ? Spectrophotometric distance (distance) (1)
 ///
 /// Unit: kpc
-pub const DIST: crate::Column<Table, f64> = crate::Column::new("dist");
+///
+/// Type: `f64`
+pub const DIST: crate::Column<Dist> = crate::Column::new();
+
+/// Identifies the column [`DIST`](const@DIST).
+pub enum Dist {}
+
+impl crate::ColumnSpec for Dist {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dist";
+}
 
 /// ? Distance modulus (DistanceModulus_Binney) (1)
-pub const DM: crate::Column<Table, f64> = crate::Column::new("dm");
+///
+/// Type: `f64`
+pub const DM: crate::Column<Dm> = crate::Column::new();
+
+/// Identifies the column [`DM`](const@DM).
+pub enum Dm {}
+
+impl crate::ColumnSpec for Dm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dm";
+}
 
 /// ? Error on distance (edistance) (1)
 ///
 /// Unit: kpc
-pub const E_DIST: crate::Column<Table, f64> = crate::Column::new("e_dist");
+///
+/// Type: `f64`
+pub const E_DIST: crate::Column<EDist> = crate::Column::new();
+
+/// Identifies the column [`E_DIST`](const@E_DIST).
+pub enum EDist {}
+
+impl crate::ColumnSpec for EDist {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_dist";
+}
 
 /// ? Error on DM (eDistanceModulus_Binney) (1)
-pub const E_DM: crate::Column<Table, f64> = crate::Column::new("e_dm");
+///
+/// Type: `f64`
+pub const E_DM: crate::Column<EDm> = crate::Column::new();
+
+/// Identifies the column [`E_DM`](const@E_DM).
+pub enum EDm {}
+
+impl crate::ColumnSpec for EDm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_dm";
+}
 
 /// ? Error on LogAv (elog_Av) (1)
-pub const E_LOGAV: crate::Column<Table, f64> = crate::Column::new("e_logav");
+///
+/// Type: `f64`
+pub const E_LOGAV: crate::Column<ELogav> = crate::Column::new();
+
+/// Identifies the column [`E_LOGAV`](const@E_LOGAV).
+pub enum ELogav {}
+
+impl crate::ColumnSpec for ELogav {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_logav";
+}
 
 /// ? Error on loggSC (elogg_SC)
 ///
 /// Unit: cm.s\*\*-2
-pub const E_LOGGSC: crate::Column<Table, f64> = crate::Column::new("e_loggsc");
+///
+/// Type: `f64`
+pub const E_LOGGSC: crate::Column<ELoggsc> = crate::Column::new();
+
+/// Identifies the column [`E_LOGGSC`](const@E_LOGGSC).
+pub enum ELoggsc {}
+
+impl crate::ColumnSpec for ELoggsc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_loggsc";
+}
 
 /// ? Error on plx (eparallax) (1)
 ///
 /// Unit: mas
-pub const E_PLX: crate::Column<Table, f64> = crate::Column::new("e_plx");
+///
+/// Type: `f64`
+pub const E_PLX: crate::Column<EPlx> = crate::Column::new();
+
+/// Identifies the column [`E_PLX`](const@E_PLX).
+pub enum EPlx {}
+
+impl crate::ColumnSpec for EPlx {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_plx";
+}
 
 /// ? Abundance of Fe (Fe) (2)
-pub const FE_H: crate::Column<Table, f64> = crate::Column::new("fe_h");
+///
+/// Type: `f64`
+pub const FE_H: crate::Column<FeH> = crate::Column::new();
+
+/// Identifies the column [`FE_H`](const@FE_H).
+pub enum FeH {}
+
+impl crate::ColumnSpec for FeH {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "fe_h";
+}
 
 /// ? Fit flag see sec.3 of Binney et al. (2014MNRAS.437..351B) (Fit_Flag_Binney)
-pub const FFB: crate::Column<Table, i16> = crate::Column::new("ffb");
+///
+/// Type: `i16`
+pub const FFB: crate::Column<Ffb> = crate::Column::new();
+
+/// Identifies the column [`FFB`](const@FFB).
+pub enum Ffb {}
+
+impl crate::ColumnSpec for Ffb {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "ffb";
+}
 
 /// \[0/1\] Difference between loggSC and loggK less than 0.5dex (1=true, 0=false) (Flag050)
-pub const FLAG050: crate::Column<Table, i16> = crate::Column::new("flag050");
+///
+/// Type: `i16`
+pub const FLAG050: crate::Column<Flag050> = crate::Column::new();
+
+/// Identifies the column [`FLAG050`](const@FLAG050).
+pub enum Flag050 {}
+
+impl crate::ColumnSpec for Flag050 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "flag050";
+}
 
 /// \[0/1\]? Difference between loggSC and loggK less than 0.75dex (1=true, 0=false) (Flag075)
-pub const FLAG075: crate::Column<Table, i16> = crate::Column::new("flag075");
+///
+/// Type: `i16`
+pub const FLAG075: crate::Column<Flag075> = crate::Column::new();
+
+/// Identifies the column [`FLAG075`](const@FLAG075).
+pub enum Flag075 {}
+
+impl crate::ColumnSpec for Flag075 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "flag075";
+}
 
 /// \[0/1\]? Normal star, meaning c1-c20 are all "n" (1=true, 0=false) (Flag_M)
-pub const FLAGM: crate::Column<Table, i16> = crate::Column::new("flagm");
+///
+/// Type: `i16`
+pub const FLAGM: crate::Column<Flagm> = crate::Column::new();
+
+/// Identifies the column [`FLAGM`](const@FLAGM).
+pub enum Flagm {}
+
+impl crate::ColumnSpec for Flagm {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "flagm";
+}
 
 /// ? Fit quality "F" given by Eq. 15 of Binney et al. (2014MNRAS.437..351B) (FitQuality_Binney)
-pub const FQB: crate::Column<Table, i16> = crate::Column::new("fqb");
+///
+/// Type: `i16`
+pub const FQB: crate::Column<Fqb> = crate::Column::new();
+
+/// Identifies the column [`FQB`](const@FQB).
+pub enum Fqb {}
+
+impl crate::ColumnSpec for Fqb {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "fqb";
+}
 
 /// ? Fraction of spectrum used for calculation of abundances (frac_c)
-pub const FRACC: crate::Column<Table, f64> = crate::Column::new("fracc");
+///
+/// Type: `f64`
+pub const FRACC: crate::Column<Fracc> = crate::Column::new();
+
+/// Identifies the column [`FRACC`](const@FRACC).
+pub enum Fracc {}
+
+impl crate::ColumnSpec for Fracc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "fracc";
+}
 
 /// ? Normalisation of 1st Gaussian (Gauss_frac_1)
-pub const GF1: crate::Column<Table, f64> = crate::Column::new("gf1");
+///
+/// Type: `f64`
+pub const GF1: crate::Column<Gf1> = crate::Column::new();
+
+/// Identifies the column [`GF1`](const@GF1).
+pub enum Gf1 {}
+
+impl crate::ColumnSpec for Gf1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "gf1";
+}
 
 /// ? Normalisation of 2nd Gaussian (Gauss_frac_2)
-pub const GF2: crate::Column<Table, f64> = crate::Column::new("gf2");
+///
+/// Type: `f64`
+pub const GF2: crate::Column<Gf2> = crate::Column::new();
+
+/// Identifies the column [`GF2`](const@GF2).
+pub enum Gf2 {}
+
+impl crate::ColumnSpec for Gf2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "gf2";
+}
 
 /// ? Normalisation of 3rd Gaussian (Gauss_frac_3)
-pub const GF3: crate::Column<Table, f64> = crate::Column::new("gf3");
+///
+/// Type: `f64`
+pub const GF3: crate::Column<Gf3> = crate::Column::new();
+
+/// Identifies the column [`GF3`](const@GF3).
+pub enum Gf3 {}
+
+impl crate::ColumnSpec for Gf3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "gf3";
+}
 
 /// ? Mean of 1st Gaussian (Gauss_mean_1)
-pub const GM1: crate::Column<Table, f64> = crate::Column::new("gm1");
+///
+/// Type: `f64`
+pub const GM1: crate::Column<Gm1> = crate::Column::new();
+
+/// Identifies the column [`GM1`](const@GM1).
+pub enum Gm1 {}
+
+impl crate::ColumnSpec for Gm1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "gm1";
+}
 
 /// ? Mean of 2nd Gaussian (Gauss_mean_2)
-pub const GM2: crate::Column<Table, f64> = crate::Column::new("gm2");
+///
+/// Type: `f64`
+pub const GM2: crate::Column<Gm2> = crate::Column::new();
+
+/// Identifies the column [`GM2`](const@GM2).
+pub enum Gm2 {}
+
+impl crate::ColumnSpec for Gm2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "gm2";
+}
 
 /// ? Mean of 3rd Gaussian (Gauss_mean_3)
-pub const GM3: crate::Column<Table, f64> = crate::Column::new("gm3");
+///
+/// Type: `f64`
+pub const GM3: crate::Column<Gm3> = crate::Column::new();
+
+/// Identifies the column [`GM3`](const@GM3).
+pub enum Gm3 {}
+
+impl crate::ColumnSpec for Gm3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "gm3";
+}
 
 /// ? Sigma of 1st Gaussian (Gauss_sigma_1)
-pub const GS1: crate::Column<Table, f64> = crate::Column::new("gs1");
+///
+/// Type: `f64`
+pub const GS1: crate::Column<Gs1> = crate::Column::new();
+
+/// Identifies the column [`GS1`](const@GS1).
+pub enum Gs1 {}
+
+impl crate::ColumnSpec for Gs1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "gs1";
+}
 
 /// ? Sigma of 2nd Gaussian (Gauss_sigma_2)
-pub const GS2: crate::Column<Table, f64> = crate::Column::new("gs2");
+///
+/// Type: `f64`
+pub const GS2: crate::Column<Gs2> = crate::Column::new();
+
+/// Identifies the column [`GS2`](const@GS2).
+pub enum Gs2 {}
+
+impl crate::ColumnSpec for Gs2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "gs2";
+}
 
 /// ? Sigma of 3rd Gaussian (Gauss_sigma_3)
-pub const GS3: crate::Column<Table, f64> = crate::Column::new("gs3");
+///
+/// Type: `f64`
+pub const GS3: crate::Column<Gs3> = crate::Column::new();
+
+/// Identifies the column [`GS3`](const@GS3).
+pub enum Gs3 {}
+
+impl crate::ColumnSpec for Gs3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "gs3";
+}
 
 /// ? Log Av extinction (log_Av) (1)
-pub const LOGAV: crate::Column<Table, f64> = crate::Column::new("logav");
+///
+/// Type: `f64`
+pub const LOGAV: crate::Column<Logav> = crate::Column::new();
+
+/// Identifies the column [`LOGAV`](const@LOGAV).
+pub enum Logav {}
+
+impl crate::ColumnSpec for Logav {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "logav";
+}
 
 /// ? Log gravity calibrated astroseismically (logg_SC)
 ///
 /// Unit: cm.s\*\*-2
-pub const LOGGSC: crate::Column<Table, f64> = crate::Column::new("loggsc");
+///
+/// Type: `f64`
+pub const LOGGSC: crate::Column<Loggsc> = crate::Column::new();
+
+/// Identifies the column [`LOGGSC`](const@LOGGSC).
+pub enum Loggsc {}
+
+impl crate::ColumnSpec for Loggsc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "loggsc";
+}
 
 /// ? Abundance of Mg (Mg) (2)
-pub const MG_H: crate::Column<Table, f64> = crate::Column::new("mg_h");
+///
+/// Type: `f64`
+pub const MG_H: crate::Column<MgH> = crate::Column::new();
+
+/// Identifies the column [`MG_H`](const@MG_H).
+pub enum MgH {}
+
+impl crate::ColumnSpec for MgH {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mg_h";
+}
 
 /// ! Target designation (RAVE_OBS_ID)
-pub const NAME: crate::Column<Table, String> = crate::Column::new("name");
+///
+/// Type: `String`
+pub const NAME: crate::Column<Name> = crate::Column::new();
+
+/// Identifies the column [`NAME`](const@NAME).
+pub enum Name {}
+
+impl crate::ColumnSpec for Name {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "name";
+}
 
 /// ? Number of components required for multi-Gaussian distance modulus fit (N_Gauss_fit)
-pub const NGAUSS: crate::Column<Table, i16> = crate::Column::new("ngauss");
+///
+/// Type: `i16`
+pub const NGAUSS: crate::Column<Ngauss> = crate::Column::new();
+
+/// Identifies the column [`NGAUSS`](const@NGAUSS).
+pub enum Ngauss {}
+
+impl crate::ColumnSpec for Ngauss {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "ngauss";
+}
 
 /// ? Abundance of Ni (Ni) (2)
-pub const NI_H: crate::Column<Table, f64> = crate::Column::new("ni_h");
+///
+/// Type: `f64`
+pub const NI_H: crate::Column<NiH> = crate::Column::new();
+
+/// Identifies the column [`NI_H`](const@NI_H).
+pub enum NiH {}
+
+impl crate::ColumnSpec for NiH {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ni_h";
+}
 
 /// ? Number of used spectral lines for calculation (Al_N)
-pub const O_AL_H: crate::Column<Table, i16> = crate::Column::new("o_al_h");
+///
+/// Type: `i16`
+pub const O_AL_H: crate::Column<OAlH> = crate::Column::new();
+
+/// Identifies the column [`O_AL_H`](const@O_AL_H).
+pub enum OAlH {}
+
+impl crate::ColumnSpec for OAlH {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "o_al_h";
+}
 
 /// ? Number of used spectral lines for calculation (Fe_N)
-pub const O_FE_H: crate::Column<Table, i16> = crate::Column::new("o_fe_h");
+///
+/// Type: `i16`
+pub const O_FE_H: crate::Column<OFeH> = crate::Column::new();
+
+/// Identifies the column [`O_FE_H`](const@O_FE_H).
+pub enum OFeH {}
+
+impl crate::ColumnSpec for OFeH {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "o_fe_h";
+}
 
 /// ? Number of used spectral lines for calculation (Mg_N)
-pub const O_MG_H: crate::Column<Table, i16> = crate::Column::new("o_mg_h");
+///
+/// Type: `i16`
+pub const O_MG_H: crate::Column<OMgH> = crate::Column::new();
+
+/// Identifies the column [`O_MG_H`](const@O_MG_H).
+pub enum OMgH {}
+
+impl crate::ColumnSpec for OMgH {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "o_mg_h";
+}
 
 /// ? Number of used spectral lines for calculation (Ni_N)
-pub const O_NI_H: crate::Column<Table, i16> = crate::Column::new("o_ni_h");
+///
+/// Type: `i16`
+pub const O_NI_H: crate::Column<ONiH> = crate::Column::new();
+
+/// Identifies the column [`O_NI_H`](const@O_NI_H).
+pub enum ONiH {}
+
+impl crate::ColumnSpec for ONiH {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "o_ni_h";
+}
 
 /// ? Number of used spectral lines for calculation (Si_N)
-pub const O_SI_H: crate::Column<Table, i16> = crate::Column::new("o_si_h");
+///
+/// Type: `i16`
+pub const O_SI_H: crate::Column<OSiH> = crate::Column::new();
+
+/// Identifies the column [`O_SI_H`](const@O_SI_H).
+pub enum OSiH {}
+
+impl crate::ColumnSpec for OSiH {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "o_si_h";
+}
 
 /// ? Number of used spectral lines for calculation (Ti_N)
-pub const O_TI_H: crate::Column<Table, i16> = crate::Column::new("o_ti_h");
+///
+/// Type: `i16`
+pub const O_TI_H: crate::Column<OTiH> = crate::Column::new();
+
+/// Identifies the column [`O_TI_H`](const@O_TI_H).
+pub enum OTiH {}
+
+impl crate::ColumnSpec for OTiH {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "o_ti_h";
+}
 
 /// ? Spectrophotometric parallax (parallax) (1)
 ///
 /// Unit: mas
-pub const PLX: crate::Column<Table, f64> = crate::Column::new("plx");
+///
+/// Type: `f64`
+pub const PLX: crate::Column<Plx> = crate::Column::new();
+
+/// Identifies the column [`PLX`](const@PLX).
+pub enum Plx {}
+
+impl crate::ColumnSpec for Plx {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "plx";
+}
 
 /// ? Abundance of Si (Si) (2)
-pub const SI_H: crate::Column<Table, f64> = crate::Column::new("si_h");
+///
+/// Type: `f64`
+pub const SI_H: crate::Column<SiH> = crate::Column::new();
+
+/// Identifies the column [`SI_H`](const@SI_H).
+pub enum SiH {}
+
+impl crate::ColumnSpec for SiH {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "si_h";
+}
 
 /// ? Temperature from infrared flux (Teff_IR)
 ///
 /// Unit: K
-pub const TEFFIR: crate::Column<Table, i16> = crate::Column::new("teffir");
+///
+/// Type: `i16`
+pub const TEFFIR: crate::Column<Teffir> = crate::Column::new();
+
+/// Identifies the column [`TEFFIR`](const@TEFFIR).
+pub enum Teffir {}
+
+impl crate::ColumnSpec for Teffir {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "teffir";
+}
 
 /// ? Abundance of Ti (Ti) (2)
-pub const TI_H: crate::Column<Table, f64> = crate::Column::new("ti_h");
+///
+/// Type: `f64`
+pub const TI_H: crate::Column<TiH> = crate::Column::new();
+
+/// Identifies the column [`TI_H`](const@TI_H).
+pub enum TiH {}
+
+impl crate::ColumnSpec for TiH {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ti_h";
+}

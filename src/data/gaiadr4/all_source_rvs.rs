@@ -15,471 +15,1551 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// The epoch radial velocities are corrected by astrometric motion
-pub const ASTROMETRIC_MOTION_CORRECTED: crate::Column<Table, bool> =
-    crate::Column::new("astrometric_motion_corrected");
+///
+/// Type: `bool`
+pub const ASTROMETRIC_MOTION_CORRECTED: crate::Column<AstrometricMotionCorrected> =
+    crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_MOTION_CORRECTED`](const@ASTROMETRIC_MOTION_CORRECTED).
+pub enum AstrometricMotionCorrected {}
+
+impl crate::ColumnSpec for AstrometricMotionCorrected {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "astrometric_motion_corrected";
+}
 
 /// Unique source designation (unique across all Data Releases)
-pub const DESIGNATION: crate::Column<Table, String> = crate::Column::new("designation");
+///
+/// Type: `String`
+pub const DESIGNATION: crate::Column<Designation> = crate::Column::new();
+
+/// Identifies the column [`DESIGNATION`](const@DESIGNATION).
+pub enum Designation {}
+
+impl crate::ColumnSpec for Designation {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "designation";
+}
 
 /// Apparent Grvs obtained from non-RVS data
 ///
 /// Unit: mag
-pub const EXTERNAL_APPARENT_GRVS: crate::Column<Table, f32> =
-    crate::Column::new("external_apparent_grvs");
+///
+/// Type: `f32`
+pub const EXTERNAL_APPARENT_GRVS: crate::Column<ExternalApparentGrvs> = crate::Column::new();
+
+/// Identifies the column [`EXTERNAL_APPARENT_GRVS`](const@EXTERNAL_APPARENT_GRVS).
+pub enum ExternalApparentGrvs {}
+
+impl crate::ColumnSpec for ExternalApparentGrvs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "external_apparent_grvs";
+}
 
 /// Origin of externalApparentGrvs
-pub const EXTERNAL_APPARENT_GRVS_ORIGIN: crate::Column<Table, i16> =
-    crate::Column::new("external_apparent_grvs_origin");
+///
+/// Type: `i16`
+pub const EXTERNAL_APPARENT_GRVS_ORIGIN: crate::Column<ExternalApparentGrvsOrigin> =
+    crate::Column::new();
+
+/// Identifies the column [`EXTERNAL_APPARENT_GRVS_ORIGIN`](const@EXTERNAL_APPARENT_GRVS_ORIGIN).
+pub enum ExternalApparentGrvsOrigin {}
+
+impl crate::ColumnSpec for ExternalApparentGrvsOrigin {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "external_apparent_grvs_origin";
+}
 
 /// Ratio of occurrences of multiple components in radial velocity
-pub const FRACTION_DOUBLE_LINED: crate::Column<Table, f32> =
-    crate::Column::new("fraction_double_lined");
+///
+/// Type: `f32`
+pub const FRACTION_DOUBLE_LINED: crate::Column<FractionDoubleLined> = crate::Column::new();
+
+/// Identifies the column [`FRACTION_DOUBLE_LINED`](const@FRACTION_DOUBLE_LINED).
+pub enum FractionDoubleLined {}
+
+impl crate::ColumnSpec for FractionDoubleLined {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fraction_double_lined";
+}
 
 /// ratio of occurrences of emission lines
-pub const FRACTION_EMISSION_LINES: crate::Column<Table, f32> =
-    crate::Column::new("fraction_emission_lines");
+///
+/// Type: `f32`
+pub const FRACTION_EMISSION_LINES: crate::Column<FractionEmissionLines> = crate::Column::new();
+
+/// Identifies the column [`FRACTION_EMISSION_LINES`](const@FRACTION_EMISSION_LINES).
+pub enum FractionEmissionLines {}
+
+impl crate::ColumnSpec for FractionEmissionLines {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fraction_emission_lines";
+}
 
 /// Integrated flux
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const GRVS_FLUX: crate::Column<Table, f32> = crate::Column::new("grvs_flux");
+///
+/// Type: `f32`
+pub const GRVS_FLUX: crate::Column<GrvsFlux> = crate::Column::new();
+
+/// Identifies the column [`GRVS_FLUX`](const@GRVS_FLUX).
+pub enum GrvsFlux {}
+
+impl crate::ColumnSpec for GrvsFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "grvs_flux";
+}
 
 /// Error on the integrated flux
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const GRVS_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("grvs_flux_error");
+///
+/// Type: `f32`
+pub const GRVS_FLUX_ERROR: crate::Column<GrvsFluxError> = crate::Column::new();
+
+/// Identifies the column [`GRVS_FLUX_ERROR`](const@GRVS_FLUX_ERROR).
+pub enum GrvsFluxError {}
+
+impl crate::ColumnSpec for GrvsFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "grvs_flux_error";
+}
 
 /// Grvs magnitude
 ///
 /// Unit: mag
-pub const GRVS_MAG: crate::Column<Table, f32> = crate::Column::new("grvs_mag");
+///
+/// Type: `f32`
+pub const GRVS_MAG: crate::Column<GrvsMag> = crate::Column::new();
+
+/// Identifies the column [`GRVS_MAG`](const@GRVS_MAG).
+pub enum GrvsMag {}
+
+impl crate::ColumnSpec for GrvsMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "grvs_mag";
+}
 
 /// Amplitude of the Grvs time series after outlier removal
 ///
 /// Unit: mag
-pub const GRVS_MAG_AMPLITUDE_ROBUST: crate::Column<Table, f32> =
-    crate::Column::new("grvs_mag_amplitude_robust");
+///
+/// Type: `f32`
+pub const GRVS_MAG_AMPLITUDE_ROBUST: crate::Column<GrvsMagAmplitudeRobust> = crate::Column::new();
+
+/// Identifies the column [`GRVS_MAG_AMPLITUDE_ROBUST`](const@GRVS_MAG_AMPLITUDE_ROBUST).
+pub enum GrvsMagAmplitudeRobust {}
+
+impl crate::ColumnSpec for GrvsMagAmplitudeRobust {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "grvs_mag_amplitude_robust";
+}
 
 /// Grvs magnitude uncertainty
 ///
 /// Unit: mag
-pub const GRVS_MAG_ERROR: crate::Column<Table, f32> = crate::Column::new("grvs_mag_error");
+///
+/// Type: `f32`
+pub const GRVS_MAG_ERROR: crate::Column<GrvsMagError> = crate::Column::new();
+
+/// Identifies the column [`GRVS_MAG_ERROR`](const@GRVS_MAG_ERROR).
+pub enum GrvsMagError {}
+
+impl crate::ColumnSpec for GrvsMagError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "grvs_mag_error";
+}
 
 /// The reason why the Grvs magnitude is set as invalid
-pub const GRVS_MAG_INVALID_REASON: crate::Column<Table, i16> =
-    crate::Column::new("grvs_mag_invalid_reason");
+///
+/// Type: `i16`
+pub const GRVS_MAG_INVALID_REASON: crate::Column<GrvsMagInvalidReason> = crate::Column::new();
+
+/// Identifies the column [`GRVS_MAG_INVALID_REASON`](const@GRVS_MAG_INVALID_REASON).
+pub enum GrvsMagInvalidReason {}
+
+impl crate::ColumnSpec for GrvsMagInvalidReason {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "grvs_mag_invalid_reason";
+}
 
 /// Validity flag for the Grvs magnitude
-pub const GRVS_MAG_IS_VALID: crate::Column<Table, bool> = crate::Column::new("grvs_mag_is_valid");
+///
+/// Type: `bool`
+pub const GRVS_MAG_IS_VALID: crate::Column<GrvsMagIsValid> = crate::Column::new();
+
+/// Identifies the column [`GRVS_MAG_IS_VALID`](const@GRVS_MAG_IS_VALID).
+pub enum GrvsMagIsValid {}
+
+impl crate::ColumnSpec for GrvsMagIsValid {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "grvs_mag_is_valid";
+}
 
 /// Median absolute deviation of the Grvs time series
 ///
 /// Unit: mag
-pub const GRVS_MAG_MAD: crate::Column<Table, f32> = crate::Column::new("grvs_mag_mad");
+///
+/// Type: `f32`
+pub const GRVS_MAG_MAD: crate::Column<GrvsMagMad> = crate::Column::new();
+
+/// Identifies the column [`GRVS_MAG_MAD`](const@GRVS_MAG_MAD).
+pub enum GrvsMagMad {}
+
+impl crate::ColumnSpec for GrvsMagMad {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "grvs_mag_mad";
+}
 
 /// Mean value of the Grvs time series
 ///
 /// Unit: mag
-pub const GRVS_MAG_MEAN: crate::Column<Table, f32> = crate::Column::new("grvs_mag_mean");
+///
+/// Type: `f32`
+pub const GRVS_MAG_MEAN: crate::Column<GrvsMagMean> = crate::Column::new();
+
+/// Identifies the column [`GRVS_MAG_MEAN`](const@GRVS_MAG_MEAN).
+pub enum GrvsMagMean {}
+
+impl crate::ColumnSpec for GrvsMagMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "grvs_mag_mean";
+}
 
 /// Median value of the Grvs time series
 ///
 /// Unit: mag
-pub const GRVS_MAG_MEDIAN: crate::Column<Table, f32> = crate::Column::new("grvs_mag_median");
+///
+/// Type: `f32`
+pub const GRVS_MAG_MEDIAN: crate::Column<GrvsMagMedian> = crate::Column::new();
+
+/// Identifies the column [`GRVS_MAG_MEDIAN`](const@GRVS_MAG_MEDIAN).
+pub enum GrvsMagMedian {}
+
+impl crate::ColumnSpec for GrvsMagMedian {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "grvs_mag_median";
+}
 
 /// Number of transits of the Grvs time series after outlier removal
-pub const GRVS_MAG_NB_STAT_TRANSITS_ROBUST: crate::Column<Table, i32> =
-    crate::Column::new("grvs_mag_nb_stat_transits_robust");
+///
+/// Type: `i32`
+pub const GRVS_MAG_NB_STAT_TRANSITS_ROBUST: crate::Column<GrvsMagNbStatTransitsRobust> =
+    crate::Column::new();
+
+/// Identifies the column [`GRVS_MAG_NB_STAT_TRANSITS_ROBUST`](const@GRVS_MAG_NB_STAT_TRANSITS_ROBUST).
+pub enum GrvsMagNbStatTransitsRobust {}
+
+impl crate::ColumnSpec for GrvsMagNbStatTransitsRobust {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "grvs_mag_nb_stat_transits_robust";
+}
 
 /// Number of transits used to compute Grvs
-pub const GRVS_MAG_NB_TRANSITS: crate::Column<Table, i16> =
-    crate::Column::new("grvs_mag_nb_transits");
+///
+/// Type: `i16`
+pub const GRVS_MAG_NB_TRANSITS: crate::Column<GrvsMagNbTransits> = crate::Column::new();
+
+/// Identifies the column [`GRVS_MAG_NB_TRANSITS`](const@GRVS_MAG_NB_TRANSITS).
+pub enum GrvsMagNbTransits {}
+
+impl crate::ColumnSpec for GrvsMagNbTransits {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "grvs_mag_nb_transits";
+}
 
 /// 5th percentile of the Grvs time series
 ///
 /// Unit: mag
-pub const GRVS_MAG_PC05: crate::Column<Table, f32> = crate::Column::new("grvs_mag_pc05");
+///
+/// Type: `f32`
+pub const GRVS_MAG_PC05: crate::Column<GrvsMagPc05> = crate::Column::new();
+
+/// Identifies the column [`GRVS_MAG_PC05`](const@GRVS_MAG_PC05).
+pub enum GrvsMagPc05 {}
+
+impl crate::ColumnSpec for GrvsMagPc05 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "grvs_mag_pc05";
+}
 
 /// 95th percentile of the Grvs time series
 ///
 /// Unit: mag
-pub const GRVS_MAG_PC95: crate::Column<Table, f32> = crate::Column::new("grvs_mag_pc95");
+///
+/// Type: `f32`
+pub const GRVS_MAG_PC95: crate::Column<GrvsMagPc95> = crate::Column::new();
+
+/// Identifies the column [`GRVS_MAG_PC95`](const@GRVS_MAG_PC95).
+pub enum GrvsMagPc95 {}
+
+impl crate::ColumnSpec for GrvsMagPc95 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "grvs_mag_pc95";
+}
 
 /// Standard deviation of the Grvs time series
 ///
 /// Unit: mag
-pub const GRVS_MAG_STD_DEV: crate::Column<Table, f32> = crate::Column::new("grvs_mag_std_dev");
+///
+/// Type: `f32`
+pub const GRVS_MAG_STD_DEV: crate::Column<GrvsMagStdDev> = crate::Column::new();
+
+/// Identifies the column [`GRVS_MAG_STD_DEV`](const@GRVS_MAG_STD_DEV).
+pub enum GrvsMagStdDev {}
+
+impl crate::ColumnSpec for GrvsMagStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "grvs_mag_std_dev";
+}
 
 /// Indicates whether the source has a systemic radial velocity
-pub const HAS_SYSTEMIC_RV: crate::Column<Table, bool> = crate::Column::new("has_systemic_rv");
+///
+/// Type: `bool`
+pub const HAS_SYSTEMIC_RV: crate::Column<HasSystemicRv> = crate::Column::new();
+
+/// Identifies the column [`HAS_SYSTEMIC_RV`](const@HAS_SYSTEMIC_RV).
+pub enum HasSystemicRv {}
+
+impl crate::ColumnSpec for HasSystemicRv {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "has_systemic_rv";
+}
 
 /// Flag indicating presence in the main Gaia source catalogue
-pub const IN_GAIA_SOURCE: crate::Column<Table, bool> = crate::Column::new("in_gaia_source");
+///
+/// Type: `bool`
+pub const IN_GAIA_SOURCE: crate::Column<InGaiaSource> = crate::Column::new();
+
+/// Identifies the column [`IN_GAIA_SOURCE`](const@IN_GAIA_SOURCE).
+pub enum InGaiaSource {}
+
+impl crate::ColumnSpec for InGaiaSource {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_gaia_source";
+}
 
 /// Total number of transits available
-pub const NB_TRANSITS_TOTAL: crate::Column<Table, i32> = crate::Column::new("nb_transits_total");
+///
+/// Type: `i32`
+pub const NB_TRANSITS_TOTAL: crate::Column<NbTransitsTotal> = crate::Column::new();
+
+/// Identifies the column [`NB_TRANSITS_TOTAL`](const@NB_TRANSITS_TOTAL).
+pub enum NbTransitsTotal {}
+
+impl crate::ColumnSpec for NbTransitsTotal {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "nb_transits_total";
+}
 
 /// Spectroscopic barycentric velocity from the scan angle signal
 ///
 /// Unit: km.s\*\*-1
-pub const RADIAL_VELOCITY_SCAN_ANGLE: crate::Column<Table, f32> =
-    crate::Column::new("radial_velocity_scan_angle");
+///
+/// Type: `f32`
+pub const RADIAL_VELOCITY_SCAN_ANGLE: crate::Column<RadialVelocityScanAngle> = crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY_SCAN_ANGLE`](const@RADIAL_VELOCITY_SCAN_ANGLE).
+pub enum RadialVelocityScanAngle {}
+
+impl crate::ColumnSpec for RadialVelocityScanAngle {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radial_velocity_scan_angle";
+}
 
 /// Error on radial_velocity_scan_angle
 ///
 /// Unit: km.s\*\*-1
-pub const RADIAL_VELOCITY_SCAN_ANGLE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("radial_velocity_scan_angle_error");
+///
+/// Type: `f32`
+pub const RADIAL_VELOCITY_SCAN_ANGLE_ERROR: crate::Column<RadialVelocityScanAngleError> =
+    crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY_SCAN_ANGLE_ERROR`](const@RADIAL_VELOCITY_SCAN_ANGLE_ERROR).
+pub enum RadialVelocityScanAngleError {}
+
+impl crate::ColumnSpec for RadialVelocityScanAngleError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radial_velocity_scan_angle_error";
+}
 
 /// Radial velocity for the single star model
 ///
 /// Unit: km.s\*\*-1
-pub const RADIAL_VELOCITY_SINGLE: crate::Column<Table, f32> =
-    crate::Column::new("radial_velocity_single");
+///
+/// Type: `f32`
+pub const RADIAL_VELOCITY_SINGLE: crate::Column<RadialVelocitySingle> = crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY_SINGLE`](const@RADIAL_VELOCITY_SINGLE).
+pub enum RadialVelocitySingle {}
+
+impl crate::ColumnSpec for RadialVelocitySingle {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radial_velocity_single";
+}
 
 /// Radial velocity error for the single star model
 ///
 /// Unit: km.s\*\*-1
-pub const RADIAL_VELOCITY_SINGLE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("radial_velocity_single_error");
+///
+/// Type: `f32`
+pub const RADIAL_VELOCITY_SINGLE_ERROR: crate::Column<RadialVelocitySingleError> =
+    crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY_SINGLE_ERROR`](const@RADIAL_VELOCITY_SINGLE_ERROR).
+pub enum RadialVelocitySingleError {}
+
+impl crate::ColumnSpec for RadialVelocitySingleError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radial_velocity_single_error";
+}
 
 /// Radial velocity validity flag for the single star model
-pub const RADIAL_VELOCITY_SINGLE_IS_VALID: crate::Column<Table, bool> =
-    crate::Column::new("radial_velocity_single_is_valid");
+///
+/// Type: `bool`
+pub const RADIAL_VELOCITY_SINGLE_IS_VALID: crate::Column<RadialVelocitySingleIsValid> =
+    crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY_SINGLE_IS_VALID`](const@RADIAL_VELOCITY_SINGLE_IS_VALID).
+pub enum RadialVelocitySingleIsValid {}
+
+impl crate::ColumnSpec for RadialVelocitySingleIsValid {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "radial_velocity_single_is_valid";
+}
 
 /// Radial velocity for the System
 ///
 /// Unit: km.s\*\*-1
-pub const RADIAL_VELOCITY_SYS: crate::Column<Table, f32> =
-    crate::Column::new("radial_velocity_sys");
+///
+/// Type: `f32`
+pub const RADIAL_VELOCITY_SYS: crate::Column<RadialVelocitySys> = crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY_SYS`](const@RADIAL_VELOCITY_SYS).
+pub enum RadialVelocitySys {}
+
+impl crate::ColumnSpec for RadialVelocitySys {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radial_velocity_sys";
+}
 
 /// Systemic radial velocity error
 ///
 /// Unit: km.s\*\*-1
-pub const RADIAL_VELOCITY_SYS_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("radial_velocity_sys_error");
+///
+/// Type: `f32`
+pub const RADIAL_VELOCITY_SYS_ERROR: crate::Column<RadialVelocitySysError> = crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY_SYS_ERROR`](const@RADIAL_VELOCITY_SYS_ERROR).
+pub enum RadialVelocitySysError {}
+
+impl crate::ColumnSpec for RadialVelocitySysError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radial_velocity_sys_error";
+}
 
 /// Random index for use when selecting subsets
-pub const RANDOM_INDEX_AS: crate::Column<Table, i64> = crate::Column::new("random_index_as");
+///
+/// Type: `i64`
+pub const RANDOM_INDEX_AS: crate::Column<RandomIndexAs> = crate::Column::new();
+
+/// Identifies the column [`RANDOM_INDEX_AS`](const@RANDOM_INDEX_AS).
+pub enum RandomIndexAs {}
+
+impl crate::ColumnSpec for RandomIndexAs {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "random_index_as";
+}
 
 /// The uncertainty provided by the model
 ///
 /// Unit: km.s\*\*-1
-pub const RAW_RAD_VEL_SINGLE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("raw_rad_vel_single_error");
+///
+/// Type: `f32`
+pub const RAW_RAD_VEL_SINGLE_ERROR: crate::Column<RawRadVelSingleError> = crate::Column::new();
+
+/// Identifies the column [`RAW_RAD_VEL_SINGLE_ERROR`](const@RAW_RAD_VEL_SINGLE_ERROR).
+pub enum RawRadVelSingleError {}
+
+impl crate::ColumnSpec for RawRadVelSingleError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "raw_rad_vel_single_error";
+}
 
 /// Are the template atmospheric parameters redetermined?
-pub const REDETERMINE_AP_HOT_STARS: crate::Column<Table, bool> =
-    crate::Column::new("redetermine_ap_hot_stars");
+///
+/// Type: `bool`
+pub const REDETERMINE_AP_HOT_STARS: crate::Column<RedetermineApHotStars> = crate::Column::new();
+
+/// Identifies the column [`REDETERMINE_AP_HOT_STARS`](const@REDETERMINE_AP_HOT_STARS).
+pub enum RedetermineApHotStars {}
+
+impl crate::ColumnSpec for RedetermineApHotStars {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "redetermine_ap_hot_stars";
+}
 
 /// Signal to noise ratio in the mean RVS spectrum
-pub const RVS_SPEC_SIG_TO_NOISE: crate::Column<Table, f32> =
-    crate::Column::new("rvs_spec_sig_to_noise");
+///
+/// Type: `f32`
+pub const RVS_SPEC_SIG_TO_NOISE: crate::Column<RvsSpecSigToNoise> = crate::Column::new();
+
+/// Identifies the column [`RVS_SPEC_SIG_TO_NOISE`](const@RVS_SPEC_SIG_TO_NOISE).
+pub enum RvsSpecSigToNoise {}
+
+impl crate::ColumnSpec for RvsSpecSigToNoise {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rvs_spec_sig_to_noise";
+}
 
 /// Abbe value of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_ABBE_VALUE: crate::Column<Table, f32> = crate::Column::new("rv_abbe_value");
+///
+/// Type: `f32`
+pub const RV_ABBE_VALUE: crate::Column<RvAbbeValue> = crate::Column::new();
+
+/// Identifies the column [`RV_ABBE_VALUE`](const@RV_ABBE_VALUE).
+pub enum RvAbbeValue {}
+
+impl crate::ColumnSpec for RvAbbeValue {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_abbe_value";
+}
 
 /// Amplitude of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_AMPLITUDE: crate::Column<Table, f32> = crate::Column::new("rv_amplitude");
+///
+/// Type: `f32`
+pub const RV_AMPLITUDE: crate::Column<RvAmplitude> = crate::Column::new();
+
+/// Identifies the column [`RV_AMPLITUDE`](const@RV_AMPLITUDE).
+pub enum RvAmplitude {}
+
+impl crate::ColumnSpec for RvAmplitude {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_amplitude";
+}
 
 /// Amplitude of the RV time series after outlier removal
 ///
 /// Unit: km.s\*\*-1
-pub const RV_AMPLITUDE_ROBUST: crate::Column<Table, f32> =
-    crate::Column::new("rv_amplitude_robust");
+///
+/// Type: `f32`
+pub const RV_AMPLITUDE_ROBUST: crate::Column<RvAmplitudeRobust> = crate::Column::new();
+
+/// Identifies the column [`RV_AMPLITUDE_ROBUST`](const@RV_AMPLITUDE_ROBUST).
+pub enum RvAmplitudeRobust {}
+
+impl crate::ColumnSpec for RvAmplitudeRobust {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_amplitude_robust";
+}
 
 /// The star is assumed to be an SB2
-pub const RV_ASSUMED_SB2: crate::Column<Table, bool> = crate::Column::new("rv_assumed_sb2");
+///
+/// Type: `bool`
+pub const RV_ASSUMED_SB2: crate::Column<RvAssumedSb2> = crate::Column::new();
+
+/// Identifies the column [`RV_ASSUMED_SB2`](const@RV_ASSUMED_SB2).
+pub enum RvAssumedSb2 {}
+
+impl crate::ColumnSpec for RvAssumedSb2 {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "rv_assumed_sb2";
+}
 
 /// The catalogue from where the ground based params are extracted
-pub const RV_ATM_PARAM_GB_CATALOGUE: crate::Column<Table, i16> =
-    crate::Column::new("rv_atm_param_gb_catalogue");
+///
+/// Type: `i16`
+pub const RV_ATM_PARAM_GB_CATALOGUE: crate::Column<RvAtmParamGbCatalogue> = crate::Column::new();
+
+/// Identifies the column [`RV_ATM_PARAM_GB_CATALOGUE`](const@RV_ATM_PARAM_GB_CATALOGUE).
+pub enum RvAtmParamGbCatalogue {}
+
+impl crate::ColumnSpec for RvAtmParamGbCatalogue {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rv_atm_param_gb_catalogue";
+}
 
 /// Origin of the atmospheric parameters associated with the template
-pub const RV_ATM_PARAM_ORIGIN: crate::Column<Table, i16> =
-    crate::Column::new("rv_atm_param_origin");
+///
+/// Type: `i16`
+pub const RV_ATM_PARAM_ORIGIN: crate::Column<RvAtmParamOrigin> = crate::Column::new();
+
+/// Identifies the column [`RV_ATM_PARAM_ORIGIN`](const@RV_ATM_PARAM_ORIGIN).
+pub enum RvAtmParamOrigin {}
+
+impl crate::ColumnSpec for RvAtmParamOrigin {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rv_atm_param_origin";
+}
 
 /// Fe/H associated with the star
 ///
 /// Unit: 'dex'
-pub const RV_ATM_PARAM_STAR_FE_H: crate::Column<Table, f32> =
-    crate::Column::new("rv_atm_param_star_fe_h");
+///
+/// Type: `f32`
+pub const RV_ATM_PARAM_STAR_FE_H: crate::Column<RvAtmParamStarFeH> = crate::Column::new();
+
+/// Identifies the column [`RV_ATM_PARAM_STAR_FE_H`](const@RV_ATM_PARAM_STAR_FE_H).
+pub enum RvAtmParamStarFeH {}
+
+impl crate::ColumnSpec for RvAtmParamStarFeH {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_atm_param_star_fe_h";
+}
 
 /// logg associated with the star
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const RV_ATM_PARAM_STAR_LOGG: crate::Column<Table, f32> =
-    crate::Column::new("rv_atm_param_star_logg");
+///
+/// Type: `f32`
+pub const RV_ATM_PARAM_STAR_LOGG: crate::Column<RvAtmParamStarLogg> = crate::Column::new();
+
+/// Identifies the column [`RV_ATM_PARAM_STAR_LOGG`](const@RV_ATM_PARAM_STAR_LOGG).
+pub enum RvAtmParamStarLogg {}
+
+impl crate::ColumnSpec for RvAtmParamStarLogg {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_atm_param_star_logg";
+}
 
 /// Teff associated with the star
 ///
 /// Unit: K
-pub const RV_ATM_PARAM_STAR_TEFF: crate::Column<Table, f32> =
-    crate::Column::new("rv_atm_param_star_teff");
+///
+/// Type: `f32`
+pub const RV_ATM_PARAM_STAR_TEFF: crate::Column<RvAtmParamStarTeff> = crate::Column::new();
+
+/// Identifies the column [`RV_ATM_PARAM_STAR_TEFF`](const@RV_ATM_PARAM_STAR_TEFF).
+pub enum RvAtmParamStarTeff {}
+
+impl crate::ColumnSpec for RvAtmParamStarTeff {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_atm_param_star_teff";
+}
 
 /// P-value for radial velocity constancy using a chi-squared criterion
-pub const RV_CHISQ_PVALUE: crate::Column<Table, f32> = crate::Column::new("rv_chisq_pvalue");
+///
+/// Type: `f32`
+pub const RV_CHISQ_PVALUE: crate::Column<RvChisqPvalue> = crate::Column::new();
+
+/// Identifies the column [`RV_CHISQ_PVALUE`](const@RV_CHISQ_PVALUE).
+pub enum RvChisqPvalue {}
+
+impl crate::ColumnSpec for RvChisqPvalue {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_chisq_pvalue";
+}
 
 /// Expected signal to noise in spectrum used to obtain radial velocity
-pub const RV_EXPECTED_SIG_TO_NOISE: crate::Column<Table, f32> =
-    crate::Column::new("rv_expected_sig_to_noise");
+///
+/// Type: `f32`
+pub const RV_EXPECTED_SIG_TO_NOISE: crate::Column<RvExpectedSigToNoise> = crate::Column::new();
+
+/// Identifies the column [`RV_EXPECTED_SIG_TO_NOISE`](const@RV_EXPECTED_SIG_TO_NOISE).
+pub enum RvExpectedSigToNoise {}
+
+impl crate::ColumnSpec for RvExpectedSigToNoise {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_expected_sig_to_noise";
+}
 
 /// Interquartile range of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_INTERQUARTILE_RANGE: crate::Column<Table, f32> =
-    crate::Column::new("rv_interquartile_range");
+///
+/// Type: `f32`
+pub const RV_INTERQUARTILE_RANGE: crate::Column<RvInterquartileRange> = crate::Column::new();
+
+/// Identifies the column [`RV_INTERQUARTILE_RANGE`](const@RV_INTERQUARTILE_RANGE).
+pub enum RvInterquartileRange {}
+
+impl crate::ColumnSpec for RvInterquartileRange {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_interquartile_range";
+}
 
 /// Interquartile range of the radial velocity after outlier removal
 ///
 /// Unit: km.s\*\*-1
-pub const RV_INTERQUARTILE_RANGE_ROBUST: crate::Column<Table, f32> =
-    crate::Column::new("rv_interquartile_range_robust");
+///
+/// Type: `f32`
+pub const RV_INTERQUARTILE_RANGE_ROBUST: crate::Column<RvInterquartileRangeRobust> =
+    crate::Column::new();
+
+/// Identifies the column [`RV_INTERQUARTILE_RANGE_ROBUST`](const@RV_INTERQUARTILE_RANGE_ROBUST).
+pub enum RvInterquartileRangeRobust {}
+
+impl crate::ColumnSpec for RvInterquartileRangeRobust {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_interquartile_range_robust";
+}
 
 /// The reason why the radial velocity is set as invalid
-pub const RV_INVALID_REASON: crate::Column<Table, i64> = crate::Column::new("rv_invalid_reason");
+///
+/// Type: `i64`
+pub const RV_INVALID_REASON: crate::Column<RvInvalidReason> = crate::Column::new();
+
+/// Identifies the column [`RV_INVALID_REASON`](const@RV_INVALID_REASON).
+pub enum RvInvalidReason {}
+
+impl crate::ColumnSpec for RvInvalidReason {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "rv_invalid_reason";
+}
 
 /// Kurtosis of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_KURTOSIS: crate::Column<Table, f32> = crate::Column::new("rv_kurtosis");
+///
+/// Type: `f32`
+pub const RV_KURTOSIS: crate::Column<RvKurtosis> = crate::Column::new();
+
+/// Identifies the column [`RV_KURTOSIS`](const@RV_KURTOSIS).
+pub enum RvKurtosis {}
+
+impl crate::ColumnSpec for RvKurtosis {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_kurtosis";
+}
 
 /// Median absolute deviation of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_MAD: crate::Column<Table, f32> = crate::Column::new("rv_mad");
+///
+/// Type: `f32`
+pub const RV_MAD: crate::Column<RvMad> = crate::Column::new();
+
+/// Identifies the column [`RV_MAD`](const@RV_MAD).
+pub enum RvMad {}
+
+impl crate::ColumnSpec for RvMad {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_mad";
+}
 
 /// Maximum value of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_MAX: crate::Column<Table, f32> = crate::Column::new("rv_max");
+///
+/// Type: `f32`
+pub const RV_MAX: crate::Column<RvMax> = crate::Column::new();
+
+/// Identifies the column [`RV_MAX`](const@RV_MAX).
+pub enum RvMax {}
+
+impl crate::ColumnSpec for RvMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_max";
+}
 
 /// Maximum value of the RV time series after outliers removal
 ///
 /// Unit: km.s\*\*-1
-pub const RV_MAX_ROBUST: crate::Column<Table, f32> = crate::Column::new("rv_max_robust");
+///
+/// Type: `f32`
+pub const RV_MAX_ROBUST: crate::Column<RvMaxRobust> = crate::Column::new();
+
+/// Identifies the column [`RV_MAX_ROBUST`](const@RV_MAX_ROBUST).
+pub enum RvMaxRobust {}
+
+impl crate::ColumnSpec for RvMaxRobust {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_max_robust";
+}
 
 /// Mean value of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_MEAN: crate::Column<Table, f32> = crate::Column::new("rv_mean");
+///
+/// Type: `f32`
+pub const RV_MEAN: crate::Column<RvMean> = crate::Column::new();
+
+/// Identifies the column [`RV_MEAN`](const@RV_MEAN).
+pub enum RvMean {}
+
+impl crate::ColumnSpec for RvMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_mean";
+}
 
 /// Mean value of CCF maximum of the RV time series
-pub const RV_MEAN_CCF_MAX: crate::Column<Table, f32> = crate::Column::new("rv_mean_ccf_max");
+///
+/// Type: `f32`
+pub const RV_MEAN_CCF_MAX: crate::Column<RvMeanCcfMax> = crate::Column::new();
+
+/// Identifies the column [`RV_MEAN_CCF_MAX`](const@RV_MEAN_CCF_MAX).
+pub enum RvMeanCcfMax {}
+
+impl crate::ColumnSpec for RvMeanCcfMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_mean_ccf_max";
+}
 
 /// Mean of the CCF maximum values after outlier removal
-pub const RV_MEAN_CCF_MAX_ROBUST: crate::Column<Table, f32> =
-    crate::Column::new("rv_mean_ccf_max_robust");
+///
+/// Type: `f32`
+pub const RV_MEAN_CCF_MAX_ROBUST: crate::Column<RvMeanCcfMaxRobust> = crate::Column::new();
+
+/// Identifies the column [`RV_MEAN_CCF_MAX_ROBUST`](const@RV_MEAN_CCF_MAX_ROBUST).
+pub enum RvMeanCcfMaxRobust {}
+
+impl crate::ColumnSpec for RvMeanCcfMaxRobust {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_mean_ccf_max_robust";
+}
 
 /// Mean of the errors of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_MEAN_OF_ERRORS: crate::Column<Table, f32> = crate::Column::new("rv_mean_of_errors");
+///
+/// Type: `f32`
+pub const RV_MEAN_OF_ERRORS: crate::Column<RvMeanOfErrors> = crate::Column::new();
+
+/// Identifies the column [`RV_MEAN_OF_ERRORS`](const@RV_MEAN_OF_ERRORS).
+pub enum RvMeanOfErrors {}
+
+impl crate::ColumnSpec for RvMeanOfErrors {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_mean_of_errors";
+}
 
 /// Mean error of the radial velocity time series after outlier removal
 ///
 /// Unit: km.s\*\*-1
-pub const RV_MEAN_OF_ERRORS_ROBUST: crate::Column<Table, f32> =
-    crate::Column::new("rv_mean_of_errors_robust");
+///
+/// Type: `f32`
+pub const RV_MEAN_OF_ERRORS_ROBUST: crate::Column<RvMeanOfErrorsRobust> = crate::Column::new();
+
+/// Identifies the column [`RV_MEAN_OF_ERRORS_ROBUST`](const@RV_MEAN_OF_ERRORS_ROBUST).
+pub enum RvMeanOfErrorsRobust {}
+
+impl crate::ColumnSpec for RvMeanOfErrorsRobust {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_mean_of_errors_robust";
+}
 
 /// Mean value of the radial velocity after outlier removal
 ///
 /// Unit: km.s\*\*-1
-pub const RV_MEAN_ROBUST: crate::Column<Table, f32> = crate::Column::new("rv_mean_robust");
+///
+/// Type: `f32`
+pub const RV_MEAN_ROBUST: crate::Column<RvMeanRobust> = crate::Column::new();
+
+/// Identifies the column [`RV_MEAN_ROBUST`](const@RV_MEAN_ROBUST).
+pub enum RvMeanRobust {}
+
+impl crate::ColumnSpec for RvMeanRobust {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_mean_robust";
+}
 
 /// Median value of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_MEDIAN: crate::Column<Table, f32> = crate::Column::new("rv_median");
+///
+/// Type: `f32`
+pub const RV_MEDIAN: crate::Column<RvMedian> = crate::Column::new();
+
+/// Identifies the column [`RV_MEDIAN`](const@RV_MEDIAN).
+pub enum RvMedian {}
+
+impl crate::ColumnSpec for RvMedian {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_median";
+}
 
 /// Uncertainty on the median of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_MEDIAN_ERROR: crate::Column<Table, f32> = crate::Column::new("rv_median_error");
+///
+/// Type: `f32`
+pub const RV_MEDIAN_ERROR: crate::Column<RvMedianError> = crate::Column::new();
+
+/// Identifies the column [`RV_MEDIAN_ERROR`](const@RV_MEDIAN_ERROR).
+pub enum RvMedianError {}
+
+impl crate::ColumnSpec for RvMedianError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_median_error";
+}
 
 /// Median value of the radial velocity after outlier removal
 ///
 /// Unit: km.s\*\*-1
-pub const RV_MEDIAN_ROBUST: crate::Column<Table, f32> = crate::Column::new("rv_median_robust");
+///
+/// Type: `f32`
+pub const RV_MEDIAN_ROBUST: crate::Column<RvMedianRobust> = crate::Column::new();
+
+/// Identifies the column [`RV_MEDIAN_ROBUST`](const@RV_MEDIAN_ROBUST).
+pub enum RvMedianRobust {}
+
+impl crate::ColumnSpec for RvMedianRobust {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_median_robust";
+}
 
 /// Minimum value of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_MIN: crate::Column<Table, f32> = crate::Column::new("rv_min");
+///
+/// Type: `f32`
+pub const RV_MIN: crate::Column<RvMin> = crate::Column::new();
+
+/// Identifies the column [`RV_MIN`](const@RV_MIN).
+pub enum RvMin {}
+
+impl crate::ColumnSpec for RvMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_min";
+}
 
 /// Minimum value of the RV time series after outliers removal
 ///
 /// Unit: km.s\*\*-1
-pub const RV_MIN_ROBUST: crate::Column<Table, f32> = crate::Column::new("rv_min_robust");
+///
+/// Type: `f32`
+pub const RV_MIN_ROBUST: crate::Column<RvMinRobust> = crate::Column::new();
+
+/// Identifies the column [`RV_MIN_ROBUST`](const@RV_MIN_ROBUST).
+pub enum RvMinRobust {}
+
+impl crate::ColumnSpec for RvMinRobust {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_min_robust";
+}
 
 /// Number of valid transits that have undergone deblending
-pub const RV_NB_DEBLENDED_TRANSITS: crate::Column<Table, i16> =
-    crate::Column::new("rv_nb_deblended_transits");
+///
+/// Type: `i16`
+pub const RV_NB_DEBLENDED_TRANSITS: crate::Column<RvNbDeblendedTransits> = crate::Column::new();
+
+/// Identifies the column [`RV_NB_DEBLENDED_TRANSITS`](const@RV_NB_DEBLENDED_TRANSITS).
+pub enum RvNbDeblendedTransits {}
+
+impl crate::ColumnSpec for RvNbDeblendedTransits {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rv_nb_deblended_transits";
+}
 
 /// Number of transits of the RV time series
-pub const RV_NB_STAT_TRANSITS: crate::Column<Table, i32> =
-    crate::Column::new("rv_nb_stat_transits");
+///
+/// Type: `i32`
+pub const RV_NB_STAT_TRANSITS: crate::Column<RvNbStatTransits> = crate::Column::new();
+
+/// Identifies the column [`RV_NB_STAT_TRANSITS`](const@RV_NB_STAT_TRANSITS).
+pub enum RvNbStatTransits {}
+
+impl crate::ColumnSpec for RvNbStatTransits {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "rv_nb_stat_transits";
+}
 
 /// Number of transits of the RV time series after outlier removal
-pub const RV_NB_STAT_TRANSITS_ROBUST: crate::Column<Table, i32> =
-    crate::Column::new("rv_nb_stat_transits_robust");
+///
+/// Type: `i32`
+pub const RV_NB_STAT_TRANSITS_ROBUST: crate::Column<RvNbStatTransitsRobust> = crate::Column::new();
+
+/// Identifies the column [`RV_NB_STAT_TRANSITS_ROBUST`](const@RV_NB_STAT_TRANSITS_ROBUST).
+pub enum RvNbStatTransitsRobust {}
+
+impl crate::ColumnSpec for RvNbStatTransitsRobust {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "rv_nb_stat_transits_robust";
+}
 
 /// Number of transits used to compute the radial velocity
-pub const RV_NB_TRANSITS: crate::Column<Table, i16> = crate::Column::new("rv_nb_transits");
+///
+/// Type: `i16`
+pub const RV_NB_TRANSITS: crate::Column<RvNbTransits> = crate::Column::new();
+
+/// Identifies the column [`RV_NB_TRANSITS`](const@RV_NB_TRANSITS).
+pub enum RvNbTransits {}
+
+impl crate::ColumnSpec for RvNbTransits {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rv_nb_transits";
+}
 
 /// 5th percentile of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_PC05: crate::Column<Table, f32> = crate::Column::new("rv_pc05");
+///
+/// Type: `f32`
+pub const RV_PC05: crate::Column<RvPc05> = crate::Column::new();
+
+/// Identifies the column [`RV_PC05`](const@RV_PC05).
+pub enum RvPc05 {}
+
+impl crate::ColumnSpec for RvPc05 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_pc05";
+}
 
 /// 5th percentile of radial velocity values after outlier removal
 ///
 /// Unit: km.s\*\*-1
-pub const RV_PC05_ROBUST: crate::Column<Table, f32> = crate::Column::new("rv_pc05_robust");
+///
+/// Type: `f32`
+pub const RV_PC05_ROBUST: crate::Column<RvPc05Robust> = crate::Column::new();
+
+/// Identifies the column [`RV_PC05_ROBUST`](const@RV_PC05_ROBUST).
+pub enum RvPc05Robust {}
+
+impl crate::ColumnSpec for RvPc05Robust {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_pc05_robust";
+}
 
 /// 95th percentile of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_PC95: crate::Column<Table, f32> = crate::Column::new("rv_pc95");
+///
+/// Type: `f32`
+pub const RV_PC95: crate::Column<RvPc95> = crate::Column::new();
+
+/// Identifies the column [`RV_PC95`](const@RV_PC95).
+pub enum RvPc95 {}
+
+impl crate::ColumnSpec for RvPc95 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_pc95";
+}
 
 /// 95th percentile of radial velocity values after outlier removal
 ///
 /// Unit: km.s\*\*-1
-pub const RV_PC95_ROBUST: crate::Column<Table, f32> = crate::Column::new("rv_pc95_robust");
+///
+/// Type: `f32`
+pub const RV_PC95_ROBUST: crate::Column<RvPc95Robust> = crate::Column::new();
+
+/// Identifies the column [`RV_PC95_ROBUST`](const@RV_PC95_ROBUST).
+pub enum RvPc95Robust {}
+
+impl crate::ColumnSpec for RvPc95Robust {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_pc95_robust";
+}
 
 /// Radial velocity renormalised goodness of fit
-pub const RV_RENORMALISED_GOF: crate::Column<Table, f32> =
-    crate::Column::new("rv_renormalised_gof");
+///
+/// Type: `f32`
+pub const RV_RENORMALISED_GOF: crate::Column<RvRenormalisedGof> = crate::Column::new();
+
+/// Identifies the column [`RV_RENORMALISED_GOF`](const@RV_RENORMALISED_GOF).
+pub enum RvRenormalisedGof {}
+
+impl crate::ColumnSpec for RvRenormalisedGof {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_renormalised_gof";
+}
 
 /// Method used to obtain the radial velocity for the single star model
-pub const RV_SINGLE_METHOD_USED: crate::Column<Table, i16> =
-    crate::Column::new("rv_single_method_used");
+///
+/// Type: `i16`
+pub const RV_SINGLE_METHOD_USED: crate::Column<RvSingleMethodUsed> = crate::Column::new();
+
+/// Identifies the column [`RV_SINGLE_METHOD_USED`](const@RV_SINGLE_METHOD_USED).
+pub enum RvSingleMethodUsed {}
+
+impl crate::ColumnSpec for RvSingleMethodUsed {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rv_single_method_used";
+}
 
 /// Probability for radial velocity to be an outlier
-pub const RV_SINGLE_OUTLIER_PROBABILITY: crate::Column<Table, f32> =
-    crate::Column::new("rv_single_outlier_probability");
+///
+/// Type: `f32`
+pub const RV_SINGLE_OUTLIER_PROBABILITY: crate::Column<RvSingleOutlierProbability> =
+    crate::Column::new();
+
+/// Identifies the column [`RV_SINGLE_OUTLIER_PROBABILITY`](const@RV_SINGLE_OUTLIER_PROBABILITY).
+pub enum RvSingleOutlierProbability {}
+
+impl crate::ColumnSpec for RvSingleOutlierProbability {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_single_outlier_probability";
+}
 
 /// Skewness of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_SKEWNESS: crate::Column<Table, f32> = crate::Column::new("rv_skewness");
+///
+/// Type: `f32`
+pub const RV_SKEWNESS: crate::Column<RvSkewness> = crate::Column::new();
+
+/// Identifies the column [`RV_SKEWNESS`](const@RV_SKEWNESS).
+pub enum RvSkewness {}
+
+impl crate::ColumnSpec for RvSkewness {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_skewness";
+}
 
 /// Standard deviation of the RV time series
 ///
 /// Unit: km.s\*\*-1
-pub const RV_STD_DEV: crate::Column<Table, f32> = crate::Column::new("rv_std_dev");
+///
+/// Type: `f32`
+pub const RV_STD_DEV: crate::Column<RvStdDev> = crate::Column::new();
+
+/// Identifies the column [`RV_STD_DEV`](const@RV_STD_DEV).
+pub enum RvStdDev {}
+
+impl crate::ColumnSpec for RvStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_std_dev";
+}
 
 /// Standard deviation of the radial velocity after outlier removal
 ///
 /// Unit: km.s\*\*-1
-pub const RV_STD_DEV_ROBUST: crate::Column<Table, f32> = crate::Column::new("rv_std_dev_robust");
+///
+/// Type: `f32`
+pub const RV_STD_DEV_ROBUST: crate::Column<RvStdDevRobust> = crate::Column::new();
+
+/// Identifies the column [`RV_STD_DEV_ROBUST`](const@RV_STD_DEV_ROBUST).
+pub enum RvStdDevRobust {}
+
+impl crate::ColumnSpec for RvStdDevRobust {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_std_dev_robust";
+}
 
 /// \[Fe/H\] of the template used to compute the radial velocityy
 ///
 /// Unit: 'dex'
-pub const RV_TEMPLATE_FE_H: crate::Column<Table, f32> = crate::Column::new("rv_template_fe_h");
+///
+/// Type: `f32`
+pub const RV_TEMPLATE_FE_H: crate::Column<RvTemplateFeH> = crate::Column::new();
+
+/// Identifies the column [`RV_TEMPLATE_FE_H`](const@RV_TEMPLATE_FE_H).
+pub enum RvTemplateFeH {}
+
+impl crate::ColumnSpec for RvTemplateFeH {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_template_fe_h";
+}
 
 /// Logg of the template used to compute the radial velocity
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const RV_TEMPLATE_LOGG: crate::Column<Table, f32> = crate::Column::new("rv_template_logg");
+///
+/// Type: `f32`
+pub const RV_TEMPLATE_LOGG: crate::Column<RvTemplateLogg> = crate::Column::new();
+
+/// Identifies the column [`RV_TEMPLATE_LOGG`](const@RV_TEMPLATE_LOGG).
+pub enum RvTemplateLogg {}
+
+impl crate::ColumnSpec for RvTemplateLogg {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_template_logg";
+}
 
 /// Teff of the template used to compute the radial velocity
 ///
 /// Unit: K
-pub const RV_TEMPLATE_TEFF: crate::Column<Table, f32> = crate::Column::new("rv_template_teff");
+///
+/// Type: `f32`
+pub const RV_TEMPLATE_TEFF: crate::Column<RvTemplateTeff> = crate::Column::new();
+
+/// Identifies the column [`RV_TEMPLATE_TEFF`](const@RV_TEMPLATE_TEFF).
+pub enum RvTemplateTeff {}
+
+impl crate::ColumnSpec for RvTemplateTeff {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_template_teff";
+}
 
 /// vsini of the template used to estimate the radial velocity
 ///
 /// Unit: km.s\*\*-1
-pub const RV_TEMPLATE_VSINI: crate::Column<Table, f32> = crate::Column::new("rv_template_vsini");
+///
+/// Type: `f32`
+pub const RV_TEMPLATE_VSINI: crate::Column<RvTemplateVsini> = crate::Column::new();
+
+/// Identifies the column [`RV_TEMPLATE_VSINI`](const@RV_TEMPLATE_VSINI).
+pub enum RvTemplateVsini {}
+
+impl crate::ColumnSpec for RvTemplateVsini {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_template_vsini";
+}
 
 /// Time coverage of the radial velocity time series
 ///
 /// Unit: d
-pub const RV_TIME_DURATION: crate::Column<Table, f32> = crate::Column::new("rv_time_duration");
+///
+/// Type: `f32`
+pub const RV_TIME_DURATION: crate::Column<RvTimeDuration> = crate::Column::new();
+
+/// Identifies the column [`RV_TIME_DURATION`](const@RV_TIME_DURATION).
+pub enum RvTimeDuration {}
+
+impl crate::ColumnSpec for RvTimeDuration {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_time_duration";
+}
 
 /// Unit weight error of the RV time series
-pub const RV_UWE: crate::Column<Table, f32> = crate::Column::new("rv_uwe");
+///
+/// Type: `f32`
+pub const RV_UWE: crate::Column<RvUwe> = crate::Column::new();
+
+/// Identifies the column [`RV_UWE`](const@RV_UWE).
+pub enum RvUwe {}
+
+impl crate::ColumnSpec for RvUwe {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_uwe";
+}
 
 /// Unit weight error of the radial velocity after outlier removal
 ///
 /// Unit: km.s\*\*-1
-pub const RV_UWE_ROBUST: crate::Column<Table, f32> = crate::Column::new("rv_uwe_robust");
+///
+/// Type: `f32`
+pub const RV_UWE_ROBUST: crate::Column<RvUweRobust> = crate::Column::new();
+
+/// Identifies the column [`RV_UWE_ROBUST`](const@RV_UWE_ROBUST).
+pub enum RvUweRobust {}
+
+impl crate::ColumnSpec for RvUweRobust {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rv_uwe_robust";
+}
 
 /// Number of visibility periods used to estimate the radial velocity
-pub const RV_VISIBILITY_PERIODS_USED: crate::Column<Table, i16> =
-    crate::Column::new("rv_visibility_periods_used");
+///
+/// Type: `i16`
+pub const RV_VISIBILITY_PERIODS_USED: crate::Column<RvVisibilityPeriodsUsed> = crate::Column::new();
+
+/// Identifies the column [`RV_VISIBILITY_PERIODS_USED`](const@RV_VISIBILITY_PERIODS_USED).
+pub enum RvVisibilityPeriodsUsed {}
+
+impl crate::ColumnSpec for RvVisibilityPeriodsUsed {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rv_visibility_periods_used";
+}
 
 /// Scan angle signal amplitude
 ///
 /// Unit: km.s\*\*-1
-pub const SCAN_ANGLE_SIGNAL_AMPLITUDE: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_signal_amplitude");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_SIGNAL_AMPLITUDE: crate::Column<ScanAngleSignalAmplitude> =
+    crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_SIGNAL_AMPLITUDE`](const@SCAN_ANGLE_SIGNAL_AMPLITUDE).
+pub enum ScanAngleSignalAmplitude {}
+
+impl crate::ColumnSpec for ScanAngleSignalAmplitude {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_signal_amplitude";
+}
 
 /// Scan angle signal phase
 ///
 /// Unit: deg
-pub const SCAN_ANGLE_SIGNAL_PHASE: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_signal_phase");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_SIGNAL_PHASE: crate::Column<ScanAngleSignalPhase> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_SIGNAL_PHASE`](const@SCAN_ANGLE_SIGNAL_PHASE).
+pub enum ScanAngleSignalPhase {}
+
+impl crate::ColumnSpec for ScanAngleSignalPhase {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_signal_phase";
+}
 
 /// Scan angle signal significance
 ///
 /// Unit: km.s\*\*-1
-pub const SCAN_ANGLE_SIGNAL_SIGNIFICANCE: crate::Column<Table, f32> =
-    crate::Column::new("scan_angle_signal_significance");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_SIGNAL_SIGNIFICANCE: crate::Column<ScanAngleSignalSignificance> =
+    crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_SIGNAL_SIGNIFICANCE`](const@SCAN_ANGLE_SIGNAL_SIGNIFICANCE).
+pub enum ScanAngleSignalSignificance {}
+
+impl crate::ColumnSpec for ScanAngleSignalSignificance {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_signal_significance";
+}
 
 /// Solution identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Spectral line broadening parameter
 ///
 /// Unit: km.s\*\*-1
-pub const VBROAD: crate::Column<Table, f32> = crate::Column::new("vbroad");
+///
+/// Type: `f32`
+pub const VBROAD: crate::Column<Vbroad> = crate::Column::new();
+
+/// Identifies the column [`VBROAD`](const@VBROAD).
+pub enum Vbroad {}
+
+impl crate::ColumnSpec for Vbroad {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vbroad";
+}
 
 /// Uncertainty on the spectral line broadening
 ///
 /// Unit: km.s\*\*-1
-pub const VBROAD_ERROR: crate::Column<Table, f32> = crate::Column::new("vbroad_error");
+///
+/// Type: `f32`
+pub const VBROAD_ERROR: crate::Column<VbroadError> = crate::Column::new();
+
+/// Identifies the column [`VBROAD_ERROR`](const@VBROAD_ERROR).
+pub enum VbroadError {}
+
+impl crate::ColumnSpec for VbroadError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vbroad_error";
+}
 
 /// The reason why vbroad is set as invalid
-pub const VBROAD_INVALID_REASON: crate::Column<Table, i16> =
-    crate::Column::new("vbroad_invalid_reason");
+///
+/// Type: `i16`
+pub const VBROAD_INVALID_REASON: crate::Column<VbroadInvalidReason> = crate::Column::new();
+
+/// Identifies the column [`VBROAD_INVALID_REASON`](const@VBROAD_INVALID_REASON).
+pub enum VbroadInvalidReason {}
+
+impl crate::ColumnSpec for VbroadInvalidReason {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "vbroad_invalid_reason";
+}
 
 /// vbroad validity flag
-pub const VBROAD_IS_VALID: crate::Column<Table, bool> = crate::Column::new("vbroad_is_valid");
+///
+/// Type: `bool`
+pub const VBROAD_IS_VALID: crate::Column<VbroadIsValid> = crate::Column::new();
+
+/// Identifies the column [`VBROAD_IS_VALID`](const@VBROAD_IS_VALID).
+pub enum VbroadIsValid {}
+
+impl crate::ColumnSpec for VbroadIsValid {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "vbroad_is_valid";
+}
 
 /// Median absolute deviation of the vbroad time series
 ///
 /// Unit: km.s\*\*-1
-pub const VBROAD_MAD: crate::Column<Table, f32> = crate::Column::new("vbroad_mad");
+///
+/// Type: `f32`
+pub const VBROAD_MAD: crate::Column<VbroadMad> = crate::Column::new();
+
+/// Identifies the column [`VBROAD_MAD`](const@VBROAD_MAD).
+pub enum VbroadMad {}
+
+impl crate::ColumnSpec for VbroadMad {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vbroad_mad";
+}
 
 /// Mean value of the vbroad time series
 ///
 /// Unit: km.s\*\*-1
-pub const VBROAD_MEAN: crate::Column<Table, f32> = crate::Column::new("vbroad_mean");
+///
+/// Type: `f32`
+pub const VBROAD_MEAN: crate::Column<VbroadMean> = crate::Column::new();
+
+/// Identifies the column [`VBROAD_MEAN`](const@VBROAD_MEAN).
+pub enum VbroadMean {}
+
+impl crate::ColumnSpec for VbroadMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vbroad_mean";
+}
 
 /// Number of transits used to compute vbroad
-pub const VBROAD_NB_TRANSITS: crate::Column<Table, i16> = crate::Column::new("vbroad_nb_transits");
+///
+/// Type: `i16`
+pub const VBROAD_NB_TRANSITS: crate::Column<VbroadNbTransits> = crate::Column::new();
+
+/// Identifies the column [`VBROAD_NB_TRANSITS`](const@VBROAD_NB_TRANSITS).
+pub enum VbroadNbTransits {}
+
+impl crate::ColumnSpec for VbroadNbTransits {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "vbroad_nb_transits";
+}
 
 /// 5th percentile of the vbroad time series
 ///
 /// Unit: km.s\*\*-1
-pub const VBROAD_PC05: crate::Column<Table, f32> = crate::Column::new("vbroad_pc05");
+///
+/// Type: `f32`
+pub const VBROAD_PC05: crate::Column<VbroadPc05> = crate::Column::new();
+
+/// Identifies the column [`VBROAD_PC05`](const@VBROAD_PC05).
+pub enum VbroadPc05 {}
+
+impl crate::ColumnSpec for VbroadPc05 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vbroad_pc05";
+}
 
 /// 95th percentile of the vbroad time series
 ///
 /// Unit: km.s\*\*-1
-pub const VBROAD_PC95: crate::Column<Table, f32> = crate::Column::new("vbroad_pc95");
+///
+/// Type: `f32`
+pub const VBROAD_PC95: crate::Column<VbroadPc95> = crate::Column::new();
+
+/// Identifies the column [`VBROAD_PC95`](const@VBROAD_PC95).
+pub enum VbroadPc95 {}
+
+impl crate::ColumnSpec for VbroadPc95 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vbroad_pc95";
+}
 
 /// Standard deviation of the vbroad time series
 ///
 /// Unit: km.s\*\*-1
-pub const VBROAD_STD_DEV: crate::Column<Table, f32> = crate::Column::new("vbroad_std_dev");
+///
+/// Type: `f32`
+pub const VBROAD_STD_DEV: crate::Column<VbroadStdDev> = crate::Column::new();
+
+/// Identifies the column [`VBROAD_STD_DEV`](const@VBROAD_STD_DEV).
+pub enum VbroadStdDev {}
+
+impl crate::ColumnSpec for VbroadStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vbroad_std_dev";
+}

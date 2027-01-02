@@ -17,204 +17,627 @@ pub fn query() -> crate::Query<Table> {
 /// Best rotation period
 ///
 /// Unit: d
-pub const BEST_ROTATION_PERIOD: crate::Column<Table, f64> =
-    crate::Column::new("best_rotation_period");
+///
+/// Type: `f64`
+pub const BEST_ROTATION_PERIOD: crate::Column<BestRotationPeriod> = crate::Column::new();
+
+/// Identifies the column [`BEST_ROTATION_PERIOD`](const@BEST_ROTATION_PERIOD).
+pub enum BestRotationPeriod {}
+
+impl crate::ColumnSpec for BestRotationPeriod {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "best_rotation_period";
+}
 
 /// Error on best rotation period
 ///
 /// Unit: d
-pub const BEST_ROTATION_PERIOD_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("best_rotation_period_error");
+///
+/// Type: `f64`
+pub const BEST_ROTATION_PERIOD_ERROR: crate::Column<BestRotationPeriodError> = crate::Column::new();
+
+/// Identifies the column [`BEST_ROTATION_PERIOD_ERROR`](const@BEST_ROTATION_PERIOD_ERROR).
+pub enum BestRotationPeriodError {}
+
+impl crate::ColumnSpec for BestRotationPeriodError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "best_rotation_period_error";
+}
 
 /// Unspotted BP mag
 ///
 /// Unit: mag
-pub const BP_UNSPOTTED: crate::Column<Table, f64> = crate::Column::new("bp_unspotted");
+///
+/// Type: `f64`
+pub const BP_UNSPOTTED: crate::Column<BpUnspotted> = crate::Column::new();
+
+/// Identifies the column [`BP_UNSPOTTED`](const@BP_UNSPOTTED).
+pub enum BpUnspotted {}
+
+impl crate::ColumnSpec for BpUnspotted {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "bp_unspotted";
+}
 
 /// Unspotted BP mag uncertainty
 ///
 /// Unit: mag
-pub const BP_UNSPOTTED_ERROR: crate::Column<Table, f64> = crate::Column::new("bp_unspotted_error");
+///
+/// Type: `f64`
+pub const BP_UNSPOTTED_ERROR: crate::Column<BpUnspottedError> = crate::Column::new();
+
+/// Identifies the column [`BP_UNSPOTTED_ERROR`](const@BP_UNSPOTTED_ERROR).
+pub enum BpUnspottedError {}
+
+impl crate::ColumnSpec for BpUnspottedError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "bp_unspotted_error";
+}
 
 /// Unspotted G mag
 ///
 /// Unit: mag
-pub const G_UNSPOTTED: crate::Column<Table, f64> = crate::Column::new("g_unspotted");
+///
+/// Type: `f64`
+pub const G_UNSPOTTED: crate::Column<GUnspotted> = crate::Column::new();
+
+/// Identifies the column [`G_UNSPOTTED`](const@G_UNSPOTTED).
+pub enum GUnspotted {}
+
+impl crate::ColumnSpec for GUnspotted {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_unspotted";
+}
 
 /// Unspotted G mag uncertainty
 ///
 /// Unit: mag
-pub const G_UNSPOTTED_ERROR: crate::Column<Table, f64> = crate::Column::new("g_unspotted_error");
+///
+/// Type: `f64`
+pub const G_UNSPOTTED_ERROR: crate::Column<GUnspottedError> = crate::Column::new();
+
+/// Identifies the column [`G_UNSPOTTED_ERROR`](const@G_UNSPOTTED_ERROR).
+pub enum GUnspottedError {}
+
+impl crate::ColumnSpec for GUnspottedError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_unspotted_error";
+}
 
 /// The maximum Activity Index
 ///
 /// Unit: mag
-pub const MAX_ACTIVITY_INDEX: crate::Column<Table, f64> = crate::Column::new("max_activity_index");
+///
+/// Type: `f64`
+pub const MAX_ACTIVITY_INDEX: crate::Column<MaxActivityIndex> = crate::Column::new();
+
+/// Identifies the column [`MAX_ACTIVITY_INDEX`](const@MAX_ACTIVITY_INDEX).
+pub enum MaxActivityIndex {}
+
+impl crate::ColumnSpec for MaxActivityIndex {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "max_activity_index";
+}
 
 /// Error on maximum activity index
 ///
 /// Unit: mag
-pub const MAX_ACTIVITY_INDEX_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("max_activity_index_error");
+///
+/// Type: `f64`
+pub const MAX_ACTIVITY_INDEX_ERROR: crate::Column<MaxActivityIndexError> = crate::Column::new();
+
+/// Identifies the column [`MAX_ACTIVITY_INDEX_ERROR`](const@MAX_ACTIVITY_INDEX_ERROR).
+pub enum MaxActivityIndexError {}
+
+impl crate::ColumnSpec for MaxActivityIndexError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "max_activity_index_error";
+}
 
 /// Number of outliers
-pub const NUM_OUTLIERS: crate::Column<Table, i32> = crate::Column::new("num_outliers");
+///
+/// Type: `i32`
+pub const NUM_OUTLIERS: crate::Column<NumOutliers> = crate::Column::new();
+
+/// Identifies the column [`NUM_OUTLIERS`](const@NUM_OUTLIERS).
+pub enum NumOutliers {}
+
+impl crate::ColumnSpec for NumOutliers {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "num_outliers";
+}
 
 /// Number of segments
-pub const NUM_SEGMENTS: crate::Column<Table, i32> = crate::Column::new("num_segments");
+///
+/// Type: `i32`
+pub const NUM_SEGMENTS: crate::Column<NumSegments> = crate::Column::new();
+
+/// Identifies the column [`NUM_SEGMENTS`](const@NUM_SEGMENTS).
+pub enum NumSegments {}
+
+impl crate::ColumnSpec for NumSegments {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "num_segments";
+}
 
 /// Times at which outliers occurs
 ///
 /// Unit: d
-pub const OUTLIERS_TIME: crate::Column<Table, Vec<f64>> = crate::Column::new("outliers_time");
+///
+/// Type: `Vec<f64>`
+pub const OUTLIERS_TIME: crate::Column<OutliersTime> = crate::Column::new();
+
+/// Identifies the column [`OUTLIERS_TIME`](const@OUTLIERS_TIME).
+pub enum OutliersTime {}
+
+impl crate::ColumnSpec for OutliersTime {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "outliers_time";
+}
 
 /// Unspotted RP mag
 ///
 /// Unit: mag
-pub const RP_UNSPOTTED: crate::Column<Table, f64> = crate::Column::new("rp_unspotted");
+///
+/// Type: `f64`
+pub const RP_UNSPOTTED: crate::Column<RpUnspotted> = crate::Column::new();
+
+/// Identifies the column [`RP_UNSPOTTED`](const@RP_UNSPOTTED).
+pub enum RpUnspotted {}
+
+impl crate::ColumnSpec for RpUnspotted {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "rp_unspotted";
+}
 
 /// Unspotted RP mag uncertainty
 ///
 /// Unit: mag
-pub const RP_UNSPOTTED_ERROR: crate::Column<Table, f64> = crate::Column::new("rp_unspotted_error");
+///
+/// Type: `f64`
+pub const RP_UNSPOTTED_ERROR: crate::Column<RpUnspottedError> = crate::Column::new();
+
+/// Identifies the column [`RP_UNSPOTTED_ERROR`](const@RP_UNSPOTTED_ERROR).
+pub enum RpUnspottedError {}
+
+impl crate::ColumnSpec for RpUnspottedError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "rp_unspotted_error";
+}
 
 /// Constant term (A0) of linear fit in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_A0_TERM: crate::Column<Table, Vec<f64>> = crate::Column::new("segments_a0_term");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_A0_TERM: crate::Column<SegmentsA0Term> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_A0_TERM`](const@SEGMENTS_A0_TERM).
+pub enum SegmentsA0Term {}
+
+impl crate::ColumnSpec for SegmentsA0Term {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_a0_term";
+}
 
 /// Errors on constant terms
 ///
 /// Unit: mag
-pub const SEGMENTS_A0_TERM_ERROR: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_a0_term_error");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_A0_TERM_ERROR: crate::Column<SegmentsA0TermError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_A0_TERM_ERROR`](const@SEGMENTS_A0_TERM_ERROR).
+pub enum SegmentsA0TermError {}
+
+impl crate::ColumnSpec for SegmentsA0TermError {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_a0_term_error";
+}
 
 /// Activity Index in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_ACTIVITY_INDEX: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_activity_index");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_ACTIVITY_INDEX: crate::Column<SegmentsActivityIndex> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_ACTIVITY_INDEX`](const@SEGMENTS_ACTIVITY_INDEX).
+pub enum SegmentsActivityIndex {}
+
+impl crate::ColumnSpec for SegmentsActivityIndex {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_activity_index";
+}
 
 /// error on Activity index in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_ACTIVITY_INDEX_ERROR: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_activity_index_error");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_ACTIVITY_INDEX_ERROR: crate::Column<SegmentsActivityIndexError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_ACTIVITY_INDEX_ERROR`](const@SEGMENTS_ACTIVITY_INDEX_ERROR).
+pub enum SegmentsActivityIndexError {}
+
+impl crate::ColumnSpec for SegmentsActivityIndexError {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_activity_index_error";
+}
 
 /// The unspotted BP mag in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_BP_UNSPOTTED: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_bp_unspotted");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_BP_UNSPOTTED: crate::Column<SegmentsBpUnspotted> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_UNSPOTTED`](const@SEGMENTS_BP_UNSPOTTED).
+pub enum SegmentsBpUnspotted {}
+
+impl crate::ColumnSpec for SegmentsBpUnspotted {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_bp_unspotted";
+}
 
 /// The unspotted BP mag uncertainties in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_BP_UNSPOTTED_ERROR: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_bp_unspotted_error");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_BP_UNSPOTTED_ERROR: crate::Column<SegmentsBpUnspottedError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_UNSPOTTED_ERROR`](const@SEGMENTS_BP_UNSPOTTED_ERROR).
+pub enum SegmentsBpUnspottedError {}
+
+impl crate::ColumnSpec for SegmentsBpUnspottedError {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_bp_unspotted_error";
+}
 
 /// Colour-Magnitude Intercept in segments
-pub const SEGMENTS_COLOUR_MAG_INTERCEPT: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_colour_mag_intercept");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_COLOUR_MAG_INTERCEPT: crate::Column<SegmentsColourMagIntercept> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_COLOUR_MAG_INTERCEPT`](const@SEGMENTS_COLOUR_MAG_INTERCEPT).
+pub enum SegmentsColourMagIntercept {}
+
+impl crate::ColumnSpec for SegmentsColourMagIntercept {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_colour_mag_intercept";
+}
 
 /// Colour-Magnitude Intercept uncertainty in segments
-pub const SEGMENTS_COLOUR_MAG_INTERCEPT_ERROR: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_colour_mag_intercept_error");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_COLOUR_MAG_INTERCEPT_ERROR: crate::Column<SegmentsColourMagInterceptError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_COLOUR_MAG_INTERCEPT_ERROR`](const@SEGMENTS_COLOUR_MAG_INTERCEPT_ERROR).
+pub enum SegmentsColourMagInterceptError {}
+
+impl crate::ColumnSpec for SegmentsColourMagInterceptError {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_colour_mag_intercept_error";
+}
 
 /// Colour-Magnitude Slope in segments
-pub const SEGMENTS_COLOUR_MAG_SLOPE: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_colour_mag_slope");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_COLOUR_MAG_SLOPE: crate::Column<SegmentsColourMagSlope> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_COLOUR_MAG_SLOPE`](const@SEGMENTS_COLOUR_MAG_SLOPE).
+pub enum SegmentsColourMagSlope {}
+
+impl crate::ColumnSpec for SegmentsColourMagSlope {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_colour_mag_slope";
+}
 
 /// Colour-Magnitude Slope uncertainty in segments
-pub const SEGMENTS_COLOUR_MAG_SLOPE_ERROR: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_colour_mag_slope_error");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_COLOUR_MAG_SLOPE_ERROR: crate::Column<SegmentsColourMagSlopeError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_COLOUR_MAG_SLOPE_ERROR`](const@SEGMENTS_COLOUR_MAG_SLOPE_ERROR).
+pub enum SegmentsColourMagSlopeError {}
+
+impl crate::ColumnSpec for SegmentsColourMagSlopeError {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_colour_mag_slope_error";
+}
 
 /// Correlation coefficient in segments
-pub const SEGMENTS_CORRELATION_COEFFICIENT: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_correlation_coefficient");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_CORRELATION_COEFFICIENT: crate::Column<SegmentsCorrelationCoefficient> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_CORRELATION_COEFFICIENT`](const@SEGMENTS_CORRELATION_COEFFICIENT).
+pub enum SegmentsCorrelationCoefficient {}
+
+impl crate::ColumnSpec for SegmentsCorrelationCoefficient {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_correlation_coefficient";
+}
 
 /// Correlation coefficient significance in segments
-pub const SEGMENTS_CORRELATION_SIGNIFICANCE: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_correlation_significance");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_CORRELATION_SIGNIFICANCE: crate::Column<SegmentsCorrelationSignificance> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_CORRELATION_SIGNIFICANCE`](const@SEGMENTS_CORRELATION_SIGNIFICANCE).
+pub enum SegmentsCorrelationSignificance {}
+
+impl crate::ColumnSpec for SegmentsCorrelationSignificance {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_correlation_significance";
+}
 
 /// Coefficient of cosine term of linear fit in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_COS_TERM: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_cos_term");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_COS_TERM: crate::Column<SegmentsCosTerm> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_COS_TERM`](const@SEGMENTS_COS_TERM).
+pub enum SegmentsCosTerm {}
+
+impl crate::ColumnSpec for SegmentsCosTerm {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_cos_term";
+}
 
 /// Errors on cosin terms
 ///
 /// Unit: mag
-pub const SEGMENTS_COS_TERM_ERROR: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_cos_term_error");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_COS_TERM_ERROR: crate::Column<SegmentsCosTermError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_COS_TERM_ERROR`](const@SEGMENTS_COS_TERM_ERROR).
+pub enum SegmentsCosTermError {}
+
+impl crate::ColumnSpec for SegmentsCosTermError {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_cos_term_error";
+}
 
 /// Times at which segments end
 ///
 /// Unit: d
-pub const SEGMENTS_END_TIME: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_end_time");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_END_TIME: crate::Column<SegmentsEndTime> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_END_TIME`](const@SEGMENTS_END_TIME).
+pub enum SegmentsEndTime {}
+
+impl crate::ColumnSpec for SegmentsEndTime {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_end_time";
+}
 
 /// The unspotted G mags in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_G_UNSPOTTED: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_g_unspotted");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_G_UNSPOTTED: crate::Column<SegmentsGUnspotted> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_G_UNSPOTTED`](const@SEGMENTS_G_UNSPOTTED).
+pub enum SegmentsGUnspotted {}
+
+impl crate::ColumnSpec for SegmentsGUnspotted {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_g_unspotted";
+}
 
 /// The unspotted G mag uncertainties in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_G_UNSPOTTED_ERROR: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_g_unspotted_error");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_G_UNSPOTTED_ERROR: crate::Column<SegmentsGUnspottedError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_G_UNSPOTTED_ERROR`](const@SEGMENTS_G_UNSPOTTED_ERROR).
+pub enum SegmentsGUnspottedError {}
+
+impl crate::ColumnSpec for SegmentsGUnspottedError {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_g_unspotted_error";
+}
 
 /// Rotation period in segment
 ///
 /// Unit: d
-pub const SEGMENTS_ROTATION_PERIOD: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_rotation_period");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_ROTATION_PERIOD: crate::Column<SegmentsRotationPeriod> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_ROTATION_PERIOD`](const@SEGMENTS_ROTATION_PERIOD).
+pub enum SegmentsRotationPeriod {}
+
+impl crate::ColumnSpec for SegmentsRotationPeriod {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_rotation_period";
+}
 
 /// Rotation period uncertainty in segment
 ///
 /// Unit: d
-pub const SEGMENTS_ROTATION_PERIOD_ERROR: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_rotation_period_error");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_ROTATION_PERIOD_ERROR: crate::Column<SegmentsRotationPeriodError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_ROTATION_PERIOD_ERROR`](const@SEGMENTS_ROTATION_PERIOD_ERROR).
+pub enum SegmentsRotationPeriodError {}
+
+impl crate::ColumnSpec for SegmentsRotationPeriodError {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_rotation_period_error";
+}
 
 /// FAP on rotation period in segment
-pub const SEGMENTS_ROTATION_PERIOD_FAP: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_rotation_period_fap");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_ROTATION_PERIOD_FAP: crate::Column<SegmentsRotationPeriodFap> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_ROTATION_PERIOD_FAP`](const@SEGMENTS_ROTATION_PERIOD_FAP).
+pub enum SegmentsRotationPeriodFap {}
+
+impl crate::ColumnSpec for SegmentsRotationPeriodFap {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_rotation_period_fap";
+}
 
 /// The unspotted RP mag in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_RP_UNSPOTTED: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_rp_unspotted");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_RP_UNSPOTTED: crate::Column<SegmentsRpUnspotted> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_RP_UNSPOTTED`](const@SEGMENTS_RP_UNSPOTTED).
+pub enum SegmentsRpUnspotted {}
+
+impl crate::ColumnSpec for SegmentsRpUnspotted {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_rp_unspotted";
+}
 
 /// The unspotted RP mag uncertainties in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_RP_UNSPOTTED_ERROR: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_rp_unspotted_error");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_RP_UNSPOTTED_ERROR: crate::Column<SegmentsRpUnspottedError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_RP_UNSPOTTED_ERROR`](const@SEGMENTS_RP_UNSPOTTED_ERROR).
+pub enum SegmentsRpUnspottedError {}
+
+impl crate::ColumnSpec for SegmentsRpUnspottedError {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_rp_unspotted_error";
+}
 
 /// Coefficient of sin term of linear fit in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_SIN_TERM: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_sin_term");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_SIN_TERM: crate::Column<SegmentsSinTerm> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_SIN_TERM`](const@SEGMENTS_SIN_TERM).
+pub enum SegmentsSinTerm {}
+
+impl crate::ColumnSpec for SegmentsSinTerm {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_sin_term";
+}
 
 /// Errors on sine terms
 ///
 /// Unit: mag
-pub const SEGMENTS_SIN_TERM_ERROR: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_sin_term_error");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_SIN_TERM_ERROR: crate::Column<SegmentsSinTermError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_SIN_TERM_ERROR`](const@SEGMENTS_SIN_TERM_ERROR).
+pub enum SegmentsSinTermError {}
+
+impl crate::ColumnSpec for SegmentsSinTermError {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_sin_term_error";
+}
 
 /// Times at which segments start
 ///
 /// Unit: d
-pub const SEGMENTS_START_TIME: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_start_time");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_START_TIME: crate::Column<SegmentsStartTime> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_START_TIME`](const@SEGMENTS_START_TIME).
+pub enum SegmentsStartTime {}
+
+impl crate::ColumnSpec for SegmentsStartTime {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_start_time";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

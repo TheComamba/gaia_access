@@ -15,26 +15,100 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Fractional variability in the G band
-pub const FRACTIONAL_VARIABILITY_G: crate::Column<Table, f32> =
-    crate::Column::new("fractional_variability_g");
+///
+/// Type: `f32`
+pub const FRACTIONAL_VARIABILITY_G: crate::Column<FractionalVariabilityG> = crate::Column::new();
+
+/// Identifies the column [`FRACTIONAL_VARIABILITY_G`](const@FRACTIONAL_VARIABILITY_G).
+pub enum FractionalVariabilityG {}
+
+impl crate::ColumnSpec for FractionalVariabilityG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fractional_variability_g";
+}
 
 /// Non-quasar variability metric in the G band
-pub const NON_QSO_VARIABILITY: crate::Column<Table, f32> =
-    crate::Column::new("non_qso_variability");
+///
+/// Type: `f32`
+pub const NON_QSO_VARIABILITY: crate::Column<NonQsoVariability> = crate::Column::new();
+
+/// Identifies the column [`NON_QSO_VARIABILITY`](const@NON_QSO_VARIABILITY).
+pub enum NonQsoVariability {}
+
+impl crate::ColumnSpec for NonQsoVariability {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "non_qso_variability";
+}
 
 /// Quasar variability metric in the G band
-pub const QSO_VARIABILITY: crate::Column<Table, f32> = crate::Column::new("qso_variability");
+///
+/// Type: `f32`
+pub const QSO_VARIABILITY: crate::Column<QsoVariability> = crate::Column::new();
+
+/// Identifies the column [`QSO_VARIABILITY`](const@QSO_VARIABILITY).
+pub enum QsoVariability {}
+
+impl crate::ColumnSpec for QsoVariability {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "qso_variability";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Index of the first-order structure function in the G band
-pub const STRUCTURE_FUNCTION_INDEX: crate::Column<Table, f32> =
-    crate::Column::new("structure_function_index");
+///
+/// Type: `f32`
+pub const STRUCTURE_FUNCTION_INDEX: crate::Column<StructureFunctionIndex> = crate::Column::new();
+
+/// Identifies the column [`STRUCTURE_FUNCTION_INDEX`](const@STRUCTURE_FUNCTION_INDEX).
+pub enum StructureFunctionIndex {}
+
+impl crate::ColumnSpec for StructureFunctionIndex {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "structure_function_index";
+}
 
 /// Standard deviation of the index of the structure function
-pub const STRUCTURE_FUNCTION_INDEX_SCATTER: crate::Column<Table, f32> =
-    crate::Column::new("structure_function_index_scatter");
+///
+/// Type: `f32`
+pub const STRUCTURE_FUNCTION_INDEX_SCATTER: crate::Column<StructureFunctionIndexScatter> =
+    crate::Column::new();
+
+/// Identifies the column [`STRUCTURE_FUNCTION_INDEX_SCATTER`](const@STRUCTURE_FUNCTION_INDEX_SCATTER).
+pub enum StructureFunctionIndexScatter {}
+
+impl crate::ColumnSpec for StructureFunctionIndexScatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "structure_function_index_scatter";
+}

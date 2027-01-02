@@ -15,10 +15,43 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Primary source identifier associated with the alert
-pub const ALERT_SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("alert_source_id");
+///
+/// Type: `i64`
+pub const ALERT_SOURCE_ID: crate::Column<AlertSourceId> = crate::Column::new();
+
+/// Identifies the column [`ALERT_SOURCE_ID`](const@ALERT_SOURCE_ID).
+pub enum AlertSourceId {}
+
+impl crate::ColumnSpec for AlertSourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "alert_source_id";
+}
 
 /// Additional source identifier, if any, associated with the alert
-pub const MIXED_IN_SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("mixed_in_source_id");
+///
+/// Type: `i64`
+pub const MIXED_IN_SOURCE_ID: crate::Column<MixedInSourceId> = crate::Column::new();
+
+/// Identifies the column [`MIXED_IN_SOURCE_ID`](const@MIXED_IN_SOURCE_ID).
+pub enum MixedInSourceId {}
+
+impl crate::ColumnSpec for MixedInSourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "mixed_in_source_id";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}

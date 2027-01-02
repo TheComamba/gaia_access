@@ -15,117 +15,452 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Fraction of systems fainter than the source that belong to the bright component of the mixture model- capped in the data-poor residual tails
-pub const C_BRIGHT: crate::Column<Table, f32> = crate::Column::new("c_bright");
+///
+/// Type: `f32`
+pub const C_BRIGHT: crate::Column<CBright> = crate::Column::new();
+
+/// Identifies the column [`C_BRIGHT`](const@C_BRIGHT).
+pub enum CBright {}
+
+impl crate::ColumnSpec for CBright {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "c_bright";
+}
 
 /// Fraction of systems fainter than the source that belong to the bright component
-pub const C_BRIGHT_RAW: crate::Column<Table, f32> = crate::Column::new("c_bright_raw");
+///
+/// Type: `f32`
+pub const C_BRIGHT_RAW: crate::Column<CBrightRaw> = crate::Column::new();
+
+/// Identifies the column [`C_BRIGHT_RAW`](const@C_BRIGHT_RAW).
+pub enum CBrightRaw {}
+
+impl crate::ColumnSpec for CBrightRaw {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "c_bright_raw";
+}
 
 /// min(BIC K0A\*H\*) - BIC model
-pub const DBIC_K0: crate::Column<Table, f32> = crate::Column::new("dbic_k0");
+///
+/// Type: `f32`
+pub const DBIC_K0: crate::Column<DbicK0> = crate::Column::new();
+
+/// Identifies the column [`DBIC_K0`](const@DBIC_K0).
+pub enum DbicK0 {}
+
+impl crate::ColumnSpec for DbicK0 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dbic_k0";
+}
 
 /// min(BIC K1A\*H\*) - BIC model
-pub const DBIC_K1: crate::Column<Table, f32> = crate::Column::new("dbic_k1");
+///
+/// Type: `f32`
+pub const DBIC_K1: crate::Column<DbicK1> = crate::Column::new();
+
+/// Identifies the column [`DBIC_K1`](const@DBIC_K1).
+pub enum DbicK1 {}
+
+impl crate::ColumnSpec for DbicK1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dbic_k1";
+}
 
 /// min(BIC K1A\*H+) - BIC model
-pub const DBIC_K1_HP: crate::Column<Table, f32> = crate::Column::new("dbic_k1_hp");
+///
+/// Type: `f32`
+pub const DBIC_K1_HP: crate::Column<DbicK1Hp> = crate::Column::new();
+
+/// Identifies the column [`DBIC_K1_HP`](const@DBIC_K1_HP).
+pub enum DbicK1Hp {}
+
+impl crate::ColumnSpec for DbicK1Hp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dbic_k1_hp";
+}
 
 /// Frequency difference between the highest peaks in the periodogram
 ///
 /// Unit: d\*\*-1
-pub const DFREQ_H3: crate::Column<Table, f64> = crate::Column::new("dfreq_h3");
+///
+/// Type: `f64`
+pub const DFREQ_H3: crate::Column<DfreqH3> = crate::Column::new();
+
+/// Identifies the column [`DFREQ_H3`](const@DFREQ_H3).
+pub enum DfreqH3 {}
+
+impl crate::ColumnSpec for DfreqH3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dfreq_h3";
+}
 
 /// Gaia candidate ID in the format Gaia-ASOI-NNNNN
-pub const GAIA_CANDIDATE_ID: crate::Column<Table, String> = crate::Column::new("gaia_candidate_id");
+///
+/// Type: `String`
+pub const GAIA_CANDIDATE_ID: crate::Column<GaiaCandidateId> = crate::Column::new();
+
+/// Identifies the column [`GAIA_CANDIDATE_ID`](const@GAIA_CANDIDATE_ID).
+pub enum GaiaCandidateId {}
+
+impl crate::ColumnSpec for GaiaCandidateId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "gaia_candidate_id";
+}
 
 /// Whether the target belongs to the gold sample
-pub const GOLD_SAMPLE: crate::Column<Table, bool> = crate::Column::new("gold_sample");
+///
+/// Type: `bool`
+pub const GOLD_SAMPLE: crate::Column<GoldSample> = crate::Column::new();
+
+/// Identifies the column [`GOLD_SAMPLE`](const@GOLD_SAMPLE).
+pub enum GoldSample {}
+
+impl crate::ColumnSpec for GoldSample {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "gold_sample";
+}
 
 /// Primary mass from interpolation in EEM(G-Rp)
 ///
 /// Unit: solMass
-pub const M1_G_RP_EEM: crate::Column<Table, f32> = crate::Column::new("m1_g_rp_eem");
+///
+/// Type: `f32`
+pub const M1_G_RP_EEM: crate::Column<M1GRpEem> = crate::Column::new();
+
+/// Identifies the column [`M1_G_RP_EEM`](const@M1_G_RP_EEM).
+pub enum M1GRpEem {}
+
+impl crate::ColumnSpec for M1GRpEem {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "m1_g_rp_eem";
+}
 
 /// Origin of the primary mass used to compute dark-inversion companion mass
-pub const M1_ORIGIN: crate::Column<Table, String> = crate::Column::new("m1_origin");
+///
+/// Type: `String`
+pub const M1_ORIGIN: crate::Column<M1Origin> = crate::Column::new();
+
+/// Identifies the column [`M1_ORIGIN`](const@M1_ORIGIN).
+pub enum M1Origin {}
+
+impl crate::ColumnSpec for M1Origin {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "m1_origin";
+}
 
 /// Dark-inversion companion mass using photocentric mass function
 ///
 /// Unit: jupiterMass
-pub const M2_DARK: crate::Column<Table, f32> = crate::Column::new("m2_dark");
+///
+/// Type: `f32`
+pub const M2_DARK: crate::Column<M2Dark> = crate::Column::new();
+
+/// Identifies the column [`M2_DARK`](const@M2_DARK).
+pub enum M2Dark {}
+
+impl crate::ColumnSpec for M2Dark {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "m2_dark";
+}
 
 /// Whether the GSP-Spec metallicity has been used for this source to build the mixture model
-pub const METALLICITY_CONDITIONNED: crate::Column<Table, bool> =
-    crate::Column::new("metallicity_conditionned");
+///
+/// Type: `bool`
+pub const METALLICITY_CONDITIONNED: crate::Column<MetallicityConditionned> = crate::Column::new();
+
+/// Identifies the column [`METALLICITY_CONDITIONNED`](const@METALLICITY_CONDITIONNED).
+pub enum MetallicityConditionned {}
+
+impl crate::ColumnSpec for MetallicityConditionned {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "metallicity_conditionned";
+}
 
 /// Type of the selected model (K1A0)
-pub const MODEL_TYPE: crate::Column<Table, String> = crate::Column::new("model_type");
+///
+/// Type: `String`
+pub const MODEL_TYPE: crate::Column<ModelType> = crate::Column::new();
+
+/// Identifies the column [`MODEL_TYPE`](const@MODEL_TYPE).
+pub enum ModelType {}
+
+impl crate::ColumnSpec for ModelType {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "model_type";
+}
 
 /// False alarm probability (log10) of the periodogram
-pub const PERIODOGRAM_LOG10FAP: crate::Column<Table, f32> =
-    crate::Column::new("periodogram_log10fap");
+///
+/// Type: `f32`
+pub const PERIODOGRAM_LOG10FAP: crate::Column<PeriodogramLog10fap> = crate::Column::new();
+
+/// Identifies the column [`PERIODOGRAM_LOG10FAP`](const@PERIODOGRAM_LOG10FAP).
+pub enum PeriodogramLog10fap {}
+
+impl crate::ColumnSpec for PeriodogramLog10fap {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "periodogram_log10fap";
+}
 
 /// Period of the highest peak in the periodogram
 ///
 /// Unit: d
-pub const PERIODOGRAM_PERIOD: crate::Column<Table, f32> = crate::Column::new("periodogram_period");
+///
+/// Type: `f32`
+pub const PERIODOGRAM_PERIOD: crate::Column<PeriodogramPeriod> = crate::Column::new();
+
+/// Identifies the column [`PERIODOGRAM_PERIOD`](const@PERIODOGRAM_PERIOD).
+pub enum PeriodogramPeriod {}
+
+impl crate::ColumnSpec for PeriodogramPeriod {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "periodogram_period";
+}
 
 /// Fraction of systems with the same magnitude shift from the main sequence
-pub const P_DARK: crate::Column<Table, f32> = crate::Column::new("p_dark");
+///
+/// Type: `f32`
+pub const P_DARK: crate::Column<PDark> = crate::Column::new();
+
+/// Identifies the column [`P_DARK`](const@P_DARK).
+pub enum PDark {}
+
+impl crate::ColumnSpec for PDark {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p_dark";
+}
 
 /// Fraction of systems with the same magnitude shift from the main sequence
-pub const P_DARK_RAW: crate::Column<Table, f32> = crate::Column::new("p_dark_raw");
+///
+/// Type: `f32`
+pub const P_DARK_RAW: crate::Column<PDarkRaw> = crate::Column::new();
+
+/// Identifies the column [`P_DARK_RAW`](const@P_DARK_RAW).
+pub enum PDarkRaw {}
+
+impl crate::ColumnSpec for PDarkRaw {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p_dark_raw";
+}
 
 /// Reduced chi2 of the model, without the jitter term in the uncertainties
-pub const REDUCED_CHI2_WITHOUT_JITTER: crate::Column<Table, f32> =
-    crate::Column::new("reduced_chi2_without_jitter");
+///
+/// Type: `f32`
+pub const REDUCED_CHI2_WITHOUT_JITTER: crate::Column<ReducedChi2WithoutJitter> =
+    crate::Column::new();
+
+/// Identifies the column [`REDUCED_CHI2_WITHOUT_JITTER`](const@REDUCED_CHI2_WITHOUT_JITTER).
+pub enum ReducedChi2WithoutJitter {}
+
+impl crate::ColumnSpec for ReducedChi2WithoutJitter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "reduced_chi2_without_jitter";
+}
 
 /// Reduced chi2 of the model, including the jitter term in the uncertainties
-pub const REDUCED_CHI2_WITH_JITTER: crate::Column<Table, f32> =
-    crate::Column::new("reduced_chi2_with_jitter");
+///
+/// Type: `f32`
+pub const REDUCED_CHI2_WITH_JITTER: crate::Column<ReducedChi2WithJitter> = crate::Column::new();
+
+/// Identifies the column [`REDUCED_CHI2_WITH_JITTER`](const@REDUCED_CHI2_WITH_JITTER).
+pub enum ReducedChi2WithJitter {}
+
+impl crate::ColumnSpec for ReducedChi2WithJitter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "reduced_chi2_with_jitter";
+}
 
 /// Fitted amplitude of the scan-angle 3rd harmonics in the model
 ///
 /// Unit: mas
-pub const SCANANGLE_AMPL_H3: crate::Column<Table, f32> = crate::Column::new("scanangle_ampl_h3");
+///
+/// Type: `f32`
+pub const SCANANGLE_AMPL_H3: crate::Column<ScanangleAmplH3> = crate::Column::new();
+
+/// Identifies the column [`SCANANGLE_AMPL_H3`](const@SCANANGLE_AMPL_H3).
+pub enum ScanangleAmplH3 {}
+
+impl crate::ColumnSpec for ScanangleAmplH3 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scanangle_ampl_h3";
+}
 
 /// Uncertainty on the amplitude of the scan-angle 3rd harmonics
 ///
 /// Unit: mas
-pub const SCANANGLE_AMPL_H3_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("scanangle_ampl_h3_error");
+///
+/// Type: `f32`
+pub const SCANANGLE_AMPL_H3_ERROR: crate::Column<ScanangleAmplH3Error> = crate::Column::new();
+
+/// Identifies the column [`SCANANGLE_AMPL_H3_ERROR`](const@SCANANGLE_AMPL_H3_ERROR).
+pub enum ScanangleAmplH3Error {}
+
+impl crate::ColumnSpec for ScanangleAmplH3Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scanangle_ampl_h3_error";
+}
 
 /// Semi-major axis of the Keplerian in the model
 ///
 /// Unit: mas
-pub const SEMI_MAJOR_AXIS_H3: crate::Column<Table, f32> = crate::Column::new("semi_major_axis_h3");
+///
+/// Type: `f32`
+pub const SEMI_MAJOR_AXIS_H3: crate::Column<SemiMajorAxisH3> = crate::Column::new();
+
+/// Identifies the column [`SEMI_MAJOR_AXIS_H3`](const@SEMI_MAJOR_AXIS_H3).
+pub enum SemiMajorAxisH3 {}
+
+impl crate::ColumnSpec for SemiMajorAxisH3 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "semi_major_axis_h3";
+}
 
 /// Uncertainty on the semi-major axis of the Keplerian in the scan-angle 3rd harmonics model
 ///
 /// Unit: mas
-pub const SEMI_MAJOR_AXIS_H3_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("semi_major_axis_h3_error");
+///
+/// Type: `f32`
+pub const SEMI_MAJOR_AXIS_H3_ERROR: crate::Column<SemiMajorAxisH3Error> = crate::Column::new();
+
+/// Identifies the column [`SEMI_MAJOR_AXIS_H3_ERROR`](const@SEMI_MAJOR_AXIS_H3_ERROR).
+pub enum SemiMajorAxisH3Error {}
+
+impl crate::ColumnSpec for SemiMajorAxisH3Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "semi_major_axis_h3_error";
+}
 
 /// Origin of the solution in the archive
-pub const SOLUTION_ORIGIN: crate::Column<Table, String> = crate::Column::new("solution_origin");
+///
+/// Type: `String`
+pub const SOLUTION_ORIGIN: crate::Column<SolutionOrigin> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ORIGIN`](const@SOLUTION_ORIGIN).
+pub enum SolutionOrigin {}
+
+impl crate::ColumnSpec for SolutionOrigin {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "solution_origin";
+}
 
 /// NSS model adopted
-pub const SOLUTION_TYPE: crate::Column<Table, String> = crate::Column::new("solution_type");
+///
+/// Type: `String`
+pub const SOLUTION_TYPE: crate::Column<SolutionType> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_TYPE`](const@SOLUTION_TYPE).
+pub enum SolutionType {}
+
+impl crate::ColumnSpec for SolutionType {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "solution_type";
+}
 
 /// Source Identifier (DR4)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Colour-based spectral range over which the mixture model is built
-pub const SPECTRAL_RANGE: crate::Column<Table, String> = crate::Column::new("spectral_range");
+///
+/// Type: `String`
+pub const SPECTRAL_RANGE: crate::Column<SpectralRange> = crate::Column::new();
+
+/// Identifies the column [`SPECTRAL_RANGE`](const@SPECTRAL_RANGE).
+pub enum SpectralRange {}
+
+impl crate::ColumnSpec for SpectralRange {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "spectral_range";
+}
 
 /// Spectral Type from interpolation in EEM(G-Rp)
-pub const SPECTRAL_TYPE_EEM: crate::Column<Table, String> = crate::Column::new("spectral_type_eem");
+///
+/// Type: `String`
+pub const SPECTRAL_TYPE_EEM: crate::Column<SpectralTypeEem> = crate::Column::new();
+
+/// Identifies the column [`SPECTRAL_TYPE_EEM`](const@SPECTRAL_TYPE_EEM).
+pub enum SpectralTypeEem {}
+
+impl crate::ColumnSpec for SpectralTypeEem {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "spectral_type_eem";
+}
 
 /// Whether the target belongs to the strict sample
-pub const STRICT_SAMPLE: crate::Column<Table, bool> = crate::Column::new("strict_sample");
+///
+/// Type: `bool`
+pub const STRICT_SAMPLE: crate::Column<StrictSample> = crate::Column::new();
+
+/// Identifies the column [`STRICT_SAMPLE`](const@STRICT_SAMPLE).
+pub enum StrictSample {}
+
+impl crate::ColumnSpec for StrictSample {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "strict_sample";
+}
 
 /// Tier (companion mass range) to which the companion belongs
-pub const TIER: crate::Column<Table, String> = crate::Column::new("tier");
+///
+/// Type: `String`
+pub const TIER: crate::Column<Tier> = crate::Column::new();
+
+/// Identifies the column [`TIER`](const@TIER).
+pub enum Tier {}
+
+impl crate::ColumnSpec for Tier {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "tier";
+}
 
 /// Whether the companion is a white dwarf candidate
-pub const WHITE_DWARF_CANDIDATE: crate::Column<Table, bool> =
-    crate::Column::new("white_dwarf_candidate");
+///
+/// Type: `bool`
+pub const WHITE_DWARF_CANDIDATE: crate::Column<WhiteDwarfCandidate> = crate::Column::new();
+
+/// Identifies the column [`WHITE_DWARF_CANDIDATE`](const@WHITE_DWARF_CANDIDATE).
+pub enum WhiteDwarfCandidate {}
+
+impl crate::ColumnSpec for WhiteDwarfCandidate {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "white_dwarf_candidate";
+}

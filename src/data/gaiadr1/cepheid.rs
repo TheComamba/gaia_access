@@ -19,23 +19,66 @@ pub fn query() -> crate::Query<Table> {
 /// The mentioned BJD is offset by JD 2455197.5 (= J2010.0).
 ///
 /// Unit: d
-pub const EPOCH_G: crate::Column<Table, f64> = crate::Column::new("epoch_g");
+///
+/// Type: `f64`
+pub const EPOCH_G: crate::Column<EpochG> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_G`](const@EPOCH_G).
+pub enum EpochG {}
+
+impl crate::ColumnSpec for EpochG {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch_g";
+}
 
 /// The uncertainty value of the epochG parameter. Its value is three times the error on the p1.
 ///
 /// Unit: d
-pub const EPOCH_G_ERROR: crate::Column<Table, f64> = crate::Column::new("epoch_g_error");
+///
+/// Type: `f64`
+pub const EPOCH_G_ERROR: crate::Column<EpochGError> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_G_ERROR`](const@EPOCH_G_ERROR).
+pub enum EpochGError {}
+
+impl crate::ColumnSpec for EpochGError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch_g_error";
+}
 
 /// The intensity-averaged magnitude in the G-band. The intensity-averaged magnitude is obtained by computing the average flux and then converting the average flux to magnitude.
 ///
 /// Unit: mag
-pub const INT_AVERAGE_G: crate::Column<Table, f64> = crate::Column::new("int_average_g");
+///
+/// Type: `f64`
+pub const INT_AVERAGE_G: crate::Column<IntAverageG> = crate::Column::new();
+
+/// Identifies the column [`INT_AVERAGE_G`](const@INT_AVERAGE_G).
+pub enum IntAverageG {}
+
+impl crate::ColumnSpec for IntAverageG {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "int_average_g";
+}
 
 /// This parameter is filled with the uncertainty value of the intAverageG parameter. The uncertainty is computed as the error(zp), where zp is the zero point obtained by the non linear Fourier modeling of the light curve.
 ///
 /// Unit: mag
-pub const INT_AVERAGE_G_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("int_average_g_error");
+///
+/// Type: `f64`
+pub const INT_AVERAGE_G_ERROR: crate::Column<IntAverageGError> = crate::Column::new();
+
+/// Identifies the column [`INT_AVERAGE_G_ERROR`](const@INT_AVERAGE_G_ERROR).
+pub enum IntAverageGError {}
+
+impl crate::ColumnSpec for IntAverageGError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "int_average_g_error";
+}
 
 /// Best mode classification estimate:
 ///
@@ -50,56 +93,206 @@ pub const INT_AVERAGE_G_ERROR: crate::Column<Table, f64> =
 /// - “NOT_APPLICABLE”: when typeBestClassification=“T2CEP”
 ///
 /// Cepheid pulsation mode is assigned using the period-luminosity relations, which are different for the various pulsation modes, and the plot of the Fourier parameter R21 vs Period.
-pub const MODE_BEST_CLASSIFICATION: crate::Column<Table, String> =
-    crate::Column::new("mode_best_classification");
+///
+/// Type: `String`
+pub const MODE_BEST_CLASSIFICATION: crate::Column<ModeBestClassification> = crate::Column::new();
+
+/// Identifies the column [`MODE_BEST_CLASSIFICATION`](const@MODE_BEST_CLASSIFICATION).
+pub enum ModeBestClassification {}
+
+impl crate::ColumnSpec for ModeBestClassification {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "mode_best_classification";
+}
 
 /// This parameter is filled with the number of harmonics used to model P1 of the light curve. The light curve of the target star is modeled with a truncated Fourier series (mag(t_j)=zp+\\sum\[A_i sin(i \\times 2 \\pi \\nu\_{max}t_j +\\phi_i)\]). Zero-point (zp), period (1/\\nu\_{max}), number of harmonics (i), amplitudes (A_i), and phases (\\phi_i) of the harmonics are determined using the Levenberg-Marquardt non linear fitting algorithm.
-pub const NUM_HARMONICS_FOR_P1: crate::Column<Table, i32> =
-    crate::Column::new("num_harmonics_for_p1");
+///
+/// Type: `i32`
+pub const NUM_HARMONICS_FOR_P1: crate::Column<NumHarmonicsForP1> = crate::Column::new();
+
+/// Identifies the column [`NUM_HARMONICS_FOR_P1`](const@NUM_HARMONICS_FOR_P1).
+pub enum NumHarmonicsForP1 {}
+
+impl crate::ColumnSpec for NumHarmonicsForP1 {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "num_harmonics_for_p1";
+}
 
 /// This parameter is filled with the period of the maximum power peak in the frequencygram obtained from the modeling of the time series. The light curve of the target star is modeled with a truncated Fourier series (mag(t_j)=zp+\\sum\[A_i sin(i \\times 2 \\pi \\nu\_{max}t_j +\\phi_i)\]). Zero-point (zp), period (1/\\nu\_{max}), number of harmonics (i), amplitudes (A_i), and phases (\\phi_i) of the harmonics, for the G-band light curve are determined using the Levenberg-Marquardt non linear fitting algorithm.
 ///
 /// Unit: d
-pub const P1: crate::Column<Table, f64> = crate::Column::new("p1");
+///
+/// Type: `f64`
+pub const P1: crate::Column<P1> = crate::Column::new();
+
+/// Identifies the column [`P1`](const@P1).
+pub enum P1 {}
+
+impl crate::ColumnSpec for P1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "p1";
+}
 
 /// This parameter is filled with the uncertainty value of the p1 parameter. Its value is derived with Monte Carlo simulations that generate several (100) time series with the same time path as the data points but with magnitudes generated randomly around the corresponding data value. For each of these time series the period is derived from the non linear modeling with a truncated Fourier series of the light curve. The mean of all the periods found and its standard deviation are then computed, and the latter value is kept as value to fill the p1Error parameter.
 ///
 /// Unit: d
-pub const P1_ERROR: crate::Column<Table, f64> = crate::Column::new("p1_error");
+///
+/// Type: `f64`
+pub const P1_ERROR: crate::Column<P1Error> = crate::Column::new();
+
+/// Identifies the column [`P1_ERROR`](const@P1_ERROR).
+pub enum P1Error {}
+
+impl crate::ColumnSpec for P1Error {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "p1_error";
+}
 
 /// This parameter is filled with the peak-to-peak amplitude value of the G band light curve. The peak-to-peak amplitude is calculated as the (maximum) - (minimum) of the folded modeled light curve in the G band. The light curve of the target star is modeled with a truncated Fourier series (mag(t_j)=zp+\\sum\[A_i sin(i \\times 2 \\pi \\nu\_{max}t_j +\\phi_i)\]). Zero-point (zp), period (1/\\nu\_{max}), number of harmonics (i), amplitudes (A_i), and phases (\\phi_i) of the harmonics, for the G-band light curve are determined using the Levenberg-Marquardt non linear fitting algorithm.
 ///
 /// Unit: mag
-pub const PEAK_TO_PEAK_G: crate::Column<Table, f64> = crate::Column::new("peak_to_peak_g");
+///
+/// Type: `f64`
+pub const PEAK_TO_PEAK_G: crate::Column<PeakToPeakG> = crate::Column::new();
+
+/// Identifies the column [`PEAK_TO_PEAK_G`](const@PEAK_TO_PEAK_G).
+pub enum PeakToPeakG {}
+
+impl crate::ColumnSpec for PeakToPeakG {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "peak_to_peak_g";
+}
 
 /// This parameter is filled with the uncertainty value of the peakToPeakG parameter. The uncertainty is computed as the \\sqrt{2}\\times error(zp), where zp is the zero point obtained by the non linear Fourier modeling of the light curve.
 ///
 /// Unit: mag
-pub const PEAK_TO_PEAK_G_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("peak_to_peak_g_error");
+///
+/// Type: `f64`
+pub const PEAK_TO_PEAK_G_ERROR: crate::Column<PeakToPeakGError> = crate::Column::new();
+
+/// Identifies the column [`PEAK_TO_PEAK_G_ERROR`](const@PEAK_TO_PEAK_G_ERROR).
+pub enum PeakToPeakGError {}
+
+impl crate::ColumnSpec for PeakToPeakGError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "peak_to_peak_g_error";
+}
 
 /// This parameter is filled with the Fourier decomposition parameter \\phi\_{21}: \\phi_2 - 2\\phi_1 value. The light curve of the target star is modeled with a truncated Fourier series (mag(t_j)=zp+\\sum\[A_i sin(i \\times 2 \\pi \\nu\_{max} t_j +\\phi_i)\]). Zero-point (zp), period (1/\\nu\_{max}), number of harmonics (i), amplitudes (A_i), and phases (\\phi_i) of the harmonics, for the G-band light curve are determined using the Levenberg-Marquardt non linear fitting algorithm.
-pub const PHI21_G: crate::Column<Table, f64> = crate::Column::new("phi21_g");
+///
+/// Type: `f64`
+pub const PHI21_G: crate::Column<Phi21G> = crate::Column::new();
+
+/// Identifies the column [`PHI21_G`](const@PHI21_G).
+pub enum Phi21G {}
+
+impl crate::ColumnSpec for Phi21G {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "phi21_g";
+}
 
 /// This parameter is filled with the uncertainty of the phi21G parameter. Its value is derived by propagation of the errors in the phi1 and phi2 parameters. Errors in phi1,phi2 are computed from Monte Carlo simulations that generate several (100) time series with the same time path as the data points but with magnitudes generated randomly around the corresponding data value. For each of these time series the phi1, phi2 values are computed. The mean for each of these values and their standard deviation are then computed, and the latter values are kept as value to fill the uncertainty of the phi1 and phi2 parameters.
-pub const PHI21_G_ERROR: crate::Column<Table, f64> = crate::Column::new("phi21_g_error");
+///
+/// Type: `f64`
+pub const PHI21_G_ERROR: crate::Column<Phi21GError> = crate::Column::new();
+
+/// Identifies the column [`PHI21_G_ERROR`](const@PHI21_G_ERROR).
+pub enum Phi21GError {}
+
+impl crate::ColumnSpec for Phi21GError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "phi21_g_error";
+}
 
 /// This parameter is filled with the Fourier decomposition parameter R\_{21} = A_2/A_1, where A_2 is the amplitude of the 2nd harmonic and A\_{1} is the amplitude of the fundamental harmonic of the truncated Fourier series defined hereafter. The light curve of the target star is modeled with a truncated Fourier series (mag(t_j)=zp+\\sum\[A_i sin(i \\times 2 \\pi \\nu\_{max}t_j +\\phi_i)\]). Zero-point (zp), period (1/\\nu\_{max}), number of harmonics (i), amplitudes (A_i), and phases (\\phi_i) of the harmonics, are determined using the Levenberg-Marquardt non linear fitting algorithm.
-pub const R21_G: crate::Column<Table, f64> = crate::Column::new("r21_g");
+///
+/// Type: `f64`
+pub const R21_G: crate::Column<R21G> = crate::Column::new();
+
+/// Identifies the column [`R21_G`](const@R21_G).
+pub enum R21G {}
+
+impl crate::ColumnSpec for R21G {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r21_g";
+}
 
 /// This parameter is filled with the uncertainty value on the r21G parameter. Its value isderived by propagation of the errors in the A2 and A1 parameters. Errors in A1,A2 are computed from Monte Carlo simulations that generate several (100) time series with the same time path as the data points but with magnitudes generated randomly around the corresponding data value. The mean for each of these values and their standard deviations are then computed, and the latter values are kept as value to fill the uncertainty of the A1, A2 parameters.
-pub const R21_G_ERROR: crate::Column<Table, f64> = crate::Column::new("r21_g_error");
+///
+/// Type: `f64`
+pub const R21_G_ERROR: crate::Column<R21GError> = crate::Column::new();
+
+/// Identifies the column [`R21_G_ERROR`](const@R21_G_ERROR).
+pub enum R21GError {}
+
+impl crate::ColumnSpec for R21GError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r21_g_error";
+}
 
 /// All Gaia data processed by the Data Processing and Analysis Consortium comes tagged with a solution identifier. This is a numeric field attached to each table row that can be used to unequivocally identify the version of all the subsystems that where used in the generation of the data as well as the input data used. It is mainly for internal DPAC use but is included in the published data releases to enable end users to examine the provenance of processed data products. To decode a given solution ID visit
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// A unique single numerical identifier of the source obtained from GaiaSource (for a detailed description see GaiaSource.sourceId)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Sub-classification of a T2CEP Cepheids into BL Herculis (“BL_HER”), W Virginis (“W_VIR”) or RV Tauris (“RV_TAU”) sub-types depending on the source periodicity.
-pub const TYPE2_BEST_SUB_CLASSIFICATION: crate::Column<Table, String> =
-    crate::Column::new("type2_best_sub_classification");
+///
+/// Type: `String`
+pub const TYPE2_BEST_SUB_CLASSIFICATION: crate::Column<Type2BestSubClassification> =
+    crate::Column::new();
+
+/// Identifies the column [`TYPE2_BEST_SUB_CLASSIFICATION`](const@TYPE2_BEST_SUB_CLASSIFICATION).
+pub enum Type2BestSubClassification {}
+
+impl crate::ColumnSpec for Type2BestSubClassification {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "type2_best_sub_classification";
+}
 
 /// Classification of a Cepheid into “DCEP”, “T2CEP” or “ACEP” using the period-luminosity relations, which are different for the three different types of Cepheids.
-pub const TYPE_BEST_CLASSIFICATION: crate::Column<Table, String> =
-    crate::Column::new("type_best_classification");
+///
+/// Type: `String`
+pub const TYPE_BEST_CLASSIFICATION: crate::Column<TypeBestClassification> = crate::Column::new();
+
+/// Identifies the column [`TYPE_BEST_CLASSIFICATION`](const@TYPE_BEST_CLASSIFICATION).
+pub enum TypeBestClassification {}
+
+impl crate::ColumnSpec for TypeBestClassification {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "type_best_classification";
+}

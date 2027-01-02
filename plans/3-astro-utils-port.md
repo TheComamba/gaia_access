@@ -16,6 +16,7 @@ error conversion.
 
 - Use `fetch_batched` where results can exceed 50,000 rows. The magnitude steps in `fetch_brightest_stars` are
   then no longer required.
+- Rows are read with `row.get(gs::RA)`. A branch that still takes them apart as tuples has to be adapted.
 - Build the names of simulated stars from the exact `source_id`.
 
 If the new API is awkward anywhere, fix it in `gaia_access` on the branch for PR 4 before continuing. Open the

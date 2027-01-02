@@ -17,90 +17,299 @@ pub fn query() -> crate::Query<Table> {
 /// APASS B magnitude. A custom set of APASS (The AAVSO Photometric All-Sky Survey) data was kindly provided to us by Arne Henden to include the DR8 data plus single photometric observations. For a total of 71614 stars with no DR8 data the DR6 data was used.
 ///
 /// Unit: mag
-pub const B_MAG: crate::Column<Table, f64> = crate::Column::new("b_mag");
+///
+/// Type: `f64`
+pub const B_MAG: crate::Column<BMag> = crate::Column::new();
+
+/// Identifies the column [`B_MAG`](const@B_MAG).
+pub enum BMag {}
+
+impl crate::ColumnSpec for BMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "b_mag";
+}
 
 /// Error on APASS B magnitude.
 ///
 /// Unit: mag
-pub const B_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("b_mag_error");
+///
+/// Type: `f64`
+pub const B_MAG_ERROR: crate::Column<BMagError> = crate::Column::new();
+
+/// Identifies the column [`B_MAG_ERROR`](const@B_MAG_ERROR).
+pub enum BMagError {}
+
+impl crate::ColumnSpec for BMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "b_mag_error";
+}
 
 /// Positions are on the International Celestial Reference System (ICRS) as represented by the UCAC4 catalog. Mean observed positions are given at mean epoch of URAT observations (epoch). Thus the epoch is slightly different from star to star, but it is always in the range between 2012.311 and 2014.679.
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// decError = posError posError gives an estimate of the error of the mean position components (ra and dec). A mean was taken over RA and DEC component errors because they are very similar for most stars. Here a model is used which include image profile fit (x,y data) errors, atmospheric turbulence, and astrometric reduction error propagations. A systematic error floor of 5 mas was added RMS. The model error is likely a better estimate of the true positional errors than the scatter error, at least for small numbers of observations.
 ///
 /// Unit: arcsec
-pub const DEC_ERROR: crate::Column<Table, f64> = crate::Column::new("dec_error");
+///
+/// Type: `f64`
+pub const DEC_ERROR: crate::Column<DecError> = crate::Column::new();
+
+/// Identifies the column [`DEC_ERROR`](const@DEC_ERROR).
+pub enum DecError {}
+
+impl crate::ColumnSpec for DecError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec_error";
+}
 
 /// epoch = mean epoch of URAT observations.
 ///
 /// Unit: yr
-pub const EPOCH: crate::Column<Table, f64> = crate::Column::new("epoch");
+///
+/// Type: `f64`
+pub const EPOCH: crate::Column<Epoch> = crate::Column::new();
+
+/// Identifies the column [`EPOCH`](const@EPOCH).
+pub enum Epoch {}
+
+impl crate::ColumnSpec for Epoch {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch";
+}
 
 /// This is the mean, observed magnitude in the 680-762 nm URAT bandpass, calibrated by APASS photometry. This bandpass is between R and I, thus further into the red than UCAC. Observations in non-photometric nights \*are\* included thus the URAT magnitudes need to be taken with caution. Unknown or unrealistic magnitudes are set to NULL. The faintest maybe real celestial object magnitude is about 19.0, while the URAT1 catalog should be complete to about magnitude 18.0.
 ///
 /// Unit: mag
-pub const F_MAG: crate::Column<Table, f64> = crate::Column::new("f_mag");
+///
+/// Type: `f64`
+pub const F_MAG: crate::Column<FMag> = crate::Column::new();
+
+/// Identifies the column [`F_MAG`](const@F_MAG).
+pub enum FMag {}
+
+impl crate::ColumnSpec for FMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "f_mag";
+}
 
 /// The photometric error of URAT bandpass observations is derived from the scatter of individual observations. A systematic error floor of 0.01 mag has been RMS added. Unknown errors are indicated by NULL.
 ///
 /// Unit: mag
-pub const F_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("f_mag_error");
+///
+/// Type: `f64`
+pub const F_MAG_ERROR: crate::Column<FMagError> = crate::Column::new();
+
+/// Identifies the column [`F_MAG_ERROR`](const@F_MAG_ERROR).
+pub enum FMagError {}
+
+impl crate::ColumnSpec for FMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "f_mag_error";
+}
 
 /// APASS g magnitude. A custom set of APASS (The AAVSO Photometric All-Sky Survey) data was kindly provided to us by Arne Henden to include the DR8 data plus single photometric observations. For a total of 71614 stars with no DR8 data the DR6 data was used.
 ///
 /// Unit: mag
-pub const G_MAG: crate::Column<Table, f64> = crate::Column::new("g_mag");
+///
+/// Type: `f64`
+pub const G_MAG: crate::Column<GMag> = crate::Column::new();
+
+/// Identifies the column [`G_MAG`](const@G_MAG).
+pub enum GMag {}
+
+impl crate::ColumnSpec for GMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_mag";
+}
 
 /// Error on APASS g magnitude.
 ///
 /// Unit: mag
-pub const G_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("g_mag_error");
+///
+/// Type: `f64`
+pub const G_MAG_ERROR: crate::Column<GMagError> = crate::Column::new();
+
+/// Identifies the column [`G_MAG_ERROR`](const@G_MAG_ERROR).
+pub enum GMagError {}
+
+impl crate::ColumnSpec for GMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_mag_error";
+}
 
 /// APASS i magnitude. A custom set of APASS (The AAVSO Photometric All-Sky Survey) data was kindly provided to us by Arne Henden to include the DR8 data plus single photometric observations. For a total of 71614 stars with no DR8 data the DR6 data was used.
 ///
 /// Unit: mag
-pub const I_MAG: crate::Column<Table, f64> = crate::Column::new("i_mag");
+///
+/// Type: `f64`
+pub const I_MAG: crate::Column<IMag> = crate::Column::new();
+
+/// Identifies the column [`I_MAG`](const@I_MAG).
+pub enum IMag {}
+
+impl crate::ColumnSpec for IMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "i_mag";
+}
 
 /// Error on APASS i magnitude.
 ///
 /// Unit: mag
-pub const I_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("i_mag_error");
+///
+/// Type: `f64`
+pub const I_MAG_ERROR: crate::Column<IMagError> = crate::Column::new();
+
+/// Identifies the column [`I_MAG_ERROR`](const@I_MAG_ERROR).
+pub enum IMagError {}
+
+impl crate::ColumnSpec for IMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "i_mag_error";
+}
 
 /// Positions are on the International Celestial Reference System (ICRS) as represented by the UCAC4 catalog. Mean observed positions are given at mean epoch of URAT observations (epoch). Thus the epoch is slightly different from star to star, but it is always in the range between 2012.311 and 2014.679.
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// raError = posError posError gives an estimate of the error of the mean position components (ra and dec). A mean was taken over RA and DEC component errors because they are very similar for most stars. Here a model is used which include image profile fit (x,y data) errors, atmospheric turbulence, and astrometric reduction error propagations. A systematic error floor of 5 mas was added RMS. The model error is likely a better estimate of the true positional errors than the scatter error, at least for small numbers of observations.
 ///
 /// Unit: arcsec
-pub const RA_ERROR: crate::Column<Table, f64> = crate::Column::new("ra_error");
+///
+/// Type: `f64`
+pub const RA_ERROR: crate::Column<RaError> = crate::Column::new();
+
+/// Identifies the column [`RA_ERROR`](const@RA_ERROR).
+pub enum RaError {}
+
+impl crate::ColumnSpec for RaError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_error";
+}
 
 /// APASS r magnitude. A custom set of APASS (The AAVSO Photometric All-Sky Survey) data was kindly provided to us by Arne Henden to include the DR8 data plus single photometric observations. For a total of 71614 stars with no DR8 data the DR6 data was used.
 ///
 /// Unit: mag
-pub const R_MAG: crate::Column<Table, f64> = crate::Column::new("r_mag");
+///
+/// Type: `f64`
+pub const R_MAG: crate::Column<RMag> = crate::Column::new();
+
+/// Identifies the column [`R_MAG`](const@R_MAG).
+pub enum RMag {}
+
+impl crate::ColumnSpec for RMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_mag";
+}
 
 /// Error on APASS r magnitude.
 ///
 /// Unit: mag
-pub const R_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("r_mag_error");
+///
+/// Type: `f64`
+pub const R_MAG_ERROR: crate::Column<RMagError> = crate::Column::new();
+
+/// Identifies the column [`R_MAG_ERROR`](const@R_MAG_ERROR).
+pub enum RMagError {}
+
+impl crate::ColumnSpec for RMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_mag_error";
+}
 
 /// Official URAT1 star ID numbers consist of 2 parts, the 3-digit zone number (zzz) and the 6-digit running record number (nnnnnn) along a zone. Thus a URAT1 star number is given by: URAT1-zzznnnnnn The main catalog data are arranged in declination zones of 0.2 degree width. Zones are numbered from 1 starting at the South Pole and increasing toward north. The first zone with data in URAT1 is 326 for -25.0 to -24.8 deg Dec. There is a separate file for each zone up to zone 900 near the north celestial pole.
-pub const URAT1_IDENTIFIER: crate::Column<Table, String> = crate::Column::new("urat1_identifier");
+///
+/// Type: `String`
+pub const URAT1_IDENTIFIER: crate::Column<Urat1Identifier> = crate::Column::new();
+
+/// Identifies the column [`URAT1_IDENTIFIER`](const@URAT1_IDENTIFIER).
+pub enum Urat1Identifier {}
+
+impl crate::ColumnSpec for Urat1Identifier {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "urat1_identifier";
+}
 
 /// Incremental unique numeric identifier (increasing with declination). This is the only field which was not in the original URAT1 catalogue, but was added for cross-match purposes.
-pub const URAT1_OID: crate::Column<Table, i64> = crate::Column::new("urat1_oid");
+///
+/// Type: `i64`
+pub const URAT1_OID: crate::Column<Urat1Oid> = crate::Column::new();
+
+/// Identifies the column [`URAT1_OID`](const@URAT1_OID).
+pub enum Urat1Oid {}
+
+impl crate::ColumnSpec for Urat1Oid {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "urat1_oid";
+}
 
 /// APASS V magnitude. A custom set of APASS (The AAVSO Photometric All-Sky Survey) data was kindly provided to us by Arne Henden to include the DR8 data plus single photometric observations. For a total of 71614 stars with no DR8 data the DR6 data was used.
 ///
 /// Unit: mag
-pub const V_MAG: crate::Column<Table, f64> = crate::Column::new("v_mag");
+///
+/// Type: `f64`
+pub const V_MAG: crate::Column<VMag> = crate::Column::new();
+
+/// Identifies the column [`V_MAG`](const@V_MAG).
+pub enum VMag {}
+
+impl crate::ColumnSpec for VMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "v_mag";
+}
 
 /// Error on APASS V magnitude.
 ///
 /// Unit: mag
-pub const V_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("v_mag_error");
+///
+/// Type: `f64`
+pub const V_MAG_ERROR: crate::Column<VMagError> = crate::Column::new();
+
+/// Identifies the column [`V_MAG_ERROR`](const@V_MAG_ERROR).
+pub enum VMagError {}
+
+impl crate::ColumnSpec for VMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "v_mag_error";
+}

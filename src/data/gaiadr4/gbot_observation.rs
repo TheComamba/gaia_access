@@ -17,60 +17,225 @@ pub fn query() -> crate::Query<Table> {
 /// measured right ascension
 ///
 /// Unit: deg
-pub const ALPHA: crate::Column<Table, f64> = crate::Column::new("alpha");
+///
+/// Type: `f64`
+pub const ALPHA: crate::Column<Alpha> = crate::Column::new();
+
+/// Identifies the column [`ALPHA`](const@ALPHA).
+pub enum Alpha {}
+
+impl crate::ColumnSpec for Alpha {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "alpha";
+}
 
 /// formal standard error of alpha
 ///
 /// Unit: arcsec
-pub const ALPHA_ERROR: crate::Column<Table, f32> = crate::Column::new("alpha_error");
+///
+/// Type: `f32`
+pub const ALPHA_ERROR: crate::Column<AlphaError> = crate::Column::new();
+
+/// Identifies the column [`ALPHA_ERROR`](const@ALPHA_ERROR).
+pub enum AlphaError {}
+
+impl crate::ColumnSpec for AlphaError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alpha_error";
+}
 
 /// true if delivered to ESOC for orbit reconstruction
-pub const DELIVERY_FLAG: crate::Column<Table, bool> = crate::Column::new("delivery_flag");
+///
+/// Type: `bool`
+pub const DELIVERY_FLAG: crate::Column<DeliveryFlag> = crate::Column::new();
+
+/// Identifies the column [`DELIVERY_FLAG`](const@DELIVERY_FLAG).
+pub enum DeliveryFlag {}
+
+impl crate::ColumnSpec for DeliveryFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "delivery_flag";
+}
 
 /// measured declination
 ///
 /// Unit: deg
-pub const DELTA: crate::Column<Table, f64> = crate::Column::new("delta");
+///
+/// Type: `f64`
+pub const DELTA: crate::Column<Delta> = crate::Column::new();
+
+/// Identifies the column [`DELTA`](const@DELTA).
+pub enum Delta {}
+
+impl crate::ColumnSpec for Delta {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "delta";
+}
 
 /// formal standard error of delta
 ///
 /// Unit: arcsec
-pub const DELTA_ERROR: crate::Column<Table, f32> = crate::Column::new("delta_error");
+///
+/// Type: `f32`
+pub const DELTA_ERROR: crate::Column<DeltaError> = crate::Column::new();
+
+/// Identifies the column [`DELTA_ERROR`](const@DELTA_ERROR).
+pub enum DeltaError {}
+
+impl crate::ColumnSpec for DeltaError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "delta_error";
+}
 
 /// formal correlation of the errors in alpha and delta
-pub const ERROR_CORRELATION: crate::Column<Table, f32> = crate::Column::new("error_correlation");
+///
+/// Type: `f32`
+pub const ERROR_CORRELATION: crate::Column<ErrorCorrelation> = crate::Column::new();
+
+/// Identifies the column [`ERROR_CORRELATION`](const@ERROR_CORRELATION).
+pub enum ErrorCorrelation {}
+
+impl crate::ColumnSpec for ErrorCorrelation {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "error_correlation";
+}
 
 /// duration of the exposure
 ///
 /// Unit: s
-pub const EXPOSURE_DURATION: crate::Column<Table, f32> = crate::Column::new("exposure_duration");
+///
+/// Type: `f32`
+pub const EXPOSURE_DURATION: crate::Column<ExposureDuration> = crate::Column::new();
+
+/// Identifies the column [`EXPOSURE_DURATION`](const@EXPOSURE_DURATION).
+pub enum ExposureDuration {}
+
+impl crate::ColumnSpec for ExposureDuration {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "exposure_duration";
+}
 
 /// camera and detector
-pub const INSTRUMENT: crate::Column<Table, String> = crate::Column::new("instrument");
+///
+/// Type: `String`
+pub const INSTRUMENT: crate::Column<Instrument> = crate::Column::new();
+
+/// Identifies the column [`INSTRUMENT`](const@INSTRUMENT).
+pub enum Instrument {}
+
+impl crate::ColumnSpec for Instrument {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "instrument";
+}
 
 /// observed magnitude in the given passband
 ///
 /// Unit: mag
-pub const MAGNITUDE: crate::Column<Table, f32> = crate::Column::new("magnitude");
+///
+/// Type: `f32`
+pub const MAGNITUDE: crate::Column<Magnitude> = crate::Column::new();
+
+/// Identifies the column [`MAGNITUDE`](const@MAGNITUDE).
+pub enum Magnitude {}
+
+impl crate::ColumnSpec for Magnitude {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "magnitude";
+}
 
 /// IAU observatory code
-pub const OBSERVATORY_CODE: crate::Column<Table, String> = crate::Column::new("observatory_code");
+///
+/// Type: `String`
+pub const OBSERVATORY_CODE: crate::Column<ObservatoryCode> = crate::Column::new();
+
+/// Identifies the column [`OBSERVATORY_CODE`](const@OBSERVATORY_CODE).
+pub enum ObservatoryCode {}
+
+impl crate::ColumnSpec for ObservatoryCode {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "observatory_code";
+}
 
 /// middle of the exposure time in ISO format
 ///
 /// Unit: 'ISOTime'
-pub const OBS_TIME_ISO: crate::Column<Table, String> = crate::Column::new("obs_time_iso");
+///
+/// Type: `String`
+pub const OBS_TIME_ISO: crate::Column<ObsTimeIso> = crate::Column::new();
+
+/// Identifies the column [`OBS_TIME_ISO`](const@OBS_TIME_ISO).
+pub enum ObsTimeIso {}
+
+impl crate::ColumnSpec for ObsTimeIso {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "obs_time_iso";
+}
 
 /// middle of the exposure time as JD
 ///
 /// Unit: d
-pub const OBS_TIME_JD: crate::Column<Table, f64> = crate::Column::new("obs_time_jd");
+///
+/// Type: `f64`
+pub const OBS_TIME_JD: crate::Column<ObsTimeJd> = crate::Column::new();
+
+/// Identifies the column [`OBS_TIME_JD`](const@OBS_TIME_JD).
+pub enum ObsTimeJd {}
+
+impl crate::ColumnSpec for ObsTimeJd {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "obs_time_jd";
+}
 
 /// spectral passband filter used
-pub const PASSBAND: crate::Column<Table, String> = crate::Column::new("passband");
+///
+/// Type: `String`
+pub const PASSBAND: crate::Column<Passband> = crate::Column::new();
+
+/// Identifies the column [`PASSBAND`](const@PASSBAND).
+pub enum Passband {}
+
+impl crate::ColumnSpec for Passband {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "passband";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Name of telescope
-pub const TELESCOPE: crate::Column<Table, String> = crate::Column::new("telescope");
+///
+/// Type: `String`
+pub const TELESCOPE: crate::Column<Telescope> = crate::Column::new();
+
+/// Identifies the column [`TELESCOPE`](const@TELESCOPE).
+pub enum Telescope {}
+
+impl crate::ColumnSpec for Telescope {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "telescope";
+}

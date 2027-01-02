@@ -15,337 +15,1087 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Filling factor of the hot spot due to mass accretion from ESP-CS
-pub const ACCRFILLFACTOR_ESPCS: crate::Column<Table, f32> =
-    crate::Column::new("accrfillfactor_espcs");
+///
+/// Type: `f32`
+pub const ACCRFILLFACTOR_ESPCS: crate::Column<AccrfillfactorEspcs> = crate::Column::new();
+
+/// Identifies the column [`ACCRFILLFACTOR_ESPCS`](const@ACCRFILLFACTOR_ESPCS).
+pub enum AccrfillfactorEspcs {}
+
+impl crate::ColumnSpec for AccrfillfactorEspcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "accrfillfactor_espcs";
+}
 
 /// Lower confidence level (16%) of filling factor of the hot spot due to mass accretion from ESP-CS
-pub const ACCRFILLFACTOR_ESPCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("accrfillfactor_espcs_lower");
+///
+/// Type: `f32`
+pub const ACCRFILLFACTOR_ESPCS_LOWER: crate::Column<AccrfillfactorEspcsLower> =
+    crate::Column::new();
+
+/// Identifies the column [`ACCRFILLFACTOR_ESPCS_LOWER`](const@ACCRFILLFACTOR_ESPCS_LOWER).
+pub enum AccrfillfactorEspcsLower {}
+
+impl crate::ColumnSpec for AccrfillfactorEspcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "accrfillfactor_espcs_lower";
+}
 
 /// Upper confidence level (84%) of filling factor of the hot spot due to mass accretion from ESP-CS
-pub const ACCRFILLFACTOR_ESPCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("accrfillfactor_espcs_upper");
+///
+/// Type: `f32`
+pub const ACCRFILLFACTOR_ESPCS_UPPER: crate::Column<AccrfillfactorEspcsUpper> =
+    crate::Column::new();
+
+/// Identifies the column [`ACCRFILLFACTOR_ESPCS_UPPER`](const@ACCRFILLFACTOR_ESPCS_UPPER).
+pub enum AccrfillfactorEspcsUpper {}
+
+impl crate::ColumnSpec for AccrfillfactorEspcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "accrfillfactor_espcs_upper";
+}
 
 /// Activity flux measured on the CaII triplet
-pub const ACTIVITYFLUX: crate::Column<Table, f32> = crate::Column::new("activityflux");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX: crate::Column<Activityflux> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX`](const@ACTIVITYFLUX).
+pub enum Activityflux {}
+
+impl crate::ColumnSpec for Activityflux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux";
+}
 
 /// Activity flux measured on the CaII (849.8nm) line by ESP-CS with input APs from ESP-CS
-pub const ACTIVITYFLUX_T1_ESPCS: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t1_espcs");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T1_ESPCS: crate::Column<ActivityfluxT1Espcs> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T1_ESPCS`](const@ACTIVITYFLUX_T1_ESPCS).
+pub enum ActivityfluxT1Espcs {}
+
+impl crate::ColumnSpec for ActivityfluxT1Espcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t1_espcs";
+}
 
 /// Uncertainty in the activity flux measured on the CaII (849.8nm) with input APs from ESP-CS
-pub const ACTIVITYFLUX_T1_ESPCS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t1_espcs_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T1_ESPCS_UNCERTAINTY: crate::Column<ActivityfluxT1EspcsUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T1_ESPCS_UNCERTAINTY`](const@ACTIVITYFLUX_T1_ESPCS_UNCERTAINTY).
+pub enum ActivityfluxT1EspcsUncertainty {}
+
+impl crate::ColumnSpec for ActivityfluxT1EspcsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t1_espcs_uncertainty";
+}
 
 /// Activity flux measured on the CaII (849.8nm) line by ESP-CS with input APs from GSP-Phot
-pub const ACTIVITYFLUX_T1_PHOT: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t1_phot");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T1_PHOT: crate::Column<ActivityfluxT1Phot> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T1_PHOT`](const@ACTIVITYFLUX_T1_PHOT).
+pub enum ActivityfluxT1Phot {}
+
+impl crate::ColumnSpec for ActivityfluxT1Phot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t1_phot";
+}
 
 /// Uncertainty in the activity flux measured on the CaII (849.8nm) with input APs from GSP-Phot
-pub const ACTIVITYFLUX_T1_PHOT_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t1_phot_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T1_PHOT_UNCERTAINTY: crate::Column<ActivityfluxT1PhotUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T1_PHOT_UNCERTAINTY`](const@ACTIVITYFLUX_T1_PHOT_UNCERTAINTY).
+pub enum ActivityfluxT1PhotUncertainty {}
+
+impl crate::ColumnSpec for ActivityfluxT1PhotUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t1_phot_uncertainty";
+}
 
 /// Activity flux measured on the CaII (849.8nm) line by ESP-CS with input APs from GSP-Spec
-pub const ACTIVITYFLUX_T1_SPEC: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t1_spec");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T1_SPEC: crate::Column<ActivityfluxT1Spec> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T1_SPEC`](const@ACTIVITYFLUX_T1_SPEC).
+pub enum ActivityfluxT1Spec {}
+
+impl crate::ColumnSpec for ActivityfluxT1Spec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t1_spec";
+}
 
 /// Uncertainty in the activity flux measured on the CaII (849.8nm) with input APs from GSP-Spec
-pub const ACTIVITYFLUX_T1_SPEC_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t1_spec_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T1_SPEC_UNCERTAINTY: crate::Column<ActivityfluxT1SpecUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T1_SPEC_UNCERTAINTY`](const@ACTIVITYFLUX_T1_SPEC_UNCERTAINTY).
+pub enum ActivityfluxT1SpecUncertainty {}
+
+impl crate::ColumnSpec for ActivityfluxT1SpecUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t1_spec_uncertainty";
+}
 
 /// Activity flux measured on the CaII (854.2nm) line by ESP-CS with input APs from ESP-CS
-pub const ACTIVITYFLUX_T2_ESPCS: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t2_espcs");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T2_ESPCS: crate::Column<ActivityfluxT2Espcs> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T2_ESPCS`](const@ACTIVITYFLUX_T2_ESPCS).
+pub enum ActivityfluxT2Espcs {}
+
+impl crate::ColumnSpec for ActivityfluxT2Espcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t2_espcs";
+}
 
 /// Uncertainty in the activity flux measured on the CaII (854.2nm) with input APs from ESP-CS
-pub const ACTIVITYFLUX_T2_ESPCS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t2_espcs_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T2_ESPCS_UNCERTAINTY: crate::Column<ActivityfluxT2EspcsUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T2_ESPCS_UNCERTAINTY`](const@ACTIVITYFLUX_T2_ESPCS_UNCERTAINTY).
+pub enum ActivityfluxT2EspcsUncertainty {}
+
+impl crate::ColumnSpec for ActivityfluxT2EspcsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t2_espcs_uncertainty";
+}
 
 /// Activity flux measured on the CaII (854.2nm) line by ESP-CS with input APs from GSP-Phot
-pub const ACTIVITYFLUX_T2_PHOT: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t2_phot");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T2_PHOT: crate::Column<ActivityfluxT2Phot> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T2_PHOT`](const@ACTIVITYFLUX_T2_PHOT).
+pub enum ActivityfluxT2Phot {}
+
+impl crate::ColumnSpec for ActivityfluxT2Phot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t2_phot";
+}
 
 /// Uncertainty in the activity flux measured on the CaII (854.2nm) with input APs from GSP-Phot
-pub const ACTIVITYFLUX_T2_PHOT_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t2_phot_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T2_PHOT_UNCERTAINTY: crate::Column<ActivityfluxT2PhotUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T2_PHOT_UNCERTAINTY`](const@ACTIVITYFLUX_T2_PHOT_UNCERTAINTY).
+pub enum ActivityfluxT2PhotUncertainty {}
+
+impl crate::ColumnSpec for ActivityfluxT2PhotUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t2_phot_uncertainty";
+}
 
 /// Activity flux measured on the CaII (854.2nm) line by ESP-CS with input APs from GSP-Spec
-pub const ACTIVITYFLUX_T2_SPEC: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t2_spec");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T2_SPEC: crate::Column<ActivityfluxT2Spec> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T2_SPEC`](const@ACTIVITYFLUX_T2_SPEC).
+pub enum ActivityfluxT2Spec {}
+
+impl crate::ColumnSpec for ActivityfluxT2Spec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t2_spec";
+}
 
 /// Uncertainty in the activity flux measured on the CaII (854.2nm) with input APs from GSP-Spec
-pub const ACTIVITYFLUX_T2_SPEC_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t2_spec_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T2_SPEC_UNCERTAINTY: crate::Column<ActivityfluxT2SpecUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T2_SPEC_UNCERTAINTY`](const@ACTIVITYFLUX_T2_SPEC_UNCERTAINTY).
+pub enum ActivityfluxT2SpecUncertainty {}
+
+impl crate::ColumnSpec for ActivityfluxT2SpecUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t2_spec_uncertainty";
+}
 
 /// Activity flux measured on the CaII (866.2nm) line by ESP-CS with input APs from ESP-CS
-pub const ACTIVITYFLUX_T3_ESPCS: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t3_espcs");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T3_ESPCS: crate::Column<ActivityfluxT3Espcs> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T3_ESPCS`](const@ACTIVITYFLUX_T3_ESPCS).
+pub enum ActivityfluxT3Espcs {}
+
+impl crate::ColumnSpec for ActivityfluxT3Espcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t3_espcs";
+}
 
 /// Uncertainty in the activity flux measured on the CaII (866.2nm) line with input APs from ESP-CS
-pub const ACTIVITYFLUX_T3_ESPCS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t3_espcs_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T3_ESPCS_UNCERTAINTY: crate::Column<ActivityfluxT3EspcsUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T3_ESPCS_UNCERTAINTY`](const@ACTIVITYFLUX_T3_ESPCS_UNCERTAINTY).
+pub enum ActivityfluxT3EspcsUncertainty {}
+
+impl crate::ColumnSpec for ActivityfluxT3EspcsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t3_espcs_uncertainty";
+}
 
 /// Activity flux measured on the CaII (866.2nm) line by ESP-CS with input APs from GSP-Phot
-pub const ACTIVITYFLUX_T3_PHOT: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t3_phot");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T3_PHOT: crate::Column<ActivityfluxT3Phot> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T3_PHOT`](const@ACTIVITYFLUX_T3_PHOT).
+pub enum ActivityfluxT3Phot {}
+
+impl crate::ColumnSpec for ActivityfluxT3Phot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t3_phot";
+}
 
 /// Uncertainty in the activity flux measured on the CaII (866.2nm) line with input APs from GSP-Phot
-pub const ACTIVITYFLUX_T3_PHOT_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t3_phot_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T3_PHOT_UNCERTAINTY: crate::Column<ActivityfluxT3PhotUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T3_PHOT_UNCERTAINTY`](const@ACTIVITYFLUX_T3_PHOT_UNCERTAINTY).
+pub enum ActivityfluxT3PhotUncertainty {}
+
+impl crate::ColumnSpec for ActivityfluxT3PhotUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t3_phot_uncertainty";
+}
 
 /// Activity flux measured on the CaII (866.2nm) line by ESP-CS with input APs from GSP-Spec
-pub const ACTIVITYFLUX_T3_SPEC: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t3_spec");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T3_SPEC: crate::Column<ActivityfluxT3Spec> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T3_SPEC`](const@ACTIVITYFLUX_T3_SPEC).
+pub enum ActivityfluxT3Spec {}
+
+impl crate::ColumnSpec for ActivityfluxT3Spec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t3_spec";
+}
 
 /// Uncertainty in the activity flux measured on the CaII (866.2nm) line with input APs from GSP-Spec
-pub const ACTIVITYFLUX_T3_SPEC_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_t3_spec_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_T3_SPEC_UNCERTAINTY: crate::Column<ActivityfluxT3SpecUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_T3_SPEC_UNCERTAINTY`](const@ACTIVITYFLUX_T3_SPEC_UNCERTAINTY).
+pub enum ActivityfluxT3SpecUncertainty {}
+
+impl crate::ColumnSpec for ActivityfluxT3SpecUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_t3_spec_uncertainty";
+}
 
 /// Uncertainty in activityfluxEspcs
-pub const ACTIVITYFLUX_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityflux_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYFLUX_UNCERTAINTY: crate::Column<ActivityfluxUncertainty> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYFLUX_UNCERTAINTY`](const@ACTIVITYFLUX_UNCERTAINTY).
+pub enum ActivityfluxUncertainty {}
+
+impl crate::ColumnSpec for ActivityfluxUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityflux_uncertainty";
+}
 
 /// Chromospheric activity index from ESP-CS, measured on the calcium triplet using RVS spectra
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX: crate::Column<Table, f32> = crate::Column::new("activityindex");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX: crate::Column<Activityindex> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX`](const@ACTIVITYINDEX).
+pub enum Activityindex {}
+
+impl crate::ColumnSpec for Activityindex {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex";
+}
 
 /// Source of input stellar parameters for the computation of the activity index by ESP-CS
-pub const ACTIVITYINDEX_INPUT: crate::Column<Table, String> =
-    crate::Column::new("activityindex_input");
+///
+/// Type: `String`
+pub const ACTIVITYINDEX_INPUT: crate::Column<ActivityindexInput> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_INPUT`](const@ACTIVITYINDEX_INPUT).
+pub enum ActivityindexInput {}
+
+impl crate::ColumnSpec for ActivityindexInput {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "activityindex_input";
+}
 
 /// Activity index measured on the CaII (849.8nm) line by ESP-CS with input APs from ESP-CS
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T1_ESPCS: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t1_espcs");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T1_ESPCS: crate::Column<ActivityindexT1Espcs> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T1_ESPCS`](const@ACTIVITYINDEX_T1_ESPCS).
+pub enum ActivityindexT1Espcs {}
+
+impl crate::ColumnSpec for ActivityindexT1Espcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t1_espcs";
+}
 
 /// Uncertainty in the activity index measured on the CaII (849.8nm) with input APs from ESP-CS
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T1_ESPCS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t1_espcs_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T1_ESPCS_UNCERTAINTY: crate::Column<ActivityindexT1EspcsUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T1_ESPCS_UNCERTAINTY`](const@ACTIVITYINDEX_T1_ESPCS_UNCERTAINTY).
+pub enum ActivityindexT1EspcsUncertainty {}
+
+impl crate::ColumnSpec for ActivityindexT1EspcsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t1_espcs_uncertainty";
+}
 
 /// Activity index measured on the CaII (849.8nm) line by ESP-CS with input APs from GSP-Phot
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T1_PHOT: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t1_phot");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T1_PHOT: crate::Column<ActivityindexT1Phot> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T1_PHOT`](const@ACTIVITYINDEX_T1_PHOT).
+pub enum ActivityindexT1Phot {}
+
+impl crate::ColumnSpec for ActivityindexT1Phot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t1_phot";
+}
 
 /// Uncertainty in the activity index measured on the CaII (849.8nm) with input APs from GSP-Phot
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T1_PHOT_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t1_phot_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T1_PHOT_UNCERTAINTY: crate::Column<ActivityindexT1PhotUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T1_PHOT_UNCERTAINTY`](const@ACTIVITYINDEX_T1_PHOT_UNCERTAINTY).
+pub enum ActivityindexT1PhotUncertainty {}
+
+impl crate::ColumnSpec for ActivityindexT1PhotUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t1_phot_uncertainty";
+}
 
 /// Activity index measured on the CaII (849.8nm) line by ESP-CS with input APs from GSP-Spec
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T1_SPEC: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t1_spec");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T1_SPEC: crate::Column<ActivityindexT1Spec> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T1_SPEC`](const@ACTIVITYINDEX_T1_SPEC).
+pub enum ActivityindexT1Spec {}
+
+impl crate::ColumnSpec for ActivityindexT1Spec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t1_spec";
+}
 
 /// Uncertainty in the activity index measured on the CaII (849.8nm) with input APs from GSP-Spec
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T1_SPEC_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t1_spec_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T1_SPEC_UNCERTAINTY: crate::Column<ActivityindexT1SpecUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T1_SPEC_UNCERTAINTY`](const@ACTIVITYINDEX_T1_SPEC_UNCERTAINTY).
+pub enum ActivityindexT1SpecUncertainty {}
+
+impl crate::ColumnSpec for ActivityindexT1SpecUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t1_spec_uncertainty";
+}
 
 /// Activity index measured on the CaII (854.2nm) line by ESP-CS with input APs from ESP-CS
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T2_ESPCS: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t2_espcs");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T2_ESPCS: crate::Column<ActivityindexT2Espcs> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T2_ESPCS`](const@ACTIVITYINDEX_T2_ESPCS).
+pub enum ActivityindexT2Espcs {}
+
+impl crate::ColumnSpec for ActivityindexT2Espcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t2_espcs";
+}
 
 /// Uncertainty in the activity index measured on the CaII (854.2nm) with input APs from ESP-CS
 ///
 /// Unit: mm
-pub const ACTIVITYINDEX_T2_ESPCS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t2_espcs_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T2_ESPCS_UNCERTAINTY: crate::Column<ActivityindexT2EspcsUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T2_ESPCS_UNCERTAINTY`](const@ACTIVITYINDEX_T2_ESPCS_UNCERTAINTY).
+pub enum ActivityindexT2EspcsUncertainty {}
+
+impl crate::ColumnSpec for ActivityindexT2EspcsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t2_espcs_uncertainty";
+}
 
 /// Activity index measured on the CaII (854.2nm) line by ESP-CS with input APs from GSP-Phot
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T2_PHOT: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t2_phot");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T2_PHOT: crate::Column<ActivityindexT2Phot> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T2_PHOT`](const@ACTIVITYINDEX_T2_PHOT).
+pub enum ActivityindexT2Phot {}
+
+impl crate::ColumnSpec for ActivityindexT2Phot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t2_phot";
+}
 
 /// Uncertainty in the activity index measured on the CaII (854.2nm) with input APs from GSP-Phot
 ///
 /// Unit: mm
-pub const ACTIVITYINDEX_T2_PHOT_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t2_phot_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T2_PHOT_UNCERTAINTY: crate::Column<ActivityindexT2PhotUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T2_PHOT_UNCERTAINTY`](const@ACTIVITYINDEX_T2_PHOT_UNCERTAINTY).
+pub enum ActivityindexT2PhotUncertainty {}
+
+impl crate::ColumnSpec for ActivityindexT2PhotUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t2_phot_uncertainty";
+}
 
 /// Activity index measured on the CaII (854.2nm) line by ESP-CS with input APs from GSP-Spec
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T2_SPEC: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t2_spec");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T2_SPEC: crate::Column<ActivityindexT2Spec> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T2_SPEC`](const@ACTIVITYINDEX_T2_SPEC).
+pub enum ActivityindexT2Spec {}
+
+impl crate::ColumnSpec for ActivityindexT2Spec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t2_spec";
+}
 
 /// Uncertainty in the activity index measured on the CaII (854.2nm) with input APs from GSP-Spec
 ///
 /// Unit: mm
-pub const ACTIVITYINDEX_T2_SPEC_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t2_spec_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T2_SPEC_UNCERTAINTY: crate::Column<ActivityindexT2SpecUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T2_SPEC_UNCERTAINTY`](const@ACTIVITYINDEX_T2_SPEC_UNCERTAINTY).
+pub enum ActivityindexT2SpecUncertainty {}
+
+impl crate::ColumnSpec for ActivityindexT2SpecUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t2_spec_uncertainty";
+}
 
 /// Activity index measured on the CaII (866.2nm) line by ESP-CS with input APs from ESP-CS
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T3_ESPCS: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t3_espcs");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T3_ESPCS: crate::Column<ActivityindexT3Espcs> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T3_ESPCS`](const@ACTIVITYINDEX_T3_ESPCS).
+pub enum ActivityindexT3Espcs {}
+
+impl crate::ColumnSpec for ActivityindexT3Espcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t3_espcs";
+}
 
 /// Uncertainty in the activity index measured on the CaII (866.2nm) line with input APs from ESP-CS
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T3_ESPCS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t3_espcs_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T3_ESPCS_UNCERTAINTY: crate::Column<ActivityindexT3EspcsUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T3_ESPCS_UNCERTAINTY`](const@ACTIVITYINDEX_T3_ESPCS_UNCERTAINTY).
+pub enum ActivityindexT3EspcsUncertainty {}
+
+impl crate::ColumnSpec for ActivityindexT3EspcsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t3_espcs_uncertainty";
+}
 
 /// Activity index measured on the CaII (866.2nm) line by ESP-CS with input APs from GSP-Phot
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T3_PHOT: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t3_phot");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T3_PHOT: crate::Column<ActivityindexT3Phot> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T3_PHOT`](const@ACTIVITYINDEX_T3_PHOT).
+pub enum ActivityindexT3Phot {}
+
+impl crate::ColumnSpec for ActivityindexT3Phot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t3_phot";
+}
 
 /// Uncertainty in the activity index measured on the CaII (866.2nm) line with input APs from GSP-Phot
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T3_PHOT_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t3_phot_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T3_PHOT_UNCERTAINTY: crate::Column<ActivityindexT3PhotUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T3_PHOT_UNCERTAINTY`](const@ACTIVITYINDEX_T3_PHOT_UNCERTAINTY).
+pub enum ActivityindexT3PhotUncertainty {}
+
+impl crate::ColumnSpec for ActivityindexT3PhotUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t3_phot_uncertainty";
+}
 
 /// Activity index measured on the CaII (866.2nm) line by ESP-CS with input APs from GSP-Spec
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T3_SPEC: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t3_spec");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T3_SPEC: crate::Column<ActivityindexT3Spec> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T3_SPEC`](const@ACTIVITYINDEX_T3_SPEC).
+pub enum ActivityindexT3Spec {}
+
+impl crate::ColumnSpec for ActivityindexT3Spec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t3_spec";
+}
 
 /// Uncertainty in the activity index measured on the CaII (866.2nm) line with input APs from GSP-Spec
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_T3_SPEC_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_t3_spec_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_T3_SPEC_UNCERTAINTY: crate::Column<ActivityindexT3SpecUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_T3_SPEC_UNCERTAINTY`](const@ACTIVITYINDEX_T3_SPEC_UNCERTAINTY).
+pub enum ActivityindexT3SpecUncertainty {}
+
+impl crate::ColumnSpec for ActivityindexT3SpecUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_t3_spec_uncertainty";
+}
 
 /// Uncertainty in the chromospheric activity index from ESP-CS
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_UNCERTAINTY: crate::Column<ActivityindexUncertainty> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_UNCERTAINTY`](const@ACTIVITYINDEX_UNCERTAINTY).
+pub enum ActivityindexUncertainty {}
+
+impl crate::ColumnSpec for ActivityindexUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_uncertainty";
+}
 
 /// Monochromatic extinction at 542.9 nm from ESP-CS assuming a magnetospheric accretion model
 ///
 /// Unit: mag
-pub const AZERO_ESPCS: crate::Column<Table, f32> = crate::Column::new("azero_espcs");
+///
+/// Type: `f32`
+pub const AZERO_ESPCS: crate::Column<AzeroEspcs> = crate::Column::new();
+
+/// Identifies the column [`AZERO_ESPCS`](const@AZERO_ESPCS).
+pub enum AzeroEspcs {}
+
+impl crate::ColumnSpec for AzeroEspcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_espcs";
+}
 
 /// Lower confidence level (16%) of monochromatic extinction at 542.9 nm from ESP-CS
 ///
 /// Unit: mag
-pub const AZERO_ESPCS_LOWER: crate::Column<Table, f32> = crate::Column::new("azero_espcs_lower");
+///
+/// Type: `f32`
+pub const AZERO_ESPCS_LOWER: crate::Column<AzeroEspcsLower> = crate::Column::new();
+
+/// Identifies the column [`AZERO_ESPCS_LOWER`](const@AZERO_ESPCS_LOWER).
+pub enum AzeroEspcsLower {}
+
+impl crate::ColumnSpec for AzeroEspcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_espcs_lower";
+}
 
 /// Upper confidence level (84%) of monochromatic extinction at 542.9 nm from ESP-CS
 ///
 /// Unit: mag
-pub const AZERO_ESPCS_UPPER: crate::Column<Table, f32> = crate::Column::new("azero_espcs_upper");
+///
+/// Type: `f32`
+pub const AZERO_ESPCS_UPPER: crate::Column<AzeroEspcsUpper> = crate::Column::new();
+
+/// Identifies the column [`AZERO_ESPCS_UPPER`](const@AZERO_ESPCS_UPPER).
+pub enum AzeroEspcsUpper {}
+
+impl crate::ColumnSpec for AzeroEspcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_espcs_upper";
+}
 
 /// Adopted ELS class label from ESP-ELS
-pub const CLASSLABEL_ESPELS: crate::Column<Table, String> = crate::Column::new("classlabel_espels");
+///
+/// Type: `String`
+pub const CLASSLABEL_ESPELS: crate::Column<ClasslabelEspels> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_ESPELS`](const@CLASSLABEL_ESPELS).
+pub enum ClasslabelEspels {}
+
+impl crate::ColumnSpec for ClasslabelEspels {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_espels";
+}
 
 /// Processing mode adopted by ESP-ELS to derive the class label
-pub const CLASSLABEL_ESPELS_MODE: crate::Column<Table, String> =
-    crate::Column::new("classlabel_espels_mode");
+///
+/// Type: `String`
+pub const CLASSLABEL_ESPELS_MODE: crate::Column<ClasslabelEspelsMode> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_ESPELS_MODE`](const@CLASSLABEL_ESPELS_MODE).
+pub enum ClasslabelEspelsMode {}
+
+impl crate::ColumnSpec for ClasslabelEspelsMode {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_espels_mode";
+}
 
 /// Probability from ESP-ELS of being a Be Star
-pub const CLASSPROB_ESPELS_BESTAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_espels_bestar");
+///
+/// Type: `f32`
+pub const CLASSPROB_ESPELS_BESTAR: crate::Column<ClassprobEspelsBestar> = crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_ESPELS_BESTAR`](const@CLASSPROB_ESPELS_BESTAR).
+pub enum ClassprobEspelsBestar {}
+
+impl crate::ColumnSpec for ClassprobEspelsBestar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_espels_bestar";
+}
 
 /// Probability from ESP-ELS of being an active M dwarf Star
-pub const CLASSPROB_ESPELS_DMESTAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_espels_dmestar");
+///
+/// Type: `f32`
+pub const CLASSPROB_ESPELS_DMESTAR: crate::Column<ClassprobEspelsDmestar> = crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_ESPELS_DMESTAR`](const@CLASSPROB_ESPELS_DMESTAR).
+pub enum ClassprobEspelsDmestar {}
+
+impl crate::ColumnSpec for ClassprobEspelsDmestar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_espels_dmestar";
+}
 
 /// Probability from ESP-ELS of being a Herbig Ae/Be Star
-pub const CLASSPROB_ESPELS_HERBIGSTAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_espels_herbigstar");
+///
+/// Type: `f32`
+pub const CLASSPROB_ESPELS_HERBIGSTAR: crate::Column<ClassprobEspelsHerbigstar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_ESPELS_HERBIGSTAR`](const@CLASSPROB_ESPELS_HERBIGSTAR).
+pub enum ClassprobEspelsHerbigstar {}
+
+impl crate::ColumnSpec for ClassprobEspelsHerbigstar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_espels_herbigstar";
+}
 
 /// Probability from ESP-ELS of being a planetary nebula
-pub const CLASSPROB_ESPELS_PNE: crate::Column<Table, f32> =
-    crate::Column::new("classprob_espels_pne");
+///
+/// Type: `f32`
+pub const CLASSPROB_ESPELS_PNE: crate::Column<ClassprobEspelsPne> = crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_ESPELS_PNE`](const@CLASSPROB_ESPELS_PNE).
+pub enum ClassprobEspelsPne {}
+
+impl crate::ColumnSpec for ClassprobEspelsPne {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_espels_pne";
+}
 
 /// Probability from ESP-ELS of being a T Tauri Star
-pub const CLASSPROB_ESPELS_TTAURISTAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_espels_ttauristar");
+///
+/// Type: `f32`
+pub const CLASSPROB_ESPELS_TTAURISTAR: crate::Column<ClassprobEspelsTtauristar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_ESPELS_TTAURISTAR`](const@CLASSPROB_ESPELS_TTAURISTAR).
+pub enum ClassprobEspelsTtauristar {}
+
+impl crate::ColumnSpec for ClassprobEspelsTtauristar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_espels_ttauristar";
+}
 
 /// Probability from ESP-ELS of being a Wolf-Rayet star of type WC
-pub const CLASSPROB_ESPELS_WCSTAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_espels_wcstar");
+///
+/// Type: `f32`
+pub const CLASSPROB_ESPELS_WCSTAR: crate::Column<ClassprobEspelsWcstar> = crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_ESPELS_WCSTAR`](const@CLASSPROB_ESPELS_WCSTAR).
+pub enum ClassprobEspelsWcstar {}
+
+impl crate::ColumnSpec for ClassprobEspelsWcstar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_espels_wcstar";
+}
 
 /// Probability from ESP-ELS of being a Wolf-Rayet star of type WN
-pub const CLASSPROB_ESPELS_WNSTAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_espels_wnstar");
+///
+/// Type: `f32`
+pub const CLASSPROB_ESPELS_WNSTAR: crate::Column<ClassprobEspelsWnstar> = crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_ESPELS_WNSTAR`](const@CLASSPROB_ESPELS_WNSTAR).
+pub enum ClassprobEspelsWnstar {}
+
+impl crate::ColumnSpec for ClassprobEspelsWnstar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_espels_wnstar";
+}
 
 /// Global iron abundance from ESP-CS assuming a magnetospheric accretion model
 ///
 /// Unit: 'dex'
-pub const FEH_ESPCS: crate::Column<Table, f32> = crate::Column::new("feh_espcs");
+///
+/// Type: `f32`
+pub const FEH_ESPCS: crate::Column<FehEspcs> = crate::Column::new();
+
+/// Identifies the column [`FEH_ESPCS`](const@FEH_ESPCS).
+pub enum FehEspcs {}
+
+impl crate::ColumnSpec for FehEspcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_espcs";
+}
 
 /// Lower confidence level (16%) of global iron abundance from ESP-CS
 ///
 /// Unit: 'dex'
-pub const FEH_ESPCS_LOWER: crate::Column<Table, f32> = crate::Column::new("feh_espcs_lower");
+///
+/// Type: `f32`
+pub const FEH_ESPCS_LOWER: crate::Column<FehEspcsLower> = crate::Column::new();
+
+/// Identifies the column [`FEH_ESPCS_LOWER`](const@FEH_ESPCS_LOWER).
+pub enum FehEspcsLower {}
+
+impl crate::ColumnSpec for FehEspcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_espcs_lower";
+}
 
 /// Upper confidence level (84%) of global iron abundance from ESP-CS
 ///
 /// Unit: 'dex'
-pub const FEH_ESPCS_UPPER: crate::Column<Table, f32> = crate::Column::new("feh_espcs_upper");
+///
+/// Type: `f32`
+pub const FEH_ESPCS_UPPER: crate::Column<FehEspcsUpper> = crate::Column::new();
+
+/// Identifies the column [`FEH_ESPCS_UPPER`](const@FEH_ESPCS_UPPER).
+pub enum FehEspcsUpper {}
+
+impl crate::ColumnSpec for FehEspcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_espcs_upper";
+}
 
 /// Quality flag of the adopted ELS class label from ESP-ELS
-pub const FLAGS_ESPELS_CLASSLABEL: crate::Column<Table, String> =
-    crate::Column::new("flags_espels_classlabel");
+///
+/// Type: `String`
+pub const FLAGS_ESPELS_CLASSLABEL: crate::Column<FlagsEspelsClasslabel> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_ESPELS_CLASSLABEL`](const@FLAGS_ESPELS_CLASSLABEL).
+pub enum FlagsEspelsClasslabel {}
+
+impl crate::ColumnSpec for FlagsEspelsClasslabel {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flags_espels_classlabel";
+}
 
 /// Surface gravity from ESP-CS assuming a magnetospheric accretion model
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_ESPCS: crate::Column<Table, f32> = crate::Column::new("logg_espcs");
+///
+/// Type: `f32`
+pub const LOGG_ESPCS: crate::Column<LoggEspcs> = crate::Column::new();
+
+/// Identifies the column [`LOGG_ESPCS`](const@LOGG_ESPCS).
+pub enum LoggEspcs {}
+
+impl crate::ColumnSpec for LoggEspcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_espcs";
+}
 
 /// Lower confidence level (16% )of surface gravity from ESP-CS
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_ESPCS_LOWER: crate::Column<Table, f32> = crate::Column::new("logg_espcs_lower");
+///
+/// Type: `f32`
+pub const LOGG_ESPCS_LOWER: crate::Column<LoggEspcsLower> = crate::Column::new();
+
+/// Identifies the column [`LOGG_ESPCS_LOWER`](const@LOGG_ESPCS_LOWER).
+pub enum LoggEspcsLower {}
+
+impl crate::ColumnSpec for LoggEspcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_espcs_lower";
+}
 
 /// Upper confidence level (84%) of surface gravity from ESP-CS
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_ESPCS_UPPER: crate::Column<Table, f32> = crate::Column::new("logg_espcs_upper");
+///
+/// Type: `f32`
+pub const LOGG_ESPCS_UPPER: crate::Column<LoggEspcsUpper> = crate::Column::new();
+
+/// Identifies the column [`LOGG_ESPCS_UPPER`](const@LOGG_ESPCS_UPPER).
+pub enum LoggEspcsUpper {}
+
+impl crate::ColumnSpec for LoggEspcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_espcs_upper";
+}
 
 /// Log10 of Mass accretion rate from ESP-CS
 ///
 /// Unit: solMass.yr\*\*-1
-pub const MASSACCRRATE_ESPCS: crate::Column<Table, f32> = crate::Column::new("massaccrrate_espcs");
+///
+/// Type: `f32`
+pub const MASSACCRRATE_ESPCS: crate::Column<MassaccrrateEspcs> = crate::Column::new();
+
+/// Identifies the column [`MASSACCRRATE_ESPCS`](const@MASSACCRRATE_ESPCS).
+pub enum MassaccrrateEspcs {}
+
+impl crate::ColumnSpec for MassaccrrateEspcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "massaccrrate_espcs";
+}
 
 /// Lower confidence level (16%) of Log10 of mass accretion rate from ESP-CS
 ///
 /// Unit: solMass.yr\*\*-1
-pub const MASSACCRRATE_ESPCS_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("massaccrrate_espcs_lower");
+///
+/// Type: `f32`
+pub const MASSACCRRATE_ESPCS_LOWER: crate::Column<MassaccrrateEspcsLower> = crate::Column::new();
+
+/// Identifies the column [`MASSACCRRATE_ESPCS_LOWER`](const@MASSACCRRATE_ESPCS_LOWER).
+pub enum MassaccrrateEspcsLower {}
+
+impl crate::ColumnSpec for MassaccrrateEspcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "massaccrrate_espcs_lower";
+}
 
 /// Upper confidence level(84%) of Log10 of mass accretion rate from ESP-CS
 ///
 /// Unit: solMass.yr\*\*-1
-pub const MASSACCRRATE_ESPCS_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("massaccrrate_espcs_upper");
+///
+/// Type: `f32`
+pub const MASSACCRRATE_ESPCS_UPPER: crate::Column<MassaccrrateEspcsUpper> = crate::Column::new();
+
+/// Identifies the column [`MASSACCRRATE_ESPCS_UPPER`](const@MASSACCRRATE_ESPCS_UPPER).
+pub enum MassaccrrateEspcsUpper {}
+
+impl crate::ColumnSpec for MassaccrrateEspcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "massaccrrate_espcs_upper";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Effective temperature from ESP-CS assuming a magnetospheric accretion model
 ///
 /// Unit: K
-pub const TEFF_ESPCS: crate::Column<Table, f32> = crate::Column::new("teff_espcs");
+///
+/// Type: `f32`
+pub const TEFF_ESPCS: crate::Column<TeffEspcs> = crate::Column::new();
+
+/// Identifies the column [`TEFF_ESPCS`](const@TEFF_ESPCS).
+pub enum TeffEspcs {}
+
+impl crate::ColumnSpec for TeffEspcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_espcs";
+}
 
 /// Lower confidence level (16%) of effective temperature from ESP-CS
 ///
 /// Unit: K
-pub const TEFF_ESPCS_LOWER: crate::Column<Table, f32> = crate::Column::new("teff_espcs_lower");
+///
+/// Type: `f32`
+pub const TEFF_ESPCS_LOWER: crate::Column<TeffEspcsLower> = crate::Column::new();
+
+/// Identifies the column [`TEFF_ESPCS_LOWER`](const@TEFF_ESPCS_LOWER).
+pub enum TeffEspcsLower {}
+
+impl crate::ColumnSpec for TeffEspcsLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_espcs_lower";
+}
 
 /// Upper confidence level (84%) of effective temperature from ESP-CS
 ///
 /// Unit: K
-pub const TEFF_ESPCS_UPPER: crate::Column<Table, f32> = crate::Column::new("teff_espcs_upper");
+///
+/// Type: `f32`
+pub const TEFF_ESPCS_UPPER: crate::Column<TeffEspcsUpper> = crate::Column::new();
+
+/// Identifies the column [`TEFF_ESPCS_UPPER`](const@TEFF_ESPCS_UPPER).
+pub enum TeffEspcsUpper {}
+
+impl crate::ColumnSpec for TeffEspcsUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_espcs_upper";
+}

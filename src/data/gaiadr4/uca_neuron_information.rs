@@ -15,99 +15,395 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Squared Euclidean distance between the centroid XP spectrum and the neuron XP prototype
-pub const CENTROID_DISTANCE: crate::Column<Table, f32> = crate::Column::new("centroid_distance");
+///
+/// Type: `f32`
+pub const CENTROID_DISTANCE: crate::Column<CentroidDistance> = crate::Column::new();
+
+/// Identifies the column [`CENTROID_DISTANCE`](const@CENTROID_DISTANCE).
+pub enum CentroidDistance {}
+
+impl crate::ColumnSpec for CentroidDistance {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "centroid_distance";
+}
 
 /// Identifier of the Gaia source that minimizes the classification distance to the neuron
-pub const CENTROID_ID: crate::Column<Table, i64> = crate::Column::new("centroid_id");
+///
+/// Type: `i64`
+pub const CENTROID_ID: crate::Column<CentroidId> = crate::Column::new();
+
+/// Identifies the column [`CENTROID_ID`](const@CENTROID_ID).
+pub enum CentroidId {}
+
+impl crate::ColumnSpec for CentroidId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "centroid_id";
+}
 
 /// Astronomical class estimated for the neuron
-pub const CLASSLABEL: crate::Column<Table, String> = crate::Column::new("classlabel");
+///
+/// Type: `String`
+pub const CLASSLABEL: crate::Column<Classlabel> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL`](const@CLASSLABEL).
+pub enum Classlabel {}
+
+impl crate::ColumnSpec for Classlabel {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel";
+}
 
 /// Full Width at Half Maximum value for the intra-neuron distance distribution
-pub const DISTANCE_FWHM: crate::Column<Table, f32> = crate::Column::new("distance_fwhm");
+///
+/// Type: `f32`
+pub const DISTANCE_FWHM: crate::Column<DistanceFwhm> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_FWHM`](const@DISTANCE_FWHM).
+pub enum DistanceFwhm {}
+
+impl crate::ColumnSpec for DistanceFwhm {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_fwhm";
+}
 
 /// Normalized FWHM value for the intra-neuron distance distribution
-pub const DISTANCE_FWHM_NORM: crate::Column<Table, f32> = crate::Column::new("distance_fwhm_norm");
+///
+/// Type: `f32`
+pub const DISTANCE_FWHM_NORM: crate::Column<DistanceFwhmNorm> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_FWHM_NORM`](const@DISTANCE_FWHM_NORM).
+pub enum DistanceFwhmNorm {}
+
+impl crate::ColumnSpec for DistanceFwhmNorm {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_fwhm_norm";
+}
 
 /// Inter-Quartile Range value for the intra-neuron distance distribution
-pub const DISTANCE_I_Q_R: crate::Column<Table, f32> = crate::Column::new("distance_i_q_r");
+///
+/// Type: `f32`
+pub const DISTANCE_I_Q_R: crate::Column<DistanceIQR> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_I_Q_R`](const@DISTANCE_I_Q_R).
+pub enum DistanceIQR {}
+
+impl crate::ColumnSpec for DistanceIQR {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_i_q_r";
+}
 
 /// Kurtosis value for the intra-neuron distance distribution
-pub const DISTANCE_KURTOSIS: crate::Column<Table, f32> = crate::Column::new("distance_kurtosis");
+///
+/// Type: `f32`
+pub const DISTANCE_KURTOSIS: crate::Column<DistanceKurtosis> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_KURTOSIS`](const@DISTANCE_KURTOSIS).
+pub enum DistanceKurtosis {}
+
+impl crate::ColumnSpec for DistanceKurtosis {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_kurtosis";
+}
 
 /// 25th percentile value for the intra-neuron distance distribution
-pub const DISTANCE_PERCENTILE25: crate::Column<Table, f32> =
-    crate::Column::new("distance_percentile25");
+///
+/// Type: `f32`
+pub const DISTANCE_PERCENTILE25: crate::Column<DistancePercentile25> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_PERCENTILE25`](const@DISTANCE_PERCENTILE25).
+pub enum DistancePercentile25 {}
+
+impl crate::ColumnSpec for DistancePercentile25 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_percentile25";
+}
 
 /// 50th percentile value for the intra-neuron distance distribution
-pub const DISTANCE_PERCENTILE50: crate::Column<Table, f32> =
-    crate::Column::new("distance_percentile50");
+///
+/// Type: `f32`
+pub const DISTANCE_PERCENTILE50: crate::Column<DistancePercentile50> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_PERCENTILE50`](const@DISTANCE_PERCENTILE50).
+pub enum DistancePercentile50 {}
+
+impl crate::ColumnSpec for DistancePercentile50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_percentile50";
+}
 
 /// 68th percentile value for the intra-neuron distance distribution
-pub const DISTANCE_PERCENTILE68: crate::Column<Table, f32> =
-    crate::Column::new("distance_percentile68");
+///
+/// Type: `f32`
+pub const DISTANCE_PERCENTILE68: crate::Column<DistancePercentile68> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_PERCENTILE68`](const@DISTANCE_PERCENTILE68).
+pub enum DistancePercentile68 {}
+
+impl crate::ColumnSpec for DistancePercentile68 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_percentile68";
+}
 
 /// 75th percentile value for the intra-neuron distance distribution
-pub const DISTANCE_PERCENTILE75: crate::Column<Table, f32> =
-    crate::Column::new("distance_percentile75");
+///
+/// Type: `f32`
+pub const DISTANCE_PERCENTILE75: crate::Column<DistancePercentile75> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_PERCENTILE75`](const@DISTANCE_PERCENTILE75).
+pub enum DistancePercentile75 {}
+
+impl crate::ColumnSpec for DistancePercentile75 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_percentile75";
+}
 
 /// 95th percentile value for the intra-neuron distance distribution
-pub const DISTANCE_PERCENTILE95: crate::Column<Table, f32> =
-    crate::Column::new("distance_percentile95");
+///
+/// Type: `f32`
+pub const DISTANCE_PERCENTILE95: crate::Column<DistancePercentile95> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_PERCENTILE95`](const@DISTANCE_PERCENTILE95).
+pub enum DistancePercentile95 {}
+
+impl crate::ColumnSpec for DistancePercentile95 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_percentile95";
+}
 
 /// Skewness value for the intra-neuron distance distribution
-pub const DISTANCE_SKEW: crate::Column<Table, f32> = crate::Column::new("distance_skew");
+///
+/// Type: `f32`
+pub const DISTANCE_SKEW: crate::Column<DistanceSkew> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_SKEW`](const@DISTANCE_SKEW).
+pub enum DistanceSkew {}
+
+impl crate::ColumnSpec for DistanceSkew {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_skew";
+}
 
 /// Number of sources populating the neuron
-pub const HITS: crate::Column<Table, i32> = crate::Column::new("hits");
+///
+/// Type: `i32`
+pub const HITS: crate::Column<Hits> = crate::Column::new();
+
+/// Identifies the column [`HITS`](const@HITS).
+pub enum Hits {}
+
+impl crate::ColumnSpec for Hits {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "hits";
+}
 
 /// Maximum value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
-pub const INTER_NEURON_DISTANCE_MAX: crate::Column<Table, f32> =
-    crate::Column::new("inter_neuron_distance_max");
+///
+/// Type: `f32`
+pub const INTER_NEURON_DISTANCE_MAX: crate::Column<InterNeuronDistanceMax> = crate::Column::new();
+
+/// Identifies the column [`INTER_NEURON_DISTANCE_MAX`](const@INTER_NEURON_DISTANCE_MAX).
+pub enum InterNeuronDistanceMax {}
+
+impl crate::ColumnSpec for InterNeuronDistanceMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "inter_neuron_distance_max";
+}
 
 /// Mean value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
-pub const INTER_NEURON_DISTANCE_MEAN: crate::Column<Table, f32> =
-    crate::Column::new("inter_neuron_distance_mean");
+///
+/// Type: `f32`
+pub const INTER_NEURON_DISTANCE_MEAN: crate::Column<InterNeuronDistanceMean> = crate::Column::new();
+
+/// Identifies the column [`INTER_NEURON_DISTANCE_MEAN`](const@INTER_NEURON_DISTANCE_MEAN).
+pub enum InterNeuronDistanceMean {}
+
+impl crate::ColumnSpec for InterNeuronDistanceMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "inter_neuron_distance_mean";
+}
 
 /// Minimum value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
-pub const INTER_NEURON_DISTANCE_MIN: crate::Column<Table, f32> =
-    crate::Column::new("inter_neuron_distance_min");
+///
+/// Type: `f32`
+pub const INTER_NEURON_DISTANCE_MIN: crate::Column<InterNeuronDistanceMin> = crate::Column::new();
+
+/// Identifies the column [`INTER_NEURON_DISTANCE_MIN`](const@INTER_NEURON_DISTANCE_MIN).
+pub enum InterNeuronDistanceMin {}
+
+impl crate::ColumnSpec for InterNeuronDistanceMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "inter_neuron_distance_min";
+}
 
 /// Standard deviation of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
-pub const INTER_NEURON_DISTANCE_STD_DEV: crate::Column<Table, f32> =
-    crate::Column::new("inter_neuron_distance_std_dev");
+///
+/// Type: `f32`
+pub const INTER_NEURON_DISTANCE_STD_DEV: crate::Column<InterNeuronDistanceStdDev> =
+    crate::Column::new();
+
+/// Identifies the column [`INTER_NEURON_DISTANCE_STD_DEV`](const@INTER_NEURON_DISTANCE_STD_DEV).
+pub enum InterNeuronDistanceStdDev {}
+
+impl crate::ColumnSpec for InterNeuronDistanceStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "inter_neuron_distance_std_dev";
+}
 
 /// Maximum squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
-pub const INTRA_NEURON_DISTANCE_MAX: crate::Column<Table, f32> =
-    crate::Column::new("intra_neuron_distance_max");
+///
+/// Type: `f32`
+pub const INTRA_NEURON_DISTANCE_MAX: crate::Column<IntraNeuronDistanceMax> = crate::Column::new();
+
+/// Identifies the column [`INTRA_NEURON_DISTANCE_MAX`](const@INTRA_NEURON_DISTANCE_MAX).
+pub enum IntraNeuronDistanceMax {}
+
+impl crate::ColumnSpec for IntraNeuronDistanceMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "intra_neuron_distance_max";
+}
 
 /// Mean value of the squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
-pub const INTRA_NEURON_DISTANCE_MEAN: crate::Column<Table, f32> =
-    crate::Column::new("intra_neuron_distance_mean");
+///
+/// Type: `f32`
+pub const INTRA_NEURON_DISTANCE_MEAN: crate::Column<IntraNeuronDistanceMean> = crate::Column::new();
+
+/// Identifies the column [`INTRA_NEURON_DISTANCE_MEAN`](const@INTRA_NEURON_DISTANCE_MEAN).
+pub enum IntraNeuronDistanceMean {}
+
+impl crate::ColumnSpec for IntraNeuronDistanceMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "intra_neuron_distance_mean";
+}
 
 /// Minimum squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
-pub const INTRA_NEURON_DISTANCE_MIN: crate::Column<Table, f32> =
-    crate::Column::new("intra_neuron_distance_min");
+///
+/// Type: `f32`
+pub const INTRA_NEURON_DISTANCE_MIN: crate::Column<IntraNeuronDistanceMin> = crate::Column::new();
+
+/// Identifies the column [`INTRA_NEURON_DISTANCE_MIN`](const@INTRA_NEURON_DISTANCE_MIN).
+pub enum IntraNeuronDistanceMin {}
+
+impl crate::ColumnSpec for IntraNeuronDistanceMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "intra_neuron_distance_min";
+}
 
 /// Standard deviation of the squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
-pub const INTRA_NEURON_DISTANCE_STD_DEV: crate::Column<Table, f32> =
-    crate::Column::new("intra_neuron_distance_std_dev");
+///
+/// Type: `f32`
+pub const INTRA_NEURON_DISTANCE_STD_DEV: crate::Column<IntraNeuronDistanceStdDev> =
+    crate::Column::new();
+
+/// Identifies the column [`INTRA_NEURON_DISTANCE_STD_DEV`](const@INTRA_NEURON_DISTANCE_STD_DEV).
+pub enum IntraNeuronDistanceStdDev {}
+
+impl crate::ColumnSpec for IntraNeuronDistanceStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "intra_neuron_distance_std_dev";
+}
 
 /// Column index of the neuron in the Self-Organised Map lattice
-pub const NEURON_COLUMN_INDEX: crate::Column<Table, i16> =
-    crate::Column::new("neuron_column_index");
+///
+/// Type: `i16`
+pub const NEURON_COLUMN_INDEX: crate::Column<NeuronColumnIndex> = crate::Column::new();
+
+/// Identifies the column [`NEURON_COLUMN_INDEX`](const@NEURON_COLUMN_INDEX).
+pub enum NeuronColumnIndex {}
+
+impl crate::ColumnSpec for NeuronColumnIndex {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "neuron_column_index";
+}
 
 /// Neuron identifier
-pub const NEURON_ID: crate::Column<Table, i64> = crate::Column::new("neuron_id");
+///
+/// Type: `i64`
+pub const NEURON_ID: crate::Column<NeuronId> = crate::Column::new();
+
+/// Identifies the column [`NEURON_ID`](const@NEURON_ID).
+pub enum NeuronId {}
+
+impl crate::ColumnSpec for NeuronId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "neuron_id";
+}
 
 /// Row index of the neuron in the Self-Organised Map lattice
-pub const NEURON_ROW_INDEX: crate::Column<Table, i16> = crate::Column::new("neuron_row_index");
+///
+/// Type: `i16`
+pub const NEURON_ROW_INDEX: crate::Column<NeuronRowIndex> = crate::Column::new();
+
+/// Identifies the column [`NEURON_ROW_INDEX`](const@NEURON_ROW_INDEX).
+pub enum NeuronRowIndex {}
+
+impl crate::ColumnSpec for NeuronRowIndex {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "neuron_row_index";
+}
 
 /// Quality category assigned to the neuron, where 0 corresponds to the most homogeneous neurons and 6 to the most heterogeneous ones
-pub const QUALITY_CATEGORY: crate::Column<Table, i16> = crate::Column::new("quality_category");
+///
+/// Type: `i16`
+pub const QUALITY_CATEGORY: crate::Column<QualityCategory> = crate::Column::new();
+
+/// Identifies the column [`QUALITY_CATEGORY`](const@QUALITY_CATEGORY).
+pub enum QualityCategory {}
+
+impl crate::ColumnSpec for QualityCategory {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "quality_category";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Self-Organised Map identifier
-pub const SOM_ID: crate::Column<Table, i64> = crate::Column::new("som_id");
+///
+/// Type: `i64`
+pub const SOM_ID: crate::Column<SomId> = crate::Column::new();
+
+/// Identifies the column [`SOM_ID`](const@SOM_ID).
+pub enum SomId {}
+
+impl crate::ColumnSpec for SomId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "som_id";
+}

@@ -15,27 +15,102 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Column index of the neuron in the Self-Organised Map lattice
-pub const NEURON_COLUMN_INDEX: crate::Column<Table, i16> =
-    crate::Column::new("neuron_column_index");
+///
+/// Type: `i16`
+pub const NEURON_COLUMN_INDEX: crate::Column<NeuronColumnIndex> = crate::Column::new();
+
+/// Identifies the column [`NEURON_COLUMN_INDEX`](const@NEURON_COLUMN_INDEX).
+pub enum NeuronColumnIndex {}
+
+impl crate::ColumnSpec for NeuronColumnIndex {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "neuron_column_index";
+}
 
 /// Neuron identifier
-pub const NEURON_ID: crate::Column<Table, i64> = crate::Column::new("neuron_id");
+///
+/// Type: `i64`
+pub const NEURON_ID: crate::Column<NeuronId> = crate::Column::new();
+
+/// Identifies the column [`NEURON_ID`](const@NEURON_ID).
+pub enum NeuronId {}
+
+impl crate::ColumnSpec for NeuronId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "neuron_id";
+}
 
 /// Row index of the neuron in the Self-Organised Map lattice
-pub const NEURON_ROW_INDEX: crate::Column<Table, i16> = crate::Column::new("neuron_row_index");
+///
+/// Type: `i16`
+pub const NEURON_ROW_INDEX: crate::Column<NeuronRowIndex> = crate::Column::new();
+
+/// Identifies the column [`NEURON_ROW_INDEX`](const@NEURON_ROW_INDEX).
+pub enum NeuronRowIndex {}
+
+impl crate::ColumnSpec for NeuronRowIndex {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "neuron_row_index";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Self-Organised Map identifier
-pub const SOM_ID: crate::Column<Table, i64> = crate::Column::new("som_id");
+///
+/// Type: `i64`
+pub const SOM_ID: crate::Column<SomId> = crate::Column::new();
+
+/// Identifies the column [`SOM_ID`](const@SOM_ID).
+pub enum SomId {}
+
+impl crate::ColumnSpec for SomId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "som_id";
+}
 
 /// Normalised flux for the preprocessed XP spectrum that best represents the neuron
-pub const XP_SPECTRUM_PROTOTYPE_FLUX: crate::Column<Table, f32> =
-    crate::Column::new("xp_spectrum_prototype_flux");
+///
+/// Type: `f32`
+pub const XP_SPECTRUM_PROTOTYPE_FLUX: crate::Column<XpSpectrumPrototypeFlux> = crate::Column::new();
+
+/// Identifies the column [`XP_SPECTRUM_PROTOTYPE_FLUX`](const@XP_SPECTRUM_PROTOTYPE_FLUX).
+pub enum XpSpectrumPrototypeFlux {}
+
+impl crate::ColumnSpec for XpSpectrumPrototypeFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "xp_spectrum_prototype_flux";
+}
 
 /// Wavelength associated with the XP spectrum flux values
 ///
 /// Unit: nm
-pub const XP_SPECTRUM_PROTOTYPE_WAVELENGTH: crate::Column<Table, f32> =
-    crate::Column::new("xp_spectrum_prototype_wavelength");
+///
+/// Type: `f32`
+pub const XP_SPECTRUM_PROTOTYPE_WAVELENGTH: crate::Column<XpSpectrumPrototypeWavelength> =
+    crate::Column::new();
+
+/// Identifies the column [`XP_SPECTRUM_PROTOTYPE_WAVELENGTH`](const@XP_SPECTRUM_PROTOTYPE_WAVELENGTH).
+pub enum XpSpectrumPrototypeWavelength {}
+
+impl crate::ColumnSpec for XpSpectrumPrototypeWavelength {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "xp_spectrum_prototype_wavelength";
+}

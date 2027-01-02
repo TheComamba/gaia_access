@@ -15,165 +15,757 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Name of the best class from this classifier
-pub const CLASSIFIER_BEST_CLASS_NAME: crate::Column<Table, String> =
-    crate::Column::new("classifier_best_class_name");
+///
+/// Type: `String`
+pub const CLASSIFIER_BEST_CLASS_NAME: crate::Column<ClassifierBestClassName> = crate::Column::new();
+
+/// Identifies the column [`CLASSIFIER_BEST_CLASS_NAME`](const@CLASSIFIER_BEST_CLASS_NAME).
+pub enum ClassifierBestClassName {}
+
+impl crate::ColumnSpec for ClassifierBestClassName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classifier_best_class_name";
+}
 
 /// Probability of the best class from this classifier
-pub const CLASSIFIER_BEST_CLASS_PROB: crate::Column<Table, f32> =
-    crate::Column::new("classifier_best_class_prob");
+///
+/// Type: `f32`
+pub const CLASSIFIER_BEST_CLASS_PROB: crate::Column<ClassifierBestClassProb> = crate::Column::new();
+
+/// Identifies the column [`CLASSIFIER_BEST_CLASS_PROB`](const@CLASSIFIER_BEST_CLASS_PROB).
+pub enum ClassifierBestClassProb {}
+
+impl crate::ColumnSpec for ClassifierBestClassProb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classifier_best_class_prob";
+}
 
 /// Classifier name used to produce this result
-pub const CLASSIFIER_NAME: crate::Column<Table, String> = crate::Column::new("classifier_name");
+///
+/// Type: `String`
+pub const CLASSIFIER_NAME: crate::Column<ClassifierName> = crate::Column::new();
+
+/// Identifies the column [`CLASSIFIER_NAME`](const@CLASSIFIER_NAME).
+pub enum ClassifierName {}
+
+impl crate::ColumnSpec for ClassifierName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classifier_name";
+}
 
 /// Classifier probability of source being an anomalous Cepheid
-pub const PROB_ACEP: crate::Column<Table, f32> = crate::Column::new("prob_acep");
+///
+/// Type: `f32`
+pub const PROB_ACEP: crate::Column<ProbAcep> = crate::Column::new();
+
+/// Identifies the column [`PROB_ACEP`](const@PROB_ACEP).
+pub enum ProbAcep {}
+
+impl crate::ColumnSpec for ProbAcep {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_acep";
+}
 
 /// Classifier probability of source being an Alpha2 Canum Venaticorum-type star
-pub const PROB_ACV: crate::Column<Table, f32> = crate::Column::new("prob_acv");
+///
+/// Type: `f32`
+pub const PROB_ACV: crate::Column<ProbAcv> = crate::Column::new();
+
+/// Identifies the column [`PROB_ACV`](const@PROB_ACV).
+pub enum ProbAcv {}
+
+impl crate::ColumnSpec for ProbAcv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_acv";
+}
 
 /// Classifier probability of source being an Alpha Cygni-type star
-pub const PROB_ACYG: crate::Column<Table, f32> = crate::Column::new("prob_acyg");
+///
+/// Type: `f32`
+pub const PROB_ACYG: crate::Column<ProbAcyg> = crate::Column::new();
+
+/// Identifies the column [`PROB_ACYG`](const@PROB_ACYG).
+pub enum ProbAcyg {}
+
+impl crate::ColumnSpec for ProbAcyg {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_acyg";
+}
 
 /// Classifier probability of source being an Active Galactic Nucleus (including Quasars and Blazars).
-pub const PROB_AGN: crate::Column<Table, f32> = crate::Column::new("prob_agn");
+///
+/// Type: `f32`
+pub const PROB_AGN: crate::Column<ProbAgn> = crate::Column::new();
+
+/// Identifies the column [`PROB_AGN`](const@PROB_AGN).
+pub enum ProbAgn {}
+
+impl crate::ColumnSpec for ProbAgn {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_agn";
+}
 
 /// Classifier probability of source being an anomalous double-mode RR Lyrae star
-pub const PROB_ARRD: crate::Column<Table, f32> = crate::Column::new("prob_arrd");
+///
+/// Type: `f32`
+pub const PROB_ARRD: crate::Column<ProbArrd> = crate::Column::new();
+
+/// Identifies the column [`PROB_ARRD`](const@PROB_ARRD).
+pub enum ProbArrd {}
+
+impl crate::ColumnSpec for ProbArrd {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_arrd";
+}
 
 /// Classifier probability of source being a Beta Cephei-type star
-pub const PROB_BCEP: crate::Column<Table, f32> = crate::Column::new("prob_bcep");
+///
+/// Type: `f32`
+pub const PROB_BCEP: crate::Column<ProbBcep> = crate::Column::new();
+
+/// Identifies the column [`PROB_BCEP`](const@PROB_BCEP).
+pub enum ProbBcep {}
+
+impl crate::ColumnSpec for ProbBcep {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_bcep";
+}
 
 /// Classifier probability of source being a B-type emission line or Gamma Cassiopeiae-type star
-pub const PROB_BE_GCAS: crate::Column<Table, f32> = crate::Column::new("prob_be_gcas");
+///
+/// Type: `f32`
+pub const PROB_BE_GCAS: crate::Column<ProbBeGcas> = crate::Column::new();
+
+/// Identifies the column [`PROB_BE_GCAS`](const@PROB_BE_GCAS).
+pub enum ProbBeGcas {}
+
+impl crate::ColumnSpec for ProbBeGcas {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_be_gcas";
+}
 
 /// Classifier probability of source being a blue large-amplitude pulsator
-pub const PROB_BLAP: crate::Column<Table, f32> = crate::Column::new("prob_blap");
+///
+/// Type: `f32`
+pub const PROB_BLAP: crate::Column<ProbBlap> = crate::Column::new();
+
+/// Identifies the column [`PROB_BLAP`](const@PROB_BLAP).
+pub enum ProbBlap {}
+
+impl crate::ColumnSpec for ProbBlap {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_blap";
+}
 
 /// Classifier probability of source being a blazar
-pub const PROB_BLAZAR: crate::Column<Table, f32> = crate::Column::new("prob_blazar");
+///
+/// Type: `f32`
+pub const PROB_BLAZAR: crate::Column<ProbBlazar> = crate::Column::new();
+
+/// Identifies the column [`PROB_BLAZAR`](const@PROB_BLAZAR).
+pub enum ProbBlazar {}
+
+impl crate::ColumnSpec for ProbBlazar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_blazar";
+}
 
 /// Classifier probability of source being a Cepheid
-pub const PROB_CEP: crate::Column<Table, f32> = crate::Column::new("prob_cep");
+///
+/// Type: `f32`
+pub const PROB_CEP: crate::Column<ProbCep> = crate::Column::new();
+
+/// Identifies the column [`PROB_CEP`](const@PROB_CEP).
+pub enum ProbCep {}
+
+impl crate::ColumnSpec for ProbCep {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_cep";
+}
 
 /// Classifier probability of source being a chemically peculiar variable star
-pub const PROB_CP: crate::Column<Table, f32> = crate::Column::new("prob_cp");
+///
+/// Type: `f32`
+pub const PROB_CP: crate::Column<ProbCp> = crate::Column::new();
+
+/// Identifies the column [`PROB_CP`](const@PROB_CP).
+pub enum ProbCp {}
+
+impl crate::ColumnSpec for ProbCp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_cp";
+}
 
 /// Classifier probability of source being a cataclysmic variable
-pub const PROB_CV: crate::Column<Table, f32> = crate::Column::new("prob_cv");
+///
+/// Type: `f32`
+pub const PROB_CV: crate::Column<ProbCv> = crate::Column::new();
+
+/// Identifies the column [`PROB_CV`](const@PROB_CV).
+pub enum ProbCv {}
+
+impl crate::ColumnSpec for ProbCv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_cv";
+}
 
 /// Classifier probability of source being a Delta Cephei-type star (classical Cepheid)
-pub const PROB_DCEP: crate::Column<Table, f32> = crate::Column::new("prob_dcep");
+///
+/// Type: `f32`
+pub const PROB_DCEP: crate::Column<ProbDcep> = crate::Column::new();
+
+/// Identifies the column [`PROB_DCEP`](const@PROB_DCEP).
+pub enum ProbDcep {}
+
+impl crate::ColumnSpec for ProbDcep {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_dcep";
+}
 
 /// Classifier probability of source being a Delta Scuti or SX Phoenicis-type star
-pub const PROB_DSCT_SXPHE: crate::Column<Table, f32> = crate::Column::new("prob_dsct_sxphe");
+///
+/// Type: `f32`
+pub const PROB_DSCT_SXPHE: crate::Column<ProbDsctSxphe> = crate::Column::new();
+
+/// Identifies the column [`PROB_DSCT_SXPHE`](const@PROB_DSCT_SXPHE).
+pub enum ProbDsctSxphe {}
+
+impl crate::ColumnSpec for ProbDsctSxphe {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_dsct_sxphe";
+}
 
 /// Classifier probability of source being a Beta Persei (Algol) or Beta Lyrae-type eclipsing binary
-pub const PROB_EA_EB: crate::Column<Table, f32> = crate::Column::new("prob_ea_eb");
+///
+/// Type: `f32`
+pub const PROB_EA_EB: crate::Column<ProbEaEb> = crate::Column::new();
+
+/// Identifies the column [`PROB_EA_EB`](const@PROB_EA_EB).
+pub enum ProbEaEb {}
+
+impl crate::ColumnSpec for ProbEaEb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_ea_eb";
+}
 
 /// Classifier probability of source being an eclipsing binary of type Beta Persei (Algol), Beta Lyrae, or W Ursae Majori
-pub const PROB_ECL: crate::Column<Table, f32> = crate::Column::new("prob_ecl");
+///
+/// Type: `f32`
+pub const PROB_ECL: crate::Column<ProbEcl> = crate::Column::new();
+
+/// Identifies the column [`PROB_ECL`](const@PROB_ECL).
+pub enum ProbEcl {}
+
+impl crate::ColumnSpec for ProbEcl {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_ecl";
+}
 
 /// Classifier probability of source being a rotating ellipsoidal star
-pub const PROB_ELL: crate::Column<Table, f32> = crate::Column::new("prob_ell");
+///
+/// Type: `f32`
+pub const PROB_ELL: crate::Column<ProbEll> = crate::Column::new();
+
+/// Identifies the column [`PROB_ELL`](const@PROB_ELL).
+pub enum ProbEll {}
+
+impl crate::ColumnSpec for ProbEll {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_ell";
+}
 
 /// Classifier probability of source being a star with a transiting planet
-pub const PROB_EP: crate::Column<Table, f32> = crate::Column::new("prob_ep");
+///
+/// Type: `f32`
+pub const PROB_EP: crate::Column<ProbEp> = crate::Column::new();
+
+/// Identifies the column [`PROB_EP`](const@PROB_EP).
+pub enum ProbEp {}
+
+impl crate::ColumnSpec for ProbEp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_ep";
+}
 
 /// Classifier probability of source being a W Ursae Majoris-type eclipsing binary
-pub const PROB_EW: crate::Column<Table, f32> = crate::Column::new("prob_ew");
+///
+/// Type: `f32`
+pub const PROB_EW: crate::Column<ProbEw> = crate::Column::new();
+
+/// Identifies the column [`PROB_EW`](const@PROB_EW).
+pub enum ProbEw {}
+
+impl crate::ColumnSpec for ProbEw {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_ew";
+}
 
 /// Classifier probability of source being a galaxy
-pub const PROB_GALAXY: crate::Column<Table, f32> = crate::Column::new("prob_galaxy");
+///
+/// Type: `f32`
+pub const PROB_GALAXY: crate::Column<ProbGalaxy> = crate::Column::new();
+
+/// Identifies the column [`PROB_GALAXY`](const@PROB_GALAXY).
+pub enum ProbGalaxy {}
+
+impl crate::ColumnSpec for ProbGalaxy {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_galaxy";
+}
 
 /// Classifier probability of source being a Gamma Doradus-type star
-pub const PROB_GDOR: crate::Column<Table, f32> = crate::Column::new("prob_gdor");
+///
+/// Type: `f32`
+pub const PROB_GDOR: crate::Column<ProbGdor> = crate::Column::new();
+
+/// Identifies the column [`PROB_GDOR`](const@PROB_GDOR).
+pub enum ProbGdor {}
+
+impl crate::ColumnSpec for ProbGdor {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_gdor";
+}
 
 /// Classifier probability of source being a heartbeat star
-pub const PROB_HB: crate::Column<Table, f32> = crate::Column::new("prob_hb");
+///
+/// Type: `f32`
+pub const PROB_HB: crate::Column<ProbHb> = crate::Column::new();
+
+/// Identifies the column [`PROB_HB`](const@PROB_HB).
+pub enum ProbHb {}
+
+impl crate::ColumnSpec for ProbHb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_hb";
+}
 
 /// Classifier probability of source being a slow, irregular or insufficiently studied variable star
-pub const PROB_L: crate::Column<Table, f32> = crate::Column::new("prob_l");
+///
+/// Type: `f32`
+pub const PROB_L: crate::Column<ProbL> = crate::Column::new();
+
+/// Identifies the column [`PROB_L`](const@PROB_L).
+pub enum ProbL {}
+
+impl crate::ColumnSpec for ProbL {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_l";
+}
 
 /// Classifier probability of source being a Long-Period Variable star of type semiregular, omicron Ceti (Mira), Small Amplitude Red Giant, or long secondary period
-pub const PROB_LPV: crate::Column<Table, f32> = crate::Column::new("prob_lpv");
+///
+/// Type: `f32`
+pub const PROB_LPV: crate::Column<ProbLpv> = crate::Column::new();
+
+/// Identifies the column [`PROB_LPV`](const@PROB_LPV).
+pub enum ProbLpv {}
+
+impl crate::ColumnSpec for ProbLpv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_lpv";
+}
 
 /// Classifier probability of source being an Omicron Ceti-type star (Mira).
-pub const PROB_M: crate::Column<Table, f32> = crate::Column::new("prob_m");
+///
+/// Type: `f32`
+pub const PROB_M: crate::Column<ProbM> = crate::Column::new();
+
+/// Identifies the column [`PROB_M`](const@PROB_M).
+pub enum ProbM {}
+
+impl crate::ColumnSpec for ProbM {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_m";
+}
 
 /// Classifier probability of source being a star with a microlensing event
-pub const PROB_MICROLENSING: crate::Column<Table, f32> = crate::Column::new("prob_microlensing");
+///
+/// Type: `f32`
+pub const PROB_MICROLENSING: crate::Column<ProbMicrolensing> = crate::Column::new();
+
+/// Identifies the column [`PROB_MICROLENSING`](const@PROB_MICROLENSING).
+pub enum ProbMicrolensing {}
+
+impl crate::ColumnSpec for ProbMicrolensing {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_microlensing";
+}
 
 /// Classifier probability of source being a nova
-pub const PROB_N: crate::Column<Table, f32> = crate::Column::new("prob_n");
+///
+/// Type: `f32`
+pub const PROB_N: crate::Column<ProbN> = crate::Column::new();
+
+/// Identifies the column [`PROB_N`](const@PROB_N).
+pub enum ProbN {}
+
+impl crate::ColumnSpec for ProbN {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_n";
+}
 
 /// Classifier probability of source being some other type, possibly unknown; see documentation for classifier
-pub const PROB_OTHER: crate::Column<Table, f32> = crate::Column::new("prob_other");
+///
+/// Type: `f32`
+pub const PROB_OTHER: crate::Column<ProbOther> = crate::Column::new();
+
+/// Identifies the column [`PROB_OTHER`](const@PROB_OTHER).
+pub enum ProbOther {}
+
+impl crate::ColumnSpec for ProbOther {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_other";
+}
 
 /// Classifier probability of source being an R Coronae Borealis-type star
-pub const PROB_RCB: crate::Column<Table, f32> = crate::Column::new("prob_rcb");
+///
+/// Type: `f32`
+pub const PROB_RCB: crate::Column<ProbRcb> = crate::Column::new();
+
+/// Identifies the column [`PROB_RCB`](const@PROB_RCB).
+pub enum ProbRcb {}
+
+impl crate::ColumnSpec for ProbRcb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_rcb";
+}
 
 /// Classifier probability of source being an RR Lyrae star
-pub const PROB_RR: crate::Column<Table, f32> = crate::Column::new("prob_rr");
+///
+/// Type: `f32`
+pub const PROB_RR: crate::Column<ProbRr> = crate::Column::new();
+
+/// Identifies the column [`PROB_RR`](const@PROB_RR).
+pub enum ProbRr {}
+
+impl crate::ColumnSpec for ProbRr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_rr";
+}
 
 /// Classifier probability of source being an RR Lyrae star in fundamental-mode pulsation.
-pub const PROB_RRAB: crate::Column<Table, f32> = crate::Column::new("prob_rrab");
+///
+/// Type: `f32`
+pub const PROB_RRAB: crate::Column<ProbRrab> = crate::Column::new();
+
+/// Identifies the column [`PROB_RRAB`](const@PROB_RRAB).
+pub enum ProbRrab {}
+
+impl crate::ColumnSpec for ProbRrab {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_rrab";
+}
 
 /// Classifier probability of source being an RR Lyrae star in first overtone pulsation.
-pub const PROB_RRC: crate::Column<Table, f32> = crate::Column::new("prob_rrc");
+///
+/// Type: `f32`
+pub const PROB_RRC: crate::Column<ProbRrc> = crate::Column::new();
+
+/// Identifies the column [`PROB_RRC`](const@PROB_RRC).
+pub enum ProbRrc {}
+
+impl crate::ColumnSpec for ProbRrc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_rrc";
+}
 
 /// Classifier probability of source being an RR Lyrae star in double-mode pulsation.
-pub const PROB_RRD: crate::Column<Table, f32> = crate::Column::new("prob_rrd");
+///
+/// Type: `f32`
+pub const PROB_RRD: crate::Column<ProbRrd> = crate::Column::new();
+
+/// Identifies the column [`PROB_RRD`](const@PROB_RRD).
+pub enum ProbRrd {}
+
+impl crate::ColumnSpec for ProbRrd {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_rrd";
+}
 
 /// Classifier probability of source being an RS Canum Venaticorum-type star
-pub const PROB_RS: crate::Column<Table, f32> = crate::Column::new("prob_rs");
+///
+/// Type: `f32`
+pub const PROB_RS: crate::Column<ProbRs> = crate::Column::new();
+
+/// Identifies the column [`PROB_RS`](const@PROB_RS).
+pub enum ProbRs {}
+
+impl crate::ColumnSpec for ProbRs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_rs";
+}
 
 /// Classifier probability of source being an RV Tauri-type variable star
-pub const PROB_RV: crate::Column<Table, f32> = crate::Column::new("prob_rv");
+///
+/// Type: `f32`
+pub const PROB_RV: crate::Column<ProbRv> = crate::Column::new();
+
+/// Identifies the column [`PROB_RV`](const@PROB_RV).
+pub enum ProbRv {}
+
+impl crate::ColumnSpec for ProbRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_rv";
+}
 
 /// Classifier probability of source being a short timescale variable
-pub const PROB_S: crate::Column<Table, f32> = crate::Column::new("prob_s");
+///
+/// Type: `f32`
+pub const PROB_S: crate::Column<ProbS> = crate::Column::new();
+
+/// Identifies the column [`PROB_S`](const@PROB_S).
+pub enum ProbS {}
+
+impl crate::ColumnSpec for ProbS {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_s";
+}
 
 /// Classifier probability of source being a subdwarf B-type variable star, such as V361 Hydrae or V1093 Herculis type
-pub const PROB_SDB: crate::Column<Table, f32> = crate::Column::new("prob_sdb");
+///
+/// Type: `f32`
+pub const PROB_SDB: crate::Column<ProbSdb> = crate::Column::new();
+
+/// Identifies the column [`PROB_SDB`](const@PROB_SDB).
+pub enum ProbSdb {}
+
+impl crate::ColumnSpec for ProbSdb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_sdb";
+}
 
 /// Classifier probability of source being an S Doradus-type star
-pub const PROB_SDOR: crate::Column<Table, f32> = crate::Column::new("prob_sdor");
+///
+/// Type: `f32`
+pub const PROB_SDOR: crate::Column<ProbSdor> = crate::Column::new();
+
+/// Identifies the column [`PROB_SDOR`](const@PROB_SDOR).
+pub enum ProbSdor {}
+
+impl crate::ColumnSpec for ProbSdor {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_sdor";
+}
 
 /// Classifier probability of source being a supernova
-pub const PROB_SN: crate::Column<Table, f32> = crate::Column::new("prob_sn");
+///
+/// Type: `f32`
+pub const PROB_SN: crate::Column<ProbSn> = crate::Column::new();
+
+/// Identifies the column [`PROB_SN`](const@PROB_SN).
+pub enum ProbSn {}
+
+impl crate::ColumnSpec for ProbSn {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_sn";
+}
 
 /// Classifier probability of source being a star with solar-like variability due to flares, spots, or rotational modulation
-pub const PROB_SOLARLIKE: crate::Column<Table, f32> = crate::Column::new("prob_solarlike");
+///
+/// Type: `f32`
+pub const PROB_SOLARLIKE: crate::Column<ProbSolarlike> = crate::Column::new();
+
+/// Identifies the column [`PROB_SOLARLIKE`](const@PROB_SOLARLIKE).
+pub enum ProbSolarlike {}
+
+impl crate::ColumnSpec for ProbSolarlike {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_solarlike";
+}
 
 /// Classifier probability of source being a slowly pulsating B-type star
-pub const PROB_SPB: crate::Column<Table, f32> = crate::Column::new("prob_spb");
+///
+/// Type: `f32`
+pub const PROB_SPB: crate::Column<ProbSpb> = crate::Column::new();
+
+/// Identifies the column [`PROB_SPB`](const@PROB_SPB).
+pub enum ProbSpb {}
+
+impl crate::ColumnSpec for ProbSpb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_spb";
+}
 
 /// Classifier probability of source being an SX Arietis-type star
-pub const PROB_SXARI: crate::Column<Table, f32> = crate::Column::new("prob_sxari");
+///
+/// Type: `f32`
+pub const PROB_SXARI: crate::Column<ProbSxari> = crate::Column::new();
+
+/// Identifies the column [`PROB_SXARI`](const@PROB_SXARI).
+pub enum ProbSxari {}
+
+impl crate::ColumnSpec for ProbSxari {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_sxari";
+}
 
 /// Classifier probability of source being a symbiotic variable star
-pub const PROB_SYST: crate::Column<Table, f32> = crate::Column::new("prob_syst");
+///
+/// Type: `f32`
+pub const PROB_SYST: crate::Column<ProbSyst> = crate::Column::new();
+
+/// Identifies the column [`PROB_SYST`](const@PROB_SYST).
+pub enum ProbSyst {}
+
+impl crate::ColumnSpec for ProbSyst {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_syst";
+}
 
 /// Classifier probability of source being a Type II Cepheid
-pub const PROB_T2CEP: crate::Column<Table, f32> = crate::Column::new("prob_t2cep");
+///
+/// Type: `f32`
+pub const PROB_T2CEP: crate::Column<ProbT2cep> = crate::Column::new();
+
+/// Identifies the column [`PROB_T2CEP`](const@PROB_T2CEP).
+pub enum ProbT2cep {}
+
+impl crate::ColumnSpec for ProbT2cep {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_t2cep";
+}
 
 /// Classifier probability of source being a White Dwarf of type ZZ Ceti (DAV, ZZA), V777 Herculis (DBV, ZZB), GW Virginis (DOV, ZZO), or non-pulsating
-pub const PROB_WD: crate::Column<Table, f32> = crate::Column::new("prob_wd");
+///
+/// Type: `f32`
+pub const PROB_WD: crate::Column<ProbWd> = crate::Column::new();
+
+/// Identifies the column [`PROB_WD`](const@PROB_WD).
+pub enum ProbWd {}
+
+impl crate::ColumnSpec for ProbWd {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_wd";
+}
 
 /// Classifier probability of source being a Wolf-Rayet star
-pub const PROB_WR: crate::Column<Table, f32> = crate::Column::new("prob_wr");
+///
+/// Type: `f32`
+pub const PROB_WR: crate::Column<ProbWr> = crate::Column::new();
+
+/// Identifies the column [`PROB_WR`](const@PROB_WR).
+pub enum ProbWr {}
+
+impl crate::ColumnSpec for ProbWr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_wr";
+}
 
 /// Classifier probability of source being a Young Stellar Object
-pub const PROB_YSO: crate::Column<Table, f32> = crate::Column::new("prob_yso");
+///
+/// Type: `f32`
+pub const PROB_YSO: crate::Column<ProbYso> = crate::Column::new();
+
+/// Identifies the column [`PROB_YSO`](const@PROB_YSO).
+pub enum ProbYso {}
+
+impl crate::ColumnSpec for ProbYso {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_yso";
+}
 
 /// Classifier probability of source being a ZZ Leporis-type star
-pub const PROB_ZZLEP: crate::Column<Table, f32> = crate::Column::new("prob_zzlep");
+///
+/// Type: `f32`
+pub const PROB_ZZLEP: crate::Column<ProbZzlep> = crate::Column::new();
+
+/// Identifies the column [`PROB_ZZLEP`](const@PROB_ZZLEP).
+pub enum ProbZzlep {}
+
+impl crate::ColumnSpec for ProbZzlep {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prob_zzlep";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Whether this source was used as a training instance for this classifier
-pub const USED_IN_TRAINING: crate::Column<Table, bool> = crate::Column::new("used_in_training");
+///
+/// Type: `bool`
+pub const USED_IN_TRAINING: crate::Column<UsedInTraining> = crate::Column::new();
+
+/// Identifies the column [`USED_IN_TRAINING`](const@USED_IN_TRAINING).
+pub enum UsedInTraining {}
+
+impl crate::ColumnSpec for UsedInTraining {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "used_in_training";
+}

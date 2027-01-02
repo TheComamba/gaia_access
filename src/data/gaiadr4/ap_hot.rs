@@ -17,129 +17,417 @@ pub fn query() -> crate::Query<Table> {
 /// Interstellar extinction in G band from ESP-HS
 ///
 /// Unit: mag
-pub const AG_ESPHS: crate::Column<Table, f32> = crate::Column::new("ag_esphs");
+///
+/// Type: `f32`
+pub const AG_ESPHS: crate::Column<AgEsphs> = crate::Column::new();
+
+/// Identifies the column [`AG_ESPHS`](const@AG_ESPHS).
+pub enum AgEsphs {}
+
+impl crate::ColumnSpec for AgEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_esphs";
+}
 
 /// Uncertainty on the interstellar extinction in the G band derived by ESP-HS
 ///
 /// Unit: mag
-pub const AG_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("ag_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const AG_ESPHS_UNCERTAINTY: crate::Column<AgEsphsUncertainty> = crate::Column::new();
+
+/// Identifies the column [`AG_ESPHS_UNCERTAINTY`](const@AG_ESPHS_UNCERTAINTY).
+pub enum AgEsphsUncertainty {}
+
+impl crate::ColumnSpec for AgEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_esphs_uncertainty";
+}
 
 /// Broadband interstellar extinction in the Johnson V band from ESP-HS
 ///
 /// Unit: mag
-pub const AV_ESPHS: crate::Column<Table, f32> = crate::Column::new("av_esphs");
+///
+/// Type: `f32`
+pub const AV_ESPHS: crate::Column<AvEsphs> = crate::Column::new();
+
+/// Identifies the column [`AV_ESPHS`](const@AV_ESPHS).
+pub enum AvEsphs {}
+
+impl crate::ColumnSpec for AvEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "av_esphs";
+}
 
 /// Uncertainty on the interstellar extinction in the Johnson V band provided by ESP-HS
 ///
 /// Unit: mag
-pub const AV_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("av_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const AV_ESPHS_UNCERTAINTY: crate::Column<AvEsphsUncertainty> = crate::Column::new();
+
+/// Identifies the column [`AV_ESPHS_UNCERTAINTY`](const@AV_ESPHS_UNCERTAINTY).
+pub enum AvEsphsUncertainty {}
+
+impl crate::ColumnSpec for AvEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "av_esphs_uncertainty";
+}
 
 /// Monochromatic extinction from ESP-HS
 ///
 /// Unit: mag
-pub const AZERO_ESPHS: crate::Column<Table, f32> = crate::Column::new("azero_esphs");
+///
+/// Type: `f32`
+pub const AZERO_ESPHS: crate::Column<AzeroEsphs> = crate::Column::new();
+
+/// Identifies the column [`AZERO_ESPHS`](const@AZERO_ESPHS).
+pub enum AzeroEsphs {}
+
+impl crate::ColumnSpec for AzeroEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_esphs";
+}
 
 /// Uncertainty on the monochromatic extinction derived by ESP-HS
 ///
 /// Unit: mag
-pub const AZERO_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("azero_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const AZERO_ESPHS_UNCERTAINTY: crate::Column<AzeroEsphsUncertainty> = crate::Column::new();
+
+/// Identifies the column [`AZERO_ESPHS_UNCERTAINTY`](const@AZERO_ESPHS_UNCERTAINTY).
+pub enum AzeroEsphsUncertainty {}
+
+impl crate::ColumnSpec for AzeroEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_esphs_uncertainty";
+}
 
 /// Radial velocity offset from published value imposed during the fitting of the RVS spectrum
 ///
 /// Unit: km.s\*\*-1
-pub const DELTA_RV_ESPHS: crate::Column<Table, f32> = crate::Column::new("delta_rv_esphs");
+///
+/// Type: `f32`
+pub const DELTA_RV_ESPHS: crate::Column<DeltaRvEsphs> = crate::Column::new();
+
+/// Identifies the column [`DELTA_RV_ESPHS`](const@DELTA_RV_ESPHS).
+pub enum DeltaRvEsphs {}
+
+impl crate::ColumnSpec for DeltaRvEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "delta_rv_esphs";
+}
 
 /// Colour excess in Johnson B and V bands due to interstellar reddening from ESP-HS
 ///
 /// Unit: mag
-pub const EBMINV_ESPHS: crate::Column<Table, f32> = crate::Column::new("ebminv_esphs");
+///
+/// Type: `f32`
+pub const EBMINV_ESPHS: crate::Column<EbminvEsphs> = crate::Column::new();
+
+/// Identifies the column [`EBMINV_ESPHS`](const@EBMINV_ESPHS).
+pub enum EbminvEsphs {}
+
+impl crate::ColumnSpec for EbminvEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebminv_esphs";
+}
 
 /// Uncertainty on the colour excess B minus V due to interstellar reddening measured by ESP-HS
 ///
 /// Unit: mag
-pub const EBMINV_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("ebminv_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const EBMINV_ESPHS_UNCERTAINTY: crate::Column<EbminvEsphsUncertainty> = crate::Column::new();
+
+/// Identifies the column [`EBMINV_ESPHS_UNCERTAINTY`](const@EBMINV_ESPHS_UNCERTAINTY).
+pub enum EbminvEsphsUncertainty {}
+
+impl crate::ColumnSpec for EbminvEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebminv_esphs_uncertainty";
+}
 
 /// Reddening in BP minus RP colour from ESP-HS
 ///
 /// Unit: mag
-pub const EBPMINRP_ESPHS: crate::Column<Table, f32> = crate::Column::new("ebpminrp_esphs");
+///
+/// Type: `f32`
+pub const EBPMINRP_ESPHS: crate::Column<EbpminrpEsphs> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_ESPHS`](const@EBPMINRP_ESPHS).
+pub enum EbpminrpEsphs {}
+
+impl crate::ColumnSpec for EbpminrpEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_esphs";
+}
 
 /// Uncertainty on the E(BP-RP) reddening provided by ESP-HS
 ///
 /// Unit: mag
-pub const EBPMINRP_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("ebpminrp_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const EBPMINRP_ESPHS_UNCERTAINTY: crate::Column<EbpminrpEsphsUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_ESPHS_UNCERTAINTY`](const@EBPMINRP_ESPHS_UNCERTAINTY).
+pub enum EbpminrpEsphsUncertainty {}
+
+impl crate::ColumnSpec for EbpminrpEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_esphs_uncertainty";
+}
 
 /// Global iron abundance derived by ESP-HS
 ///
 /// Unit: 'dex'
-pub const FEH_ESPHS: crate::Column<Table, f32> = crate::Column::new("feh_esphs");
+///
+/// Type: `f32`
+pub const FEH_ESPHS: crate::Column<FehEsphs> = crate::Column::new();
+
+/// Identifies the column [`FEH_ESPHS`](const@FEH_ESPHS).
+pub enum FehEsphs {}
+
+impl crate::ColumnSpec for FehEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_esphs";
+}
 
 /// Uncertainty on the global iron abundance derived by ESP-HS
 ///
 /// Unit: 'dex'
-pub const FEH_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("feh_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const FEH_ESPHS_UNCERTAINTY: crate::Column<FehEsphsUncertainty> = crate::Column::new();
+
+/// Identifies the column [`FEH_ESPHS_UNCERTAINTY`](const@FEH_ESPHS_UNCERTAINTY).
+pub enum FehEsphsUncertainty {}
+
+impl crate::ColumnSpec for FehEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh_esphs_uncertainty";
+}
 
 /// Processing/quality flags of the ESP-HS parametrisation
-pub const FLAGS_ESPHS: crate::Column<Table, String> = crate::Column::new("flags_esphs");
+///
+/// Type: `String`
+pub const FLAGS_ESPHS: crate::Column<FlagsEsphs> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_ESPHS`](const@FLAGS_ESPHS).
+pub enum FlagsEsphs {}
+
+impl crate::ColumnSpec for FlagsEsphs {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flags_esphs";
+}
 
 /// Surface gravity from ESP-HS
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_ESPHS: crate::Column<Table, f32> = crate::Column::new("logg_esphs");
+///
+/// Type: `f32`
+pub const LOGG_ESPHS: crate::Column<LoggEsphs> = crate::Column::new();
+
+/// Identifies the column [`LOGG_ESPHS`](const@LOGG_ESPHS).
+pub enum LoggEsphs {}
+
+impl crate::ColumnSpec for LoggEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_esphs";
+}
 
 /// Uncertainty on the surface gravity provided by ESP-HS
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("logg_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const LOGG_ESPHS_UNCERTAINTY: crate::Column<LoggEsphsUncertainty> = crate::Column::new();
+
+/// Identifies the column [`LOGG_ESPHS_UNCERTAINTY`](const@LOGG_ESPHS_UNCERTAINTY).
+pub enum LoggEsphsUncertainty {}
+
+impl crate::ColumnSpec for LoggEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_esphs_uncertainty";
+}
 
 /// Processing mode adopted by ESP-HS to derive the astrophysical parameters
-pub const PROCESSMODE_ESPHS: crate::Column<Table, String> = crate::Column::new("processmode_esphs");
+///
+/// Type: `String`
+pub const PROCESSMODE_ESPHS: crate::Column<ProcessmodeEsphs> = crate::Column::new();
+
+/// Identifies the column [`PROCESSMODE_ESPHS`](const@PROCESSMODE_ESPHS).
+pub enum ProcessmodeEsphs {}
+
+impl crate::ColumnSpec for ProcessmodeEsphs {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "processmode_esphs";
+}
 
 /// Broadband total-to-selective extinction ratio in the Johnson V band
-pub const RVMAG_ESPHS: crate::Column<Table, f32> = crate::Column::new("rvmag_esphs");
+///
+/// Type: `f32`
+pub const RVMAG_ESPHS: crate::Column<RvmagEsphs> = crate::Column::new();
+
+/// Identifies the column [`RVMAG_ESPHS`](const@RVMAG_ESPHS).
+pub enum RvmagEsphs {}
+
+impl crate::ColumnSpec for RvmagEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rvmag_esphs";
+}
 
 /// Uncertainty on the broadband total-to-selective extinction ratio measured by ESP-HS
-pub const RVMAG_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("rvmag_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const RVMAG_ESPHS_UNCERTAINTY: crate::Column<RvmagEsphsUncertainty> = crate::Column::new();
+
+/// Identifies the column [`RVMAG_ESPHS_UNCERTAINTY`](const@RVMAG_ESPHS_UNCERTAINTY).
+pub enum RvmagEsphsUncertainty {}
+
+impl crate::ColumnSpec for RvmagEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rvmag_esphs_uncertainty";
+}
 
 /// Total-to-selective extinction ratio to be used in the extinction curve
-pub const RZEROMAG_ESPHS: crate::Column<Table, f32> = crate::Column::new("rzeromag_esphs");
+///
+/// Type: `f32`
+pub const RZEROMAG_ESPHS: crate::Column<RzeromagEsphs> = crate::Column::new();
+
+/// Identifies the column [`RZEROMAG_ESPHS`](const@RZEROMAG_ESPHS).
+pub enum RzeromagEsphs {}
+
+impl crate::ColumnSpec for RzeromagEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rzeromag_esphs";
+}
 
 /// Uncertainty on the total-to-selective extinction ratio derived by ESP-HS
-pub const RZEROMAG_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("rzeromag_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const RZEROMAG_ESPHS_UNCERTAINTY: crate::Column<RzeromagEsphsUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`RZEROMAG_ESPHS_UNCERTAINTY`](const@RZEROMAG_ESPHS_UNCERTAINTY).
+pub enum RzeromagEsphsUncertainty {}
+
+impl crate::ColumnSpec for RzeromagEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rzeromag_esphs_uncertainty";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Effective temperature from ESP-HS
 ///
 /// Unit: K
-pub const TEFF_ESPHS: crate::Column<Table, f32> = crate::Column::new("teff_esphs");
+///
+/// Type: `f32`
+pub const TEFF_ESPHS: crate::Column<TeffEsphs> = crate::Column::new();
+
+/// Identifies the column [`TEFF_ESPHS`](const@TEFF_ESPHS).
+pub enum TeffEsphs {}
+
+impl crate::ColumnSpec for TeffEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_esphs";
+}
 
 /// Uncertainty on the effective temperature provided by ESP-HS
 ///
 /// Unit: K
-pub const TEFF_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("teff_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const TEFF_ESPHS_UNCERTAINTY: crate::Column<TeffEsphsUncertainty> = crate::Column::new();
+
+/// Identifies the column [`TEFF_ESPHS_UNCERTAINTY`](const@TEFF_ESPHS_UNCERTAINTY).
+pub enum TeffEsphsUncertainty {}
+
+impl crate::ColumnSpec for TeffEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_esphs_uncertainty";
+}
 
 /// Projected rotational velocity from ESP-HS
 ///
 /// Unit: km.s\*\*-1
-pub const VSINI_ESPHS: crate::Column<Table, f32> = crate::Column::new("vsini_esphs");
+///
+/// Type: `f32`
+pub const VSINI_ESPHS: crate::Column<VsiniEsphs> = crate::Column::new();
+
+/// Identifies the column [`VSINI_ESPHS`](const@VSINI_ESPHS).
+pub enum VsiniEsphs {}
+
+impl crate::ColumnSpec for VsiniEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vsini_esphs";
+}
 
 /// Uncertainty on the projected rotational velocity provided by ESP-HS
 ///
 /// Unit: km.s\*\*-1
-pub const VSINI_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("vsini_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const VSINI_ESPHS_UNCERTAINTY: crate::Column<VsiniEsphsUncertainty> = crate::Column::new();
+
+/// Identifies the column [`VSINI_ESPHS_UNCERTAINTY`](const@VSINI_ESPHS_UNCERTAINTY).
+pub enum VsiniEsphsUncertainty {}
+
+impl crate::ColumnSpec for VsiniEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vsini_esphs_uncertainty";
+}

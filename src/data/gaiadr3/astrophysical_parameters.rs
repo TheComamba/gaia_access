@@ -17,1091 +17,3516 @@ pub fn query() -> crate::Query<Table> {
 /// Extinction in $G\_{\\rm BP}$ band from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABP_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("abp_gspphot");
+///
+/// Type: `f32`
+pub const ABP_GSPPHOT: crate::Column<AbpGspphot> = crate::Column::new();
+
+/// Identifies the column [`ABP_GSPPHOT`](const@ABP_GSPPHOT).
+pub enum AbpGspphot {}
+
+impl crate::ColumnSpec for AbpGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abp_gspphot";
+}
 
 /// Lower confidence level (16%) of extinction in $G\_{\\rm BP}$ band from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABP_GSPPHOT_LOWER: crate::Column<Table, f32> = crate::Column::new("abp_gspphot_lower");
+///
+/// Type: `f32`
+pub const ABP_GSPPHOT_LOWER: crate::Column<AbpGspphotLower> = crate::Column::new();
+
+/// Identifies the column [`ABP_GSPPHOT_LOWER`](const@ABP_GSPPHOT_LOWER).
+pub enum AbpGspphotLower {}
+
+impl crate::ColumnSpec for AbpGspphotLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abp_gspphot_lower";
+}
 
 /// Upper confidence level (84%) of extinction in $G\_{\\rm BP}$ band from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ABP_GSPPHOT_UPPER: crate::Column<Table, f32> = crate::Column::new("abp_gspphot_upper");
+///
+/// Type: `f32`
+pub const ABP_GSPPHOT_UPPER: crate::Column<AbpGspphotUpper> = crate::Column::new();
+
+/// Identifies the column [`ABP_GSPPHOT_UPPER`](const@ABP_GSPPHOT_UPPER).
+pub enum AbpGspphotUpper {}
+
+impl crate::ColumnSpec for AbpGspphotUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abp_gspphot_upper";
+}
 
 /// Chromospheric activity index from ESP-CS, measured on the calcium triplet using RVS spectra
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_ESPCS: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_espcs");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_ESPCS: crate::Column<ActivityindexEspcs> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_ESPCS`](const@ACTIVITYINDEX_ESPCS).
+pub enum ActivityindexEspcs {}
+
+impl crate::ColumnSpec for ActivityindexEspcs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_espcs";
+}
 
 /// Source of input stellar parameters for the computation of the activity index by ESP-CS
-pub const ACTIVITYINDEX_ESPCS_INPUT: crate::Column<Table, String> =
-    crate::Column::new("activityindex_espcs_input");
+///
+/// Type: `String`
+pub const ACTIVITYINDEX_ESPCS_INPUT: crate::Column<ActivityindexEspcsInput> = crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_ESPCS_INPUT`](const@ACTIVITYINDEX_ESPCS_INPUT).
+pub enum ActivityindexEspcsInput {}
+
+impl crate::ColumnSpec for ActivityindexEspcsInput {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "activityindex_espcs_input";
+}
 
 /// Uncertainty in the chromospheric activity index from ESP-CS
 ///
 /// Unit: nm
-pub const ACTIVITYINDEX_ESPCS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("activityindex_espcs_uncertainty");
+///
+/// Type: `f32`
+pub const ACTIVITYINDEX_ESPCS_UNCERTAINTY: crate::Column<ActivityindexEspcsUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`ACTIVITYINDEX_ESPCS_UNCERTAINTY`](const@ACTIVITYINDEX_ESPCS_UNCERTAINTY).
+pub enum ActivityindexEspcsUncertainty {}
+
+impl crate::ColumnSpec for ActivityindexEspcsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "activityindex_espcs_uncertainty";
+}
 
 /// Age of the star from FLAME using stellar models, see {\\tt massFlame} for details
 ///
 /// Unit: Gyr
-pub const AGE_FLAME: crate::Column<Table, f32> = crate::Column::new("age_flame");
+///
+/// Type: `f32`
+pub const AGE_FLAME: crate::Column<AgeFlame> = crate::Column::new();
+
+/// Identifies the column [`AGE_FLAME`](const@AGE_FLAME).
+pub enum AgeFlame {}
+
+impl crate::ColumnSpec for AgeFlame {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_flame";
+}
 
 /// Lower confidence level (16%) of {\\tt ageFlame}
 ///
 /// Unit: Gyr
-pub const AGE_FLAME_LOWER: crate::Column<Table, f32> = crate::Column::new("age_flame_lower");
+///
+/// Type: `f32`
+pub const AGE_FLAME_LOWER: crate::Column<AgeFlameLower> = crate::Column::new();
+
+/// Identifies the column [`AGE_FLAME_LOWER`](const@AGE_FLAME_LOWER).
+pub enum AgeFlameLower {}
+
+impl crate::ColumnSpec for AgeFlameLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_flame_lower";
+}
 
 /// Upper confidence level (84%) of {\\tt ageFlame}
 ///
 /// Unit: Gyr
-pub const AGE_FLAME_UPPER: crate::Column<Table, f32> = crate::Column::new("age_flame_upper");
+///
+/// Type: `f32`
+pub const AGE_FLAME_UPPER: crate::Column<AgeFlameUpper> = crate::Column::new();
+
+/// Identifies the column [`AGE_FLAME_UPPER`](const@AGE_FLAME_UPPER).
+pub enum AgeFlameUpper {}
+
+impl crate::ColumnSpec for AgeFlameUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_flame_upper";
+}
 
 /// Intersterstellar extinction in G band from ESP-HS
 ///
 /// Unit: mag
-pub const AG_ESPHS: crate::Column<Table, f32> = crate::Column::new("ag_esphs");
+///
+/// Type: `f32`
+pub const AG_ESPHS: crate::Column<AgEsphs> = crate::Column::new();
+
+/// Identifies the column [`AG_ESPHS`](const@AG_ESPHS).
+pub enum AgEsphs {}
+
+impl crate::ColumnSpec for AgEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_esphs";
+}
 
 /// Uncertainty on $A\_{\\rm G}$ from ESP-HS
 ///
 /// Unit: mag
-pub const AG_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("ag_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const AG_ESPHS_UNCERTAINTY: crate::Column<AgEsphsUncertainty> = crate::Column::new();
+
+/// Identifies the column [`AG_ESPHS_UNCERTAINTY`](const@AG_ESPHS_UNCERTAINTY).
+pub enum AgEsphsUncertainty {}
+
+impl crate::ColumnSpec for AgEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_esphs_uncertainty";
+}
 
 /// Extinction in G band from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AG_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("ag_gspphot");
+///
+/// Type: `f32`
+pub const AG_GSPPHOT: crate::Column<AgGspphot> = crate::Column::new();
+
+/// Identifies the column [`AG_GSPPHOT`](const@AG_GSPPHOT).
+pub enum AgGspphot {}
+
+impl crate::ColumnSpec for AgGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_gspphot";
+}
 
 /// Lower confidence level (16%) of extinction in G band from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AG_GSPPHOT_LOWER: crate::Column<Table, f32> = crate::Column::new("ag_gspphot_lower");
+///
+/// Type: `f32`
+pub const AG_GSPPHOT_LOWER: crate::Column<AgGspphotLower> = crate::Column::new();
+
+/// Identifies the column [`AG_GSPPHOT_LOWER`](const@AG_GSPPHOT_LOWER).
+pub enum AgGspphotLower {}
+
+impl crate::ColumnSpec for AgGspphotLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_gspphot_lower";
+}
 
 /// Upper confidence level (84%) of extinction in G band from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AG_GSPPHOT_UPPER: crate::Column<Table, f32> = crate::Column::new("ag_gspphot_upper");
+///
+/// Type: `f32`
+pub const AG_GSPPHOT_UPPER: crate::Column<AgGspphotUpper> = crate::Column::new();
+
+/// Identifies the column [`AG_GSPPHOT_UPPER`](const@AG_GSPPHOT_UPPER).
+pub enum AgGspphotUpper {}
+
+impl crate::ColumnSpec for AgGspphotUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_gspphot_upper";
+}
 
 /// Extinction in G band of the source treated as a binary system from MSC using BP/RP spectra and parallax
 ///
 /// Unit: mag
-pub const AG_MSC: crate::Column<Table, f32> = crate::Column::new("ag_msc");
+///
+/// Type: `f32`
+pub const AG_MSC: crate::Column<AgMsc> = crate::Column::new();
+
+/// Identifies the column [`AG_MSC`](const@AG_MSC).
+pub enum AgMsc {}
+
+impl crate::ColumnSpec for AgMsc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_msc";
+}
 
 /// Lower confidence level (16%) of extinction in G band from MSC using BP/RP spectra and parallax
 ///
 /// Unit: mag
-pub const AG_MSC_LOWER: crate::Column<Table, f32> = crate::Column::new("ag_msc_lower");
+///
+/// Type: `f32`
+pub const AG_MSC_LOWER: crate::Column<AgMscLower> = crate::Column::new();
+
+/// Identifies the column [`AG_MSC_LOWER`](const@AG_MSC_LOWER).
+pub enum AgMscLower {}
+
+impl crate::ColumnSpec for AgMscLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_msc_lower";
+}
 
 /// Upper confidence level (84%) of extinction in G band from MSC using BP/RP spectra and parallax
 ///
 /// Unit: mag
-pub const AG_MSC_UPPER: crate::Column<Table, f32> = crate::Column::new("ag_msc_upper");
+///
+/// Type: `f32`
+pub const AG_MSC_UPPER: crate::Column<AgMscUpper> = crate::Column::new();
+
+/// Identifies the column [`AG_MSC_UPPER`](const@AG_MSC_UPPER).
+pub enum AgMscUpper {}
+
+impl crate::ColumnSpec for AgMscUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_msc_upper";
+}
 
 /// Abundance of alpha-elements \[alpha/Fe\] with respect to iron from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const ALPHAFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("alphafe_gspspec");
+///
+/// Type: `f32`
+pub const ALPHAFE_GSPSPEC: crate::Column<AlphafeGspspec> = crate::Column::new();
+
+/// Identifies the column [`ALPHAFE_GSPSPEC`](const@ALPHAFE_GSPSPEC).
+pub enum AlphafeGspspec {}
+
+impl crate::ColumnSpec for AlphafeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alphafe_gspspec";
+}
 
 /// 16th percentile of the abundance of alpha-elements \[alpha/Fe\] with respect to iron from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const ALPHAFE_GSPSPEC_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("alphafe_gspspec_lower");
+///
+/// Type: `f32`
+pub const ALPHAFE_GSPSPEC_LOWER: crate::Column<AlphafeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`ALPHAFE_GSPSPEC_LOWER`](const@ALPHAFE_GSPSPEC_LOWER).
+pub enum AlphafeGspspecLower {}
+
+impl crate::ColumnSpec for AlphafeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alphafe_gspspec_lower";
+}
 
 /// 84th percentile of the abundance of alpha-elements \[alpha/Fe\] with respect to iron from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const ALPHAFE_GSPSPEC_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("alphafe_gspspec_upper");
+///
+/// Type: `f32`
+pub const ALPHAFE_GSPSPEC_UPPER: crate::Column<AlphafeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`ALPHAFE_GSPSPEC_UPPER`](const@ALPHAFE_GSPSPEC_UPPER).
+pub enum AlphafeGspspecUpper {}
+
+impl crate::ColumnSpec for AlphafeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alphafe_gspspec_upper";
+}
 
 /// Extinction in $G\_{\\rm RP}$ band from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ARP_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("arp_gspphot");
+///
+/// Type: `f32`
+pub const ARP_GSPPHOT: crate::Column<ArpGspphot> = crate::Column::new();
+
+/// Identifies the column [`ARP_GSPPHOT`](const@ARP_GSPPHOT).
+pub enum ArpGspphot {}
+
+impl crate::ColumnSpec for ArpGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "arp_gspphot";
+}
 
 /// Lower confidence level (16%) of extinction in $G\_{\\rm RP}$ band from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ARP_GSPPHOT_LOWER: crate::Column<Table, f32> = crate::Column::new("arp_gspphot_lower");
+///
+/// Type: `f32`
+pub const ARP_GSPPHOT_LOWER: crate::Column<ArpGspphotLower> = crate::Column::new();
+
+/// Identifies the column [`ARP_GSPPHOT_LOWER`](const@ARP_GSPPHOT_LOWER).
+pub enum ArpGspphotLower {}
+
+impl crate::ColumnSpec for ArpGspphotLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "arp_gspphot_lower";
+}
 
 /// Upper confidence level (84%) of extinction in $G\_{\\rm RP}$ band from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const ARP_GSPPHOT_UPPER: crate::Column<Table, f32> = crate::Column::new("arp_gspphot_upper");
+///
+/// Type: `f32`
+pub const ARP_GSPPHOT_UPPER: crate::Column<ArpGspphotUpper> = crate::Column::new();
+
+/// Identifies the column [`ARP_GSPPHOT_UPPER`](const@ARP_GSPPHOT_UPPER).
+pub enum ArpGspphotUpper {}
+
+impl crate::ColumnSpec for ArpGspphotUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "arp_gspphot_upper";
+}
 
 /// Monochromatic interstellar extinction, A$\_\\mathrm{0}$, from ESP-HS
 ///
 /// Unit: mag
-pub const AZERO_ESPHS: crate::Column<Table, f32> = crate::Column::new("azero_esphs");
+///
+/// Type: `f32`
+pub const AZERO_ESPHS: crate::Column<AzeroEsphs> = crate::Column::new();
+
+/// Identifies the column [`AZERO_ESPHS`](const@AZERO_ESPHS).
+pub enum AzeroEsphs {}
+
+impl crate::ColumnSpec for AzeroEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_esphs";
+}
 
 /// Uncertainty at a 68% confidence level on A$\_\\mathrm{0}$ from ESP-HS
 ///
 /// Unit: mag
-pub const AZERO_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("azero_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const AZERO_ESPHS_UNCERTAINTY: crate::Column<AzeroEsphsUncertainty> = crate::Column::new();
+
+/// Identifies the column [`AZERO_ESPHS_UNCERTAINTY`](const@AZERO_ESPHS_UNCERTAINTY).
+pub enum AzeroEsphsUncertainty {}
+
+impl crate::ColumnSpec for AzeroEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_esphs_uncertainty";
+}
 
 /// Monochromatic extinction $A_0$ at 547.7nm from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AZERO_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("azero_gspphot");
+///
+/// Type: `f32`
+pub const AZERO_GSPPHOT: crate::Column<AzeroGspphot> = crate::Column::new();
+
+/// Identifies the column [`AZERO_GSPPHOT`](const@AZERO_GSPPHOT).
+pub enum AzeroGspphot {}
+
+impl crate::ColumnSpec for AzeroGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_gspphot";
+}
 
 /// Lower confidence level (16%) of monochromatic extinction $A_0$ at 547.7nm from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AZERO_GSPPHOT_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("azero_gspphot_lower");
+///
+/// Type: `f32`
+pub const AZERO_GSPPHOT_LOWER: crate::Column<AzeroGspphotLower> = crate::Column::new();
+
+/// Identifies the column [`AZERO_GSPPHOT_LOWER`](const@AZERO_GSPPHOT_LOWER).
+pub enum AzeroGspphotLower {}
+
+impl crate::ColumnSpec for AzeroGspphotLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_gspphot_lower";
+}
 
 /// Upper confidence level (84%) of monochromatic extinction $A_0$ at 547.7nm from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AZERO_GSPPHOT_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("azero_gspphot_upper");
+///
+/// Type: `f32`
+pub const AZERO_GSPPHOT_UPPER: crate::Column<AzeroGspphotUpper> = crate::Column::new();
+
+/// Identifies the column [`AZERO_GSPPHOT_UPPER`](const@AZERO_GSPPHOT_UPPER).
+pub enum AzeroGspphotUpper {}
+
+impl crate::ColumnSpec for AzeroGspphotUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_gspphot_upper";
+}
 
 /// Monochromatic extinction $A_0$ at 547.7nm of the source treated as a binary system from MSC using BP/RP spectra and parallax
 ///
 /// Unit: mag
-pub const AZERO_MSC: crate::Column<Table, f32> = crate::Column::new("azero_msc");
+///
+/// Type: `f32`
+pub const AZERO_MSC: crate::Column<AzeroMsc> = crate::Column::new();
+
+/// Identifies the column [`AZERO_MSC`](const@AZERO_MSC).
+pub enum AzeroMsc {}
+
+impl crate::ColumnSpec for AzeroMsc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_msc";
+}
 
 /// Lower confidence level (16%) of monochromatic extinction $A_0$ at 547.7nm from MSC using BP/RP spectra and parallax
 ///
 /// Unit: mag
-pub const AZERO_MSC_LOWER: crate::Column<Table, f32> = crate::Column::new("azero_msc_lower");
+///
+/// Type: `f32`
+pub const AZERO_MSC_LOWER: crate::Column<AzeroMscLower> = crate::Column::new();
+
+/// Identifies the column [`AZERO_MSC_LOWER`](const@AZERO_MSC_LOWER).
+pub enum AzeroMscLower {}
+
+impl crate::ColumnSpec for AzeroMscLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_msc_lower";
+}
 
 /// Upper confidence level (84%) of monochromatic extinction $A_0$ at 547.7nm from MSC using BP/RP spectra and parallax
 ///
 /// Unit: mag
-pub const AZERO_MSC_UPPER: crate::Column<Table, f32> = crate::Column::new("azero_msc_upper");
+///
+/// Type: `f32`
+pub const AZERO_MSC_UPPER: crate::Column<AzeroMscUpper> = crate::Column::new();
+
+/// Identifies the column [`AZERO_MSC_UPPER`](const@AZERO_MSC_UPPER).
+pub enum AzeroMscUpper {}
+
+impl crate::ColumnSpec for AzeroMscUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "azero_msc_upper";
+}
 
 /// Bolometric correction used to derive {\\tt lumFlame}
 ///
 /// Unit: mag
-pub const BC_FLAME: crate::Column<Table, f32> = crate::Column::new("bc_flame");
+///
+/// Type: `f32`
+pub const BC_FLAME: crate::Column<BcFlame> = crate::Column::new();
+
+/// Identifies the column [`BC_FLAME`](const@BC_FLAME).
+pub enum BcFlame {}
+
+impl crate::ColumnSpec for BcFlame {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bc_flame";
+}
 
 /// Abundance of Calcium \[Ca/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element, given in {\\tt cafeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const CAFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("cafe_gspspec");
+///
+/// Type: `f32`
+pub const CAFE_GSPSPEC: crate::Column<CafeGspspec> = crate::Column::new();
+
+/// Identifies the column [`CAFE_GSPSPEC`](const@CAFE_GSPSPEC).
+pub enum CafeGspspec {}
+
+impl crate::ColumnSpec for CafeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cafe_gspspec";
+}
 
 /// Uncertainty estimation of \[Ca/Fe\] abundance using N lines of the element, given in {\\tt cafeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const CAFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("cafe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const CAFE_GSPSPEC_LINESCATTER: crate::Column<CafeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`CAFE_GSPSPEC_LINESCATTER`](const@CAFE_GSPSPEC_LINESCATTER).
+pub enum CafeGspspecLinescatter {}
+
+impl crate::ColumnSpec for CafeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cafe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Calcium \[Ca/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const CAFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("cafe_gspspec_lower");
+///
+/// Type: `f32`
+pub const CAFE_GSPSPEC_LOWER: crate::Column<CafeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`CAFE_GSPSPEC_LOWER`](const@CAFE_GSPSPEC_LOWER).
+pub enum CafeGspspecLower {}
+
+impl crate::ColumnSpec for CafeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cafe_gspspec_lower";
+}
 
 /// Number of lines used for \[Ca/Fe\] abundance estimation
-pub const CAFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("cafe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const CAFE_GSPSPEC_NLINES: crate::Column<CafeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`CAFE_GSPSPEC_NLINES`](const@CAFE_GSPSPEC_NLINES).
+pub enum CafeGspspecNlines {}
+
+impl crate::ColumnSpec for CafeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "cafe_gspspec_nlines";
+}
 
 /// 84th percentile of the abundance of Calcium \[Ca/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const CAFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("cafe_gspspec_upper");
+///
+/// Type: `f32`
+pub const CAFE_GSPSPEC_UPPER: crate::Column<CafeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`CAFE_GSPSPEC_UPPER`](const@CAFE_GSPSPEC_UPPER).
+pub enum CafeGspspecUpper {}
+
+impl crate::ColumnSpec for CafeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cafe_gspspec_upper";
+}
 
 /// Abundance of Cerium \[Ce/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element, given in {\\tt cefeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const CEFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("cefe_gspspec");
+///
+/// Type: `f32`
+pub const CEFE_GSPSPEC: crate::Column<CefeGspspec> = crate::Column::new();
+
+/// Identifies the column [`CEFE_GSPSPEC`](const@CEFE_GSPSPEC).
+pub enum CefeGspspec {}
+
+impl crate::ColumnSpec for CefeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cefe_gspspec";
+}
 
 /// Uncertainty estimation of \[Ce/Fe\] abundance using N lines of the element, given in {\\tt cefeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const CEFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("cefe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const CEFE_GSPSPEC_LINESCATTER: crate::Column<CefeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`CEFE_GSPSPEC_LINESCATTER`](const@CEFE_GSPSPEC_LINESCATTER).
+pub enum CefeGspspecLinescatter {}
+
+impl crate::ColumnSpec for CefeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cefe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Cerium \[Ce/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const CEFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("cefe_gspspec_lower");
+///
+/// Type: `f32`
+pub const CEFE_GSPSPEC_LOWER: crate::Column<CefeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`CEFE_GSPSPEC_LOWER`](const@CEFE_GSPSPEC_LOWER).
+pub enum CefeGspspecLower {}
+
+impl crate::ColumnSpec for CefeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cefe_gspspec_lower";
+}
 
 /// Number of lines used for \[Ce/Fe\] abundance estimation
-pub const CEFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("cefe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const CEFE_GSPSPEC_NLINES: crate::Column<CefeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`CEFE_GSPSPEC_NLINES`](const@CEFE_GSPSPEC_NLINES).
+pub enum CefeGspspecNlines {}
+
+impl crate::ColumnSpec for CefeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "cefe_gspspec_nlines";
+}
 
 /// 84th percentile of the abundance of Cerium \[Ce/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const CEFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("cefe_gspspec_upper");
+///
+/// Type: `f32`
+pub const CEFE_GSPSPEC_UPPER: crate::Column<CefeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`CEFE_GSPSPEC_UPPER`](const@CEFE_GSPSPEC_UPPER).
+pub enum CefeGspspecUpper {}
+
+impl crate::ColumnSpec for CefeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cefe_gspspec_upper";
+}
 
 /// Adopted ELS class label from ESP-ELS
-pub const CLASSLABEL_ESPELS: crate::Column<Table, String> = crate::Column::new("classlabel_espels");
+///
+/// Type: `String`
+pub const CLASSLABEL_ESPELS: crate::Column<ClasslabelEspels> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_ESPELS`](const@CLASSLABEL_ESPELS).
+pub enum ClasslabelEspels {}
+
+impl crate::ColumnSpec for ClasslabelEspels {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_espels";
+}
 
 /// Quality flag of the adopted ELS class label from ESP-ELS
-pub const CLASSLABEL_ESPELS_FLAG: crate::Column<Table, String> =
-    crate::Column::new("classlabel_espels_flag");
+///
+/// Type: `String`
+pub const CLASSLABEL_ESPELS_FLAG: crate::Column<ClasslabelEspelsFlag> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_ESPELS_FLAG`](const@CLASSLABEL_ESPELS_FLAG).
+pub enum ClasslabelEspelsFlag {}
+
+impl crate::ColumnSpec for ClasslabelEspelsFlag {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_espels_flag";
+}
 
 /// Probability from DSC-Allosmod of being a galaxy (data used: photometry, astrometry)
-pub const CLASSPROB_DSC_ALLOSMOD_GALAXY: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_allosmod_galaxy");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_ALLOSMOD_GALAXY: crate::Column<ClassprobDscAllosmodGalaxy> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_ALLOSMOD_GALAXY`](const@CLASSPROB_DSC_ALLOSMOD_GALAXY).
+pub enum ClassprobDscAllosmodGalaxy {}
+
+impl crate::ColumnSpec for ClassprobDscAllosmodGalaxy {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_allosmod_galaxy";
+}
 
 /// Probability from DSC-Allosmod of being a quasar (data used: photometry, astrometry)
-pub const CLASSPROB_DSC_ALLOSMOD_QUASAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_allosmod_quasar");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_ALLOSMOD_QUASAR: crate::Column<ClassprobDscAllosmodQuasar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_ALLOSMOD_QUASAR`](const@CLASSPROB_DSC_ALLOSMOD_QUASAR).
+pub enum ClassprobDscAllosmodQuasar {}
+
+impl crate::ColumnSpec for ClassprobDscAllosmodQuasar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_allosmod_quasar";
+}
 
 /// Probability from DSC-Allosmod of being a star (data used: photometry, astrometry)
-pub const CLASSPROB_DSC_ALLOSMOD_STAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_allosmod_star");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_ALLOSMOD_STAR: crate::Column<ClassprobDscAllosmodStar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_ALLOSMOD_STAR`](const@CLASSPROB_DSC_ALLOSMOD_STAR).
+pub enum ClassprobDscAllosmodStar {}
+
+impl crate::ColumnSpec for ClassprobDscAllosmodStar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_allosmod_star";
+}
 
 /// Probability from DSC-Combmod of being a binary star (data used: BP/RP spectrum, photometry, astrometry)
-pub const CLASSPROB_DSC_COMBMOD_BINARYSTAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmod_binarystar");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMOD_BINARYSTAR: crate::Column<ClassprobDscCombmodBinarystar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMOD_BINARYSTAR`](const@CLASSPROB_DSC_COMBMOD_BINARYSTAR).
+pub enum ClassprobDscCombmodBinarystar {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodBinarystar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmod_binarystar";
+}
 
 /// Probability from DSC-Combmod of being a galaxy (data used: BP/RP spectrum, photometry, astrometry)
-pub const CLASSPROB_DSC_COMBMOD_GALAXY: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmod_galaxy");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMOD_GALAXY: crate::Column<ClassprobDscCombmodGalaxy> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMOD_GALAXY`](const@CLASSPROB_DSC_COMBMOD_GALAXY).
+pub enum ClassprobDscCombmodGalaxy {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodGalaxy {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmod_galaxy";
+}
 
 /// Probability from DSC-Combmod of being a quasar (data used: BP/RP spectrum, photometry, astrometry)
-pub const CLASSPROB_DSC_COMBMOD_QUASAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmod_quasar");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMOD_QUASAR: crate::Column<ClassprobDscCombmodQuasar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMOD_QUASAR`](const@CLASSPROB_DSC_COMBMOD_QUASAR).
+pub enum ClassprobDscCombmodQuasar {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodQuasar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmod_quasar";
+}
 
 /// Probability from DSC-Combmod of being a single star (but not a white dwarf) (data used: BP/RP spectrum, photometry, astrometry)
-pub const CLASSPROB_DSC_COMBMOD_STAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmod_star");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMOD_STAR: crate::Column<ClassprobDscCombmodStar> = crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMOD_STAR`](const@CLASSPROB_DSC_COMBMOD_STAR).
+pub enum ClassprobDscCombmodStar {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodStar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmod_star";
+}
 
 /// Probability from DSC-Combmod of being a white dwarf (data used: BP/RP spectrum, photometry, astrometry)
-pub const CLASSPROB_DSC_COMBMOD_WHITEDWARF: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmod_whitedwarf");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMOD_WHITEDWARF: crate::Column<ClassprobDscCombmodWhitedwarf> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMOD_WHITEDWARF`](const@CLASSPROB_DSC_COMBMOD_WHITEDWARF).
+pub enum ClassprobDscCombmodWhitedwarf {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodWhitedwarf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmod_whitedwarf";
+}
 
 /// Probability from DSC-Specmod of being a binary star (data used: BP/RP spectrum)
-pub const CLASSPROB_DSC_SPECMOD_BINARYSTAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_specmod_binarystar");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_SPECMOD_BINARYSTAR: crate::Column<ClassprobDscSpecmodBinarystar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_SPECMOD_BINARYSTAR`](const@CLASSPROB_DSC_SPECMOD_BINARYSTAR).
+pub enum ClassprobDscSpecmodBinarystar {}
+
+impl crate::ColumnSpec for ClassprobDscSpecmodBinarystar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_specmod_binarystar";
+}
 
 /// Probability from DSC-Specmod of being a galaxy (data used: BP/RP spectrum)
-pub const CLASSPROB_DSC_SPECMOD_GALAXY: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_specmod_galaxy");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_SPECMOD_GALAXY: crate::Column<ClassprobDscSpecmodGalaxy> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_SPECMOD_GALAXY`](const@CLASSPROB_DSC_SPECMOD_GALAXY).
+pub enum ClassprobDscSpecmodGalaxy {}
+
+impl crate::ColumnSpec for ClassprobDscSpecmodGalaxy {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_specmod_galaxy";
+}
 
 /// Probability from DSC-Specmod of being a quasar (data used: BP/RP spectrum)
-pub const CLASSPROB_DSC_SPECMOD_QUASAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_specmod_quasar");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_SPECMOD_QUASAR: crate::Column<ClassprobDscSpecmodQuasar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_SPECMOD_QUASAR`](const@CLASSPROB_DSC_SPECMOD_QUASAR).
+pub enum ClassprobDscSpecmodQuasar {}
+
+impl crate::ColumnSpec for ClassprobDscSpecmodQuasar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_specmod_quasar";
+}
 
 /// Probability from DSC-Specmod of being a single star (but not a white dwarf) (data used: BP/RP spectrum)
-pub const CLASSPROB_DSC_SPECMOD_STAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_specmod_star");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_SPECMOD_STAR: crate::Column<ClassprobDscSpecmodStar> = crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_SPECMOD_STAR`](const@CLASSPROB_DSC_SPECMOD_STAR).
+pub enum ClassprobDscSpecmodStar {}
+
+impl crate::ColumnSpec for ClassprobDscSpecmodStar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_specmod_star";
+}
 
 /// Probability from DSC-Specmod of being a white dwarf (data used: BP/RP spectrum)
-pub const CLASSPROB_DSC_SPECMOD_WHITEDWARF: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_specmod_whitedwarf");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_SPECMOD_WHITEDWARF: crate::Column<ClassprobDscSpecmodWhitedwarf> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_SPECMOD_WHITEDWARF`](const@CLASSPROB_DSC_SPECMOD_WHITEDWARF).
+pub enum ClassprobDscSpecmodWhitedwarf {}
+
+impl crate::ColumnSpec for ClassprobDscSpecmodWhitedwarf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_specmod_whitedwarf";
+}
 
 /// Probability from ESP-ELS of being a Be Star
-pub const CLASSPROB_ESPELS_BESTAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_espels_bestar");
+///
+/// Type: `f32`
+pub const CLASSPROB_ESPELS_BESTAR: crate::Column<ClassprobEspelsBestar> = crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_ESPELS_BESTAR`](const@CLASSPROB_ESPELS_BESTAR).
+pub enum ClassprobEspelsBestar {}
+
+impl crate::ColumnSpec for ClassprobEspelsBestar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_espels_bestar";
+}
 
 /// Probability from ESP-ELS of being an active M dwarf Star
-pub const CLASSPROB_ESPELS_DMESTAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_espels_dmestar");
+///
+/// Type: `f32`
+pub const CLASSPROB_ESPELS_DMESTAR: crate::Column<ClassprobEspelsDmestar> = crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_ESPELS_DMESTAR`](const@CLASSPROB_ESPELS_DMESTAR).
+pub enum ClassprobEspelsDmestar {}
+
+impl crate::ColumnSpec for ClassprobEspelsDmestar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_espels_dmestar";
+}
 
 /// Probability from ESP-ELS of being a Herbig Ae/Be Star
-pub const CLASSPROB_ESPELS_HERBIGSTAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_espels_herbigstar");
+///
+/// Type: `f32`
+pub const CLASSPROB_ESPELS_HERBIGSTAR: crate::Column<ClassprobEspelsHerbigstar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_ESPELS_HERBIGSTAR`](const@CLASSPROB_ESPELS_HERBIGSTAR).
+pub enum ClassprobEspelsHerbigstar {}
+
+impl crate::ColumnSpec for ClassprobEspelsHerbigstar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_espels_herbigstar";
+}
 
 /// Probability from ESP-ELS of being a planetary nebula
-pub const CLASSPROB_ESPELS_PNE: crate::Column<Table, f32> =
-    crate::Column::new("classprob_espels_pne");
+///
+/// Type: `f32`
+pub const CLASSPROB_ESPELS_PNE: crate::Column<ClassprobEspelsPne> = crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_ESPELS_PNE`](const@CLASSPROB_ESPELS_PNE).
+pub enum ClassprobEspelsPne {}
+
+impl crate::ColumnSpec for ClassprobEspelsPne {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_espels_pne";
+}
 
 /// Probability from ESP-ELS of being a T Tauri Star
-pub const CLASSPROB_ESPELS_TTAURISTAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_espels_ttauristar");
+///
+/// Type: `f32`
+pub const CLASSPROB_ESPELS_TTAURISTAR: crate::Column<ClassprobEspelsTtauristar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_ESPELS_TTAURISTAR`](const@CLASSPROB_ESPELS_TTAURISTAR).
+pub enum ClassprobEspelsTtauristar {}
+
+impl crate::ColumnSpec for ClassprobEspelsTtauristar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_espels_ttauristar";
+}
 
 /// Probability from ESP-ELS of being a Wolf-Rayet star of type WC
-pub const CLASSPROB_ESPELS_WCSTAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_espels_wcstar");
+///
+/// Type: `f32`
+pub const CLASSPROB_ESPELS_WCSTAR: crate::Column<ClassprobEspelsWcstar> = crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_ESPELS_WCSTAR`](const@CLASSPROB_ESPELS_WCSTAR).
+pub enum ClassprobEspelsWcstar {}
+
+impl crate::ColumnSpec for ClassprobEspelsWcstar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_espels_wcstar";
+}
 
 /// Probability from ESP-ELS of being a Wolf-Rayet star of type WN
-pub const CLASSPROB_ESPELS_WNSTAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_espels_wnstar");
+///
+/// Type: `f32`
+pub const CLASSPROB_ESPELS_WNSTAR: crate::Column<ClassprobEspelsWnstar> = crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_ESPELS_WNSTAR`](const@CLASSPROB_ESPELS_WNSTAR).
+pub enum ClassprobEspelsWnstar {}
+
+impl crate::ColumnSpec for ClassprobEspelsWnstar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_espels_wnstar";
+}
 
 /// Equivalent witdh of cyanogen absorption line, derived from RVS spectra
 ///
 /// Unit: nm
-pub const CN0EW_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("cn0ew_gspspec");
+///
+/// Type: `f32`
+pub const CN0EW_GSPSPEC: crate::Column<Cn0ewGspspec> = crate::Column::new();
+
+/// Identifies the column [`CN0EW_GSPSPEC`](const@CN0EW_GSPSPEC).
+pub enum Cn0ewGspspec {}
+
+impl crate::ColumnSpec for Cn0ewGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cn0ew_gspspec";
+}
 
 /// Uncertainty of equivalent witdh of cyanogen absorption line, derived from RVS spectra
 ///
 /// Unit: nm
-pub const CN0EW_GSPSPEC_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("cn0ew_gspspec_uncertainty");
+///
+/// Type: `f32`
+pub const CN0EW_GSPSPEC_UNCERTAINTY: crate::Column<Cn0ewGspspecUncertainty> = crate::Column::new();
+
+/// Identifies the column [`CN0EW_GSPSPEC_UNCERTAINTY`](const@CN0EW_GSPSPEC_UNCERTAINTY).
+pub enum Cn0ewGspspecUncertainty {}
+
+impl crate::ColumnSpec for Cn0ewGspspecUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cn0ew_gspspec_uncertainty";
+}
 
 /// Central wavelength of cyanogen line, derived from RVS spectra using DIB algorithm
 ///
 /// Unit: nm
-pub const CN0_GSPSPEC_CENTRALLINE: crate::Column<Table, f32> =
-    crate::Column::new("cn0_gspspec_centralline");
+///
+/// Type: `f32`
+pub const CN0_GSPSPEC_CENTRALLINE: crate::Column<Cn0GspspecCentralline> = crate::Column::new();
+
+/// Identifies the column [`CN0_GSPSPEC_CENTRALLINE`](const@CN0_GSPSPEC_CENTRALLINE).
+pub enum Cn0GspspecCentralline {}
+
+impl crate::ColumnSpec for Cn0GspspecCentralline {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cn0_gspspec_centralline";
+}
 
 /// Width of cyoanogen line, derived from RVS spectra using DIB algorithm
 ///
 /// Unit: nm
-pub const CN0_GSPSPEC_WIDTH: crate::Column<Table, f32> = crate::Column::new("cn0_gspspec_width");
+///
+/// Type: `f32`
+pub const CN0_GSPSPEC_WIDTH: crate::Column<Cn0GspspecWidth> = crate::Column::new();
+
+/// Identifies the column [`CN0_GSPSPEC_WIDTH`](const@CN0_GSPSPEC_WIDTH).
+pub enum Cn0GspspecWidth {}
+
+impl crate::ColumnSpec for Cn0GspspecWidth {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cn0_gspspec_width";
+}
 
 /// Abundance of Chromium \[Cr/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element, given in {\\tt crfeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const CRFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("crfe_gspspec");
+///
+/// Type: `f32`
+pub const CRFE_GSPSPEC: crate::Column<CrfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`CRFE_GSPSPEC`](const@CRFE_GSPSPEC).
+pub enum CrfeGspspec {}
+
+impl crate::ColumnSpec for CrfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "crfe_gspspec";
+}
 
 /// Uncertainty estimation of \[Cr/Fe\] abundance using N lines of the element, given in {\\tt crfeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const CRFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("crfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const CRFE_GSPSPEC_LINESCATTER: crate::Column<CrfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`CRFE_GSPSPEC_LINESCATTER`](const@CRFE_GSPSPEC_LINESCATTER).
+pub enum CrfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for CrfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "crfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Chromium \[Cr/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const CRFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("crfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const CRFE_GSPSPEC_LOWER: crate::Column<CrfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`CRFE_GSPSPEC_LOWER`](const@CRFE_GSPSPEC_LOWER).
+pub enum CrfeGspspecLower {}
+
+impl crate::ColumnSpec for CrfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "crfe_gspspec_lower";
+}
 
 /// Number of lines used for \[Cr/Fe\] abundance estimation
-pub const CRFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("crfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const CRFE_GSPSPEC_NLINES: crate::Column<CrfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`CRFE_GSPSPEC_NLINES`](const@CRFE_GSPSPEC_NLINES).
+pub enum CrfeGspspecNlines {}
+
+impl crate::ColumnSpec for CrfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "crfe_gspspec_nlines";
+}
 
 /// 84th percentile of the abundance of Chromium \[Cr/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const CRFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("crfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const CRFE_GSPSPEC_UPPER: crate::Column<CrfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`CRFE_GSPSPEC_UPPER`](const@CRFE_GSPSPEC_UPPER).
+pub enum CrfeGspspecUpper {}
+
+impl crate::ColumnSpec for CrfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "crfe_gspspec_upper";
+}
 
 /// Uncertainty on DIB equivalent width value occuring from noise part
 ///
 /// Unit: angstrom
-pub const DIBEWNOISE_GSPSPEC_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("dibewnoise_gspspec_uncertainty");
+///
+/// Type: `f32`
+pub const DIBEWNOISE_GSPSPEC_UNCERTAINTY: crate::Column<DibewnoiseGspspecUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`DIBEWNOISE_GSPSPEC_UNCERTAINTY`](const@DIBEWNOISE_GSPSPEC_UNCERTAINTY).
+pub enum DibewnoiseGspspecUncertainty {}
+
+impl crate::ColumnSpec for DibewnoiseGspspecUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dibewnoise_gspspec_uncertainty";
+}
 
 /// Equivalent width of the DIB from GSP-Spec MatisseGauguin using RVS spectra
 ///
 /// Unit: angstrom
-pub const DIBEW_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("dibew_gspspec");
+///
+/// Type: `f32`
+pub const DIBEW_GSPSPEC: crate::Column<DibewGspspec> = crate::Column::new();
+
+/// Identifies the column [`DIBEW_GSPSPEC`](const@DIBEW_GSPSPEC).
+pub enum DibewGspspec {}
+
+impl crate::ColumnSpec for DibewGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dibew_gspspec";
+}
 
 /// Global uncertainty on DIB equivalent width value using DIB algorithm
 ///
 /// Unit: angstrom
-pub const DIBEW_GSPSPEC_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("dibew_gspspec_uncertainty");
+///
+/// Type: `f32`
+pub const DIBEW_GSPSPEC_UNCERTAINTY: crate::Column<DibewGspspecUncertainty> = crate::Column::new();
+
+/// Identifies the column [`DIBEW_GSPSPEC_UNCERTAINTY`](const@DIBEW_GSPSPEC_UNCERTAINTY).
+pub enum DibewGspspecUncertainty {}
+
+impl crate::ColumnSpec for DibewGspspecUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dibew_gspspec_uncertainty";
+}
 
 /// Depth ($p_0$ parameter) of the DIB derived from a Gaussian model fit
-pub const DIBP0_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("dibp0_gspspec");
+///
+/// Type: `f32`
+pub const DIBP0_GSPSPEC: crate::Column<Dibp0Gspspec> = crate::Column::new();
+
+/// Identifies the column [`DIBP0_GSPSPEC`](const@DIBP0_GSPSPEC).
+pub enum Dibp0Gspspec {}
+
+impl crate::ColumnSpec for Dibp0Gspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dibp0_gspspec";
+}
 
 /// Width ($p_2$ parameter) of the DIB derived from a Gaussian model fit
 ///
 /// Unit: angstrom
-pub const DIBP2_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("dibp2_gspspec");
+///
+/// Type: `f32`
+pub const DIBP2_GSPSPEC: crate::Column<Dibp2Gspspec> = crate::Column::new();
+
+/// Identifies the column [`DIBP2_GSPSPEC`](const@DIBP2_GSPSPEC).
+pub enum Dibp2Gspspec {}
+
+impl crate::ColumnSpec for Dibp2Gspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dibp2_gspspec";
+}
 
 /// Uncertainty on the {\\tt dibp2Gspspec} parameter
 ///
 /// Unit: angstrom
-pub const DIBP2_GSPSPEC_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("dibp2_gspspec_uncertainty");
+///
+/// Type: `f32`
+pub const DIBP2_GSPSPEC_UNCERTAINTY: crate::Column<Dibp2GspspecUncertainty> = crate::Column::new();
+
+/// Identifies the column [`DIBP2_GSPSPEC_UNCERTAINTY`](const@DIBP2_GSPSPEC_UNCERTAINTY).
+pub enum Dibp2GspspecUncertainty {}
+
+impl crate::ColumnSpec for Dibp2GspspecUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dibp2_gspspec_uncertainty";
+}
 
 /// Quality flag of the DIB computation
-pub const DIBQF_GSPSPEC: crate::Column<Table, i32> = crate::Column::new("dibqf_gspspec");
+///
+/// Type: `i32`
+pub const DIBQF_GSPSPEC: crate::Column<DibqfGspspec> = crate::Column::new();
+
+/// Identifies the column [`DIBQF_GSPSPEC`](const@DIBQF_GSPSPEC).
+pub enum DibqfGspspec {}
+
+impl crate::ColumnSpec for DibqfGspspec {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "dibqf_gspspec";
+}
 
 /// DIB central wavelength from GSP-Spec MatisseGauguin using RVS spectra
 ///
 /// Unit: nm
-pub const DIB_GSPSPEC_LAMBDA: crate::Column<Table, f32> = crate::Column::new("dib_gspspec_lambda");
+///
+/// Type: `f32`
+pub const DIB_GSPSPEC_LAMBDA: crate::Column<DibGspspecLambda> = crate::Column::new();
+
+/// Identifies the column [`DIB_GSPSPEC_LAMBDA`](const@DIB_GSPSPEC_LAMBDA).
+pub enum DibGspspecLambda {}
+
+impl crate::ColumnSpec for DibGspspecLambda {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dib_gspspec_lambda";
+}
 
 /// Uncertainty on DIB central wavelength from GSP-Spec MatisseGauguin using RVS spectra
 ///
 /// Unit: nm
-pub const DIB_GSPSPEC_LAMBDA_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("dib_gspspec_lambda_uncertainty");
+///
+/// Type: `f32`
+pub const DIB_GSPSPEC_LAMBDA_UNCERTAINTY: crate::Column<DibGspspecLambdaUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`DIB_GSPSPEC_LAMBDA_UNCERTAINTY`](const@DIB_GSPSPEC_LAMBDA_UNCERTAINTY).
+pub enum DibGspspecLambdaUncertainty {}
+
+impl crate::ColumnSpec for DibGspspecLambdaUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dib_gspspec_lambda_uncertainty";
+}
 
 /// Distance from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: pc
-pub const DISTANCE_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("distance_gspphot");
+///
+/// Type: `f32`
+pub const DISTANCE_GSPPHOT: crate::Column<DistanceGspphot> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_GSPPHOT`](const@DISTANCE_GSPPHOT).
+pub enum DistanceGspphot {}
+
+impl crate::ColumnSpec for DistanceGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_gspphot";
+}
 
 /// Lower confidence level (16%) of distance from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: pc
-pub const DISTANCE_GSPPHOT_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("distance_gspphot_lower");
+///
+/// Type: `f32`
+pub const DISTANCE_GSPPHOT_LOWER: crate::Column<DistanceGspphotLower> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_GSPPHOT_LOWER`](const@DISTANCE_GSPPHOT_LOWER).
+pub enum DistanceGspphotLower {}
+
+impl crate::ColumnSpec for DistanceGspphotLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_gspphot_lower";
+}
 
 /// Upper confidence level (84%) of distance from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: pc
-pub const DISTANCE_GSPPHOT_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("distance_gspphot_upper");
+///
+/// Type: `f32`
+pub const DISTANCE_GSPPHOT_UPPER: crate::Column<DistanceGspphotUpper> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_GSPPHOT_UPPER`](const@DISTANCE_GSPPHOT_UPPER).
+pub enum DistanceGspphotUpper {}
+
+impl crate::ColumnSpec for DistanceGspphotUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_gspphot_upper";
+}
 
 /// Distance from MSC using BP/RP spectra and parallax
 ///
 /// Unit: pc
-pub const DISTANCE_MSC: crate::Column<Table, f32> = crate::Column::new("distance_msc");
+///
+/// Type: `f32`
+pub const DISTANCE_MSC: crate::Column<DistanceMsc> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_MSC`](const@DISTANCE_MSC).
+pub enum DistanceMsc {}
+
+impl crate::ColumnSpec for DistanceMsc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_msc";
+}
 
 /// Lower confidence level (16%) of distance from MSC using BP/RP spectra and parallax
 ///
 /// Unit: pc
-pub const DISTANCE_MSC_LOWER: crate::Column<Table, f32> = crate::Column::new("distance_msc_lower");
+///
+/// Type: `f32`
+pub const DISTANCE_MSC_LOWER: crate::Column<DistanceMscLower> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_MSC_LOWER`](const@DISTANCE_MSC_LOWER).
+pub enum DistanceMscLower {}
+
+impl crate::ColumnSpec for DistanceMscLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_msc_lower";
+}
 
 /// Upper confidence level (84%) of distance from MSC using BP/RP spectra and parallax
 ///
 /// Unit: pc
-pub const DISTANCE_MSC_UPPER: crate::Column<Table, f32> = crate::Column::new("distance_msc_upper");
+///
+/// Type: `f32`
+pub const DISTANCE_MSC_UPPER: crate::Column<DistanceMscUpper> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_MSC_UPPER`](const@DISTANCE_MSC_UPPER).
+pub enum DistanceMscUpper {}
+
+impl crate::ColumnSpec for DistanceMscUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_msc_upper";
+}
 
 /// Reddening $E(G\_{\\rm BP} - G\_{\\rm RP})$ from ESP-HS
 ///
 /// Unit: mag
-pub const EBPMINRP_ESPHS: crate::Column<Table, f32> = crate::Column::new("ebpminrp_esphs");
+///
+/// Type: `f32`
+pub const EBPMINRP_ESPHS: crate::Column<EbpminrpEsphs> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_ESPHS`](const@EBPMINRP_ESPHS).
+pub enum EbpminrpEsphs {}
+
+impl crate::ColumnSpec for EbpminrpEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_esphs";
+}
 
 /// Uncertainty on $E(G\_{\\rm BP} - G\_{\\rm RP})$ from ESP-HS
 ///
 /// Unit: mag
-pub const EBPMINRP_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("ebpminrp_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const EBPMINRP_ESPHS_UNCERTAINTY: crate::Column<EbpminrpEsphsUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_ESPHS_UNCERTAINTY`](const@EBPMINRP_ESPHS_UNCERTAINTY).
+pub enum EbpminrpEsphsUncertainty {}
+
+impl crate::ColumnSpec for EbpminrpEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_esphs_uncertainty";
+}
 
 /// Reddening $E(G\_{\\rm BP} - G\_{\\rm RP})$ from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBPMINRP_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("ebpminrp_gspphot");
+///
+/// Type: `f32`
+pub const EBPMINRP_GSPPHOT: crate::Column<EbpminrpGspphot> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_GSPPHOT`](const@EBPMINRP_GSPPHOT).
+pub enum EbpminrpGspphot {}
+
+impl crate::ColumnSpec for EbpminrpGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_gspphot";
+}
 
 /// Lower confidence level (16%) of reddening $E(G\_{\\rm BP} - G\_{\\rm RP})$ from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBPMINRP_GSPPHOT_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("ebpminrp_gspphot_lower");
+///
+/// Type: `f32`
+pub const EBPMINRP_GSPPHOT_LOWER: crate::Column<EbpminrpGspphotLower> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_GSPPHOT_LOWER`](const@EBPMINRP_GSPPHOT_LOWER).
+pub enum EbpminrpGspphotLower {}
+
+impl crate::ColumnSpec for EbpminrpGspphotLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_gspphot_lower";
+}
 
 /// Upper confidence level (84%) of reddening $E(G\_{\\rm BP} - G\_{\\rm RP})$ from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBPMINRP_GSPPHOT_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("ebpminrp_gspphot_upper");
+///
+/// Type: `f32`
+pub const EBPMINRP_GSPPHOT_UPPER: crate::Column<EbpminrpGspphotUpper> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_GSPPHOT_UPPER`](const@EBPMINRP_GSPPHOT_UPPER).
+pub enum EbpminrpGspphotUpper {}
+
+impl crate::ColumnSpec for EbpminrpGspphotUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_gspphot_upper";
+}
 
 /// Evolutionary stage of the star from FLAME using stellar models, see {\\tt massFlame} for details
-pub const EVOLSTAGE_FLAME: crate::Column<Table, i32> = crate::Column::new("evolstage_flame");
+///
+/// Type: `i32`
+pub const EVOLSTAGE_FLAME: crate::Column<EvolstageFlame> = crate::Column::new();
+
+/// Identifies the column [`EVOLSTAGE_FLAME`](const@EVOLSTAGE_FLAME).
+pub enum EvolstageFlame {}
+
+impl crate::ColumnSpec for EvolstageFlame {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "evolstage_flame";
+}
 
 /// Halpha pseudo-equivalent width from ESP-ELS
 ///
 /// Unit: nm
-pub const EW_ESPELS_HALPHA: crate::Column<Table, f32> = crate::Column::new("ew_espels_halpha");
+///
+/// Type: `f32`
+pub const EW_ESPELS_HALPHA: crate::Column<EwEspelsHalpha> = crate::Column::new();
+
+/// Identifies the column [`EW_ESPELS_HALPHA`](const@EW_ESPELS_HALPHA).
+pub enum EwEspelsHalpha {}
+
+impl crate::ColumnSpec for EwEspelsHalpha {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ew_espels_halpha";
+}
 
 /// Quality flag of the Halpha pseudo-equivalent width from ESP-ELS
-pub const EW_ESPELS_HALPHA_FLAG: crate::Column<Table, String> =
-    crate::Column::new("ew_espels_halpha_flag");
+///
+/// Type: `String`
+pub const EW_ESPELS_HALPHA_FLAG: crate::Column<EwEspelsHalphaFlag> = crate::Column::new();
+
+/// Identifies the column [`EW_ESPELS_HALPHA_FLAG`](const@EW_ESPELS_HALPHA_FLAG).
+pub enum EwEspelsHalphaFlag {}
+
+impl crate::ColumnSpec for EwEspelsHalphaFlag {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "ew_espels_halpha_flag";
+}
 
 /// Halpha pseudo-equivalent width from ESP-ELS measured on the synthetic spectrum
 ///
 /// Unit: nm
-pub const EW_ESPELS_HALPHA_MODEL: crate::Column<Table, f32> =
-    crate::Column::new("ew_espels_halpha_model");
+///
+/// Type: `f32`
+pub const EW_ESPELS_HALPHA_MODEL: crate::Column<EwEspelsHalphaModel> = crate::Column::new();
+
+/// Identifies the column [`EW_ESPELS_HALPHA_MODEL`](const@EW_ESPELS_HALPHA_MODEL).
+pub enum EwEspelsHalphaModel {}
+
+impl crate::ColumnSpec for EwEspelsHalphaModel {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ew_espels_halpha_model";
+}
 
 /// Uncertainty of the Halpha pseudo-equivalent width from ESP-ELS
 ///
 /// Unit: nm
-pub const EW_ESPELS_HALPHA_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("ew_espels_halpha_uncertainty");
+///
+/// Type: `f32`
+pub const EW_ESPELS_HALPHA_UNCERTAINTY: crate::Column<EwEspelsHalphaUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`EW_ESPELS_HALPHA_UNCERTAINTY`](const@EW_ESPELS_HALPHA_UNCERTAINTY).
+pub enum EwEspelsHalphaUncertainty {}
+
+impl crate::ColumnSpec for EwEspelsHalphaUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ew_espels_halpha_uncertainty";
+}
 
 /// Abundance of ionised iron \[FeII/M\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element, given in {\\tt feiimGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const FEIIM_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("feiim_gspspec");
+///
+/// Type: `f32`
+pub const FEIIM_GSPSPEC: crate::Column<FeiimGspspec> = crate::Column::new();
+
+/// Identifies the column [`FEIIM_GSPSPEC`](const@FEIIM_GSPSPEC).
+pub enum FeiimGspspec {}
+
+impl crate::ColumnSpec for FeiimGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feiim_gspspec";
+}
 
 /// Uncertainty estimation of \[FeII/M\] abundance using N lines of the element, given in {\\tt feiimGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const FEIIM_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("feiim_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const FEIIM_GSPSPEC_LINESCATTER: crate::Column<FeiimGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`FEIIM_GSPSPEC_LINESCATTER`](const@FEIIM_GSPSPEC_LINESCATTER).
+pub enum FeiimGspspecLinescatter {}
+
+impl crate::ColumnSpec for FeiimGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feiim_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of ionised iron \[FeII/M\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const FEIIM_GSPSPEC_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("feiim_gspspec_lower");
+///
+/// Type: `f32`
+pub const FEIIM_GSPSPEC_LOWER: crate::Column<FeiimGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`FEIIM_GSPSPEC_LOWER`](const@FEIIM_GSPSPEC_LOWER).
+pub enum FeiimGspspecLower {}
+
+impl crate::ColumnSpec for FeiimGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feiim_gspspec_lower";
+}
 
 /// Number of lines used for \[FeII/M\] abundance estimation
-pub const FEIIM_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("feiim_gspspec_nlines");
+///
+/// Type: `i32`
+pub const FEIIM_GSPSPEC_NLINES: crate::Column<FeiimGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`FEIIM_GSPSPEC_NLINES`](const@FEIIM_GSPSPEC_NLINES).
+pub enum FeiimGspspecNlines {}
+
+impl crate::ColumnSpec for FeiimGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "feiim_gspspec_nlines";
+}
 
 /// 84th percentile of the abundance of ionised iron \[FeII/M\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const FEIIM_GSPSPEC_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("feiim_gspspec_upper");
+///
+/// Type: `f32`
+pub const FEIIM_GSPSPEC_UPPER: crate::Column<FeiimGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`FEIIM_GSPSPEC_UPPER`](const@FEIIM_GSPSPEC_UPPER).
+pub enum FeiimGspspecUpper {}
+
+impl crate::ColumnSpec for FeiimGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feiim_gspspec_upper";
+}
 
 /// Abundance of neutral iron \[Fe/M\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element, given in {\\tt femGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const FEM_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("fem_gspspec");
+///
+/// Type: `f32`
+pub const FEM_GSPSPEC: crate::Column<FemGspspec> = crate::Column::new();
+
+/// Identifies the column [`FEM_GSPSPEC`](const@FEM_GSPSPEC).
+pub enum FemGspspec {}
+
+impl crate::ColumnSpec for FemGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fem_gspspec";
+}
 
 /// Uncertainty estimation of \[Fe/M\] abundance using N lines of the element, given in {\\tt femGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const FEM_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("fem_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const FEM_GSPSPEC_LINESCATTER: crate::Column<FemGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`FEM_GSPSPEC_LINESCATTER`](const@FEM_GSPSPEC_LINESCATTER).
+pub enum FemGspspecLinescatter {}
+
+impl crate::ColumnSpec for FemGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fem_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of neutral iron \[Fe/M\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const FEM_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("fem_gspspec_lower");
+///
+/// Type: `f32`
+pub const FEM_GSPSPEC_LOWER: crate::Column<FemGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`FEM_GSPSPEC_LOWER`](const@FEM_GSPSPEC_LOWER).
+pub enum FemGspspecLower {}
+
+impl crate::ColumnSpec for FemGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fem_gspspec_lower";
+}
 
 /// Number of lines used for \[Fe/M\] abundance estimation
-pub const FEM_GSPSPEC_NLINES: crate::Column<Table, i32> = crate::Column::new("fem_gspspec_nlines");
+///
+/// Type: `i32`
+pub const FEM_GSPSPEC_NLINES: crate::Column<FemGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`FEM_GSPSPEC_NLINES`](const@FEM_GSPSPEC_NLINES).
+pub enum FemGspspecNlines {}
+
+impl crate::ColumnSpec for FemGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "fem_gspspec_nlines";
+}
 
 /// 84th percentile of the abundance of neutral iron \[Fe/M\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const FEM_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("fem_gspspec_upper");
+///
+/// Type: `f32`
+pub const FEM_GSPSPEC_UPPER: crate::Column<FemGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`FEM_GSPSPEC_UPPER`](const@FEM_GSPSPEC_UPPER).
+pub enum FemGspspecUpper {}
+
+impl crate::ColumnSpec for FemGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fem_gspspec_upper";
+}
 
 /// Quality flag of the ESP-HS parametrisation
-pub const FLAGS_ESPHS: crate::Column<Table, String> = crate::Column::new("flags_esphs");
+///
+/// Type: `String`
+pub const FLAGS_ESPHS: crate::Column<FlagsEsphs> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_ESPHS`](const@FLAGS_ESPHS).
+pub enum FlagsEsphs {}
+
+impl crate::ColumnSpec for FlagsEsphs {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flags_esphs";
+}
 
 /// Quality flags of the ESP-UCD parameter estimates
-pub const FLAGS_ESPUCD: crate::Column<Table, String> = crate::Column::new("flags_espucd");
+///
+/// Type: `String`
+pub const FLAGS_ESPUCD: crate::Column<FlagsEspucd> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_ESPUCD`](const@FLAGS_ESPUCD).
+pub enum FlagsEspucd {}
+
+impl crate::ColumnSpec for FlagsEspucd {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flags_espucd";
+}
 
 /// Flags indicating quality and processing information from FLAME
-pub const FLAGS_FLAME: crate::Column<Table, String> = crate::Column::new("flags_flame");
+///
+/// Type: `String`
+pub const FLAGS_FLAME: crate::Column<FlagsFlame> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_FLAME`](const@FLAGS_FLAME).
+pub enum FlagsFlame {}
+
+impl crate::ColumnSpec for FlagsFlame {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flags_flame";
+}
 
 /// Catalogue flags for GSP-Spec MatisseGauguin
-pub const FLAGS_GSPSPEC: crate::Column<Table, String> = crate::Column::new("flags_gspspec");
+///
+/// Type: `String`
+pub const FLAGS_GSPSPEC: crate::Column<FlagsGspspec> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_GSPSPEC`](const@FLAGS_GSPSPEC).
+pub enum FlagsGspspec {}
+
+impl crate::ColumnSpec for FlagsGspspec {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flags_gspspec";
+}
 
 /// Flag indicating quality information from MSC
-pub const FLAGS_MSC: crate::Column<Table, String> = crate::Column::new("flags_msc");
+///
+/// Type: `String`
+pub const FLAGS_MSC: crate::Column<FlagsMsc> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_MSC`](const@FLAGS_MSC).
+pub enum FlagsMsc {}
+
+impl crate::ColumnSpec for FlagsMsc {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flags_msc";
+}
 
 /// Flags indicating quality and processing information from OA
-pub const FLAGS_OA: crate::Column<Table, String> = crate::Column::new("flags_oa");
+///
+/// Type: `String`
+pub const FLAGS_OA: crate::Column<FlagsOa> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_OA`](const@FLAGS_OA).
+pub enum FlagsOa {}
+
+impl crate::ColumnSpec for FlagsOa {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flags_oa";
+}
 
 /// Gravitational redshift from FLAME using {\\tt radiusFlame} and {\\tt loggGspphot}
 ///
 /// Unit: km.s\*\*-1
-pub const GRAVREDSHIFT_FLAME: crate::Column<Table, f32> = crate::Column::new("gravredshift_flame");
+///
+/// Type: `f32`
+pub const GRAVREDSHIFT_FLAME: crate::Column<GravredshiftFlame> = crate::Column::new();
+
+/// Identifies the column [`GRAVREDSHIFT_FLAME`](const@GRAVREDSHIFT_FLAME).
+pub enum GravredshiftFlame {}
+
+impl crate::ColumnSpec for GravredshiftFlame {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gravredshift_flame";
+}
 
 /// Lower confidence level (16%) of {\\tt gravredshiftFlame}
 ///
 /// Unit: km.s\*\*-1
-pub const GRAVREDSHIFT_FLAME_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("gravredshift_flame_lower");
+///
+/// Type: `f32`
+pub const GRAVREDSHIFT_FLAME_LOWER: crate::Column<GravredshiftFlameLower> = crate::Column::new();
+
+/// Identifies the column [`GRAVREDSHIFT_FLAME_LOWER`](const@GRAVREDSHIFT_FLAME_LOWER).
+pub enum GravredshiftFlameLower {}
+
+impl crate::ColumnSpec for GravredshiftFlameLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gravredshift_flame_lower";
+}
 
 /// Upper confidence level (84%) of {\\tt gravredshiftFlame}
 ///
 /// Unit: km.s\*\*-1
-pub const GRAVREDSHIFT_FLAME_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("gravredshift_flame_upper");
+///
+/// Type: `f32`
+pub const GRAVREDSHIFT_FLAME_UPPER: crate::Column<GravredshiftFlameUpper> = crate::Column::new();
+
+/// Identifies the column [`GRAVREDSHIFT_FLAME_UPPER`](const@GRAVREDSHIFT_FLAME_UPPER).
+pub enum GravredshiftFlameUpper {}
+
+impl crate::ColumnSpec for GravredshiftFlameUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gravredshift_flame_upper";
+}
 
 /// Name of library that achieves the highest mean log-posterior in MCMC samples and was used to derive GSP-Phot parameters in this table
-pub const LIBNAME_GSPPHOT: crate::Column<Table, String> = crate::Column::new("libname_gspphot");
+///
+/// Type: `String`
+pub const LIBNAME_GSPPHOT: crate::Column<LibnameGspphot> = crate::Column::new();
+
+/// Identifies the column [`LIBNAME_GSPPHOT`](const@LIBNAME_GSPPHOT).
+pub enum LibnameGspphot {}
+
+impl crate::ColumnSpec for LibnameGspphot {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "libname_gspphot";
+}
 
 /// Logarithm of the goodness-of-fit for the GSP-Spec MatisseGauguin parameters
-pub const LOGCHISQ_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("logchisq_gspspec");
+///
+/// Type: `f32`
+pub const LOGCHISQ_GSPSPEC: crate::Column<LogchisqGspspec> = crate::Column::new();
+
+/// Identifies the column [`LOGCHISQ_GSPSPEC`](const@LOGCHISQ_GSPSPEC).
+pub enum LogchisqGspspec {}
+
+impl crate::ColumnSpec for LogchisqGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logchisq_gspspec";
+}
 
 /// Surface gravity from ESP-HS
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_ESPHS: crate::Column<Table, f32> = crate::Column::new("logg_esphs");
+///
+/// Type: `f32`
+pub const LOGG_ESPHS: crate::Column<LoggEsphs> = crate::Column::new();
+
+/// Identifies the column [`LOGG_ESPHS`](const@LOGG_ESPHS).
+pub enum LoggEsphs {}
+
+impl crate::ColumnSpec for LoggEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_esphs";
+}
 
 /// Uncertainty at a 68% confidence level on the surface gravity from ESP-HS
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("logg_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const LOGG_ESPHS_UNCERTAINTY: crate::Column<LoggEsphsUncertainty> = crate::Column::new();
+
+/// Identifies the column [`LOGG_ESPHS_UNCERTAINTY`](const@LOGG_ESPHS_UNCERTAINTY).
+pub enum LoggEsphsUncertainty {}
+
+impl crate::ColumnSpec for LoggEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_esphs_uncertainty";
+}
 
 /// Surface gravity from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("logg_gspphot");
+///
+/// Type: `f32`
+pub const LOGG_GSPPHOT: crate::Column<LoggGspphot> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPPHOT`](const@LOGG_GSPPHOT).
+pub enum LoggGspphot {}
+
+impl crate::ColumnSpec for LoggGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspphot";
+}
 
 /// Lower confidence level (16%) of surface gravity from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPPHOT_LOWER: crate::Column<Table, f32> = crate::Column::new("logg_gspphot_lower");
+///
+/// Type: `f32`
+pub const LOGG_GSPPHOT_LOWER: crate::Column<LoggGspphotLower> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPPHOT_LOWER`](const@LOGG_GSPPHOT_LOWER).
+pub enum LoggGspphotLower {}
+
+impl crate::ColumnSpec for LoggGspphotLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspphot_lower";
+}
 
 /// Upper confidence level (84%) of surface gravity from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPPHOT_UPPER: crate::Column<Table, f32> = crate::Column::new("logg_gspphot_upper");
+///
+/// Type: `f32`
+pub const LOGG_GSPPHOT_UPPER: crate::Column<LoggGspphotUpper> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPPHOT_UPPER`](const@LOGG_GSPPHOT_UPPER).
+pub enum LoggGspphotUpper {}
+
+impl crate::ColumnSpec for LoggGspphotUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspphot_upper";
+}
 
 /// Logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("logg_gspspec");
+///
+/// Type: `f32`
+pub const LOGG_GSPSPEC: crate::Column<LoggGspspec> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPSPEC`](const@LOGG_GSPSPEC).
+pub enum LoggGspspec {}
+
+impl crate::ColumnSpec for LoggGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspspec";
+}
 
 /// 16th percentile of the logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("logg_gspspec_lower");
+///
+/// Type: `f32`
+pub const LOGG_GSPSPEC_LOWER: crate::Column<LoggGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPSPEC_LOWER`](const@LOGG_GSPSPEC_LOWER).
+pub enum LoggGspspecLower {}
+
+impl crate::ColumnSpec for LoggGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspspec_lower";
+}
 
 /// 84th percentile of the logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("logg_gspspec_upper");
+///
+/// Type: `f32`
+pub const LOGG_GSPSPEC_UPPER: crate::Column<LoggGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPSPEC_UPPER`](const@LOGG_GSPSPEC_UPPER).
+pub enum LoggGspspecUpper {}
+
+impl crate::ColumnSpec for LoggGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspspec_upper";
+}
 
 /// Surface gravity of the primary from MSC using BP/RP spectra and parallax
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_MSC1: crate::Column<Table, f32> = crate::Column::new("logg_msc1");
+///
+/// Type: `f32`
+pub const LOGG_MSC1: crate::Column<LoggMsc1> = crate::Column::new();
+
+/// Identifies the column [`LOGG_MSC1`](const@LOGG_MSC1).
+pub enum LoggMsc1 {}
+
+impl crate::ColumnSpec for LoggMsc1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_msc1";
+}
 
 /// Lower confidence level (16%) of surface gravity of the primary from MSC using BP/RP spectra and parallax
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_MSC1_LOWER: crate::Column<Table, f32> = crate::Column::new("logg_msc1_lower");
+///
+/// Type: `f32`
+pub const LOGG_MSC1_LOWER: crate::Column<LoggMsc1Lower> = crate::Column::new();
+
+/// Identifies the column [`LOGG_MSC1_LOWER`](const@LOGG_MSC1_LOWER).
+pub enum LoggMsc1Lower {}
+
+impl crate::ColumnSpec for LoggMsc1Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_msc1_lower";
+}
 
 /// Upper confidence level (84%) of surface gravity of the primary from MSC using BP/RP spectra and parallax
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_MSC1_UPPER: crate::Column<Table, f32> = crate::Column::new("logg_msc1_upper");
+///
+/// Type: `f32`
+pub const LOGG_MSC1_UPPER: crate::Column<LoggMsc1Upper> = crate::Column::new();
+
+/// Identifies the column [`LOGG_MSC1_UPPER`](const@LOGG_MSC1_UPPER).
+pub enum LoggMsc1Upper {}
+
+impl crate::ColumnSpec for LoggMsc1Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_msc1_upper";
+}
 
 /// Surface gravity of the secondary from MSC using BP/RP spectra and parallax
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_MSC2: crate::Column<Table, f32> = crate::Column::new("logg_msc2");
+///
+/// Type: `f32`
+pub const LOGG_MSC2: crate::Column<LoggMsc2> = crate::Column::new();
+
+/// Identifies the column [`LOGG_MSC2`](const@LOGG_MSC2).
+pub enum LoggMsc2 {}
+
+impl crate::ColumnSpec for LoggMsc2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_msc2";
+}
 
 /// Lower confidence level (16%) of surface gravity of the secondary from MSC using BP/RP spectra and parallax
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_MSC2_LOWER: crate::Column<Table, f32> = crate::Column::new("logg_msc2_lower");
+///
+/// Type: `f32`
+pub const LOGG_MSC2_LOWER: crate::Column<LoggMsc2Lower> = crate::Column::new();
+
+/// Identifies the column [`LOGG_MSC2_LOWER`](const@LOGG_MSC2_LOWER).
+pub enum LoggMsc2Lower {}
+
+impl crate::ColumnSpec for LoggMsc2Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_msc2_lower";
+}
 
 /// Upper confidence level (84%) of surface gravity of the secondary from MSC using BP/RP spectra and parallax
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_MSC2_UPPER: crate::Column<Table, f32> = crate::Column::new("logg_msc2_upper");
+///
+/// Type: `f32`
+pub const LOGG_MSC2_UPPER: crate::Column<LoggMsc2Upper> = crate::Column::new();
+
+/// Identifies the column [`LOGG_MSC2_UPPER`](const@LOGG_MSC2_UPPER).
+pub enum LoggMsc2Upper {}
+
+impl crate::ColumnSpec for LoggMsc2Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_msc2_upper";
+}
 
 /// Goodness-of-fit score (mean log-posterior of MCMC) of GSP-Phot Aeneas MCMC best library
-pub const LOGPOSTERIOR_GSPPHOT: crate::Column<Table, f32> =
-    crate::Column::new("logposterior_gspphot");
+///
+/// Type: `f32`
+pub const LOGPOSTERIOR_GSPPHOT: crate::Column<LogposteriorGspphot> = crate::Column::new();
+
+/// Identifies the column [`LOGPOSTERIOR_GSPPHOT`](const@LOGPOSTERIOR_GSPPHOT).
+pub enum LogposteriorGspphot {}
+
+impl crate::ColumnSpec for LogposteriorGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logposterior_gspphot";
+}
 
 /// Goodness-of-fit score (normalised log-posterior) of MSC MCMC
-pub const LOGPOSTERIOR_MSC: crate::Column<Table, f32> = crate::Column::new("logposterior_msc");
+///
+/// Type: `f32`
+pub const LOGPOSTERIOR_MSC: crate::Column<LogposteriorMsc> = crate::Column::new();
+
+/// Identifies the column [`LOGPOSTERIOR_MSC`](const@LOGPOSTERIOR_MSC).
+pub enum LogposteriorMsc {}
+
+impl crate::ColumnSpec for LogposteriorMsc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logposterior_msc";
+}
 
 /// Luminosity of the star from FLAME using G band magnitude, extinction ({\\tt agGspphot}), parallax or distance, and a bolometric correction {\\tt bcFlame}
 ///
 /// Unit: solLum
-pub const LUM_FLAME: crate::Column<Table, f32> = crate::Column::new("lum_flame");
+///
+/// Type: `f32`
+pub const LUM_FLAME: crate::Column<LumFlame> = crate::Column::new();
+
+/// Identifies the column [`LUM_FLAME`](const@LUM_FLAME).
+pub enum LumFlame {}
+
+impl crate::ColumnSpec for LumFlame {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lum_flame";
+}
 
 /// Lower confidence level (16%) of {\\tt lumFlame}
 ///
 /// Unit: solLum
-pub const LUM_FLAME_LOWER: crate::Column<Table, f32> = crate::Column::new("lum_flame_lower");
+///
+/// Type: `f32`
+pub const LUM_FLAME_LOWER: crate::Column<LumFlameLower> = crate::Column::new();
+
+/// Identifies the column [`LUM_FLAME_LOWER`](const@LUM_FLAME_LOWER).
+pub enum LumFlameLower {}
+
+impl crate::ColumnSpec for LumFlameLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lum_flame_lower";
+}
 
 /// Upper confidence level (84%) of {\\tt lumFlame}
 ///
 /// Unit: solLum
-pub const LUM_FLAME_UPPER: crate::Column<Table, f32> = crate::Column::new("lum_flame_upper");
+///
+/// Type: `f32`
+pub const LUM_FLAME_UPPER: crate::Column<LumFlameUpper> = crate::Column::new();
+
+/// Identifies the column [`LUM_FLAME_UPPER`](const@LUM_FLAME_UPPER).
+pub enum LumFlameUpper {}
+
+impl crate::ColumnSpec for LumFlameUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lum_flame_upper";
+}
 
 /// Mass of the star from FLAME using stellar models, {\\tt lumFlame}, and {\\tt teffGspphot}
 ///
 /// Unit: solMass
-pub const MASS_FLAME: crate::Column<Table, f32> = crate::Column::new("mass_flame");
+///
+/// Type: `f32`
+pub const MASS_FLAME: crate::Column<MassFlame> = crate::Column::new();
+
+/// Identifies the column [`MASS_FLAME`](const@MASS_FLAME).
+pub enum MassFlame {}
+
+impl crate::ColumnSpec for MassFlame {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_flame";
+}
 
 /// Lower confidence level (16%) of {\\tt massFlame}
 ///
 /// Unit: solMass
-pub const MASS_FLAME_LOWER: crate::Column<Table, f32> = crate::Column::new("mass_flame_lower");
+///
+/// Type: `f32`
+pub const MASS_FLAME_LOWER: crate::Column<MassFlameLower> = crate::Column::new();
+
+/// Identifies the column [`MASS_FLAME_LOWER`](const@MASS_FLAME_LOWER).
+pub enum MassFlameLower {}
+
+impl crate::ColumnSpec for MassFlameLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_flame_lower";
+}
 
 /// Upper confidence level (84%) of {\\tt massFlame}
 ///
 /// Unit: solMass
-pub const MASS_FLAME_UPPER: crate::Column<Table, f32> = crate::Column::new("mass_flame_upper");
+///
+/// Type: `f32`
+pub const MASS_FLAME_UPPER: crate::Column<MassFlameUpper> = crate::Column::new();
+
+/// Identifies the column [`MASS_FLAME_UPPER`](const@MASS_FLAME_UPPER).
+pub enum MassFlameUpper {}
+
+impl crate::ColumnSpec for MassFlameUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_flame_upper";
+}
 
 /// MCMC acceptance rate of GSP-Phot Aeneas MCMC best library
-pub const MCMCACCEPT_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("mcmcaccept_gspphot");
+///
+/// Type: `f32`
+pub const MCMCACCEPT_GSPPHOT: crate::Column<McmcacceptGspphot> = crate::Column::new();
+
+/// Identifies the column [`MCMCACCEPT_GSPPHOT`](const@MCMCACCEPT_GSPPHOT).
+pub enum McmcacceptGspphot {}
+
+impl crate::ColumnSpec for McmcacceptGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mcmcaccept_gspphot";
+}
 
 /// Mean MCMC acceptance rate of MSC MCMC
-pub const MCMCACCEPT_MSC: crate::Column<Table, f32> = crate::Column::new("mcmcaccept_msc");
+///
+/// Type: `f32`
+pub const MCMCACCEPT_MSC: crate::Column<McmcacceptMsc> = crate::Column::new();
+
+/// Identifies the column [`MCMCACCEPT_MSC`](const@MCMCACCEPT_MSC).
+pub enum McmcacceptMsc {}
+
+impl crate::ColumnSpec for McmcacceptMsc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mcmcaccept_msc";
+}
 
 /// Mean drift of the MSC MCMC chain in units of parameter standard deviation
-pub const MCMCDRIFT_MSC: crate::Column<Table, f32> = crate::Column::new("mcmcdrift_msc");
+///
+/// Type: `f32`
+pub const MCMCDRIFT_MSC: crate::Column<McmcdriftMsc> = crate::Column::new();
+
+/// Identifies the column [`MCMCDRIFT_MSC`](const@MCMCDRIFT_MSC).
+pub enum McmcdriftMsc {}
+
+impl crate::ColumnSpec for McmcdriftMsc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mcmcdrift_msc";
+}
 
 /// Abundance of Magnesium \[Mg/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element, given in {\\tt mgfeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const MGFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("mgfe_gspspec");
+///
+/// Type: `f32`
+pub const MGFE_GSPSPEC: crate::Column<MgfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`MGFE_GSPSPEC`](const@MGFE_GSPSPEC).
+pub enum MgfeGspspec {}
+
+impl crate::ColumnSpec for MgfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mgfe_gspspec";
+}
 
 /// Uncertainty estimation of \[Mg/Fe\] abundance using N lines of the element, given in {\\tt mgfeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const MGFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("mgfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const MGFE_GSPSPEC_LINESCATTER: crate::Column<MgfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`MGFE_GSPSPEC_LINESCATTER`](const@MGFE_GSPSPEC_LINESCATTER).
+pub enum MgfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for MgfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mgfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Magnesium \[Mg/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const MGFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("mgfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const MGFE_GSPSPEC_LOWER: crate::Column<MgfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`MGFE_GSPSPEC_LOWER`](const@MGFE_GSPSPEC_LOWER).
+pub enum MgfeGspspecLower {}
+
+impl crate::ColumnSpec for MgfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mgfe_gspspec_lower";
+}
 
 /// Number of lines used for \[Mg/Fe\] abundance estimation
-pub const MGFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("mgfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const MGFE_GSPSPEC_NLINES: crate::Column<MgfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`MGFE_GSPSPEC_NLINES`](const@MGFE_GSPSPEC_NLINES).
+pub enum MgfeGspspecNlines {}
+
+impl crate::ColumnSpec for MgfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "mgfe_gspspec_nlines";
+}
 
 /// 84th percentile of the abundance of Magnesium \[Mg/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const MGFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("mgfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const MGFE_GSPSPEC_UPPER: crate::Column<MgfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`MGFE_GSPSPEC_UPPER`](const@MGFE_GSPSPEC_UPPER).
+pub enum MgfeGspspecUpper {}
+
+impl crate::ColumnSpec for MgfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mgfe_gspspec_upper";
+}
 
 /// Absolute magnitude $M\_{\\rm G}$ from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const MG_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("mg_gspphot");
+///
+/// Type: `f32`
+pub const MG_GSPPHOT: crate::Column<MgGspphot> = crate::Column::new();
+
+/// Identifies the column [`MG_GSPPHOT`](const@MG_GSPPHOT).
+pub enum MgGspphot {}
+
+impl crate::ColumnSpec for MgGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mg_gspphot";
+}
 
 /// Lower confidence level (16%) of absolute magnitude $M\_{\\rm G}$ from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const MG_GSPPHOT_LOWER: crate::Column<Table, f32> = crate::Column::new("mg_gspphot_lower");
+///
+/// Type: `f32`
+pub const MG_GSPPHOT_LOWER: crate::Column<MgGspphotLower> = crate::Column::new();
+
+/// Identifies the column [`MG_GSPPHOT_LOWER`](const@MG_GSPPHOT_LOWER).
+pub enum MgGspphotLower {}
+
+impl crate::ColumnSpec for MgGspphotLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mg_gspphot_lower";
+}
 
 /// Upper confidence level (84%) of absolute magnitude $M\_{\\rm G}$ from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const MG_GSPPHOT_UPPER: crate::Column<Table, f32> = crate::Column::new("mg_gspphot_upper");
+///
+/// Type: `f32`
+pub const MG_GSPPHOT_UPPER: crate::Column<MgGspphotUpper> = crate::Column::new();
+
+/// Identifies the column [`MG_GSPPHOT_UPPER`](const@MG_GSPPHOT_UPPER).
+pub enum MgGspphotUpper {}
+
+impl crate::ColumnSpec for MgGspphotUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mg_gspphot_upper";
+}
 
 /// Iron abundance from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const MH_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("mh_gspphot");
+///
+/// Type: `f32`
+pub const MH_GSPPHOT: crate::Column<MhGspphot> = crate::Column::new();
+
+/// Identifies the column [`MH_GSPPHOT`](const@MH_GSPPHOT).
+pub enum MhGspphot {}
+
+impl crate::ColumnSpec for MhGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_gspphot";
+}
 
 /// Lower confidence level (16%) of iron abundance from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const MH_GSPPHOT_LOWER: crate::Column<Table, f32> = crate::Column::new("mh_gspphot_lower");
+///
+/// Type: `f32`
+pub const MH_GSPPHOT_LOWER: crate::Column<MhGspphotLower> = crate::Column::new();
+
+/// Identifies the column [`MH_GSPPHOT_LOWER`](const@MH_GSPPHOT_LOWER).
+pub enum MhGspphotLower {}
+
+impl crate::ColumnSpec for MhGspphotLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_gspphot_lower";
+}
 
 /// Upper confidence level (84%) of iron abundance from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const MH_GSPPHOT_UPPER: crate::Column<Table, f32> = crate::Column::new("mh_gspphot_upper");
+///
+/// Type: `f32`
+pub const MH_GSPPHOT_UPPER: crate::Column<MhGspphotUpper> = crate::Column::new();
+
+/// Identifies the column [`MH_GSPPHOT_UPPER`](const@MH_GSPPHOT_UPPER).
+pub enum MhGspphotUpper {}
+
+impl crate::ColumnSpec for MhGspphotUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_gspphot_upper";
+}
 
 /// Global metallicity \[M/H\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const MH_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("mh_gspspec");
+///
+/// Type: `f32`
+pub const MH_GSPSPEC: crate::Column<MhGspspec> = crate::Column::new();
+
+/// Identifies the column [`MH_GSPSPEC`](const@MH_GSPSPEC).
+pub enum MhGspspec {}
+
+impl crate::ColumnSpec for MhGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_gspspec";
+}
 
 /// 16th percentile of global metallicity \[M/H\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const MH_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("mh_gspspec_lower");
+///
+/// Type: `f32`
+pub const MH_GSPSPEC_LOWER: crate::Column<MhGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`MH_GSPSPEC_LOWER`](const@MH_GSPSPEC_LOWER).
+pub enum MhGspspecLower {}
+
+impl crate::ColumnSpec for MhGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_gspspec_lower";
+}
 
 /// 84th percentile of global metallicity \[M/H\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const MH_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("mh_gspspec_upper");
+///
+/// Type: `f32`
+pub const MH_GSPSPEC_UPPER: crate::Column<MhGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`MH_GSPSPEC_UPPER`](const@MH_GSPSPEC_UPPER).
+pub enum MhGspspecUpper {}
+
+impl crate::ColumnSpec for MhGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_gspspec_upper";
+}
 
 /// Metallicity of the source treated as a binary system from MSC using BP/RP spectra and parallax
 ///
 /// Unit: 'dex'
-pub const MH_MSC: crate::Column<Table, f32> = crate::Column::new("mh_msc");
+///
+/// Type: `f32`
+pub const MH_MSC: crate::Column<MhMsc> = crate::Column::new();
+
+/// Identifies the column [`MH_MSC`](const@MH_MSC).
+pub enum MhMsc {}
+
+impl crate::ColumnSpec for MhMsc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_msc";
+}
 
 /// Lower confidence level (16%) of the metallicity from MSC using BP/RP spectra and parallax
 ///
 /// Unit: 'dex'
-pub const MH_MSC_LOWER: crate::Column<Table, f32> = crate::Column::new("mh_msc_lower");
+///
+/// Type: `f32`
+pub const MH_MSC_LOWER: crate::Column<MhMscLower> = crate::Column::new();
+
+/// Identifies the column [`MH_MSC_LOWER`](const@MH_MSC_LOWER).
+pub enum MhMscLower {}
+
+impl crate::ColumnSpec for MhMscLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_msc_lower";
+}
 
 /// Upper confidence level (84%) of the metallicity from MSC using BP/RP spectra and parallax
 ///
 /// Unit: 'dex'
-pub const MH_MSC_UPPER: crate::Column<Table, f32> = crate::Column::new("mh_msc_upper");
+///
+/// Type: `f32`
+pub const MH_MSC_UPPER: crate::Column<MhMscUpper> = crate::Column::new();
+
+/// Identifies the column [`MH_MSC_UPPER`](const@MH_MSC_UPPER).
+pub enum MhMscUpper {}
+
+impl crate::ColumnSpec for MhMscUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_msc_upper";
+}
 
 /// Abundance of neodymium \[Nd/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element, given in {\\tt ndfeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const NDFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("ndfe_gspspec");
+///
+/// Type: `f32`
+pub const NDFE_GSPSPEC: crate::Column<NdfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`NDFE_GSPSPEC`](const@NDFE_GSPSPEC).
+pub enum NdfeGspspec {}
+
+impl crate::ColumnSpec for NdfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ndfe_gspspec";
+}
 
 /// Uncertainty estimation of \[Nd/Fe\] abundance using N lines of the element, given in {\\tt ndfeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const NDFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("ndfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const NDFE_GSPSPEC_LINESCATTER: crate::Column<NdfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`NDFE_GSPSPEC_LINESCATTER`](const@NDFE_GSPSPEC_LINESCATTER).
+pub enum NdfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for NdfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ndfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of neodymium \[Nd/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const NDFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("ndfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const NDFE_GSPSPEC_LOWER: crate::Column<NdfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`NDFE_GSPSPEC_LOWER`](const@NDFE_GSPSPEC_LOWER).
+pub enum NdfeGspspecLower {}
+
+impl crate::ColumnSpec for NdfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ndfe_gspspec_lower";
+}
 
 /// Number of lines used for \[Nd/Fe\] abundance estimation
-pub const NDFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("ndfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const NDFE_GSPSPEC_NLINES: crate::Column<NdfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`NDFE_GSPSPEC_NLINES`](const@NDFE_GSPSPEC_NLINES).
+pub enum NdfeGspspecNlines {}
+
+impl crate::ColumnSpec for NdfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "ndfe_gspspec_nlines";
+}
 
 /// 84th percentile of the abundance of neodymium \[Nd/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const NDFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("ndfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const NDFE_GSPSPEC_UPPER: crate::Column<NdfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`NDFE_GSPSPEC_UPPER`](const@NDFE_GSPSPEC_UPPER).
+pub enum NdfeGspspecUpper {}
+
+impl crate::ColumnSpec for NdfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ndfe_gspspec_upper";
+}
 
 /// Distance between the source XP spectra and the OA neuron XP prototype that represents the source
-pub const NEURON_OA_DIST: crate::Column<Table, f32> = crate::Column::new("neuron_oa_dist");
+///
+/// Type: `f32`
+pub const NEURON_OA_DIST: crate::Column<NeuronOaDist> = crate::Column::new();
+
+/// Identifies the column [`NEURON_OA_DIST`](const@NEURON_OA_DIST).
+pub enum NeuronOaDist {}
+
+impl crate::ColumnSpec for NeuronOaDist {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "neuron_oa_dist";
+}
 
 /// Percentile rank according to the distance distribution of the OA neuron that represents the source
-pub const NEURON_OA_DIST_PERCENTILE_RANK: crate::Column<Table, i32> =
-    crate::Column::new("neuron_oa_dist_percentile_rank");
+///
+/// Type: `i32`
+pub const NEURON_OA_DIST_PERCENTILE_RANK: crate::Column<NeuronOaDistPercentileRank> =
+    crate::Column::new();
+
+/// Identifies the column [`NEURON_OA_DIST_PERCENTILE_RANK`](const@NEURON_OA_DIST_PERCENTILE_RANK).
+pub enum NeuronOaDistPercentileRank {}
+
+impl crate::ColumnSpec for NeuronOaDistPercentileRank {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "neuron_oa_dist_percentile_rank";
+}
 
 /// Identifier of the OA SOM map neuron that represents the source
-pub const NEURON_OA_ID: crate::Column<Table, i64> = crate::Column::new("neuron_oa_id");
+///
+/// Type: `i64`
+pub const NEURON_OA_ID: crate::Column<NeuronOaId> = crate::Column::new();
+
+/// Identifies the column [`NEURON_OA_ID`](const@NEURON_OA_ID).
+pub enum NeuronOaId {}
+
+impl crate::ColumnSpec for NeuronOaId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "neuron_oa_id";
+}
 
 /// Abundance of Nitrogen \[N/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element, given in {\\tt nfeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const NFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("nfe_gspspec");
+///
+/// Type: `f32`
+pub const NFE_GSPSPEC: crate::Column<NfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`NFE_GSPSPEC`](const@NFE_GSPSPEC).
+pub enum NfeGspspec {}
+
+impl crate::ColumnSpec for NfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nfe_gspspec";
+}
 
 /// Uncertainty estimation of \[N/Fe\] abundance using N lines of the element, given in {\\tt nfeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const NFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("nfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const NFE_GSPSPEC_LINESCATTER: crate::Column<NfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`NFE_GSPSPEC_LINESCATTER`](const@NFE_GSPSPEC_LINESCATTER).
+pub enum NfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for NfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Nitrogen \[N/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const NFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("nfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const NFE_GSPSPEC_LOWER: crate::Column<NfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`NFE_GSPSPEC_LOWER`](const@NFE_GSPSPEC_LOWER).
+pub enum NfeGspspecLower {}
+
+impl crate::ColumnSpec for NfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nfe_gspspec_lower";
+}
 
 /// Number of lines used for \[N/Fe\] abundance estimation
-pub const NFE_GSPSPEC_NLINES: crate::Column<Table, i32> = crate::Column::new("nfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const NFE_GSPSPEC_NLINES: crate::Column<NfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`NFE_GSPSPEC_NLINES`](const@NFE_GSPSPEC_NLINES).
+pub enum NfeGspspecNlines {}
+
+impl crate::ColumnSpec for NfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "nfe_gspspec_nlines";
+}
 
 /// 84th percentile of the abundance of Nitrogen \[N/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const NFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("nfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const NFE_GSPSPEC_UPPER: crate::Column<NfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`NFE_GSPSPEC_UPPER`](const@NFE_GSPSPEC_UPPER).
+pub enum NfeGspspecUpper {}
+
+impl crate::ColumnSpec for NfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nfe_gspspec_upper";
+}
 
 /// Abundance of Nickel \[Ni/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element, given in {\\tt nifeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const NIFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("nife_gspspec");
+///
+/// Type: `f32`
+pub const NIFE_GSPSPEC: crate::Column<NifeGspspec> = crate::Column::new();
+
+/// Identifies the column [`NIFE_GSPSPEC`](const@NIFE_GSPSPEC).
+pub enum NifeGspspec {}
+
+impl crate::ColumnSpec for NifeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nife_gspspec";
+}
 
 /// Uncertainty estimation of \[Ni/Fe\] abundance using N lines of the element, given in {\\tt nifeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const NIFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("nife_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const NIFE_GSPSPEC_LINESCATTER: crate::Column<NifeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`NIFE_GSPSPEC_LINESCATTER`](const@NIFE_GSPSPEC_LINESCATTER).
+pub enum NifeGspspecLinescatter {}
+
+impl crate::ColumnSpec for NifeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nife_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Nickel \[Ni/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const NIFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("nife_gspspec_lower");
+///
+/// Type: `f32`
+pub const NIFE_GSPSPEC_LOWER: crate::Column<NifeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`NIFE_GSPSPEC_LOWER`](const@NIFE_GSPSPEC_LOWER).
+pub enum NifeGspspecLower {}
+
+impl crate::ColumnSpec for NifeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nife_gspspec_lower";
+}
 
 /// Number of lines used for \[Ni/Fe\] abundance estimation
-pub const NIFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("nife_gspspec_nlines");
+///
+/// Type: `i32`
+pub const NIFE_GSPSPEC_NLINES: crate::Column<NifeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`NIFE_GSPSPEC_NLINES`](const@NIFE_GSPSPEC_NLINES).
+pub enum NifeGspspecNlines {}
+
+impl crate::ColumnSpec for NifeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "nife_gspspec_nlines";
+}
 
 /// 84th percentile of the abundance of Nickel \[Ni/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const NIFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("nife_gspspec_upper");
+///
+/// Type: `f32`
+pub const NIFE_GSPSPEC_UPPER: crate::Column<NifeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`NIFE_GSPSPEC_UPPER`](const@NIFE_GSPSPEC_UPPER).
+pub enum NifeGspspecUpper {}
+
+impl crate::ColumnSpec for NifeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nife_gspspec_upper";
+}
 
 /// Radius of the star from FLAME using {\\tt teffGspphot} and {\\tt lumFlame}
 ///
 /// Unit: solRad
-pub const RADIUS_FLAME: crate::Column<Table, f32> = crate::Column::new("radius_flame");
+///
+/// Type: `f32`
+pub const RADIUS_FLAME: crate::Column<RadiusFlame> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_FLAME`](const@RADIUS_FLAME).
+pub enum RadiusFlame {}
+
+impl crate::ColumnSpec for RadiusFlame {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_flame";
+}
 
 /// Lower confidence level (16%) of {\\tt radiusFlame}
 ///
 /// Unit: solRad
-pub const RADIUS_FLAME_LOWER: crate::Column<Table, f32> = crate::Column::new("radius_flame_lower");
+///
+/// Type: `f32`
+pub const RADIUS_FLAME_LOWER: crate::Column<RadiusFlameLower> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_FLAME_LOWER`](const@RADIUS_FLAME_LOWER).
+pub enum RadiusFlameLower {}
+
+impl crate::ColumnSpec for RadiusFlameLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_flame_lower";
+}
 
 /// Upper confidence level (84%) of {\\tt radiusFlame}
 ///
 /// Unit: solRad
-pub const RADIUS_FLAME_UPPER: crate::Column<Table, f32> = crate::Column::new("radius_flame_upper");
+///
+/// Type: `f32`
+pub const RADIUS_FLAME_UPPER: crate::Column<RadiusFlameUpper> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_FLAME_UPPER`](const@RADIUS_FLAME_UPPER).
+pub enum RadiusFlameUpper {}
+
+impl crate::ColumnSpec for RadiusFlameUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_flame_upper";
+}
 
 /// Radius from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: solRad
-pub const RADIUS_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("radius_gspphot");
+///
+/// Type: `f32`
+pub const RADIUS_GSPPHOT: crate::Column<RadiusGspphot> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_GSPPHOT`](const@RADIUS_GSPPHOT).
+pub enum RadiusGspphot {}
+
+impl crate::ColumnSpec for RadiusGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_gspphot";
+}
 
 /// Lower confidence level (16%) of radius from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: solRad
-pub const RADIUS_GSPPHOT_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("radius_gspphot_lower");
+///
+/// Type: `f32`
+pub const RADIUS_GSPPHOT_LOWER: crate::Column<RadiusGspphotLower> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_GSPPHOT_LOWER`](const@RADIUS_GSPPHOT_LOWER).
+pub enum RadiusGspphotLower {}
+
+impl crate::ColumnSpec for RadiusGspphotLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_gspphot_lower";
+}
 
 /// Upper confidence level (84%) of radius from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: solRad
-pub const RADIUS_GSPPHOT_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("radius_gspphot_upper");
+///
+/// Type: `f32`
+pub const RADIUS_GSPPHOT_UPPER: crate::Column<RadiusGspphotUpper> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_GSPPHOT_UPPER`](const@RADIUS_GSPPHOT_UPPER).
+pub enum RadiusGspphotUpper {}
+
+impl crate::ColumnSpec for RadiusGspphotUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_gspphot_upper";
+}
 
 /// Abundance of Sulphur \[S/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element, given in {\\tt sfeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const SFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("sfe_gspspec");
+///
+/// Type: `f32`
+pub const SFE_GSPSPEC: crate::Column<SfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`SFE_GSPSPEC`](const@SFE_GSPSPEC).
+pub enum SfeGspspec {}
+
+impl crate::ColumnSpec for SfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sfe_gspspec";
+}
 
 /// Uncertainty estimation of \[S/Fe\] abundance using N lines of the element, given in {\\tt sfeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const SFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("sfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const SFE_GSPSPEC_LINESCATTER: crate::Column<SfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`SFE_GSPSPEC_LINESCATTER`](const@SFE_GSPSPEC_LINESCATTER).
+pub enum SfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for SfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Sulphur \[S/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const SFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("sfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const SFE_GSPSPEC_LOWER: crate::Column<SfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`SFE_GSPSPEC_LOWER`](const@SFE_GSPSPEC_LOWER).
+pub enum SfeGspspecLower {}
+
+impl crate::ColumnSpec for SfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sfe_gspspec_lower";
+}
 
 /// Number of lines used for \[S/Fe\] abundance estimation
-pub const SFE_GSPSPEC_NLINES: crate::Column<Table, i32> = crate::Column::new("sfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const SFE_GSPSPEC_NLINES: crate::Column<SfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`SFE_GSPSPEC_NLINES`](const@SFE_GSPSPEC_NLINES).
+pub enum SfeGspspecNlines {}
+
+impl crate::ColumnSpec for SfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "sfe_gspspec_nlines";
+}
 
 /// 84th percentile of the abundance of Sulphur \[S/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const SFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("sfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const SFE_GSPSPEC_UPPER: crate::Column<SfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`SFE_GSPSPEC_UPPER`](const@SFE_GSPSPEC_UPPER).
+pub enum SfeGspspecUpper {}
+
+impl crate::ColumnSpec for SfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sfe_gspspec_upper";
+}
 
 /// Abundance of Silicon \[Si/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element, given in {\\tt sifeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const SIFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("sife_gspspec");
+///
+/// Type: `f32`
+pub const SIFE_GSPSPEC: crate::Column<SifeGspspec> = crate::Column::new();
+
+/// Identifies the column [`SIFE_GSPSPEC`](const@SIFE_GSPSPEC).
+pub enum SifeGspspec {}
+
+impl crate::ColumnSpec for SifeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sife_gspspec";
+}
 
 /// Uncertainty estimation of \[Si/Fe\] abundance using N lines of the element, given in {\\tt sifeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const SIFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("sife_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const SIFE_GSPSPEC_LINESCATTER: crate::Column<SifeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`SIFE_GSPSPEC_LINESCATTER`](const@SIFE_GSPSPEC_LINESCATTER).
+pub enum SifeGspspecLinescatter {}
+
+impl crate::ColumnSpec for SifeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sife_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of silicon \[Si/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const SIFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("sife_gspspec_lower");
+///
+/// Type: `f32`
+pub const SIFE_GSPSPEC_LOWER: crate::Column<SifeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`SIFE_GSPSPEC_LOWER`](const@SIFE_GSPSPEC_LOWER).
+pub enum SifeGspspecLower {}
+
+impl crate::ColumnSpec for SifeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sife_gspspec_lower";
+}
 
 /// Number of lines used for \[Si/Fe\] abundance estimation
-pub const SIFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("sife_gspspec_nlines");
+///
+/// Type: `i32`
+pub const SIFE_GSPSPEC_NLINES: crate::Column<SifeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`SIFE_GSPSPEC_NLINES`](const@SIFE_GSPSPEC_NLINES).
+pub enum SifeGspspecNlines {}
+
+impl crate::ColumnSpec for SifeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "sife_gspspec_nlines";
+}
 
 /// 84th percentile of the abundance of silicon \[Si/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const SIFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("sife_gspspec_upper");
+///
+/// Type: `f32`
+pub const SIFE_GSPSPEC_UPPER: crate::Column<SifeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`SIFE_GSPSPEC_UPPER`](const@SIFE_GSPSPEC_UPPER).
+pub enum SifeGspspecUpper {}
+
+impl crate::ColumnSpec for SifeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sife_gspspec_upper";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Source Identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Spectral type from ESP-ELS
-pub const SPECTRALTYPE_ESPHS: crate::Column<Table, String> =
-    crate::Column::new("spectraltype_esphs");
+///
+/// Type: `String`
+pub const SPECTRALTYPE_ESPHS: crate::Column<SpectraltypeEsphs> = crate::Column::new();
+
+/// Identifies the column [`SPECTRALTYPE_ESPHS`](const@SPECTRALTYPE_ESPHS).
+pub enum SpectraltypeEsphs {}
+
+impl crate::ColumnSpec for SpectraltypeEsphs {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "spectraltype_esphs";
+}
 
 /// Effective temperature from ESP-HS
 ///
 /// Unit: K
-pub const TEFF_ESPHS: crate::Column<Table, f32> = crate::Column::new("teff_esphs");
+///
+/// Type: `f32`
+pub const TEFF_ESPHS: crate::Column<TeffEsphs> = crate::Column::new();
+
+/// Identifies the column [`TEFF_ESPHS`](const@TEFF_ESPHS).
+pub enum TeffEsphs {}
+
+impl crate::ColumnSpec for TeffEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_esphs";
+}
 
 /// Uncertainty at a 68% confidence level on the effective temperature from ESP-HS
 ///
 /// Unit: K
-pub const TEFF_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("teff_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const TEFF_ESPHS_UNCERTAINTY: crate::Column<TeffEsphsUncertainty> = crate::Column::new();
+
+/// Identifies the column [`TEFF_ESPHS_UNCERTAINTY`](const@TEFF_ESPHS_UNCERTAINTY).
+pub enum TeffEsphsUncertainty {}
+
+impl crate::ColumnSpec for TeffEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_esphs_uncertainty";
+}
 
 /// Effective temperature estimate from ESP-UCD based on the RP spectrum
 ///
 /// Unit: K
-pub const TEFF_ESPUCD: crate::Column<Table, f32> = crate::Column::new("teff_espucd");
+///
+/// Type: `f32`
+pub const TEFF_ESPUCD: crate::Column<TeffEspucd> = crate::Column::new();
+
+/// Identifies the column [`TEFF_ESPUCD`](const@TEFF_ESPUCD).
+pub enum TeffEspucd {}
+
+impl crate::ColumnSpec for TeffEspucd {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_espucd";
+}
 
 /// Uncertainty of the effective temperature estimate produced by ESP-UCD
 ///
 /// Unit: K
-pub const TEFF_ESPUCD_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("teff_espucd_uncertainty");
+///
+/// Type: `f32`
+pub const TEFF_ESPUCD_UNCERTAINTY: crate::Column<TeffEspucdUncertainty> = crate::Column::new();
+
+/// Identifies the column [`TEFF_ESPUCD_UNCERTAINTY`](const@TEFF_ESPUCD_UNCERTAINTY).
+pub enum TeffEspucdUncertainty {}
+
+impl crate::ColumnSpec for TeffEspucdUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_espucd_uncertainty";
+}
 
 /// Effective temperature from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: K
-pub const TEFF_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("teff_gspphot");
+///
+/// Type: `f32`
+pub const TEFF_GSPPHOT: crate::Column<TeffGspphot> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPPHOT`](const@TEFF_GSPPHOT).
+pub enum TeffGspphot {}
+
+impl crate::ColumnSpec for TeffGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspphot";
+}
 
 /// Lower confidence level (16%) of effective temperature from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: K
-pub const TEFF_GSPPHOT_LOWER: crate::Column<Table, f32> = crate::Column::new("teff_gspphot_lower");
+///
+/// Type: `f32`
+pub const TEFF_GSPPHOT_LOWER: crate::Column<TeffGspphotLower> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPPHOT_LOWER`](const@TEFF_GSPPHOT_LOWER).
+pub enum TeffGspphotLower {}
+
+impl crate::ColumnSpec for TeffGspphotLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspphot_lower";
+}
 
 /// Upper confidence level (84%) of effective temperature from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: K
-pub const TEFF_GSPPHOT_UPPER: crate::Column<Table, f32> = crate::Column::new("teff_gspphot_upper");
+///
+/// Type: `f32`
+pub const TEFF_GSPPHOT_UPPER: crate::Column<TeffGspphotUpper> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPPHOT_UPPER`](const@TEFF_GSPPHOT_UPPER).
+pub enum TeffGspphotUpper {}
+
+impl crate::ColumnSpec for TeffGspphotUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspphot_upper";
+}
 
 /// Effective temperature from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: K
-pub const TEFF_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("teff_gspspec");
+///
+/// Type: `f32`
+pub const TEFF_GSPSPEC: crate::Column<TeffGspspec> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPSPEC`](const@TEFF_GSPSPEC).
+pub enum TeffGspspec {}
+
+impl crate::ColumnSpec for TeffGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspspec";
+}
 
 /// 16th percentile of effective temperature from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: K
-pub const TEFF_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("teff_gspspec_lower");
+///
+/// Type: `f32`
+pub const TEFF_GSPSPEC_LOWER: crate::Column<TeffGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPSPEC_LOWER`](const@TEFF_GSPSPEC_LOWER).
+pub enum TeffGspspecLower {}
+
+impl crate::ColumnSpec for TeffGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspspec_lower";
+}
 
 /// 84th percentile of effective temperature from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: K
-pub const TEFF_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("teff_gspspec_upper");
+///
+/// Type: `f32`
+pub const TEFF_GSPSPEC_UPPER: crate::Column<TeffGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPSPEC_UPPER`](const@TEFF_GSPSPEC_UPPER).
+pub enum TeffGspspecUpper {}
+
+impl crate::ColumnSpec for TeffGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspspec_upper";
+}
 
 /// Effective temperature of the primary from MSC using BP/RP spectra and parallax
 ///
 /// Unit: K
-pub const TEFF_MSC1: crate::Column<Table, f32> = crate::Column::new("teff_msc1");
+///
+/// Type: `f32`
+pub const TEFF_MSC1: crate::Column<TeffMsc1> = crate::Column::new();
+
+/// Identifies the column [`TEFF_MSC1`](const@TEFF_MSC1).
+pub enum TeffMsc1 {}
+
+impl crate::ColumnSpec for TeffMsc1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_msc1";
+}
 
 /// Lower confidence level (16%) of effective temperature of the primary from MSC using BP/RP spectra and parallax
 ///
 /// Unit: K
-pub const TEFF_MSC1_LOWER: crate::Column<Table, f32> = crate::Column::new("teff_msc1_lower");
+///
+/// Type: `f32`
+pub const TEFF_MSC1_LOWER: crate::Column<TeffMsc1Lower> = crate::Column::new();
+
+/// Identifies the column [`TEFF_MSC1_LOWER`](const@TEFF_MSC1_LOWER).
+pub enum TeffMsc1Lower {}
+
+impl crate::ColumnSpec for TeffMsc1Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_msc1_lower";
+}
 
 /// Upper confidence level (84%) of effective temperature of the primary from MSC using BP/RP spectra and parallax
 ///
 /// Unit: K
-pub const TEFF_MSC1_UPPER: crate::Column<Table, f32> = crate::Column::new("teff_msc1_upper");
+///
+/// Type: `f32`
+pub const TEFF_MSC1_UPPER: crate::Column<TeffMsc1Upper> = crate::Column::new();
+
+/// Identifies the column [`TEFF_MSC1_UPPER`](const@TEFF_MSC1_UPPER).
+pub enum TeffMsc1Upper {}
+
+impl crate::ColumnSpec for TeffMsc1Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_msc1_upper";
+}
 
 /// Effective temperature of the secondary from MSC using BP/RP spectra and parallax
 ///
 /// Unit: K
-pub const TEFF_MSC2: crate::Column<Table, f32> = crate::Column::new("teff_msc2");
+///
+/// Type: `f32`
+pub const TEFF_MSC2: crate::Column<TeffMsc2> = crate::Column::new();
+
+/// Identifies the column [`TEFF_MSC2`](const@TEFF_MSC2).
+pub enum TeffMsc2 {}
+
+impl crate::ColumnSpec for TeffMsc2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_msc2";
+}
 
 /// Lower confidence level (16%) of effective temperature of the secondary from MSC using BP/RP spectra and parallax
 ///
 /// Unit: K
-pub const TEFF_MSC2_LOWER: crate::Column<Table, f32> = crate::Column::new("teff_msc2_lower");
+///
+/// Type: `f32`
+pub const TEFF_MSC2_LOWER: crate::Column<TeffMsc2Lower> = crate::Column::new();
+
+/// Identifies the column [`TEFF_MSC2_LOWER`](const@TEFF_MSC2_LOWER).
+pub enum TeffMsc2Lower {}
+
+impl crate::ColumnSpec for TeffMsc2Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_msc2_lower";
+}
 
 /// Upper confidence level (84%) of effective temperature of the secondary from MSC using BP/RP spectra and parallax
 ///
 /// Unit: K
-pub const TEFF_MSC2_UPPER: crate::Column<Table, f32> = crate::Column::new("teff_msc2_upper");
+///
+/// Type: `f32`
+pub const TEFF_MSC2_UPPER: crate::Column<TeffMsc2Upper> = crate::Column::new();
+
+/// Identifies the column [`TEFF_MSC2_UPPER`](const@TEFF_MSC2_UPPER).
+pub enum TeffMsc2Upper {}
+
+impl crate::ColumnSpec for TeffMsc2Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_msc2_upper";
+}
 
 /// Abundance of Titanium \[Ti/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element, given in {\\tt tifeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const TIFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("tife_gspspec");
+///
+/// Type: `f32`
+pub const TIFE_GSPSPEC: crate::Column<TifeGspspec> = crate::Column::new();
+
+/// Identifies the column [`TIFE_GSPSPEC`](const@TIFE_GSPSPEC).
+pub enum TifeGspspec {}
+
+impl crate::ColumnSpec for TifeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "tife_gspspec";
+}
 
 /// Uncertainty estimation of \[Ti/Fe\] abundance using N lines of the element, given in {\\tt tifeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const TIFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("tife_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const TIFE_GSPSPEC_LINESCATTER: crate::Column<TifeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`TIFE_GSPSPEC_LINESCATTER`](const@TIFE_GSPSPEC_LINESCATTER).
+pub enum TifeGspspecLinescatter {}
+
+impl crate::ColumnSpec for TifeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "tife_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Titanium \[Ti/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const TIFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("tife_gspspec_lower");
+///
+/// Type: `f32`
+pub const TIFE_GSPSPEC_LOWER: crate::Column<TifeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`TIFE_GSPSPEC_LOWER`](const@TIFE_GSPSPEC_LOWER).
+pub enum TifeGspspecLower {}
+
+impl crate::ColumnSpec for TifeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "tife_gspspec_lower";
+}
 
 /// Number of lines used for \[Ti/Fe\] abundance estimation
-pub const TIFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("tife_gspspec_nlines");
+///
+/// Type: `i32`
+pub const TIFE_GSPSPEC_NLINES: crate::Column<TifeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`TIFE_GSPSPEC_NLINES`](const@TIFE_GSPSPEC_NLINES).
+pub enum TifeGspspecNlines {}
+
+impl crate::ColumnSpec for TifeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "tife_gspspec_nlines";
+}
 
 /// 84th percentile of the abundance of Titanium \[Ti/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const TIFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("tife_gspspec_upper");
+///
+/// Type: `f32`
+pub const TIFE_GSPSPEC_UPPER: crate::Column<TifeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`TIFE_GSPSPEC_UPPER`](const@TIFE_GSPSPEC_UPPER).
+pub enum TifeGspspecUpper {}
+
+impl crate::ColumnSpec for TifeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "tife_gspspec_upper";
+}
 
 /// Projected rotational velocity from ESP-HS
 ///
 /// Unit: km.s\*\*-1
-pub const VSINI_ESPHS: crate::Column<Table, f32> = crate::Column::new("vsini_esphs");
+///
+/// Type: `f32`
+pub const VSINI_ESPHS: crate::Column<VsiniEsphs> = crate::Column::new();
+
+/// Identifies the column [`VSINI_ESPHS`](const@VSINI_ESPHS).
+pub enum VsiniEsphs {}
+
+impl crate::ColumnSpec for VsiniEsphs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vsini_esphs";
+}
 
 /// Uncertainty on the projected rotational velocity from ESP-HS
 ///
 /// Unit: km.s\*\*-1
-pub const VSINI_ESPHS_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("vsini_esphs_uncertainty");
+///
+/// Type: `f32`
+pub const VSINI_ESPHS_UNCERTAINTY: crate::Column<VsiniEsphsUncertainty> = crate::Column::new();
+
+/// Identifies the column [`VSINI_ESPHS_UNCERTAINTY`](const@VSINI_ESPHS_UNCERTAINTY).
+pub enum VsiniEsphsUncertainty {}
+
+impl crate::ColumnSpec for VsiniEsphsUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vsini_esphs_uncertainty";
+}
 
 /// Abundance of Zirconium \[Zr/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element, given in {\\tt zrfeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const ZRFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("zrfe_gspspec");
+///
+/// Type: `f32`
+pub const ZRFE_GSPSPEC: crate::Column<ZrfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`ZRFE_GSPSPEC`](const@ZRFE_GSPSPEC).
+pub enum ZrfeGspspec {}
+
+impl crate::ColumnSpec for ZrfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zrfe_gspspec";
+}
 
 /// Uncertainty estimation of \[Zr/Fe\] abundance using N lines of the element, given in {\\tt zrfeGspspecNlines}
 ///
 /// Unit: 'dex'
-pub const ZRFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("zrfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const ZRFE_GSPSPEC_LINESCATTER: crate::Column<ZrfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`ZRFE_GSPSPEC_LINESCATTER`](const@ZRFE_GSPSPEC_LINESCATTER).
+pub enum ZrfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for ZrfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zrfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Zirconium \[Zr/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const ZRFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("zrfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const ZRFE_GSPSPEC_LOWER: crate::Column<ZrfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`ZRFE_GSPSPEC_LOWER`](const@ZRFE_GSPSPEC_LOWER).
+pub enum ZrfeGspspecLower {}
+
+impl crate::ColumnSpec for ZrfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zrfe_gspspec_lower";
+}
 
 /// Number of lines used for \[Zr/Fe\] abundance estimation
-pub const ZRFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("zrfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const ZRFE_GSPSPEC_NLINES: crate::Column<ZrfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`ZRFE_GSPSPEC_NLINES`](const@ZRFE_GSPSPEC_NLINES).
+pub enum ZrfeGspspecNlines {}
+
+impl crate::ColumnSpec for ZrfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "zrfe_gspspec_nlines";
+}
 
 /// 84th percentile of the abundance of Zirconium \[Zr/Fe\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const ZRFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("zrfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const ZRFE_GSPSPEC_UPPER: crate::Column<ZrfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`ZRFE_GSPSPEC_UPPER`](const@ZRFE_GSPSPEC_UPPER).
+pub enum ZrfeGspspecUpper {}
+
+impl crate::ColumnSpec for ZrfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zrfe_gspspec_upper";
+}

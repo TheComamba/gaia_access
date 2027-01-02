@@ -17,38 +17,133 @@ pub fn query() -> crate::Query<Table> {
 /// Amplitude estimate of all per CCD G-band photometry (quantile(95%)-quantile(5%))
 ///
 /// Unit: mag
-pub const AMPLITUDE_ESTIMATE: crate::Column<Table, f64> = crate::Column::new("amplitude_estimate");
+///
+/// Type: `f64`
+pub const AMPLITUDE_ESTIMATE: crate::Column<AmplitudeEstimate> = crate::Column::new();
+
+/// Identifies the column [`AMPLITUDE_ESTIMATE`](const@AMPLITUDE_ESTIMATE).
+pub enum AmplitudeEstimate {}
+
+impl crate::ColumnSpec for AmplitudeEstimate {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "amplitude_estimate";
+}
 
 /// Frequency search result for either G CCD, G FoV, BP or RP photometry (Null if no periodicity detected)
 ///
 /// Unit: d\*\*-1
-pub const FREQUENCY: crate::Column<Table, f64> = crate::Column::new("frequency");
+///
+/// Type: `f64`
+pub const FREQUENCY: crate::Column<Frequency> = crate::Column::new();
+
+/// Identifies the column [`FREQUENCY`](const@FREQUENCY).
+pub enum Frequency {}
+
+impl crate::ColumnSpec for Frequency {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "frequency";
+}
 
 /// Mean of per-FOV Abbe values derived from CCD G-band photometry
-pub const MEAN_OF_FOV_ABBE_VALUES: crate::Column<Table, f64> =
-    crate::Column::new("mean_of_fov_abbe_values");
+///
+/// Type: `f64`
+pub const MEAN_OF_FOV_ABBE_VALUES: crate::Column<MeanOfFovAbbeValues> = crate::Column::new();
+
+/// Identifies the column [`MEAN_OF_FOV_ABBE_VALUES`](const@MEAN_OF_FOV_ABBE_VALUES).
+pub enum MeanOfFovAbbeValues {}
+
+impl crate::ColumnSpec for MeanOfFovAbbeValues {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mean_of_fov_abbe_values";
+}
 
 /// Number of FoV transits with more than 7 CCD measurements after time series cleaning
-pub const NUMBER_OF_FOV_TRANSITS: crate::Column<Table, i32> =
-    crate::Column::new("number_of_fov_transits");
+///
+/// Type: `i32`
+pub const NUMBER_OF_FOV_TRANSITS: crate::Column<NumberOfFovTransits> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_OF_FOV_TRANSITS`](const@NUMBER_OF_FOV_TRANSITS).
+pub enum NumberOfFovTransits {}
+
+impl crate::ColumnSpec for NumberOfFovTransits {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "number_of_fov_transits";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Characteristic time scales of variability
 ///
 /// Unit: d
-pub const VARIOGRAM_CHAR_TIMESCALES: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("variogram_char_timescales");
+///
+/// Type: `Vec<f64>`
+pub const VARIOGRAM_CHAR_TIMESCALES: crate::Column<VariogramCharTimescales> = crate::Column::new();
+
+/// Identifies the column [`VARIOGRAM_CHAR_TIMESCALES`](const@VARIOGRAM_CHAR_TIMESCALES).
+pub enum VariogramCharTimescales {}
+
+impl crate::ColumnSpec for VariogramCharTimescales {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "variogram_char_timescales";
+}
 
 /// Number of points in the variogram
-pub const VARIOGRAM_NUM_POINTS: crate::Column<Table, i32> =
-    crate::Column::new("variogram_num_points");
+///
+/// Type: `i32`
+pub const VARIOGRAM_NUM_POINTS: crate::Column<VariogramNumPoints> = crate::Column::new();
+
+/// Identifies the column [`VARIOGRAM_NUM_POINTS`](const@VARIOGRAM_NUM_POINTS).
+pub enum VariogramNumPoints {}
+
+impl crate::ColumnSpec for VariogramNumPoints {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "variogram_num_points";
+}
 
 /// Variogram values associated with the variogramCharTimescales
 ///
 /// Unit: mag\*\*2
-pub const VARIOGRAM_VALUES: crate::Column<Table, Vec<f64>> = crate::Column::new("variogram_values");
+///
+/// Type: `Vec<f64>`
+pub const VARIOGRAM_VALUES: crate::Column<VariogramValues> = crate::Column::new();
+
+/// Identifies the column [`VARIOGRAM_VALUES`](const@VARIOGRAM_VALUES).
+pub enum VariogramValues {}
+
+impl crate::ColumnSpec for VariogramValues {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "variogram_values";
+}

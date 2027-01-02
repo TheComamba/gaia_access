@@ -25,8 +25,18 @@ pub fn query() -> crate::Query<Table> {
 /// where \\Delta\\mu\_{\\alpha \*} = \\mu\_{\\alpha \*,\\rm T}-\\mu\_{\\alpha \*,\\rm H}, \\Delta\\mu\_{\\delta} = \\mu\_{\\delta,\\rm T}-\\mu\_{\\delta,\\rm H}, with T and H indicating values from the Gaia DR1 (TGAS) solution and Hipparcos catalogue. \\vec{C}\_\\text{pm,\\,T} and \\vec{C}\_\\text{pm,\\,H} are the corresponding 2\\times 2 covariance matrices.
 ///
 /// In order to compute \\Delta Q the two sets of proper motions must use the same reference frame and the same reference epoch. Thus, the proper motion components as given in the Hipparcos catalogue were rotated to the Gaia DR1 reference frame, and then propagated to the Gaia reference epoch.
-pub const ASTROMETRIC_DELTA_Q: crate::Column<Table, f32> =
-    crate::Column::new("astrometric_delta_q");
+///
+/// Type: `f32`
+pub const ASTROMETRIC_DELTA_Q: crate::Column<AstrometricDeltaQ> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_DELTA_Q`](const@ASTROMETRIC_DELTA_Q).
+pub enum AstrometricDeltaQ {}
+
+impl crate::ColumnSpec for AstrometricDeltaQ {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astrometric_delta_q";
+}
 
 /// This is the excess noise \\epsilon_i of the source. It measures the disagreement, expressed as an angle, between the observations of a source and the best-fitting standard astrometric model (using five astrometric parameters). The assumed observational noise in each observation is quadratically increased by \\epsilon_i in order to statistically match the residuals in the astrometric solution. A value of 0 signifies that the source is astrometrically well-behaved, i.e. that the residuals of the fit statistically agree with the assumed observational noise. A positive value signifies that the residuals are statistically larger than expected.
 ///
@@ -43,8 +53,18 @@ pub const ASTROMETRIC_DELTA_Q: crate::Column<Table, f32> =
 /// Lindegren, L., U. Lammers, D. Hobbs, O’MullaneW., U. Bastian, and J. Hernandez. 2012. “The Astrometric Core Solution for the Gaia Mission. Overview of Models, Algorithms, and Software Implementation.” Astronomy and Astrophysics 538 (February).
 ///
 /// Unit: mas
-pub const ASTROMETRIC_EXCESS_NOISE: crate::Column<Table, f64> =
-    crate::Column::new("astrometric_excess_noise");
+///
+/// Type: `f64`
+pub const ASTROMETRIC_EXCESS_NOISE: crate::Column<AstrometricExcessNoise> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_EXCESS_NOISE`](const@ASTROMETRIC_EXCESS_NOISE).
+pub enum AstrometricExcessNoise {}
+
+impl crate::ColumnSpec for AstrometricExcessNoise {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "astrometric_excess_noise";
+}
 
 /// A dimensionless measure (D) of the significance of the calculated \\tt astrometricExcessNoise (\\epsilon_i). A value D\>2 indicates that the given \\epsilon_i is probably significant.
 ///
@@ -55,36 +75,117 @@ pub const ASTROMETRIC_EXCESS_NOISE: crate::Column<Table, f64> =
 /// The excess noise significance is further explained in Sect. 5.1.2 of Lindegren et al. (2012).
 ///
 /// Lindegren, L., U. Lammers, D. Hobbs, O’MullaneW., U. Bastian, and J. Hernandez. 2012. “The Astrometric Core Solution for the Gaia Mission. Overview of Models, Algorithms, and Software Implementation.” Astronomy and Astrophysics 538 (February).
-pub const ASTROMETRIC_EXCESS_NOISE_SIG: crate::Column<Table, f64> =
-    crate::Column::new("astrometric_excess_noise_sig");
+///
+/// Type: `f64`
+pub const ASTROMETRIC_EXCESS_NOISE_SIG: crate::Column<AstrometricExcessNoiseSig> =
+    crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_EXCESS_NOISE_SIG`](const@ASTROMETRIC_EXCESS_NOISE_SIG).
+pub enum AstrometricExcessNoiseSig {}
+
+impl crate::ColumnSpec for AstrometricExcessNoiseSig {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "astrometric_excess_noise_sig";
+}
 
 /// Number of AC observations (= CCD transits) that were strongly downweighted in the astrometric solution of the source, and therefore contributed little to the determination of the astrometric parameters. An observation is considered to be strongly downweighted if its downweighting factor w\<0.2, which means that the absolute value of the astrometric residual exceeds 4.83 times the total uncertainty of the observation, calculated as the quadratic sum of the centroiding uncertainty, excess source noise, and excess attitude noise.
-pub const ASTROMETRIC_N_BAD_OBS_AC: crate::Column<Table, i32> =
-    crate::Column::new("astrometric_n_bad_obs_ac");
+///
+/// Type: `i32`
+pub const ASTROMETRIC_N_BAD_OBS_AC: crate::Column<AstrometricNBadObsAc> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_N_BAD_OBS_AC`](const@ASTROMETRIC_N_BAD_OBS_AC).
+pub enum AstrometricNBadObsAc {}
+
+impl crate::ColumnSpec for AstrometricNBadObsAc {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "astrometric_n_bad_obs_ac";
+}
 
 /// Number of AL observations (= CCD transits) that were strongly downweighted in the astrometric solution of the source, and therefore contributed little to the determination of the astrometric parameters. An observation is considered to be strongly downweighted if its downweighting factor w\<0.2, which means that the absolute value of the astrometric residual exceeds 4.83 times the total uncertainty of the observation, calculated as the quadratic sum of the centroiding uncertainty, excess source noise, and excess attitude noise.
-pub const ASTROMETRIC_N_BAD_OBS_AL: crate::Column<Table, i32> =
-    crate::Column::new("astrometric_n_bad_obs_al");
+///
+/// Type: `i32`
+pub const ASTROMETRIC_N_BAD_OBS_AL: crate::Column<AstrometricNBadObsAl> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_N_BAD_OBS_AL`](const@ASTROMETRIC_N_BAD_OBS_AL).
+pub enum AstrometricNBadObsAl {}
+
+impl crate::ColumnSpec for AstrometricNBadObsAl {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "astrometric_n_bad_obs_al";
+}
 
 /// Number of AC observations (= CCD transits) that were not strongly downweighted in the astrometric solution of the source. Strongly downweighted observations (with downweighting factor w\<0.2) are instead counted in astrometricNBadObsAc. The sum of astrometricNGoodObsAc and astrometricNBadObsAc equals astrometricNObsAc, the total number of AC observations used in the astrometric solution of the source.
-pub const ASTROMETRIC_N_GOOD_OBS_AC: crate::Column<Table, i32> =
-    crate::Column::new("astrometric_n_good_obs_ac");
+///
+/// Type: `i32`
+pub const ASTROMETRIC_N_GOOD_OBS_AC: crate::Column<AstrometricNGoodObsAc> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_N_GOOD_OBS_AC`](const@ASTROMETRIC_N_GOOD_OBS_AC).
+pub enum AstrometricNGoodObsAc {}
+
+impl crate::ColumnSpec for AstrometricNGoodObsAc {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "astrometric_n_good_obs_ac";
+}
 
 /// Number of AL observations (= CCD transits) that were not strongly downweighted in the astrometric solution of the source. Strongly downweighted observations (with downweighting factor w\<0.2) are instead counted in astrometricNBadObsAl. The sum of astrometricNGoodObsAl and astrometricNBadObsAl equals astrometricNObsAl, the total number of AL observations used in the astrometric solution of the source.
-pub const ASTROMETRIC_N_GOOD_OBS_AL: crate::Column<Table, i32> =
-    crate::Column::new("astrometric_n_good_obs_al");
+///
+/// Type: `i32`
+pub const ASTROMETRIC_N_GOOD_OBS_AL: crate::Column<AstrometricNGoodObsAl> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_N_GOOD_OBS_AL`](const@ASTROMETRIC_N_GOOD_OBS_AL).
+pub enum AstrometricNGoodObsAl {}
+
+impl crate::ColumnSpec for AstrometricNGoodObsAl {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "astrometric_n_good_obs_al";
+}
 
 /// Total number of AC observations (= CCD transits) used in the astrometric solution of the source, independent of their weight. Note that some observations may be strongly downweighted (see astrometricNBadObsAc). Nearly all sources having G \<13 will have AC observations from 2d windows, while fainter than that limit only \\sim1% of stars (the so–called ‘calibration faint stars’) are assigned 2d windows resulting in AC observations.
-pub const ASTROMETRIC_N_OBS_AC: crate::Column<Table, i32> =
-    crate::Column::new("astrometric_n_obs_ac");
+///
+/// Type: `i32`
+pub const ASTROMETRIC_N_OBS_AC: crate::Column<AstrometricNObsAc> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_N_OBS_AC`](const@ASTROMETRIC_N_OBS_AC).
+pub enum AstrometricNObsAc {}
+
+impl crate::ColumnSpec for AstrometricNObsAc {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "astrometric_n_obs_ac";
+}
 
 /// Total number of AL observations (= CCD transits) used in the astrometric solution of the source, independent of their weight. Note that some observations may be strongly downweighted (see astrometricNBadObsAl).
-pub const ASTROMETRIC_N_OBS_AL: crate::Column<Table, i32> =
-    crate::Column::new("astrometric_n_obs_al");
+///
+/// Type: `i32`
+pub const ASTROMETRIC_N_OBS_AL: crate::Column<AstrometricNObsAl> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_N_OBS_AL`](const@ASTROMETRIC_N_OBS_AL).
+pub enum AstrometricNObsAl {}
+
+impl crate::ColumnSpec for AstrometricNObsAl {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "astrometric_n_obs_al";
+}
 
 /// Flag indicating if this source was used as a primary source (\\tt true) or secondary source (\\tt false). Only primary sources contribute to the estimation of attitude, calibration, and global parameters. The estimation of source parameters is otherwise done in exactly the same way for primary and secondary sources.
-pub const ASTROMETRIC_PRIMARY_FLAG: crate::Column<Table, bool> =
-    crate::Column::new("astrometric_primary_flag");
+///
+/// Type: `bool`
+pub const ASTROMETRIC_PRIMARY_FLAG: crate::Column<AstrometricPrimaryFlag> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_PRIMARY_FLAG`](const@ASTROMETRIC_PRIMARY_FLAG).
+pub enum AstrometricPrimaryFlag {}
+
+impl crate::ColumnSpec for AstrometricPrimaryFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "astrometric_primary_flag";
+}
 
 /// Type of prior used in the astrometric solution:
 ///
@@ -105,14 +206,35 @@ pub const ASTROMETRIC_PRIMARY_FLAG: crate::Column<Table, bool> =
 /// The Galaxy Bayesian Prior is defined in , where it is denoted \\sigma\_{\\varpi,F90} (for the parallax) and \\sigma\_{\\mu,F90}={\\cal R}\\sigma\_{\\varpi,F90}, with {\\cal R}=10 yr^{-1} (for proper motion). The Galaxy Bayesian Prior relaxed by a factor 10 is 10\\sigma\_{\\varpi,F90} and 10\\sigma\_{\\mu,F90}, respectively.
 ///
 /// For Gaia DR1 the only types of priors used are 2 (for the secondary data set), 3 (for the Hipparcos subset of the primary data set), or 5 (for the non-Hipparcos subset of the primary data set). Type 6 was used for internal calibration purposes and alignment of the reference frame, but the corresponding astrometric results are in general not published.
-pub const ASTROMETRIC_PRIORS_USED: crate::Column<Table, i32> =
-    crate::Column::new("astrometric_priors_used");
+///
+/// Type: `i32`
+pub const ASTROMETRIC_PRIORS_USED: crate::Column<AstrometricPriorsUsed> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_PRIORS_USED`](const@ASTROMETRIC_PRIORS_USED).
+pub enum AstrometricPriorsUsed {}
+
+impl crate::ColumnSpec for AstrometricPriorsUsed {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "astrometric_priors_used";
+}
 
 /// Relegation factor of the source calculated as per Eq. (118) in Lindegren et al. (2012) used for the primary selection process.
 ///
 /// Lindegren, L., U. Lammers, D. Hobbs, O’MullaneW., U. Bastian, and J. Hernandez. 2012. “The Astrometric Core Solution for the Gaia Mission. Overview of Models, Algorithms, and Software Implementation.” Astronomy and Astrophysics 538 (February).
-pub const ASTROMETRIC_RELEGATION_FACTOR: crate::Column<Table, f32> =
-    crate::Column::new("astrometric_relegation_factor");
+///
+/// Type: `f32`
+pub const ASTROMETRIC_RELEGATION_FACTOR: crate::Column<AstrometricRelegationFactor> =
+    crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_RELEGATION_FACTOR`](const@ASTROMETRIC_RELEGATION_FACTOR).
+pub enum AstrometricRelegationFactor {}
+
+impl crate::ColumnSpec for AstrometricRelegationFactor {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astrometric_relegation_factor";
+}
 
 /// Mean astrometric weight of the source in the AC direction
 ///
@@ -121,8 +243,18 @@ pub const ASTROMETRIC_RELEGATION_FACTOR: crate::Column<Table, f32> =
 /// Lindegren, L., U. Lammers, D. Hobbs, O’MullaneW., U. Bastian, and J. Hernandez. 2012. “The Astrometric Core Solution for the Gaia Mission. Overview of Models, Algorithms, and Software Implementation.” Astronomy and Astrophysics 538 (February).
 ///
 /// Unit: mas\*\*-2
-pub const ASTROMETRIC_WEIGHT_AC: crate::Column<Table, f32> =
-    crate::Column::new("astrometric_weight_ac");
+///
+/// Type: `f32`
+pub const ASTROMETRIC_WEIGHT_AC: crate::Column<AstrometricWeightAc> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_WEIGHT_AC`](const@ASTROMETRIC_WEIGHT_AC).
+pub enum AstrometricWeightAc {}
+
+impl crate::ColumnSpec for AstrometricWeightAc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astrometric_weight_ac";
+}
 
 /// Mean astrometric weight of the source in the AL direction.
 ///
@@ -131,93 +263,320 @@ pub const ASTROMETRIC_WEIGHT_AC: crate::Column<Table, f32> =
 /// Lindegren, L., U. Lammers, D. Hobbs, O’MullaneW., U. Bastian, and J. Hernandez. 2012. “The Astrometric Core Solution for the Gaia Mission. Overview of Models, Algorithms, and Software Implementation.” Astronomy and Astrophysics 538 (February).
 ///
 /// Unit: mas\*\*-2
-pub const ASTROMETRIC_WEIGHT_AL: crate::Column<Table, f32> =
-    crate::Column::new("astrometric_weight_al");
+///
+/// Type: `f32`
+pub const ASTROMETRIC_WEIGHT_AL: crate::Column<AstrometricWeightAl> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_WEIGHT_AL`](const@ASTROMETRIC_WEIGHT_AL).
+pub enum AstrometricWeightAl {}
+
+impl crate::ColumnSpec for AstrometricWeightAl {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astrometric_weight_al";
+}
 
 /// Galactic Latitude of the object at reference epoch refEpoch, see ESA, 1997, ’The Hipparcos and Tycho Catalogues’, ESA SP-1200, Volume 1, Section 1.5.3, for the conversion details.
 ///
 /// Unit: deg
-pub const B: crate::Column<Table, f64> = crate::Column::new("b");
+///
+/// Type: `f64`
+pub const B: crate::Column<B> = crate::Column::new();
+
+/// Identifies the column [`B`](const@B).
+pub enum B {}
+
+impl crate::ColumnSpec for B {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "b";
+}
 
 /// Barycentric declination \\delta of the source in ICRS at the reference epoch refEpoch
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Standard error \\sigma\_\\delta of the declination of the source in ICRS at the reference epoch refEpoch
 ///
 /// Unit: mas
-pub const DEC_ERROR: crate::Column<Table, f64> = crate::Column::new("dec_error");
+///
+/// Type: `f64`
+pub const DEC_ERROR: crate::Column<DecError> = crate::Column::new();
+
+/// Identifies the column [`DEC_ERROR`](const@DEC_ERROR).
+pub enum DecError {}
+
+impl crate::ColumnSpec for DecError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec_error";
+}
 
 /// Correlation between declination and parallax, in dimensionless units \[-1:+1\]
-pub const DEC_PARALLAX_CORR: crate::Column<Table, f32> = crate::Column::new("dec_parallax_corr");
+///
+/// Type: `f32`
+pub const DEC_PARALLAX_CORR: crate::Column<DecParallaxCorr> = crate::Column::new();
+
+/// Identifies the column [`DEC_PARALLAX_CORR`](const@DEC_PARALLAX_CORR).
+pub enum DecParallaxCorr {}
+
+impl crate::ColumnSpec for DecParallaxCorr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dec_parallax_corr";
+}
 
 /// Correlation between declination and proper motion in declination, in dimensionless units \[-1:+1\]
-pub const DEC_PMDEC_CORR: crate::Column<Table, f32> = crate::Column::new("dec_pmdec_corr");
+///
+/// Type: `f32`
+pub const DEC_PMDEC_CORR: crate::Column<DecPmdecCorr> = crate::Column::new();
+
+/// Identifies the column [`DEC_PMDEC_CORR`](const@DEC_PMDEC_CORR).
+pub enum DecPmdecCorr {}
+
+impl crate::ColumnSpec for DecPmdecCorr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dec_pmdec_corr";
+}
 
 /// Correlation between declination and proper motion in right ascension, in dimensionless units \[-1:+1\]
-pub const DEC_PMRA_CORR: crate::Column<Table, f32> = crate::Column::new("dec_pmra_corr");
+///
+/// Type: `f32`
+pub const DEC_PMRA_CORR: crate::Column<DecPmraCorr> = crate::Column::new();
+
+/// Identifies the column [`DEC_PMRA_CORR`](const@DEC_PMRA_CORR).
+pub enum DecPmraCorr {}
+
+impl crate::ColumnSpec for DecPmraCorr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dec_pmra_corr";
+}
 
 /// During data processing, this source happened to been duplicated and one source only has been kept. This may indicate observational, cross-matching or processing problems, or stellar multiplicity, and probable astrometric or photometric problems in all cases. In DR1, for close doubles with separations below some 2 arcsec, truncated windows have not been processed, neither in astrometry and photometry. The transmitted window is centred on the brighter part of the acquired window, so the brighter component has a better chance to be selected, even when processing the fainter transit. If more than two images are contained in a window, the result of the image parameter determination is un-predictable in the sense that it might refer to either (or neither) image, and no consistency is assured.
-pub const DUPLICATED_SOURCE: crate::Column<Table, bool> = crate::Column::new("duplicated_source");
+///
+/// Type: `bool`
+pub const DUPLICATED_SOURCE: crate::Column<DuplicatedSource> = crate::Column::new();
+
+/// Identifies the column [`DUPLICATED_SOURCE`](const@DUPLICATED_SOURCE).
+pub enum DuplicatedSource {}
+
+impl crate::ColumnSpec for DuplicatedSource {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "duplicated_source";
+}
 
 /// Ecliptic Latitude of the object at reference epoch refEpoch, see ESA, 1997, ’The Hipparcos and Tycho Catalogues’, ESA SP-1200, Volume 1, Section 1.5.3, for the conversion details.
 ///
 /// Unit: deg
-pub const ECL_LAT: crate::Column<Table, f64> = crate::Column::new("ecl_lat");
+///
+/// Type: `f64`
+pub const ECL_LAT: crate::Column<EclLat> = crate::Column::new();
+
+/// Identifies the column [`ECL_LAT`](const@ECL_LAT).
+pub enum EclLat {}
+
+impl crate::ColumnSpec for EclLat {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ecl_lat";
+}
 
 /// Ecliptic Longitude of the object at reference epoch refEpoch, see ESA, 1997, ’The Hipparcos and Tycho Catalogues’, ESA SP-1200, Volume 1, Section 1.5.3, for the conversion details.
 ///
 /// Unit: deg
-pub const ECL_LON: crate::Column<Table, f64> = crate::Column::new("ecl_lon");
+///
+/// Type: `f64`
+pub const ECL_LON: crate::Column<EclLon> = crate::Column::new();
+
+/// Identifies the column [`ECL_LON`](const@ECL_LON).
+pub enum EclLon {}
+
+impl crate::ColumnSpec for EclLon {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ecl_lon";
+}
 
 /// Hipparcos identifier (this field will be empty if the source was not in the Hipparcos catalogue).
-pub const HIP: crate::Column<Table, i32> = crate::Column::new("hip");
+///
+/// Type: `i32`
+pub const HIP: crate::Column<Hip> = crate::Column::new();
+
+/// Identifies the column [`HIP`](const@HIP).
+pub enum Hip {}
+
+impl crate::ColumnSpec for Hip {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "hip";
+}
 
 /// Galactic Longitude of the object at reference epoch refEpoch, see ESA, 1997, ’The Hipparcos and Tycho Catalogues’, ESA SP-1200, Volume 1, Section 1.5.3, for the conversion details.
 ///
 /// Unit: deg
-pub const L: crate::Column<Table, f64> = crate::Column::new("l");
+///
+/// Type: `f64`
+pub const L: crate::Column<L> = crate::Column::new();
+
+/// Identifies the column [`L`](const@L).
+pub enum L {}
+
+impl crate::ColumnSpec for L {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "l";
+}
 
 /// This field indicates the number of observations (detection transits) that have been matched to a given source during the last internal crossmatch revision.
-pub const MATCHED_OBSERVATIONS: crate::Column<Table, i16> =
-    crate::Column::new("matched_observations");
+///
+/// Type: `i16`
+pub const MATCHED_OBSERVATIONS: crate::Column<MatchedObservations> = crate::Column::new();
+
+/// Identifies the column [`MATCHED_OBSERVATIONS`](const@MATCHED_OBSERVATIONS).
+pub enum MatchedObservations {}
+
+impl crate::ColumnSpec for MatchedObservations {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "matched_observations";
+}
 
 /// Absolute barycentric stellar parallax \\varpi of the soure at the reference epoch refEpoch
 ///
 /// Unit: mas
-pub const PARALLAX: crate::Column<Table, f64> = crate::Column::new("parallax");
+///
+/// Type: `f64`
+pub const PARALLAX: crate::Column<Parallax> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX`](const@PARALLAX).
+pub enum Parallax {}
+
+impl crate::ColumnSpec for Parallax {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "parallax";
+}
 
 /// Standard error \\sigma\_\\varpi of the stellar parallax at the reference epoch refEpoch
 ///
 /// Unit: mas
-pub const PARALLAX_ERROR: crate::Column<Table, f64> = crate::Column::new("parallax_error");
+///
+/// Type: `f64`
+pub const PARALLAX_ERROR: crate::Column<ParallaxError> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX_ERROR`](const@PARALLAX_ERROR).
+pub enum ParallaxError {}
+
+impl crate::ColumnSpec for ParallaxError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "parallax_error";
+}
 
 /// Correlation between parallax and proper motion in declination, in dimensionless units \[-1:+1\]
-pub const PARALLAX_PMDEC_CORR: crate::Column<Table, f32> =
-    crate::Column::new("parallax_pmdec_corr");
+///
+/// Type: `f32`
+pub const PARALLAX_PMDEC_CORR: crate::Column<ParallaxPmdecCorr> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX_PMDEC_CORR`](const@PARALLAX_PMDEC_CORR).
+pub enum ParallaxPmdecCorr {}
+
+impl crate::ColumnSpec for ParallaxPmdecCorr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "parallax_pmdec_corr";
+}
 
 /// Correlation between parallax and proper motion in right ascension, in dimensionless units \[-1:+1\]
-pub const PARALLAX_PMRA_CORR: crate::Column<Table, f32> = crate::Column::new("parallax_pmra_corr");
+///
+/// Type: `f32`
+pub const PARALLAX_PMRA_CORR: crate::Column<ParallaxPmraCorr> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX_PMRA_CORR`](const@PARALLAX_PMRA_CORR).
+pub enum ParallaxPmraCorr {}
+
+impl crate::ColumnSpec for ParallaxPmraCorr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "parallax_pmra_corr";
+}
 
 /// Mean flux in the G-band.
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const PHOT_G_MEAN_FLUX: crate::Column<Table, f64> = crate::Column::new("phot_g_mean_flux");
+///
+/// Type: `f64`
+pub const PHOT_G_MEAN_FLUX: crate::Column<PhotGMeanFlux> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_MEAN_FLUX`](const@PHOT_G_MEAN_FLUX).
+pub enum PhotGMeanFlux {}
+
+impl crate::ColumnSpec for PhotGMeanFlux {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "phot_g_mean_flux";
+}
 
 /// Error on the mean flux in the G-band.
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const PHOT_G_MEAN_FLUX_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("phot_g_mean_flux_error");
+///
+/// Type: `f64`
+pub const PHOT_G_MEAN_FLUX_ERROR: crate::Column<PhotGMeanFluxError> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_MEAN_FLUX_ERROR`](const@PHOT_G_MEAN_FLUX_ERROR).
+pub enum PhotGMeanFluxError {}
+
+impl crate::ColumnSpec for PhotGMeanFluxError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "phot_g_mean_flux_error";
+}
 
 /// Mean magnitude in the G band. This is computed from the G-band mean flux applying the magnitude zero-point in the Vega scale.
 ///
 /// Unit: mag
-pub const PHOT_G_MEAN_MAG: crate::Column<Table, f64> = crate::Column::new("phot_g_mean_mag");
+///
+/// Type: `f64`
+pub const PHOT_G_MEAN_MAG: crate::Column<PhotGMeanMag> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_MEAN_MAG`](const@PHOT_G_MEAN_MAG).
+pub enum PhotGMeanMag {}
+
+impl crate::ColumnSpec for PhotGMeanMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "phot_g_mean_mag";
+}
 
 /// Number of observations (CCD transits) that contributed to the G mean flux and mean flux error.
-pub const PHOT_G_N_OBS: crate::Column<Table, i32> = crate::Column::new("phot_g_n_obs");
+///
+/// Type: `i32`
+pub const PHOT_G_N_OBS: crate::Column<PhotGNObs> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_N_OBS`](const@PHOT_G_N_OBS).
+pub enum PhotGNObs {}
+
+impl crate::ColumnSpec for PhotGNObs {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "phot_g_n_obs";
+}
 
 /// Flag indicating if variability was identified in the photometric G band:
 ///
@@ -228,63 +587,216 @@ pub const PHOT_G_N_OBS: crate::Column<Table, i32> = crate::Column::new("phot_g_n
 /// - source identified and processed as variable, see tables PhotVariableSummary, PhotVariableTimeSeriesGfov, PhotVariableTimeSeriesGfovStatisticalParameters, and Cepheid or Rrlyrae for more details.
 ///
 /// Note that for this data release only a small subset of (variable) sources was processed and/or exported, so for many (known) variable sources this flag is set to “NOT AVAILABLE”. No “CONSTANT” sources were exported either.
-pub const PHOT_VARIABLE_FLAG: crate::Column<Table, String> =
-    crate::Column::new("phot_variable_flag");
+///
+/// Type: `String`
+pub const PHOT_VARIABLE_FLAG: crate::Column<PhotVariableFlag> = crate::Column::new();
+
+/// Identifies the column [`PHOT_VARIABLE_FLAG`](const@PHOT_VARIABLE_FLAG).
+pub enum PhotVariableFlag {}
+
+impl crate::ColumnSpec for PhotVariableFlag {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "phot_variable_flag";
+}
 
 /// Proper motion in declination \\mu\_\\delta of the source at the reference epoch refEpoch. This is the projection of the proper motion vector in the direction of increasing declination.
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMDEC: crate::Column<Table, f64> = crate::Column::new("pmdec");
+///
+/// Type: `f64`
+pub const PMDEC: crate::Column<Pmdec> = crate::Column::new();
+
+/// Identifies the column [`PMDEC`](const@PMDEC).
+pub enum Pmdec {}
+
+impl crate::ColumnSpec for Pmdec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmdec";
+}
 
 /// Standard error \\sigma\_{\\mu\\delta} of the proper motion in declination at the reference epoch refEpoch
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMDEC_ERROR: crate::Column<Table, f64> = crate::Column::new("pmdec_error");
+///
+/// Type: `f64`
+pub const PMDEC_ERROR: crate::Column<PmdecError> = crate::Column::new();
+
+/// Identifies the column [`PMDEC_ERROR`](const@PMDEC_ERROR).
+pub enum PmdecError {}
+
+impl crate::ColumnSpec for PmdecError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmdec_error";
+}
 
 /// Proper motion in right ascension \\mu\_{\\alpha \*} of the source in ICRS at the reference epoch refEpoch. This is the projection of the proper motion vector in the direction of increasing right ascension.
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMRA: crate::Column<Table, f64> = crate::Column::new("pmra");
+///
+/// Type: `f64`
+pub const PMRA: crate::Column<Pmra> = crate::Column::new();
+
+/// Identifies the column [`PMRA`](const@PMRA).
+pub enum Pmra {}
+
+impl crate::ColumnSpec for Pmra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmra";
+}
 
 /// Standard error \\sigma\_{\\mu\\alpha \*} of the proper motion vector in right ascension at the reference epoch refEpoch
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMRA_ERROR: crate::Column<Table, f64> = crate::Column::new("pmra_error");
+///
+/// Type: `f64`
+pub const PMRA_ERROR: crate::Column<PmraError> = crate::Column::new();
+
+/// Identifies the column [`PMRA_ERROR`](const@PMRA_ERROR).
+pub enum PmraError {}
+
+impl crate::ColumnSpec for PmraError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmra_error";
+}
 
 /// Correlation between proper motion in right ascension and proper motion in declination, in dimensionless units \[-1:+1\]
-pub const PMRA_PMDEC_CORR: crate::Column<Table, f32> = crate::Column::new("pmra_pmdec_corr");
+///
+/// Type: `f32`
+pub const PMRA_PMDEC_CORR: crate::Column<PmraPmdecCorr> = crate::Column::new();
+
+/// Identifies the column [`PMRA_PMDEC_CORR`](const@PMRA_PMDEC_CORR).
+pub enum PmraPmdecCorr {}
+
+impl crate::ColumnSpec for PmraPmdecCorr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pmra_pmdec_corr";
+}
 
 /// Barycentric right ascension \\alpha of the source in ICRS at the reference epoch refEpoch
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Random index which can be used to select smaller subsets of the data that are still representative. The column contains a random permutation of the numbers from 0 to N-1, where N is the number of rows.
 ///
 /// The random index can be useful for validation (testing on 10 different random subsets), visualization (displaying 1% of the data), and statistical exploration of the data, without the need to download all the data.
-pub const RANDOM_INDEX: crate::Column<Table, i64> = crate::Column::new("random_index");
+///
+/// Type: `i64`
+pub const RANDOM_INDEX: crate::Column<RandomIndex> = crate::Column::new();
+
+/// Identifies the column [`RANDOM_INDEX`](const@RANDOM_INDEX).
+pub enum RandomIndex {}
+
+impl crate::ColumnSpec for RandomIndex {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "random_index";
+}
 
 /// Correlation between right ascension and declination, in dimensionless units \[-1:+1\]
-pub const RA_DEC_CORR: crate::Column<Table, f32> = crate::Column::new("ra_dec_corr");
+///
+/// Type: `f32`
+pub const RA_DEC_CORR: crate::Column<RaDecCorr> = crate::Column::new();
+
+/// Identifies the column [`RA_DEC_CORR`](const@RA_DEC_CORR).
+pub enum RaDecCorr {}
+
+impl crate::ColumnSpec for RaDecCorr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra_dec_corr";
+}
 
 /// Standard error \\sigma\_{\\alpha \*} \\equiv \\sigma\_\\alpha\\cos\\delta of the right ascension of the source in ICRS at the reference epoch refEpoch.
 ///
 /// Unit: mas
-pub const RA_ERROR: crate::Column<Table, f64> = crate::Column::new("ra_error");
+///
+/// Type: `f64`
+pub const RA_ERROR: crate::Column<RaError> = crate::Column::new();
+
+/// Identifies the column [`RA_ERROR`](const@RA_ERROR).
+pub enum RaError {}
+
+impl crate::ColumnSpec for RaError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_error";
+}
 
 /// Correlation between right ascension and parallax, in dimensionless units \[-1:+1\]
-pub const RA_PARALLAX_CORR: crate::Column<Table, f32> = crate::Column::new("ra_parallax_corr");
+///
+/// Type: `f32`
+pub const RA_PARALLAX_CORR: crate::Column<RaParallaxCorr> = crate::Column::new();
+
+/// Identifies the column [`RA_PARALLAX_CORR`](const@RA_PARALLAX_CORR).
+pub enum RaParallaxCorr {}
+
+impl crate::ColumnSpec for RaParallaxCorr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra_parallax_corr";
+}
 
 /// Correlation between right ascension and proper motion in declination, in dimensionless units \[-1:+1\]
-pub const RA_PMDEC_CORR: crate::Column<Table, f32> = crate::Column::new("ra_pmdec_corr");
+///
+/// Type: `f32`
+pub const RA_PMDEC_CORR: crate::Column<RaPmdecCorr> = crate::Column::new();
+
+/// Identifies the column [`RA_PMDEC_CORR`](const@RA_PMDEC_CORR).
+pub enum RaPmdecCorr {}
+
+impl crate::ColumnSpec for RaPmdecCorr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra_pmdec_corr";
+}
 
 /// Correlation between right ascension and proper motion in right ascension, in dimensionless units \[-1:+1\]
-pub const RA_PMRA_CORR: crate::Column<Table, f32> = crate::Column::new("ra_pmra_corr");
+///
+/// Type: `f32`
+pub const RA_PMRA_CORR: crate::Column<RaPmraCorr> = crate::Column::new();
+
+/// Identifies the column [`RA_PMRA_CORR`](const@RA_PMRA_CORR).
+pub enum RaPmraCorr {}
+
+impl crate::ColumnSpec for RaPmraCorr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra_pmra_corr";
+}
 
 /// Reference epoch to which the astrometic source parameters are referred, expressed as a Julian Year in TCB.
 ///
 /// Unit: yr
-pub const REF_EPOCH: crate::Column<Table, f64> = crate::Column::new("ref_epoch");
+///
+/// Type: `f64`
+pub const REF_EPOCH: crate::Column<RefEpoch> = crate::Column::new();
+
+/// Identifies the column [`REF_EPOCH`](const@REF_EPOCH).
+pub enum RefEpoch {}
+
+impl crate::ColumnSpec for RefEpoch {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ref_epoch";
+}
 
 /// The scanDirectionStrength and scanDirectionMean quantify the distribution of AL scan directions across the source. scanDirectionMean\[k-1\] (k=1,2,3,4) is 1/k times the argument of the trigonometric moments m_k=\\langle\\exp(ik\\theta)\\rangle, where \\theta is the position angle of the scan and the mean value is taken over the nObs\[0\] AL observations contributing to the astrometric parameters of the source. \\theta is defined in the usual astronomical sense: \\theta=0 when the FoV is moving towards local North, and \\theta=90^\\circ towards local East.
 ///
@@ -293,8 +805,18 @@ pub const REF_EPOCH: crate::Column<Table, f64> = crate::Column::new("ref_epoch")
 /// The different orders k are statistics of the scan directions modulo 360^\\circ/k. For example, at first order (k=1), \\theta=10^\\circ and \\theta=190^\\circ count as different directions, but at second order (k=2) they are the same. Thus, scanDirectionMean\[0\] is the mean direction when the sense of direction is taken into account, while scanDirectionMean\[1\] is the mean direction without regard to the sense of the direction. For example, scanDirectionMean\[0\] = 0 means that the scans preferentially go towards North, while scanDirectionMean\[1\] = 0 means that they preferentially go in the North-South direction, and scanDirectionMean\[4\] = 0 that they preferentially go either in the North-South or in the East-West direction.
 ///
 /// Unit: deg
-pub const SCAN_DIRECTION_MEAN_K1: crate::Column<Table, f32> =
-    crate::Column::new("scan_direction_mean_k1");
+///
+/// Type: `f32`
+pub const SCAN_DIRECTION_MEAN_K1: crate::Column<ScanDirectionMeanK1> = crate::Column::new();
+
+/// Identifies the column [`SCAN_DIRECTION_MEAN_K1`](const@SCAN_DIRECTION_MEAN_K1).
+pub enum ScanDirectionMeanK1 {}
+
+impl crate::ColumnSpec for ScanDirectionMeanK1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_direction_mean_k1";
+}
 
 /// The scanDirectionStrength and scanDirectionMean quantify the distribution of AL scan directions across the source. scanDirectionMean\[k-1\] (k=1,2,3,4) is 1/k times the argument of the trigonometric moments m_k=\\langle\\exp(ik\\theta)\\rangle, where \\theta is the position angle of the scan and the mean value is taken over the nObs\[0\] AL observations contributing to the astrometric parameters of the source. \\theta is defined in the usual astronomical sense: \\theta=0 when the FoV is moving towards local North, and \\theta=90^\\circ towards local East.
 ///
@@ -303,8 +825,18 @@ pub const SCAN_DIRECTION_MEAN_K1: crate::Column<Table, f32> =
 /// The different orders k are statistics of the scan directions modulo 360^\\circ/k. For example, at first order (k=1), \\theta=10^\\circ and \\theta=190^\\circ count as different directions, but at second order (k=2) they are the same. Thus, scanDirectionMean\[0\] is the mean direction when the sense of direction is taken into account, while scanDirectionMean\[1\] is the mean direction without regard to the sense of the direction. For example, scanDirectionMean\[0\] = 0 means that the scans preferentially go towards North, while scanDirectionMean\[1\] = 0 means that they preferentially go in the North-South direction, and scanDirectionMean\[4\] = 0 that they preferentially go either in the North-South or in the East-West direction.
 ///
 /// Unit: deg
-pub const SCAN_DIRECTION_MEAN_K2: crate::Column<Table, f32> =
-    crate::Column::new("scan_direction_mean_k2");
+///
+/// Type: `f32`
+pub const SCAN_DIRECTION_MEAN_K2: crate::Column<ScanDirectionMeanK2> = crate::Column::new();
+
+/// Identifies the column [`SCAN_DIRECTION_MEAN_K2`](const@SCAN_DIRECTION_MEAN_K2).
+pub enum ScanDirectionMeanK2 {}
+
+impl crate::ColumnSpec for ScanDirectionMeanK2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_direction_mean_k2";
+}
 
 /// The scanDirectionStrength and scanDirectionMean quantify the distribution of AL scan directions across the source. scanDirectionMean\[k-1\] (k=1,2,3,4) is 1/k times the argument of the trigonometric moments m_k=\\langle\\exp(ik\\theta)\\rangle, where \\theta is the position angle of the scan and the mean value is taken over the nObs\[0\] AL observations contributing to the astrometric parameters of the source. \\theta is defined in the usual astronomical sense: \\theta=0 when the FoV is moving towards local North, and \\theta=90^\\circ towards local East.
 ///
@@ -313,8 +845,18 @@ pub const SCAN_DIRECTION_MEAN_K2: crate::Column<Table, f32> =
 /// The different orders k are statistics of the scan directions modulo 360^\\circ/k. For example, at first order (k=1), \\theta=10^\\circ and \\theta=190^\\circ count as different directions, but at second order (k=2) they are the same. Thus, scanDirectionMean\[0\] is the mean direction when the sense of direction is taken into account, while scanDirectionMean\[1\] is the mean direction without regard to the sense of the direction. For example, scanDirectionMean\[0\] = 0 means that the scans preferentially go towards North, while scanDirectionMean\[1\] = 0 means that they preferentially go in the North-South direction, and scanDirectionMean\[4\] = 0 that they preferentially go either in the North-South or in the East-West direction.
 ///
 /// Unit: deg
-pub const SCAN_DIRECTION_MEAN_K3: crate::Column<Table, f32> =
-    crate::Column::new("scan_direction_mean_k3");
+///
+/// Type: `f32`
+pub const SCAN_DIRECTION_MEAN_K3: crate::Column<ScanDirectionMeanK3> = crate::Column::new();
+
+/// Identifies the column [`SCAN_DIRECTION_MEAN_K3`](const@SCAN_DIRECTION_MEAN_K3).
+pub enum ScanDirectionMeanK3 {}
+
+impl crate::ColumnSpec for ScanDirectionMeanK3 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_direction_mean_k3";
+}
 
 /// The scanDirectionStrength and scanDirectionMean quantify the distribution of AL scan directions across the source. scanDirectionMean\[k-1\] (k=1,2,3,4) is 1/k times the argument of the trigonometric moments m_k=\\langle\\exp(ik\\theta)\\rangle, where \\theta is the position angle of the scan and the mean value is taken over the nObs\[0\] AL observations contributing to the astrometric parameters of the source. \\theta is defined in the usual astronomical sense: \\theta=0 when the FoV is moving towards local North, and \\theta=90^\\circ towards local East.
 ///
@@ -323,43 +865,104 @@ pub const SCAN_DIRECTION_MEAN_K3: crate::Column<Table, f32> =
 /// The different orders k are statistics of the scan directions modulo 360^\\circ/k. For example, at first order (k=1), \\theta=10^\\circ and \\theta=190^\\circ count as different directions, but at second order (k=2) they are the same. Thus, scanDirectionMean\[0\] is the mean direction when the sense of direction is taken into account, while scanDirectionMean\[1\] is the mean direction without regard to the sense of the direction. For example, scanDirectionMean\[0\] = 0 means that the scans preferentially go towards North, while scanDirectionMean\[1\] = 0 means that they preferentially go in the North-South direction, and scanDirectionMean\[4\] = 0 that they preferentially go either in the North-South or in the East-West direction.
 ///
 /// Unit: deg
-pub const SCAN_DIRECTION_MEAN_K4: crate::Column<Table, f32> =
-    crate::Column::new("scan_direction_mean_k4");
+///
+/// Type: `f32`
+pub const SCAN_DIRECTION_MEAN_K4: crate::Column<ScanDirectionMeanK4> = crate::Column::new();
+
+/// Identifies the column [`SCAN_DIRECTION_MEAN_K4`](const@SCAN_DIRECTION_MEAN_K4).
+pub enum ScanDirectionMeanK4 {}
+
+impl crate::ColumnSpec for ScanDirectionMeanK4 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_direction_mean_k4";
+}
 
 /// The scanDirectionStrength and scanDirectionMean quantify the distribution of AL scan directions across the source. scanDirectionStrength\[k-1\] (k=1,2,3,4) is the absolute value of the trigonometric moments m_k=\\langle\\exp(ik\\theta)\\rangle, where \\theta is the position angle of the scan and the mean value is taken over the nObs\[0\] AL observations contributing to the astrometric parameters of the source. \\theta is defined in the usual astronomical sense: \\theta=0 when the FoV is moving towards local North, and \\theta=90^\\circ towards local East.
 ///
 /// The scanDirectionStrength is a number between 0 and 1, where 0 means that the scan directions are well spread out in different directions, while 1 means that they are concentrated in a single direction (given by scanAngleMean).
 ///
 /// The different orders k are statistics of the scan directions modulo 360^\\circ/k. For example, at first order (k=1), \\theta=10^\\circ and \\theta=190^\\circ count as different directions, but at second order (k=2) they are the same. Thus, scanDirectionStrength\[0\] is the degree of concentration when the sense of direction is taken into account, while scanDirectionStrength\[1\] is the degree of concentration without regard to the sense of direction. A large value of scanDirectionStrength\[3\] indicates that the scans are concentrated in two nearly orthogonal directions.
-pub const SCAN_DIRECTION_STRENGTH_K1: crate::Column<Table, f32> =
-    crate::Column::new("scan_direction_strength_k1");
+///
+/// Type: `f32`
+pub const SCAN_DIRECTION_STRENGTH_K1: crate::Column<ScanDirectionStrengthK1> = crate::Column::new();
+
+/// Identifies the column [`SCAN_DIRECTION_STRENGTH_K1`](const@SCAN_DIRECTION_STRENGTH_K1).
+pub enum ScanDirectionStrengthK1 {}
+
+impl crate::ColumnSpec for ScanDirectionStrengthK1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_direction_strength_k1";
+}
 
 /// The scanDirectionStrength and scanDirectionMean quantify the distribution of AL scan directions across the source. scanDirectionStrength\[k-1\] (k=1,2,3,4) is the absolute value of the trigonometric moments m_k=\\langle\\exp(ik\\theta)\\rangle, where \\theta is the position angle of the scan and the mean value is taken over the nObs\[0\] AL observations contributing to the astrometric parameters of the source. \\theta is defined in the usual astronomical sense: \\theta=0 when the FoV is moving towards local North, and \\theta=90^\\circ towards local East.
 ///
 /// The scanDirectionStrength is a number between 0 and 1, where 0 means that the scan directions are well spread out in different directions, while 1 means that they are concentrated in a single direction (given by scanAngleMean).
 ///
 /// The different orders k are statistics of the scan directions modulo 360^\\circ/k. For example, at first order (k=1), \\theta=10^\\circ and \\theta=190^\\circ count as different directions, but at second order (k=2) they are the same. Thus, scanDirectionStrength\[0\] is the degree of concentration when the sense of direction is taken into account, while scanDirectionStrength\[1\] is the degree of concentration without regard to the sense of direction. A large value of scanDirectionStrength\[3\] indicates that the scans are concentrated in two nearly orthogonal directions.
-pub const SCAN_DIRECTION_STRENGTH_K2: crate::Column<Table, f32> =
-    crate::Column::new("scan_direction_strength_k2");
+///
+/// Type: `f32`
+pub const SCAN_DIRECTION_STRENGTH_K2: crate::Column<ScanDirectionStrengthK2> = crate::Column::new();
+
+/// Identifies the column [`SCAN_DIRECTION_STRENGTH_K2`](const@SCAN_DIRECTION_STRENGTH_K2).
+pub enum ScanDirectionStrengthK2 {}
+
+impl crate::ColumnSpec for ScanDirectionStrengthK2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_direction_strength_k2";
+}
 
 /// The scanDirectionStrength and scanDirectionMean quantify the distribution of AL scan directions across the source. scanDirectionStrength\[k-1\] (k=1,2,3,4) is the absolute value of the trigonometric moments m_k=\\langle\\exp(ik\\theta)\\rangle, where \\theta is the position angle of the scan and the mean value is taken over the nObs\[0\] AL observations contributing to the astrometric parameters of the source. \\theta is defined in the usual astronomical sense: \\theta=0 when the FoV is moving towards local North, and \\theta=90^\\circ towards local East.
 ///
 /// The scanDirectionStrength is a number between 0 and 1, where 0 means that the scan directions are well spread out in different directions, while 1 means that they are concentrated in a single direction (given by scanAngleMean).
 ///
 /// The different orders k are statistics of the scan directions modulo 360^\\circ/k. For example, at first order (k=1), \\theta=10^\\circ and \\theta=190^\\circ count as different directions, but at second order (k=2) they are the same. Thus, scanDirectionStrength\[0\] is the degree of concentration when the sense of direction is taken into account, while scanDirectionStrength\[1\] is the degree of concentration without regard to the sense of direction. A large value of scanDirectionStrength\[3\] indicates that the scans are concentrated in two nearly orthogonal directions.
-pub const SCAN_DIRECTION_STRENGTH_K3: crate::Column<Table, f32> =
-    crate::Column::new("scan_direction_strength_k3");
+///
+/// Type: `f32`
+pub const SCAN_DIRECTION_STRENGTH_K3: crate::Column<ScanDirectionStrengthK3> = crate::Column::new();
+
+/// Identifies the column [`SCAN_DIRECTION_STRENGTH_K3`](const@SCAN_DIRECTION_STRENGTH_K3).
+pub enum ScanDirectionStrengthK3 {}
+
+impl crate::ColumnSpec for ScanDirectionStrengthK3 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_direction_strength_k3";
+}
 
 /// The scanDirectionStrength and scanDirectionMean quantify the distribution of AL scan directions across the source. scanDirectionStrength\[k-1\] (k=1,2,3,4) is the absolute value of the trigonometric moments m_k=\\langle\\exp(ik\\theta)\\rangle, where \\theta is the position angle of the scan and the mean value is taken over the nObs\[0\] AL observations contributing to the astrometric parameters of the source. \\theta is defined in the usual astronomical sense: \\theta=0 when the FoV is moving towards local North, and \\theta=90^\\circ towards local East.
 ///
 /// The scanDirectionStrength is a number between 0 and 1, where 0 means that the scan directions are well spread out in different directions, while 1 means that they are concentrated in a single direction (given by scanAngleMean).
 ///
 /// The different orders k are statistics of the scan directions modulo 360^\\circ/k. For example, at first order (k=1), \\theta=10^\\circ and \\theta=190^\\circ count as different directions, but at second order (k=2) they are the same. Thus, scanDirectionStrength\[0\] is the degree of concentration when the sense of direction is taken into account, while scanDirectionStrength\[1\] is the degree of concentration without regard to the sense of direction. A large value of scanDirectionStrength\[3\] indicates that the scans are concentrated in two nearly orthogonal directions.
-pub const SCAN_DIRECTION_STRENGTH_K4: crate::Column<Table, f32> =
-    crate::Column::new("scan_direction_strength_k4");
+///
+/// Type: `f32`
+pub const SCAN_DIRECTION_STRENGTH_K4: crate::Column<ScanDirectionStrengthK4> = crate::Column::new();
+
+/// Identifies the column [`SCAN_DIRECTION_STRENGTH_K4`](const@SCAN_DIRECTION_STRENGTH_K4).
+pub enum ScanDirectionStrengthK4 {}
+
+impl crate::ColumnSpec for ScanDirectionStrengthK4 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_direction_strength_k4";
+}
 
 /// All Gaia data processed by the Data Processing and Analysis Consortium comes tagged with a solution identifier. This is a numeric field attached to each table row that can be used to unequivocally identify the version of all the subsystems that where used in the generation of the data as well as the input data used. It is mainly for internal DPAC use but is included in the published data releases to enable end users to examine the provenance of processed data products. To decode a given solution ID visit
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// A unique single numerical identifier of the source.
 ///
@@ -388,7 +991,29 @@ pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_
 /// - HEALpix level n = source_id / 2 ^ 35 \* 4 ^ (12 - level).
 ///
 /// Additional details can be found in the Gaia DPAC public document Source Identifiers — Assignment and Usage throughout DPAC (document code GAIA–C3–TN–ARI–BAS–020) available from
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Tycho 2 identifier. The TYC identifier is constructed from the GSC region number (TYC1), the running number within the region (TYC2) and a component identifier (TYC3) which is normally 1. Some non-GSC running numbers were constructed for the first Tycho Catalogue and for Tycho-2. The recommended star designation contains a hyphen between the TYC numbers, e.g. TYC 1-13-1.To see if Hipparcos or Tycho measurements where used as a prior constraint in the astrometic solution for a given source please see astrometricPriorsUsed.
-pub const TYCHO2_ID: crate::Column<Table, String> = crate::Column::new("tycho2_id");
+///
+/// Type: `String`
+pub const TYCHO2_ID: crate::Column<Tycho2Id> = crate::Column::new();
+
+/// Identifies the column [`TYCHO2_ID`](const@TYCHO2_ID).
+pub enum Tycho2Id {}
+
+impl crate::ColumnSpec for Tycho2Id {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "tycho2_id";
+}

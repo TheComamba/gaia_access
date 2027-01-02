@@ -17,40 +17,149 @@ pub fn query() -> crate::Query<Table> {
 /// Mean extinction parameter
 ///
 /// Unit: mag
-pub const A0_MEAN: crate::Column<Table, f32> = crate::Column::new("a0_mean");
+///
+/// Type: `f32`
+pub const A0_MEAN: crate::Column<A0Mean> = crate::Column::new();
+
+/// Identifies the column [`A0_MEAN`](const@A0_MEAN).
+pub enum A0Mean {}
+
+impl crate::ColumnSpec for A0Mean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a0_mean";
+}
 
 /// Mean Absolute Deviation of the extinction parameter
 ///
 /// Unit: mag
-pub const A0_MEAN_ABSOLUTE_DEVIATION: crate::Column<Table, f32> =
-    crate::Column::new("a0_mean_absolute_deviation");
+///
+/// Type: `f32`
+pub const A0_MEAN_ABSOLUTE_DEVIATION: crate::Column<A0MeanAbsoluteDeviation> = crate::Column::new();
+
+/// Identifies the column [`A0_MEAN_ABSOLUTE_DEVIATION`](const@A0_MEAN_ABSOLUTE_DEVIATION).
+pub enum A0MeanAbsoluteDeviation {}
+
+impl crate::ColumnSpec for A0MeanAbsoluteDeviation {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a0_mean_absolute_deviation";
+}
 
 /// Median extinction parameter
 ///
 /// Unit: mag
-pub const A0_MEDIAN: crate::Column<Table, f32> = crate::Column::new("a0_median");
+///
+/// Type: `f32`
+pub const A0_MEDIAN: crate::Column<A0Median> = crate::Column::new();
+
+/// Identifies the column [`A0_MEDIAN`](const@A0_MEDIAN).
+pub enum A0Median {}
+
+impl crate::ColumnSpec for A0Median {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a0_median";
+}
 
 /// Mode of the distribution of the extinction parameter
 ///
 /// Unit: mag
-pub const A0_MODE: crate::Column<Table, f32> = crate::Column::new("a0_mode");
+///
+/// Type: `f32`
+pub const A0_MODE: crate::Column<A0Mode> = crate::Column::new();
+
+/// Identifies the column [`A0_MODE`](const@A0_MODE).
+pub enum A0Mode {}
+
+impl crate::ColumnSpec for A0Mode {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a0_mode";
+}
 
 /// Uncertainty on the mean extinction parameter
 ///
 /// Unit: mag
-pub const A0_UNCERTAINTY: crate::Column<Table, f32> = crate::Column::new("a0_uncertainty");
+///
+/// Type: `f32`
+pub const A0_UNCERTAINTY: crate::Column<A0Uncertainty> = crate::Column::new();
+
+/// Identifies the column [`A0_UNCERTAINTY`](const@A0_UNCERTAINTY).
+pub enum A0Uncertainty {}
+
+impl crate::ColumnSpec for A0Uncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a0_uncertainty";
+}
 
 /// HEALPix identification
-pub const HEALPIX_ID: crate::Column<Table, i64> = crate::Column::new("healpix_id");
+///
+/// Type: `i64`
+pub const HEALPIX_ID: crate::Column<HealpixId> = crate::Column::new();
+
+/// Identifies the column [`HEALPIX_ID`](const@HEALPIX_ID).
+pub enum HealpixId {}
+
+impl crate::ColumnSpec for HealpixId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "healpix_id";
+}
 
 /// Number of tracers used
-pub const NUM_TRACERS_USED: crate::Column<Table, i32> = crate::Column::new("num_tracers_used");
+///
+/// Type: `i32`
+pub const NUM_TRACERS_USED: crate::Column<NumTracersUsed> = crate::Column::new();
+
+/// Identifies the column [`NUM_TRACERS_USED`](const@NUM_TRACERS_USED).
+pub enum NumTracersUsed {}
+
+impl crate::ColumnSpec for NumTracersUsed {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "num_tracers_used";
+}
 
 /// Number indicating which HEALPix level was chosen to populate this HEALPix
-pub const OPTIMUM_HPX_LEVEL: crate::Column<Table, i16> = crate::Column::new("optimum_hpx_level");
+///
+/// Type: `i16`
+pub const OPTIMUM_HPX_LEVEL: crate::Column<OptimumHpxLevel> = crate::Column::new();
+
+/// Identifies the column [`OPTIMUM_HPX_LEVEL`](const@OPTIMUM_HPX_LEVEL).
+pub enum OptimumHpxLevel {}
+
+impl crate::ColumnSpec for OptimumHpxLevel {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "optimum_hpx_level";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Exit status for TGE
-pub const STATUS: crate::Column<Table, i16> = crate::Column::new("status");
+///
+/// Type: `i16`
+pub const STATUS: crate::Column<Status> = crate::Column::new();
+
+/// Identifies the column [`STATUS`](const@STATUS).
+pub enum Status {}
+
+impl crate::ColumnSpec for Status {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "status";
+}

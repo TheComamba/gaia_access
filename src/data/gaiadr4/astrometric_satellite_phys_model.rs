@@ -15,75 +15,314 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Separation relative to the primary component radius
-pub const AVERAGE_REL_SEPARATION: crate::Column<Table, f32> =
-    crate::Column::new("average_rel_separation");
+///
+/// Type: `f32`
+pub const AVERAGE_REL_SEPARATION: crate::Column<AverageRelSeparation> = crate::Column::new();
+
+/// Identifies the column [`AVERAGE_REL_SEPARATION`](const@AVERAGE_REL_SEPARATION).
+pub enum AverageRelSeparation {}
+
+impl crate::ColumnSpec for AverageRelSeparation {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "average_rel_separation";
+}
 
 /// Error on the relative separation
-pub const AVERAGE_REL_SEPARATION_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("average_rel_separation_error");
+///
+/// Type: `f32`
+pub const AVERAGE_REL_SEPARATION_ERROR: crate::Column<AverageRelSeparationError> =
+    crate::Column::new();
+
+/// Identifies the column [`AVERAGE_REL_SEPARATION_ERROR`](const@AVERAGE_REL_SEPARATION_ERROR).
+pub enum AverageRelSeparationError {}
+
+impl crate::ColumnSpec for AverageRelSeparationError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "average_rel_separation_error";
+}
 
 /// Size ratio satellite/primary, first interval
-pub const K1: crate::Column<Table, f32> = crate::Column::new("k1");
+///
+/// Type: `f32`
+pub const K1: crate::Column<K1> = crate::Column::new();
+
+/// Identifies the column [`K1`](const@K1).
+pub enum K1 {}
+
+impl crate::ColumnSpec for K1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "k1";
+}
 
 /// Error on the size ratio, first interval
-pub const K1ERROR: crate::Column<Table, f32> = crate::Column::new("k1error");
+///
+/// Type: `f32`
+pub const K1ERROR: crate::Column<K1error> = crate::Column::new();
+
+/// Identifies the column [`K1ERROR`](const@K1ERROR).
+pub enum K1error {}
+
+impl crate::ColumnSpec for K1error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "k1error";
+}
 
 /// Size ratio satellite/primary, second interval
-pub const K2: crate::Column<Table, f32> = crate::Column::new("k2");
+///
+/// Type: `f32`
+pub const K2: crate::Column<K2> = crate::Column::new();
+
+/// Identifies the column [`K2`](const@K2).
+pub enum K2 {}
+
+impl crate::ColumnSpec for K2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "k2";
+}
 
 /// Error on size ratio, second interval
-pub const K2ERROR: crate::Column<Table, f32> = crate::Column::new("k2error");
+///
+/// Type: `f32`
+pub const K2ERROR: crate::Column<K2error> = crate::Column::new();
+
+/// Identifies the column [`K2ERROR`](const@K2ERROR).
+pub enum K2error {}
+
+impl crate::ColumnSpec for K2error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "k2error";
+}
 
 /// Maximum size ratio satellite/primary, first interval
-pub const MAX_K1: crate::Column<Table, f32> = crate::Column::new("max_k1");
+///
+/// Type: `f32`
+pub const MAX_K1: crate::Column<MaxK1> = crate::Column::new();
+
+/// Identifies the column [`MAX_K1`](const@MAX_K1).
+pub enum MaxK1 {}
+
+impl crate::ColumnSpec for MaxK1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "max_k1";
+}
 
 /// Maximum size ratio satellite/primary, second interval
-pub const MAX_K2: crate::Column<Table, f32> = crate::Column::new("max_k2");
+///
+/// Type: `f32`
+pub const MAX_K2: crate::Column<MaxK2> = crate::Column::new();
+
+/// Identifies the column [`MAX_K2`](const@MAX_K2).
+pub enum MaxK2 {}
+
+impl crate::ColumnSpec for MaxK2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "max_k2";
+}
 
 /// Maximum relative sepration
-pub const MAX_REL_SEPARATION: crate::Column<Table, f32> = crate::Column::new("max_rel_separation");
+///
+/// Type: `f32`
+pub const MAX_REL_SEPARATION: crate::Column<MaxRelSeparation> = crate::Column::new();
+
+/// Identifies the column [`MAX_REL_SEPARATION`](const@MAX_REL_SEPARATION).
+pub enum MaxRelSeparation {}
+
+impl crate::ColumnSpec for MaxRelSeparation {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "max_rel_separation";
+}
 
 /// Minimum size ratio satellite/primary, first interval
-pub const MIN_K1: crate::Column<Table, f32> = crate::Column::new("min_k1");
+///
+/// Type: `f32`
+pub const MIN_K1: crate::Column<MinK1> = crate::Column::new();
+
+/// Identifies the column [`MIN_K1`](const@MIN_K1).
+pub enum MinK1 {}
+
+impl crate::ColumnSpec for MinK1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "min_k1";
+}
 
 /// Minimum size ratio satellite/primary, second interval
-pub const MIN_K2: crate::Column<Table, f32> = crate::Column::new("min_k2");
+///
+/// Type: `f32`
+pub const MIN_K2: crate::Column<MinK2> = crate::Column::new();
+
+/// Identifies the column [`MIN_K2`](const@MIN_K2).
+pub enum MinK2 {}
+
+impl crate::ColumnSpec for MinK2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "min_k2";
+}
 
 /// Minimium relative separation
-pub const MIN_REL_SEPARATION: crate::Column<Table, f32> = crate::Column::new("min_rel_separation");
+///
+/// Type: `f32`
+pub const MIN_REL_SEPARATION: crate::Column<MinRelSeparation> = crate::Column::new();
+
+/// Identifies the column [`MIN_REL_SEPARATION`](const@MIN_REL_SEPARATION).
+pub enum MinRelSeparation {}
+
+impl crate::ColumnSpec for MinRelSeparation {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "min_rel_separation";
+}
 
 /// Identifier of the physical model
-pub const MODEL_NUMBER: crate::Column<Table, i16> = crate::Column::new("model_number");
+///
+/// Type: `i16`
+pub const MODEL_NUMBER: crate::Column<ModelNumber> = crate::Column::new();
+
+/// Identifies the column [`MODEL_NUMBER`](const@MODEL_NUMBER).
+pub enum ModelNumber {}
+
+impl crate::ColumnSpec for ModelNumber {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "model_number";
+}
 
 /// Source number following MPC conventions
-pub const NUMBER_MP: crate::Column<Table, i64> = crate::Column::new("number_mp");
+///
+/// Type: `i64`
+pub const NUMBER_MP: crate::Column<NumberMp> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_MP`](const@NUMBER_MP).
+pub enum NumberMp {}
+
+impl crate::ColumnSpec for NumberMp {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "number_mp";
+}
 
 /// Rotational pole ecliptic latitude
 ///
 /// Unit: deg
-pub const POLE_LAT: crate::Column<Table, f32> = crate::Column::new("pole_lat");
+///
+/// Type: `f32`
+pub const POLE_LAT: crate::Column<PoleLat> = crate::Column::new();
+
+/// Identifies the column [`POLE_LAT`](const@POLE_LAT).
+pub enum PoleLat {}
+
+impl crate::ColumnSpec for PoleLat {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pole_lat";
+}
 
 /// Rotational pole ecliptic longitude
 ///
 /// Unit: deg
-pub const POLE_LONG: crate::Column<Table, f32> = crate::Column::new("pole_long");
+///
+/// Type: `f32`
+pub const POLE_LONG: crate::Column<PoleLong> = crate::Column::new();
+
+/// Identifies the column [`POLE_LONG`](const@POLE_LONG).
+pub enum PoleLong {}
+
+impl crate::ColumnSpec for PoleLong {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pole_long";
+}
 
 /// Average relative separation for the first interval
-pub const REL_SEPARATION1: crate::Column<Table, f32> = crate::Column::new("rel_separation1");
+///
+/// Type: `f32`
+pub const REL_SEPARATION1: crate::Column<RelSeparation1> = crate::Column::new();
+
+/// Identifies the column [`REL_SEPARATION1`](const@REL_SEPARATION1).
+pub enum RelSeparation1 {}
+
+impl crate::ColumnSpec for RelSeparation1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rel_separation1";
+}
 
 /// Error on the average relative separation, first interval
-pub const REL_SEPARATION1_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("rel_separation1_error");
+///
+/// Type: `f32`
+pub const REL_SEPARATION1_ERROR: crate::Column<RelSeparation1Error> = crate::Column::new();
+
+/// Identifies the column [`REL_SEPARATION1_ERROR`](const@REL_SEPARATION1_ERROR).
+pub enum RelSeparation1Error {}
+
+impl crate::ColumnSpec for RelSeparation1Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rel_separation1_error";
+}
 
 /// Average relative separation for the second interval
-pub const REL_SEPARATION2: crate::Column<Table, f32> = crate::Column::new("rel_separation2");
+///
+/// Type: `f32`
+pub const REL_SEPARATION2: crate::Column<RelSeparation2> = crate::Column::new();
+
+/// Identifies the column [`REL_SEPARATION2`](const@REL_SEPARATION2).
+pub enum RelSeparation2 {}
+
+impl crate::ColumnSpec for RelSeparation2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rel_separation2";
+}
 
 /// Error on the average relative separation, second interval
-pub const REL_SEPARATION2_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("rel_separation2_error");
+///
+/// Type: `f32`
+pub const REL_SEPARATION2_ERROR: crate::Column<RelSeparation2Error> = crate::Column::new();
+
+/// Identifies the column [`REL_SEPARATION2_ERROR`](const@REL_SEPARATION2_ERROR).
+pub enum RelSeparation2Error {}
+
+impl crate::ColumnSpec for RelSeparation2Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rel_separation2_error";
+}
 
 /// Source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Number of compatible solutions merged
-pub const WEIGHT: crate::Column<Table, i32> = crate::Column::new("weight");
+///
+/// Type: `i32`
+pub const WEIGHT: crate::Column<Weight> = crate::Column::new();
+
+/// Identifies the column [`WEIGHT`](const@WEIGHT).
+pub enum Weight {}
+
+impl crate::ColumnSpec for Weight {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "weight";
+}

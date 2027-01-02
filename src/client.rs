@@ -3,7 +3,8 @@ use std::{io::Read, thread::sleep, time::Duration};
 use ureq::http::header::LOCATION;
 
 use crate::{
-    Batches, Column, Error, HttpError, Integer, Query, Selection, Table, UntypedRows,
+    Batches, Column, ColumnSpec, Error, HttpError, Integer, Query, Row, Selection, Table,
+    UntypedRows,
     explanation::{explanation, summary},
     response::Response,
 };
@@ -28,16 +29,8 @@ pub(crate) const ROW_LIMIT: usize = 50_000;
 /// [`Query::fetch`] does the same with default settings.
 ///
 /// ```no_run
-/// # mod gaia_source {
-/// #     use gaia_access::Column;
-/// #     pub struct Table;
-/// #     impl gaia_access::Table for Table {
-/// #         const NAME: &'static str = "gaiadr3.gaia_source";
-/// #     }
-/// #     pub fn query() -> gaia_access::Query<Table> { gaia_access::Query::new() }
-/// #     pub const DESIGNATION: Column<Table, String> = Column::new("designation");
-/// #     pub const TEFF_GSPPHOT: Column<Table, f32> = Column::new("teff_gspphot");
-/// # }
+/// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+/// # fn main() -> Result<(), gaia_access::Error> {
 /// use std::time::Duration;
 ///
 /// use gaia_access::Client;
@@ -47,10 +40,11 @@ pub(crate) const ROW_LIMIT: usize = 50_000;
 /// let query = gs::query()
 ///     .select((gs::DESIGNATION.required(), gs::TEFF_GSPPHOT))
 ///     .top(3);
-/// for (name, temperature) in client.fetch(&query)? {
-///     println!("{name}: {temperature:?}");
+/// for star in client.fetch(&query)? {
+///     println!("{}: {:?}", star.get(gs::DESIGNATION), star.get(gs::TEFF_GSPPHOT));
 /// }
-/// # Ok::<(), gaia_access::Error>(())
+/// # Ok(())
+/// # }
 /// ```
 ///
 /// Requests use the proxy that the environment variables `ALL_PROXY`, `HTTPS_PROXY` and `HTTP_PROXY` name, unless
@@ -141,12 +135,13 @@ impl Client {
     pub fn fetch<T: Table, S: Selection<T>>(
         &self,
         query: &Query<T, S>,
-    ) -> Result<Vec<S::Row>, Error> {
+    ) -> Result<Vec<Row<S>>, Error> {
         let response = self.send(&query.to_adql()?)?;
         if !query.top.is_some_and(|rows| rows <= ROW_LIMIT) {
             check_complete(&response)?;
         }
-        response.into_rows(&query.selection)
+        let rows = response.into_values(&query.selection)?;
+        Ok(rows.into_iter().map(Row::new).collect())
     }
 
     /// Downloads results of any size, in batches of up to 50,000 rows. [`Batches::batch_size`] makes them smaller.
@@ -155,17 +150,8 @@ impl Client {
     /// any time. It can also go on after an error, see [`Batches`].
     ///
     /// ```no_run
-    /// # mod gaia_source {
-    /// #     use gaia_access::Column;
-    /// #     pub struct Table;
-    /// #     impl gaia_access::Table for Table {
-    /// #         const NAME: &'static str = "gaiadr3.gaia_source";
-    /// #     }
-    /// #     pub fn query() -> gaia_access::Query<Table> { gaia_access::Query::new() }
-    /// #     pub const SOURCE_ID: Column<Table, i64> = Column::new("source_id");
-    /// #     pub const RA: Column<Table, f64> = Column::new("ra");
-    /// #     pub const PHOT_G_MEAN_MAG: Column<Table, f32> = Column::new("phot_g_mean_mag");
-    /// # }
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() -> Result<(), gaia_access::Error> {
     /// use gaia_access::Client;
     /// use gaia_source as gs;
     ///
@@ -174,11 +160,12 @@ impl Client {
     ///     .select((gs::SOURCE_ID.required(), gs::RA.required()))
     ///     .filter(gs::PHOT_G_MEAN_MAG.lt(11.0));
     /// for batch in client.fetch_batched(&query, gs::SOURCE_ID) {
-    ///     for (source_id, ra) in batch? {
-    ///         println!("{source_id}: {ra}");
+    ///     for star in batch? {
+    ///         println!("{}: {}", star.get(gs::SOURCE_ID), star.get(gs::RA));
     ///     }
     /// }
-    /// # Ok::<(), gaia_access::Error>(())
+    /// # Ok(())
+    /// # }
     /// ```
     ///
     /// # The key
@@ -193,21 +180,23 @@ impl Client {
     /// Only columns of [integers](Integer) can be the key:
     ///
     /// ```compile_fail,E0277
-    /// # use gaia_access::{Client, Column, Query};
-    /// # struct GaiaSource;
-    /// # impl gaia_access::Table for GaiaSource {
-    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
-    /// # }
-    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() {
+    /// # use gaia_source as gs;
+    /// # use gaia_access::Client;
     ///
-    /// let query = Query::<GaiaSource>::new().select(RA);
-    /// Client::new().fetch_batched(&query, RA);
+    /// let query = gs::query().select(gs::RA);
+    /// Client::new().fetch_batched(&query, gs::RA);
+    /// # }
     /// ```
-    pub fn fetch_batched<T: Table, S: Selection<T>, V: Integer>(
+    pub fn fetch_batched<T: Table, S: Selection<T>, K>(
         &self,
         query: &Query<T, S>,
-        key: Column<T, V>,
-    ) -> Batches<T, S> {
+        key: Column<K>,
+    ) -> Batches<T, S>
+    where
+        K: ColumnSpec<Table = T, Value: Integer>,
+    {
         Batches::new(self.clone(), query.clone(), key.name())
     }
 
@@ -217,27 +206,21 @@ impl Client {
     /// [`top`](Query::top). It is not limited to 50,000. The query does not need a selection.
     ///
     /// ```no_run
-    /// # mod gaia_source {
-    /// #     use gaia_access::Column;
-    /// #     pub struct Table;
-    /// #     impl gaia_access::Table for Table {
-    /// #         const NAME: &'static str = "gaiadr3.gaia_source";
-    /// #     }
-    /// #     pub fn query() -> gaia_access::Query<Table> { gaia_access::Query::new() }
-    /// #     pub const PHOT_G_MEAN_MAG: Column<Table, f32> = Column::new("phot_g_mean_mag");
-    /// # }
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() -> Result<(), gaia_access::Error> {
     /// use gaia_access::Client;
     /// use gaia_source as gs;
     ///
     /// let query = gs::query().filter(gs::PHOT_G_MEAN_MAG.lt(11.0));
     /// println!("{} bright stars", Client::new().count(&query)?);
-    /// # Ok::<(), gaia_access::Error>(())
+    /// # Ok(())
+    /// # }
     /// ```
     pub fn count<T: Table, S>(&self, query: &Query<T, S>) -> Result<u64, Error> {
         let counting = query.counting();
         let rows = self
             .send(&counting.to_adql()?)?
-            .into_rows(&counting.selection)?;
+            .into_values(&counting.selection)?;
         let [count] = rows.as_slice() else {
             return Err(Error::InvalidResponse(format!(
                 "expected a single number of rows, found {}",
@@ -421,7 +404,7 @@ body { background-color: white; color: black; }
 "#;
 
     /// Sends a query for a single column to a server that gives this answer.
-    fn fetch_from(answer: Answer) -> Result<Vec<Option<i64>>, Error> {
+    fn fetch_from(answer: Answer) -> Result<Vec<Row<Column<Long>>>, Error> {
         let server = Server::start([answer]);
         server.client().fetch(&query().select(LONG))
     }
@@ -470,10 +453,9 @@ body { background-color: white; color: black; }
         let rows = server
             .client()
             .fetch(&query().select((LONG.required(), TEXT)));
-        assert_eq!(
-            rows.unwrap(),
-            [(54084976970554113, Some("é".to_string())), (1, None)]
-        );
+        let rows = rows.unwrap();
+        assert_eq!(values(&rows, LONG), [54084976970554113, 1]);
+        assert_eq!(values(&rows, TEXT), [Some("é".to_string()), None]);
     }
 
     #[test]
@@ -529,9 +511,9 @@ body { background-color: white; color: black; }
         ]);
         let client = server.client();
         let query = query().select(LONG.required());
-        assert_eq!(client.fetch(&query).unwrap(), [1]);
+        assert_eq!(values(&client.fetch(&query).unwrap(), LONG), [1]);
         assert!(client.fetch(&query).is_err());
-        assert_eq!(client.fetch(&query).unwrap(), [2]);
+        assert_eq!(values(&client.fetch(&query).unwrap(), LONG), [2]);
         assert_eq!(server.requests().len(), 3);
     }
 
@@ -549,7 +531,7 @@ body { background-color: white; color: black; }
         let client = server.client().retry(2, Duration::from_millis(50));
         let start = Instant::now();
         let query = query().select(LONG.required());
-        assert_eq!(client.fetch(&query).unwrap(), [1]);
+        assert_eq!(values(&client.fetch(&query).unwrap(), LONG), [1]);
         assert!(start.elapsed() >= Duration::from_millis(100));
         let rows = client.fetch_adql("SELECT long FROM test.table").unwrap();
         assert_eq!(rows.rows, [[UntypedValue::Integer(2)]]);
@@ -692,7 +674,7 @@ body { background-color: white; color: black; }
             assert_eq!(fetch(49_999, top).unwrap().len(), 49_999);
         }
         let rows = fetch(50_000, Some(50_000)).unwrap();
-        assert!(rows.into_iter().eq(0..50_000));
+        assert!(values(&rows, LONG).into_iter().eq(0..50_000));
     }
 
     #[test]
@@ -816,7 +798,7 @@ body { background-color: white; color: black; }
         assert!(json.len() > 12_000_000);
         let server = Server::start([Answer::new(200, json)]);
         let rows = server.client().fetch(&query().select(TEXT.required()));
-        assert!(rows.unwrap() == [text]);
+        assert!(values(&rows.unwrap(), TEXT) == [text]);
     }
 
     #[test]
@@ -827,7 +809,7 @@ body { background-color: white; color: black; }
             let client = server.client().max_response_size(limit);
             client.fetch(&query().select(LONG))
         };
-        assert_eq!(fetch(json.len()).unwrap(), [Some(1)]);
+        assert_eq!(values(&fetch(json.len()).unwrap(), LONG), [Some(1)]);
         assert_http_error(fetch(json.len() - 1), "maximum response size of 32 bytes");
     }
 
@@ -836,7 +818,10 @@ body { background-color: white; color: black; }
         // This is how the archive sends everything.
         let chunks = "15\r\n{\"metadata\": [{}], \"d\r\nc\r\nata\": [[1]]}\r\n0\r\n\r\n";
         let answer = |body: &str| Answer::with_header(200, "Transfer-Encoding: chunked", body);
-        assert_eq!(fetch_from(answer(chunks)).unwrap(), [Some(1)]);
+        assert_eq!(
+            values(&fetch_from(answer(chunks)).unwrap(), LONG),
+            [Some(1)]
+        );
         let incomplete = fetch_from(answer(&chunks[..chunks.len() - 5]));
         assert!(matches!(incomplete, Err(Error::Http(_))), "{incomplete:?}");
     }
@@ -867,7 +852,10 @@ body { background-color: white; color: black; }
     fn the_timeout_can_be_infinite() {
         let server = Server::start([Answer::longs([1])]);
         let client = server.client().timeout(Duration::MAX);
-        assert_eq!(client.fetch(&query().select(LONG)).unwrap(), [Some(1)]);
+        assert_eq!(
+            values(&client.fetch(&query().select(LONG)).unwrap(), LONG),
+            [Some(1)]
+        );
     }
 
     #[test]

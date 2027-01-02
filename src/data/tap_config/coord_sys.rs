@@ -15,16 +15,71 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// The column `epoch`. (No further description available)
-pub const EPOCH: crate::Column<Table, String> = crate::Column::new("epoch");
+///
+/// Type: `String`
+pub const EPOCH: crate::Column<Epoch> = crate::Column::new();
+
+/// Identifies the column [`EPOCH`](const@EPOCH).
+pub enum Epoch {}
+
+impl crate::ColumnSpec for Epoch {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "epoch";
+}
 
 /// The column `equinox`. (No further description available)
-pub const EQUINOX: crate::Column<Table, String> = crate::Column::new("equinox");
+///
+/// Type: `String`
+pub const EQUINOX: crate::Column<Equinox> = crate::Column::new();
+
+/// Identifies the column [`EQUINOX`](const@EQUINOX).
+pub enum Equinox {}
+
+impl crate::ColumnSpec for Equinox {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "equinox";
+}
 
 /// The column `id`. (No further description available)
-pub const ID: crate::Column<Table, String> = crate::Column::new("id");
+///
+/// Type: `String`
+pub const ID: crate::Column<Id> = crate::Column::new();
+
+/// Identifies the column [`ID`](const@ID).
+pub enum Id {}
+
+impl crate::ColumnSpec for Id {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "id";
+}
 
 /// The column `system`. (No further description available)
-pub const SYSTEM: crate::Column<Table, String> = crate::Column::new("system");
+///
+/// Type: `String`
+pub const SYSTEM: crate::Column<System> = crate::Column::new();
+
+/// Identifies the column [`SYSTEM`](const@SYSTEM).
+pub enum System {}
+
+impl crate::ColumnSpec for System {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "system";
+}
 
 /// The column `xml_output`. (No further description available)
-pub const XML_OUTPUT: crate::Column<Table, String> = crate::Column::new("xml_output");
+///
+/// Type: `String`
+pub const XML_OUTPUT: crate::Column<XmlOutput> = crate::Column::new();
+
+/// Identifies the column [`XML_OUTPUT`](const@XML_OUTPUT).
+pub enum XmlOutput {}
+
+impl crate::ColumnSpec for XmlOutput {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "xml_output";
+}

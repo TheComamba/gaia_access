@@ -15,13 +15,57 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Number of pairs
-pub const NUMBER_OF_PAIRS: crate::Column<Table, i32> = crate::Column::new("number_of_pairs");
+///
+/// Type: `i32`
+pub const NUMBER_OF_PAIRS: crate::Column<NumberOfPairs> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_OF_PAIRS`](const@NUMBER_OF_PAIRS).
+pub enum NumberOfPairs {}
+
+impl crate::ColumnSpec for NumberOfPairs {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "number_of_pairs";
+}
 
 /// Identifiers of related sources
-pub const RELATED_SOURCES: crate::Column<Table, Vec<i64>> = crate::Column::new("related_sources");
+///
+/// Type: `Vec<i64>`
+pub const RELATED_SOURCES: crate::Column<RelatedSources> = crate::Column::new();
+
+/// Identifies the column [`RELATED_SOURCES`](const@RELATED_SOURCES).
+pub enum RelatedSources {}
+
+impl crate::ColumnSpec for RelatedSources {
+    type Table = Table;
+    type Value = Vec<i64>;
+    const NAME: &'static str = "related_sources";
+}
 
 /// Solution identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Source Identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

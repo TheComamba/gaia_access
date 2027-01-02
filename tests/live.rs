@@ -6,7 +6,7 @@
 use std::time::Duration;
 
 use gaia_access::{
-    Client, Column, Condition, Error, Query, Table, UntypedValue,
+    Client, Column, ColumnSpec, Condition, Error, Query, Table, UntypedValue,
     gaiadr4::{gaia_source as gs, nss_multiplicity as nm},
 };
 
@@ -29,12 +29,14 @@ fn columns_of_every_kind_are_read() {
     let rows = client().fetch(&query).unwrap();
 
     assert_eq!(rows.len(), 3);
-    for ((designation, source_id), (ra, magnitude), has_systemic_rv) in rows {
+    for row in rows {
+        let (ra, magnitude) = (row.get(gs::RA), row.get(gs::PHOT_G_MEAN_MAG));
         // Only matches if the number is exact.
-        assert_eq!(designation, format!("Gaia DR4 {source_id}"));
+        let source_id = row.get(gs::SOURCE_ID);
+        assert_eq!(row.get(gs::DESIGNATION), format!("Gaia DR4 {source_id}"));
         assert!((0.0..360.0).contains(&ra), "{ra}");
         assert!(magnitude < 5.0, "{magnitude}");
-        assert!(has_systemic_rv);
+        assert!(row.get(gs::HAS_SYSTEMIC_RV));
     }
 }
 
@@ -45,7 +47,8 @@ fn arrays_are_read_with_and_without_types() {
         .select((nm::SOURCE_ID.required(), nm::RELATED_SOURCES.required()))
         .filter(nm::NUMBER_OF_PAIRS.eq(1))
         .top(1);
-    let (source_id, related_sources) = client().fetch(&query).unwrap().remove(0);
+    let row = client().fetch(&query).unwrap().remove(0);
+    let (source_id, related_sources) = (row.get(nm::SOURCE_ID), row.get(nm::RELATED_SOURCES));
     assert_eq!(related_sources.len(), 1);
 
     let result = client()
@@ -87,9 +90,27 @@ fn the_archive_returns_the_same_rows_in_batches_as_at_once() {
     impl Table for Columns {
         const NAME: &'static str = "tap_schema.columns";
     }
-    const TABLE_NAME: Column<Columns, String> = Column::new("table_name");
-    const COLUMN_NAME: Column<Columns, String> = Column::new("column_name");
-    const SIZE: Column<Columns, i32> = Column::new("\"size\"");
+    enum TableName {}
+    impl ColumnSpec for TableName {
+        type Table = Columns;
+        type Value = String;
+        const NAME: &'static str = "table_name";
+    }
+    enum ColumnName {}
+    impl ColumnSpec for ColumnName {
+        type Table = Columns;
+        type Value = String;
+        const NAME: &'static str = "column_name";
+    }
+    enum Size {}
+    impl ColumnSpec for Size {
+        type Table = Columns;
+        type Value = i32;
+        const NAME: &'static str = "\"size\"";
+    }
+    const TABLE_NAME: Column<TableName> = Column::new();
+    const COLUMN_NAME: Column<ColumnName> = Column::new();
+    const SIZE: Column<Size> = Column::new();
 
     // The sizes repeat up to 50 times, and most of this table have none.
     let condition: Condition<Columns> =
@@ -105,10 +126,16 @@ fn the_archive_returns_the_same_rows_in_batches_as_at_once() {
         found.extend(batch.unwrap());
     }
     assert!(count > 3, "{count}");
-    assert!(found.iter().any(|(_, _, size)| size.is_none()));
-    let mut expected = client.fetch(&query).unwrap();
+    assert!(found.iter().any(|row| row.get(SIZE).is_none()));
+    let expected = client.fetch(&query).unwrap();
     assert_eq!(client.count(&query).unwrap(), found.len() as u64);
-    found.sort();
-    expected.sort();
+    let [found, expected] = [found, expected].map(|rows| {
+        let values = rows
+            .iter()
+            .map(|row| (row.get(TABLE_NAME), row.get(COLUMN_NAME), row.get(SIZE)));
+        let mut values: Vec<_> = values.collect();
+        values.sort();
+        values
+    });
     assert_eq!(found, expected);
 }

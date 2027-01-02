@@ -287,6 +287,24 @@ class NameTest(unittest.TestCase):
             with self.subTest(name), self.assertRaises(GaiaError):
                 generate_code.constant_name(name)
 
+    def test_types(self):
+        cases = {
+            "ra": "Ra",
+            "phot_g_mean_mag": "PhotGMeanMag",
+            "Fe_H2": "FeH2",
+            "a__b_": "AB",
+            "a_1_2": "A1_2",
+            "a_12": "A12",
+            '"size"': "Size",
+            "type": "Type",
+        }
+        for name, expected in cases.items():
+            with self.subTest(name):
+                self.assertEqual(generate_code.type_name(name), expected)
+        for name in ["2mass", "table", "SELF", "string", "vec_"]:
+            with self.subTest(name), self.assertRaises(GaiaError):
+                generate_code.type_name(name)
+
 
 class DocumentationTest(unittest.TestCase):
     def test_markdown_is_escaped(self):
@@ -420,15 +438,48 @@ crate::Query::new()
 /// The column `flux`. (No further description available)
 ///
 /// Unit: e- s\\*\\*-1
-pub const FLUX: crate::Column<Table, Vec<f32>> = crate::Column::new("flux");
+///
+/// Type: `Vec<f32>`
+pub const FLUX: crate::Column<Flux> = crate::Column::new();
+
+/// Identifies the column [`FLUX`](const@FLUX).
+pub enum Flux {}
+
+impl crate::ColumnSpec for Flux {
+type Table = Table;
+type Value = Vec<f32>;
+const NAME: &'static str = "flux";
+}
 
 /// Right ascension
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+type Table = Table;
+type Value = f64;
+const NAME: &'static str = "ra";
+}
 
 /// The column `"size"`. (No further description available)
-pub const SIZE: crate::Column<Table, i32> = crate::Column::new("\\"size\\"");
+///
+/// Type: `i32`
+pub const SIZE: crate::Column<Size> = crate::Column::new();
+
+/// Identifies the column [`SIZE`](const@SIZE).
+pub enum Size {}
+
+impl crate::ColumnSpec for Size {
+type Table = Table;
+type Value = i32;
+const NAME: &'static str = "\\"size\\"";
+}
 """,
         )
 
@@ -453,6 +504,10 @@ pub const SIZE: crate::Column<Table, i32> = crate::Column::new("\\"size\\"");
             "constants that differ only in case": (
                 TABLES_XML.replace("<name>flux</name>", "<name>RA</name>"),
                 [*TYPES[:2], ["zeta.stars", "RA", "float", None], *TYPES[3:]],
+            ),
+            "types that differ only in underscores": (
+                TABLES_XML.replace("<name>flux</name>", "<name>r_a</name>").replace("<name>ra</name>", "<name>r__a</name>"),
+                [["zeta.stars", "r__a", "double", None], TYPES[1], ["zeta.stars", "r_a", "float", None], *TYPES[3:]],
             ),
         }
         for name, (xml, types) in cases.items():

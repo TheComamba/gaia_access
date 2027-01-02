@@ -17,24 +17,99 @@ pub fn query() -> crate::Query<Table> {
 /// Angular Distance between the two sources
 ///
 /// Unit: arcsec
-pub const ANGULAR_DISTANCE: crate::Column<Table, f64> = crate::Column::new("angular_distance");
+///
+/// Type: `f64`
+pub const ANGULAR_DISTANCE: crate::Column<AngularDistance> = crate::Column::new();
+
+/// Identifies the column [`ANGULAR_DISTANCE`](const@ANGULAR_DISTANCE).
+pub enum AngularDistance {}
+
+impl crate::ColumnSpec for AngularDistance {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "angular_distance";
+}
 
 /// External Catalogue source identifier
-pub const CLEAN_APASSDR9_OID: crate::Column<Table, i64> = crate::Column::new("clean_apassdr9_oid");
+///
+/// Type: `i64`
+pub const CLEAN_APASSDR9_OID: crate::Column<CleanApassdr9Oid> = crate::Column::new();
+
+/// Identifies the column [`CLEAN_APASSDR9_OID`](const@CLEAN_APASSDR9_OID).
+pub enum CleanApassdr9Oid {}
+
+impl crate::ColumnSpec for CleanApassdr9Oid {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "clean_apassdr9_oid";
+}
 
 /// Number of mates in Gaia Catalogue
-pub const NUMBER_OF_MATES: crate::Column<Table, i16> = crate::Column::new("number_of_mates");
+///
+/// Type: `i16`
+pub const NUMBER_OF_MATES: crate::Column<NumberOfMates> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_OF_MATES`](const@NUMBER_OF_MATES).
+pub enum NumberOfMates {}
+
+impl crate::ColumnSpec for NumberOfMates {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "number_of_mates";
+}
 
 /// Number of neighbours in External Catalogue
-pub const NUMBER_OF_NEIGHBOURS: crate::Column<Table, i32> =
-    crate::Column::new("number_of_neighbours");
+///
+/// Type: `i32`
+pub const NUMBER_OF_NEIGHBOURS: crate::Column<NumberOfNeighbours> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_OF_NEIGHBOURS`](const@NUMBER_OF_NEIGHBOURS).
+pub enum NumberOfNeighbours {}
+
+impl crate::ColumnSpec for NumberOfNeighbours {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "number_of_neighbours";
+}
 
 /// Original External Catalogue source identifier
-pub const ORIGINAL_EXT_SOURCE_ID: crate::Column<Table, i64> =
-    crate::Column::new("original_ext_source_id");
+///
+/// Type: `i64`
+pub const ORIGINAL_EXT_SOURCE_ID: crate::Column<OriginalExtSourceId> = crate::Column::new();
+
+/// Identifies the column [`ORIGINAL_EXT_SOURCE_ID`](const@ORIGINAL_EXT_SOURCE_ID).
+pub enum OriginalExtSourceId {}
+
+impl crate::ColumnSpec for OriginalExtSourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "original_ext_source_id";
+}
 
 /// Unique Gaia source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Cross-match algorithm flag
-pub const XM_FLAG: crate::Column<Table, i32> = crate::Column::new("xm_flag");
+///
+/// Type: `i32`
+pub const XM_FLAG: crate::Column<XmFlag> = crate::Column::new();
+
+/// Identifies the column [`XM_FLAG`](const@XM_FLAG).
+pub enum XmFlag {}
+
+impl crate::ColumnSpec for XmFlag {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "xm_flag";
+}

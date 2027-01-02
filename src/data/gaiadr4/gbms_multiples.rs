@@ -17,19 +17,85 @@ pub fn query() -> crate::Query<Table> {
 /// Binding energy of the binary systems
 ///
 /// Unit: erg
-pub const BINDING_ENERGY: crate::Column<Table, f32> = crate::Column::new("binding_energy");
+///
+/// Type: `f32`
+pub const BINDING_ENERGY: crate::Column<BindingEnergy> = crate::Column::new();
+
+/// Identifies the column [`BINDING_ENERGY`](const@BINDING_ENERGY).
+pub enum BindingEnergy {}
+
+impl crate::ColumnSpec for BindingEnergy {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "binding_energy";
+}
 
 /// Identifier of the candidate stellar group
-pub const GROUP_ID: crate::Column<Table, i32> = crate::Column::new("group_id");
+///
+/// Type: `i32`
+pub const GROUP_ID: crate::Column<GroupId> = crate::Column::new();
+
+/// Identifies the column [`GROUP_ID`](const@GROUP_ID).
+pub enum GroupId {}
+
+impl crate::ColumnSpec for GroupId {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "group_id";
+}
 
 /// Multiplicity of the stellar group
-pub const MULTIPLICITY: crate::Column<Table, i32> = crate::Column::new("multiplicity");
+///
+/// Type: `i32`
+pub const MULTIPLICITY: crate::Column<Multiplicity> = crate::Column::new();
+
+/// Identifies the column [`MULTIPLICITY`](const@MULTIPLICITY).
+pub enum Multiplicity {}
+
+impl crate::ColumnSpec for Multiplicity {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "multiplicity";
+}
 
 /// Chance alignment probability
-pub const R_RATIO: crate::Column<Table, f32> = crate::Column::new("r_ratio");
+///
+/// Type: `f32`
+pub const R_RATIO: crate::Column<RRatio> = crate::Column::new();
+
+/// Identifies the column [`R_RATIO`](const@R_RATIO).
+pub enum RRatio {}
+
+impl crate::ColumnSpec for RRatio {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_ratio";
+}
 
 /// Source identifier of the primary source
-pub const SOURCE_ID1: crate::Column<Table, i64> = crate::Column::new("source_id1");
+///
+/// Type: `i64`
+pub const SOURCE_ID1: crate::Column<SourceId1> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID1`](const@SOURCE_ID1).
+pub enum SourceId1 {}
+
+impl crate::ColumnSpec for SourceId1 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id1";
+}
 
 /// Source identifier of companion source
-pub const SOURCE_ID2: crate::Column<Table, i64> = crate::Column::new("source_id2");
+///
+/// Type: `i64`
+pub const SOURCE_ID2: crate::Column<SourceId2> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID2`](const@SOURCE_ID2).
+pub enum SourceId2 {}
+
+impl crate::ColumnSpec for SourceId2 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id2";
+}

@@ -15,13 +15,57 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Source label used by the OA module to generate neauron templates
-pub const OA_LABEL: crate::Column<Table, String> = crate::Column::new("oa_label");
+///
+/// Type: `String`
+pub const OA_LABEL: crate::Column<OaLabel> = crate::Column::new();
+
+/// Identifies the column [`OA_LABEL`](const@OA_LABEL).
+pub enum OaLabel {}
+
+impl crate::ColumnSpec for OaLabel {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "oa_label";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier (unique within a particular Data Release)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Source label used by the UCA module for training
-pub const UCA_LABEL: crate::Column<Table, String> = crate::Column::new("uca_label");
+///
+/// Type: `String`
+pub const UCA_LABEL: crate::Column<UcaLabel> = crate::Column::new();
+
+/// Identifies the column [`UCA_LABEL`](const@UCA_LABEL).
+pub enum UcaLabel {}
+
+impl crate::ColumnSpec for UcaLabel {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "uca_label";
+}

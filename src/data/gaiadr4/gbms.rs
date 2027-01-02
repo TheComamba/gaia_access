@@ -15,327 +15,1088 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Flag for selecting sources in the abridged version of the catalogue
-pub const ABRIDGED: crate::Column<Table, bool> = crate::Column::new("abridged");
+///
+/// Type: `bool`
+pub const ABRIDGED: crate::Column<Abridged> = crate::Column::new();
+
+/// Identifies the column [`ABRIDGED`](const@ABRIDGED).
+pub enum Abridged {}
+
+impl crate::ColumnSpec for Abridged {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "abridged";
+}
 
 /// Galactic orbit apocentric distance
 ///
 /// Unit: kpc
-pub const APOCENTRIC_DISTANCE: crate::Column<Table, f32> =
-    crate::Column::new("apocentric_distance");
+///
+/// Type: `f32`
+pub const APOCENTRIC_DISTANCE: crate::Column<ApocentricDistance> = crate::Column::new();
+
+/// Identifies the column [`APOCENTRIC_DISTANCE`](const@APOCENTRIC_DISTANCE).
+pub enum ApocentricDistance {}
+
+impl crate::ColumnSpec for ApocentricDistance {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "apocentric_distance";
+}
 
 /// Output of the Random Forest classifier
-pub const ASTROMETRIC_QUALITY_INDEX: crate::Column<Table, f32> =
-    crate::Column::new("astrometric_quality_index");
+///
+/// Type: `f32`
+pub const ASTROMETRIC_QUALITY_INDEX: crate::Column<AstrometricQualityIndex> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_QUALITY_INDEX`](const@ASTROMETRIC_QUALITY_INDEX).
+pub enum AstrometricQualityIndex {}
+
+impl crate::ColumnSpec for AstrometricQualityIndex {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astrometric_quality_index";
+}
 
 /// Probability of the most probable group in Banyan Sigma
-pub const BANYAN_BEST_GROUP_PROB: crate::Column<Table, f32> =
-    crate::Column::new("banyan_best_group_prob");
+///
+/// Type: `f32`
+pub const BANYAN_BEST_GROUP_PROB: crate::Column<BanyanBestGroupProb> = crate::Column::new();
+
+/// Identifies the column [`BANYAN_BEST_GROUP_PROB`](const@BANYAN_BEST_GROUP_PROB).
+pub enum BanyanBestGroupProb {}
+
+impl crate::ColumnSpec for BanyanBestGroupProb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "banyan_best_group_prob";
+}
 
 /// Most probable Bayesian hypothesis from Banyan Sigma
-pub const BANYAN_BEST_HYP: crate::Column<Table, String> = crate::Column::new("banyan_best_hyp");
+///
+/// Type: `String`
+pub const BANYAN_BEST_HYP: crate::Column<BanyanBestHyp> = crate::Column::new();
+
+/// Identifies the column [`BANYAN_BEST_HYP`](const@BANYAN_BEST_HYP).
+pub enum BanyanBestHyp {}
+
+impl crate::ColumnSpec for BanyanBestHyp {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "banyan_best_hyp";
+}
 
 /// Flag for selecting sources in the clean version of the catalogue
-pub const CLEAN: crate::Column<Table, bool> = crate::Column::new("clean");
+///
+/// Type: `bool`
+pub const CLEAN: crate::Column<Clean> = crate::Column::new();
+
+/// Identifies the column [`CLEAN`](const@CLEAN).
+pub enum Clean {}
+
+impl crate::ColumnSpec for Clean {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "clean";
+}
 
 /// Corrected excess flux in the BP+RP bands compared to the G band flux
-pub const CORRECTED_EXCESS_FLUX: crate::Column<Table, f32> =
-    crate::Column::new("corrected_excess_flux");
+///
+/// Type: `f32`
+pub const CORRECTED_EXCESS_FLUX: crate::Column<CorrectedExcessFlux> = crate::Column::new();
+
+/// Identifies the column [`CORRECTED_EXCESS_FLUX`](const@CORRECTED_EXCESS_FLUX).
+pub enum CorrectedExcessFlux {}
+
+impl crate::ColumnSpec for CorrectedExcessFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "corrected_excess_flux";
+}
 
 /// Standard deviation of excess fluxes at the G band of the source
-pub const CORRECTED_EXCESS_FLUX_SIGMA: crate::Column<Table, f32> =
-    crate::Column::new("corrected_excess_flux_sigma");
+///
+/// Type: `f32`
+pub const CORRECTED_EXCESS_FLUX_SIGMA: crate::Column<CorrectedExcessFluxSigma> =
+    crate::Column::new();
+
+/// Identifies the column [`CORRECTED_EXCESS_FLUX_SIGMA`](const@CORRECTED_EXCESS_FLUX_SIGMA).
+pub enum CorrectedExcessFluxSigma {}
+
+impl crate::ColumnSpec for CorrectedExcessFluxSigma {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "corrected_excess_flux_sigma";
+}
 
 /// Probability density of the White Dwarf model at the source location
-pub const DENS_WD: crate::Column<Table, f32> = crate::Column::new("dens_wd");
+///
+/// Type: `f32`
+pub const DENS_WD: crate::Column<DensWd> = crate::Column::new();
+
+/// Identifies the column [`DENS_WD`](const@DENS_WD).
+pub enum DensWd {}
+
+impl crate::ColumnSpec for DensWd {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dens_wd";
+}
 
 /// GDR3 source identifier
-pub const DR3_SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("dr3_source_id");
+///
+/// Type: `i64`
+pub const DR3_SOURCE_ID: crate::Column<Dr3SourceId> = crate::Column::new();
+
+/// Identifies the column [`DR3_SOURCE_ID`](const@DR3_SOURCE_ID).
+pub enum Dr3SourceId {}
+
+impl crate::ColumnSpec for Dr3SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "dr3_source_id";
+}
 
 /// Galactic orbit eccentricity
-pub const ECCENTRICITY: crate::Column<Table, f32> = crate::Column::new("eccentricity");
+///
+/// Type: `f32`
+pub const ECCENTRICITY: crate::Column<Eccentricity> = crate::Column::new();
+
+/// Identifies the column [`ECCENTRICITY`](const@ECCENTRICITY).
+pub enum Eccentricity {}
+
+impl crate::ColumnSpec for Eccentricity {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "eccentricity";
+}
 
 /// Maximum energy of the orbit
 ///
 /// Unit: km\*\*2.s\*\*-2
-pub const E_MAX: crate::Column<Table, f32> = crate::Column::new("e_max");
+///
+/// Type: `f32`
+pub const E_MAX: crate::Column<EMax> = crate::Column::new();
+
+/// Identifies the column [`E_MAX`](const@E_MAX).
+pub enum EMax {}
+
+impl crate::ColumnSpec for EMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_max";
+}
 
 /// Minimum energy of the orbit
 ///
 /// Unit: km\*\*2.s\*\*-2
-pub const E_MIN: crate::Column<Table, f32> = crate::Column::new("e_min");
+///
+/// Type: `f32`
+pub const E_MIN: crate::Column<EMin> = crate::Column::new();
+
+/// Identifies the column [`E_MIN`](const@E_MIN).
+pub enum EMin {}
+
+impl crate::ColumnSpec for EMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_min";
+}
 
 /// Flag set for sources from NSS tables
-pub const FROM_NSS: crate::Column<Table, bool> = crate::Column::new("from_nss");
+///
+/// Type: `bool`
+pub const FROM_NSS: crate::Column<FromNss> = crate::Column::new();
+
+/// Identifies the column [`FROM_NSS`](const@FROM_NSS).
+pub enum FromNss {}
+
+impl crate::ColumnSpec for FromNss {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "from_nss";
+}
 
 /// Flag set for sources with effective temperatures and surface gravities out of range
-pub const INCONSISTENT_AP: crate::Column<Table, bool> = crate::Column::new("inconsistent_ap");
+///
+/// Type: `bool`
+pub const INCONSISTENT_AP: crate::Column<InconsistentAp> = crate::Column::new();
+
+/// Identifies the column [`INCONSISTENT_AP`](const@INCONSISTENT_AP).
+pub enum InconsistentAp {}
+
+impl crate::ColumnSpec for InconsistentAp {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "inconsistent_ap";
+}
 
 /// Maximum vertical excursion in Galactic orbit
 ///
 /// Unit: kpc
-pub const MAX_VERTICAL_EXCURSION: crate::Column<Table, f32> =
-    crate::Column::new("max_vertical_excursion");
+///
+/// Type: `f32`
+pub const MAX_VERTICAL_EXCURSION: crate::Column<MaxVerticalExcursion> = crate::Column::new();
+
+/// Identifies the column [`MAX_VERTICAL_EXCURSION`](const@MAX_VERTICAL_EXCURSION).
+pub enum MaxVerticalExcursion {}
+
+impl crate::ColumnSpec for MaxVerticalExcursion {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "max_vertical_excursion";
+}
 
 /// Galactic orbit mean angular momentum
 ///
 /// Unit: kpc.km.s\*\*-1
-pub const MEAN_ANGULAR_MOMENTUM: crate::Column<Table, f32> =
-    crate::Column::new("mean_angular_momentum");
+///
+/// Type: `f32`
+pub const MEAN_ANGULAR_MOMENTUM: crate::Column<MeanAngularMomentum> = crate::Column::new();
+
+/// Identifies the column [`MEAN_ANGULAR_MOMENTUM`](const@MEAN_ANGULAR_MOMENTUM).
+pub enum MeanAngularMomentum {}
+
+impl crate::ColumnSpec for MeanAngularMomentum {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mean_angular_momentum";
+}
 
 /// Mean Jacobi energy of the Galactic orbit
 ///
 /// Unit: km\*\*2.s\*\*-2
-pub const MEAN_JACOBI_ENERGY: crate::Column<Table, f32> = crate::Column::new("mean_jacobi_energy");
+///
+/// Type: `f32`
+pub const MEAN_JACOBI_ENERGY: crate::Column<MeanJacobiEnergy> = crate::Column::new();
+
+/// Identifies the column [`MEAN_JACOBI_ENERGY`](const@MEAN_JACOBI_ENERGY).
+pub enum MeanJacobiEnergy {}
+
+impl crate::ColumnSpec for MeanJacobiEnergy {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mean_jacobi_energy";
+}
 
 /// Absolute magnitude of the source calculated using the median geometric distance
 ///
 /// Unit: mag
-pub const MG_R_MED_GEO: crate::Column<Table, f32> = crate::Column::new("mg_r_med_geo");
+///
+/// Type: `f32`
+pub const MG_R_MED_GEO: crate::Column<MgRMedGeo> = crate::Column::new();
+
+/// Identifies the column [`MG_R_MED_GEO`](const@MG_R_MED_GEO).
+pub enum MgRMedGeo {}
+
+impl crate::ColumnSpec for MgRMedGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mg_r_med_geo";
+}
 
 /// Origin of the radial velocity value (if not from Gaia DR4)
-pub const NONGAIA_RADIAL_VELOCITY_ORIGIN: crate::Column<Table, String> =
-    crate::Column::new("nongaia_radial_velocity_origin");
+///
+/// Type: `String`
+pub const NONGAIA_RADIAL_VELOCITY_ORIGIN: crate::Column<NongaiaRadialVelocityOrigin> =
+    crate::Column::new();
+
+/// Identifies the column [`NONGAIA_RADIAL_VELOCITY_ORIGIN`](const@NONGAIA_RADIAL_VELOCITY_ORIGIN).
+pub enum NongaiaRadialVelocityOrigin {}
+
+impl crate::ColumnSpec for NongaiaRadialVelocityOrigin {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "nongaia_radial_velocity_origin";
+}
 
 /// Galactic orbit pericentric distance
 ///
 /// Unit: kpc
-pub const PERICENTRIC_DISTANCE: crate::Column<Table, f32> =
-    crate::Column::new("pericentric_distance");
+///
+/// Type: `f32`
+pub const PERICENTRIC_DISTANCE: crate::Column<PericentricDistance> = crate::Column::new();
+
+/// Identifies the column [`PERICENTRIC_DISTANCE`](const@PERICENTRIC_DISTANCE).
+pub enum PericentricDistance {}
+
+impl crate::ColumnSpec for PericentricDistance {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pericentric_distance";
+}
 
 /// Radial velocity
 ///
 /// Unit: km.s\*\*-1
-pub const RADIAL_VELOCITY: crate::Column<Table, f32> = crate::Column::new("radial_velocity");
+///
+/// Type: `f32`
+pub const RADIAL_VELOCITY: crate::Column<RadialVelocity> = crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY`](const@RADIAL_VELOCITY).
+pub enum RadialVelocity {}
+
+impl crate::ColumnSpec for RadialVelocity {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radial_velocity";
+}
 
 /// Radial velocity uncertainty
 ///
 /// Unit: km.s\*\*-1
-pub const RADIAL_VELOCITY_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("radial_velocity_uncertainty");
+///
+/// Type: `f32`
+pub const RADIAL_VELOCITY_UNCERTAINTY: crate::Column<RadialVelocityUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY_UNCERTAINTY`](const@RADIAL_VELOCITY_UNCERTAINTY).
+pub enum RadialVelocityUncertainty {}
+
+impl crate::ColumnSpec for RadialVelocityUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radial_velocity_uncertainty";
+}
 
 /// Correlation between distance and Dec velocity in the kinegeometric posterior
-pub const RVDEC_CORR_KINEGEO: crate::Column<Table, f32> = crate::Column::new("rvdec_corr_kinegeo");
+///
+/// Type: `f32`
+pub const RVDEC_CORR_KINEGEO: crate::Column<RvdecCorrKinegeo> = crate::Column::new();
+
+/// Identifies the column [`RVDEC_CORR_KINEGEO`](const@RVDEC_CORR_KINEGEO).
+pub enum RvdecCorrKinegeo {}
+
+impl crate::ColumnSpec for RvdecCorrKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rvdec_corr_kinegeo";
+}
 
 /// Correlation between distance and RA velocity in the kinegeometric posterior
-pub const RVRA_CORR_KINEGEO: crate::Column<Table, f32> = crate::Column::new("rvra_corr_kinegeo");
+///
+/// Type: `f32`
+pub const RVRA_CORR_KINEGEO: crate::Column<RvraCorrKinegeo> = crate::Column::new();
+
+/// Identifies the column [`RVRA_CORR_KINEGEO`](const@RVRA_CORR_KINEGEO).
+pub enum RvraCorrKinegeo {}
+
+impl crate::ColumnSpec for RvraCorrKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rvra_corr_kinegeo";
+}
 
 /// Percentile 84 of the geometric distance posterior distribution
 ///
 /// Unit: pc
-pub const R_HI_GEO: crate::Column<Table, f32> = crate::Column::new("r_hi_geo");
+///
+/// Type: `f32`
+pub const R_HI_GEO: crate::Column<RHiGeo> = crate::Column::new();
+
+/// Identifies the column [`R_HI_GEO`](const@R_HI_GEO).
+pub enum RHiGeo {}
+
+impl crate::ColumnSpec for RHiGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_hi_geo";
+}
 
 /// Percentile 84 of the kinegeometric distance posterior distribution
 ///
 /// Unit: pc
-pub const R_HI_KINEGEO: crate::Column<Table, f32> = crate::Column::new("r_hi_kinegeo");
+///
+/// Type: `f32`
+pub const R_HI_KINEGEO: crate::Column<RHiKinegeo> = crate::Column::new();
+
+/// Identifies the column [`R_HI_KINEGEO`](const@R_HI_KINEGEO).
+pub enum RHiKinegeo {}
+
+impl crate::ColumnSpec for RHiKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_hi_kinegeo";
+}
 
 /// Percentile 16 of the geometric distance posterior distribution
 ///
 /// Unit: pc
-pub const R_LO_GEO: crate::Column<Table, f32> = crate::Column::new("r_lo_geo");
+///
+/// Type: `f32`
+pub const R_LO_GEO: crate::Column<RLoGeo> = crate::Column::new();
+
+/// Identifies the column [`R_LO_GEO`](const@R_LO_GEO).
+pub enum RLoGeo {}
+
+impl crate::ColumnSpec for RLoGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_lo_geo";
+}
 
 /// Percentile 16 of the kinegeometric distance posterior distribution
 ///
 /// Unit: pc
-pub const R_LO_KINEGEO: crate::Column<Table, f32> = crate::Column::new("r_lo_kinegeo");
+///
+/// Type: `f32`
+pub const R_LO_KINEGEO: crate::Column<RLoKinegeo> = crate::Column::new();
+
+/// Identifies the column [`R_LO_KINEGEO`](const@R_LO_KINEGEO).
+pub enum RLoKinegeo {}
+
+impl crate::ColumnSpec for RLoKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_lo_kinegeo";
+}
 
 /// Percentile 50 of the geometric distance posterior distribution
 ///
 /// Unit: pc
-pub const R_MED_GEO: crate::Column<Table, f32> = crate::Column::new("r_med_geo");
+///
+/// Type: `f32`
+pub const R_MED_GEO: crate::Column<RMedGeo> = crate::Column::new();
+
+/// Identifies the column [`R_MED_GEO`](const@R_MED_GEO).
+pub enum RMedGeo {}
+
+impl crate::ColumnSpec for RMedGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_med_geo";
+}
 
 /// Percentile 50 of the kinegeometric distance posterior distribution
 ///
 /// Unit: pc
-pub const R_MED_KINEGEO: crate::Column<Table, f32> = crate::Column::new("r_med_kinegeo");
+///
+/// Type: `f32`
+pub const R_MED_KINEGEO: crate::Column<RMedKinegeo> = crate::Column::new();
+
+/// Identifies the column [`R_MED_KINEGEO`](const@R_MED_KINEGEO).
+pub enum RMedKinegeo {}
+
+impl crate::ColumnSpec for RMedKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_med_kinegeo";
+}
 
 /// Flag set for sources potentially affected by scan angle spurious signals
-pub const SCAN_ANGLE_SPURIOUS: crate::Column<Table, bool> =
-    crate::Column::new("scan_angle_spurious");
+///
+/// Type: `bool`
+pub const SCAN_ANGLE_SPURIOUS: crate::Column<ScanAngleSpurious> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_SPURIOUS`](const@SCAN_ANGLE_SPURIOUS).
+pub enum ScanAngleSpurious {}
+
+impl crate::ColumnSpec for ScanAngleSpurious {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "scan_angle_spurious";
+}
 
 /// Unique source identifier (unique within a particular Data Release)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Percentile 84 of the Galactocentric cartesian U velocity (kinegeometric posterior)
 ///
 /// Unit: km.s\*\*-1
-pub const U_HI: crate::Column<Table, f32> = crate::Column::new("u_hi");
+///
+/// Type: `f32`
+pub const U_HI: crate::Column<UHi> = crate::Column::new();
+
+/// Identifies the column [`U_HI`](const@U_HI).
+pub enum UHi {}
+
+impl crate::ColumnSpec for UHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "u_hi";
+}
 
 /// Percentile 16 of the Galactocentric cartesian U velocity (kinegeometric posterior)
 ///
 /// Unit: km.s\*\*-1
-pub const U_LO: crate::Column<Table, f32> = crate::Column::new("u_lo");
+///
+/// Type: `f32`
+pub const U_LO: crate::Column<ULo> = crate::Column::new();
+
+/// Identifies the column [`U_LO`](const@U_LO).
+pub enum ULo {}
+
+impl crate::ColumnSpec for ULo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "u_lo";
+}
 
 /// Percentile 50 of the Galactocentric cartesian U velocity (kinegeometric posterior)
 ///
 /// Unit: km.s\*\*-1
-pub const U_MED: crate::Column<Table, f32> = crate::Column::new("u_med");
+///
+/// Type: `f32`
+pub const U_MED: crate::Column<UMed> = crate::Column::new();
+
+/// Identifies the column [`U_MED`](const@U_MED).
+pub enum UMed {}
+
+impl crate::ColumnSpec for UMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "u_med";
+}
 
 /// Percentile 84 of the kinegeometric Dec velocity posterior distribution
 ///
 /// Unit: km.s\*\*-1
-pub const VDEC_HI_KINEGEO: crate::Column<Table, f32> = crate::Column::new("vdec_hi_kinegeo");
+///
+/// Type: `f32`
+pub const VDEC_HI_KINEGEO: crate::Column<VdecHiKinegeo> = crate::Column::new();
+
+/// Identifies the column [`VDEC_HI_KINEGEO`](const@VDEC_HI_KINEGEO).
+pub enum VdecHiKinegeo {}
+
+impl crate::ColumnSpec for VdecHiKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vdec_hi_kinegeo";
+}
 
 /// Percentile 16 of the kinegeometric Dec velocity posterior distribution
 ///
 /// Unit: km.s\*\*-1
-pub const VDEC_LO_KINEGEO: crate::Column<Table, f32> = crate::Column::new("vdec_lo_kinegeo");
+///
+/// Type: `f32`
+pub const VDEC_LO_KINEGEO: crate::Column<VdecLoKinegeo> = crate::Column::new();
+
+/// Identifies the column [`VDEC_LO_KINEGEO`](const@VDEC_LO_KINEGEO).
+pub enum VdecLoKinegeo {}
+
+impl crate::ColumnSpec for VdecLoKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vdec_lo_kinegeo";
+}
 
 /// Percentile 50 of the kinegeometric Dec velocity posterior distribution
 ///
 /// Unit: km.s\*\*-1
-pub const VDEC_MED_KINEGEO: crate::Column<Table, f32> = crate::Column::new("vdec_med_kinegeo");
+///
+/// Type: `f32`
+pub const VDEC_MED_KINEGEO: crate::Column<VdecMedKinegeo> = crate::Column::new();
+
+/// Identifies the column [`VDEC_MED_KINEGEO`](const@VDEC_MED_KINEGEO).
+pub enum VdecMedKinegeo {}
+
+impl crate::ColumnSpec for VdecMedKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vdec_med_kinegeo";
+}
 
 /// Correlation between RA and Dec velocities in the kinegeometric posterior
-pub const VRAVDEC_CORR_KINEGEO: crate::Column<Table, f32> =
-    crate::Column::new("vravdec_corr_kinegeo");
+///
+/// Type: `f32`
+pub const VRAVDEC_CORR_KINEGEO: crate::Column<VravdecCorrKinegeo> = crate::Column::new();
+
+/// Identifies the column [`VRAVDEC_CORR_KINEGEO`](const@VRAVDEC_CORR_KINEGEO).
+pub enum VravdecCorrKinegeo {}
+
+impl crate::ColumnSpec for VravdecCorrKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vravdec_corr_kinegeo";
+}
 
 /// Percentile 84 of the kinegeometric RA velocity posterior distribution
 ///
 /// Unit: km.s\*\*-1
-pub const VRA_HI_KINEGEO: crate::Column<Table, f32> = crate::Column::new("vra_hi_kinegeo");
+///
+/// Type: `f32`
+pub const VRA_HI_KINEGEO: crate::Column<VraHiKinegeo> = crate::Column::new();
+
+/// Identifies the column [`VRA_HI_KINEGEO`](const@VRA_HI_KINEGEO).
+pub enum VraHiKinegeo {}
+
+impl crate::ColumnSpec for VraHiKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vra_hi_kinegeo";
+}
 
 /// Percentile 16 of the kinegeometric RA velocity posterior distribution
 ///
 /// Unit: km.s\*\*-1
-pub const VRA_LO_KINEGEO: crate::Column<Table, f32> = crate::Column::new("vra_lo_kinegeo");
+///
+/// Type: `f32`
+pub const VRA_LO_KINEGEO: crate::Column<VraLoKinegeo> = crate::Column::new();
+
+/// Identifies the column [`VRA_LO_KINEGEO`](const@VRA_LO_KINEGEO).
+pub enum VraLoKinegeo {}
+
+impl crate::ColumnSpec for VraLoKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vra_lo_kinegeo";
+}
 
 /// Percentile 50 of the kinegeometric RA velocity posterior distribution
 ///
 /// Unit: km.s\*\*-1
-pub const VRA_MED_KINEGEO: crate::Column<Table, f32> = crate::Column::new("vra_med_kinegeo");
+///
+/// Type: `f32`
+pub const VRA_MED_KINEGEO: crate::Column<VraMedKinegeo> = crate::Column::new();
+
+/// Identifies the column [`VRA_MED_KINEGEO`](const@VRA_MED_KINEGEO).
+pub enum VraMedKinegeo {}
+
+impl crate::ColumnSpec for VraMedKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vra_med_kinegeo";
+}
 
 /// Percentile 84 of the Galactocentric cartesian V velocity (kinegeometric posterior)
 ///
 /// Unit: km.s\*\*-1
-pub const V_HI: crate::Column<Table, f32> = crate::Column::new("v_hi");
+///
+/// Type: `f32`
+pub const V_HI: crate::Column<VHi> = crate::Column::new();
+
+/// Identifies the column [`V_HI`](const@V_HI).
+pub enum VHi {}
+
+impl crate::ColumnSpec for VHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "v_hi";
+}
 
 /// Percentile 16 of the Galactocentric cartesian V velocity (kinegeometric posterior)
 ///
 /// Unit: km.s\*\*-1
-pub const V_LO: crate::Column<Table, f32> = crate::Column::new("v_lo");
+///
+/// Type: `f32`
+pub const V_LO: crate::Column<VLo> = crate::Column::new();
+
+/// Identifies the column [`V_LO`](const@V_LO).
+pub enum VLo {}
+
+impl crate::ColumnSpec for VLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "v_lo";
+}
 
 /// Percentile 50 of the Galactocentric cartesian V velocity (kinegeometric posterior)
 ///
 /// Unit: km.s\*\*-1
-pub const V_MED: crate::Column<Table, f32> = crate::Column::new("v_med");
+///
+/// Type: `f32`
+pub const V_MED: crate::Column<VMed> = crate::Column::new();
+
+/// Identifies the column [`V_MED`](const@V_MED).
+pub enum VMed {}
+
+impl crate::ColumnSpec for VMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "v_med";
+}
 
 /// Percentile 84 of the tangential velocity (kinegeometric posterior)
 ///
 /// Unit: km.s\*\*-1
-pub const V_TAN_HI: crate::Column<Table, f32> = crate::Column::new("v_tan_hi");
+///
+/// Type: `f32`
+pub const V_TAN_HI: crate::Column<VTanHi> = crate::Column::new();
+
+/// Identifies the column [`V_TAN_HI`](const@V_TAN_HI).
+pub enum VTanHi {}
+
+impl crate::ColumnSpec for VTanHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "v_tan_hi";
+}
 
 /// Percentile 16 of the tangential velocity (kinegeometric posterior)
 ///
 /// Unit: km.s\*\*-1
-pub const V_TAN_LO: crate::Column<Table, f32> = crate::Column::new("v_tan_lo");
+///
+/// Type: `f32`
+pub const V_TAN_LO: crate::Column<VTanLo> = crate::Column::new();
+
+/// Identifies the column [`V_TAN_LO`](const@V_TAN_LO).
+pub enum VTanLo {}
+
+impl crate::ColumnSpec for VTanLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "v_tan_lo";
+}
 
 /// Percentile 50 of the tangential velocity (kinegeometric posterior)
 ///
 /// Unit: km.s\*\*-1
-pub const V_TAN_MED: crate::Column<Table, f32> = crate::Column::new("v_tan_med");
+///
+/// Type: `f32`
+pub const V_TAN_MED: crate::Column<VTanMed> = crate::Column::new();
+
+/// Identifies the column [`V_TAN_MED`](const@V_TAN_MED).
+pub enum VTanMed {}
+
+impl crate::ColumnSpec for VTanMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "v_tan_med";
+}
 
 /// Percentile 84 of the Galactocentric cartesian W velocity (kinegeometric posterior)
 ///
 /// Unit: km.s\*\*-1
-pub const W_HI: crate::Column<Table, f32> = crate::Column::new("w_hi");
+///
+/// Type: `f32`
+pub const W_HI: crate::Column<WHi> = crate::Column::new();
+
+/// Identifies the column [`W_HI`](const@W_HI).
+pub enum WHi {}
+
+impl crate::ColumnSpec for WHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "w_hi";
+}
 
 /// Percentile 16 of the Galactocentric cartesian W velocity (kinegeometric posterior)
 ///
 /// Unit: km.s\*\*-1
-pub const W_LO: crate::Column<Table, f32> = crate::Column::new("w_lo");
+///
+/// Type: `f32`
+pub const W_LO: crate::Column<WLo> = crate::Column::new();
+
+/// Identifies the column [`W_LO`](const@W_LO).
+pub enum WLo {}
+
+impl crate::ColumnSpec for WLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "w_lo";
+}
 
 /// Percentile 50 of the Galactocentric cartesian W velocity (kinegeometric posterior)
 ///
 /// Unit: km.s\*\*-1
-pub const W_MED: crate::Column<Table, f32> = crate::Column::new("w_med");
+///
+/// Type: `f32`
+pub const W_MED: crate::Column<WMed> = crate::Column::new();
+
+/// Identifies the column [`W_MED`](const@W_MED).
+pub enum WMed {}
+
+impl crate::ColumnSpec for WMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "w_med";
+}
 
 /// Percentile 84 of the Galactocentric cartesian X coordinate (geometric posterior)
 ///
 /// Unit: kpc
-pub const X_HI_GEO: crate::Column<Table, f32> = crate::Column::new("x_hi_geo");
+///
+/// Type: `f32`
+pub const X_HI_GEO: crate::Column<XHiGeo> = crate::Column::new();
+
+/// Identifies the column [`X_HI_GEO`](const@X_HI_GEO).
+pub enum XHiGeo {}
+
+impl crate::ColumnSpec for XHiGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "x_hi_geo";
+}
 
 /// Percentile 84 of the Galactocentric cartesian X coordinate (kinegeometric posterior)
 ///
 /// Unit: kpc
-pub const X_HI_KINEGEO: crate::Column<Table, f32> = crate::Column::new("x_hi_kinegeo");
+///
+/// Type: `f32`
+pub const X_HI_KINEGEO: crate::Column<XHiKinegeo> = crate::Column::new();
+
+/// Identifies the column [`X_HI_KINEGEO`](const@X_HI_KINEGEO).
+pub enum XHiKinegeo {}
+
+impl crate::ColumnSpec for XHiKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "x_hi_kinegeo";
+}
 
 /// Percentile 16 of the Galactocentric cartesian X coordinate (geometric posterior)
 ///
 /// Unit: kpc
-pub const X_LO_GEO: crate::Column<Table, f32> = crate::Column::new("x_lo_geo");
+///
+/// Type: `f32`
+pub const X_LO_GEO: crate::Column<XLoGeo> = crate::Column::new();
+
+/// Identifies the column [`X_LO_GEO`](const@X_LO_GEO).
+pub enum XLoGeo {}
+
+impl crate::ColumnSpec for XLoGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "x_lo_geo";
+}
 
 /// Percentile 16 of the Galactocentric cartesian X coordinate (kinegeometric posterior)
 ///
 /// Unit: kpc
-pub const X_LO_KINEGEO: crate::Column<Table, f32> = crate::Column::new("x_lo_kinegeo");
+///
+/// Type: `f32`
+pub const X_LO_KINEGEO: crate::Column<XLoKinegeo> = crate::Column::new();
+
+/// Identifies the column [`X_LO_KINEGEO`](const@X_LO_KINEGEO).
+pub enum XLoKinegeo {}
+
+impl crate::ColumnSpec for XLoKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "x_lo_kinegeo";
+}
 
 /// Percentile 50 of the Galactocentric cartesian X coordinate (geometric posterior)
 ///
 /// Unit: kpc
-pub const X_MED_GEO: crate::Column<Table, f32> = crate::Column::new("x_med_geo");
+///
+/// Type: `f32`
+pub const X_MED_GEO: crate::Column<XMedGeo> = crate::Column::new();
+
+/// Identifies the column [`X_MED_GEO`](const@X_MED_GEO).
+pub enum XMedGeo {}
+
+impl crate::ColumnSpec for XMedGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "x_med_geo";
+}
 
 /// Percentile 50 of the Galactocentric cartesian X coordinate (kinegeometric posterior)
 ///
 /// Unit: kpc
-pub const X_MED_KINEGEO: crate::Column<Table, f32> = crate::Column::new("x_med_kinegeo");
+///
+/// Type: `f32`
+pub const X_MED_KINEGEO: crate::Column<XMedKinegeo> = crate::Column::new();
+
+/// Identifies the column [`X_MED_KINEGEO`](const@X_MED_KINEGEO).
+pub enum XMedKinegeo {}
+
+impl crate::ColumnSpec for XMedKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "x_med_kinegeo";
+}
 
 /// Percentile 84 of the Galactocentric cartesian Y coordinate (geometric posterior)
 ///
 /// Unit: kpc
-pub const Y_HI_GEO: crate::Column<Table, f32> = crate::Column::new("y_hi_geo");
+///
+/// Type: `f32`
+pub const Y_HI_GEO: crate::Column<YHiGeo> = crate::Column::new();
+
+/// Identifies the column [`Y_HI_GEO`](const@Y_HI_GEO).
+pub enum YHiGeo {}
+
+impl crate::ColumnSpec for YHiGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "y_hi_geo";
+}
 
 /// Percentile 84 of the Galactocentric cartesian Y coordinate (kinegeometric posterior)
 ///
 /// Unit: kpc
-pub const Y_HI_KINEGEO: crate::Column<Table, f32> = crate::Column::new("y_hi_kinegeo");
+///
+/// Type: `f32`
+pub const Y_HI_KINEGEO: crate::Column<YHiKinegeo> = crate::Column::new();
+
+/// Identifies the column [`Y_HI_KINEGEO`](const@Y_HI_KINEGEO).
+pub enum YHiKinegeo {}
+
+impl crate::ColumnSpec for YHiKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "y_hi_kinegeo";
+}
 
 /// Percentile 16 of the Galactocentric cartesian Y coordinate (geometric posterior)
 ///
 /// Unit: kpc
-pub const Y_LO_GEO: crate::Column<Table, f32> = crate::Column::new("y_lo_geo");
+///
+/// Type: `f32`
+pub const Y_LO_GEO: crate::Column<YLoGeo> = crate::Column::new();
+
+/// Identifies the column [`Y_LO_GEO`](const@Y_LO_GEO).
+pub enum YLoGeo {}
+
+impl crate::ColumnSpec for YLoGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "y_lo_geo";
+}
 
 /// Percentile 16 of the Galactocentric cartesian Y coordinate (kinegeometric posterior)
 ///
 /// Unit: kpc
-pub const Y_LO_KINEGEO: crate::Column<Table, f32> = crate::Column::new("y_lo_kinegeo");
+///
+/// Type: `f32`
+pub const Y_LO_KINEGEO: crate::Column<YLoKinegeo> = crate::Column::new();
+
+/// Identifies the column [`Y_LO_KINEGEO`](const@Y_LO_KINEGEO).
+pub enum YLoKinegeo {}
+
+impl crate::ColumnSpec for YLoKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "y_lo_kinegeo";
+}
 
 /// Percentile 50 of the Galactocentric cartesian Y coordinate (geometric posterior)
 ///
 /// Unit: kpc
-pub const Y_MED_GEO: crate::Column<Table, f32> = crate::Column::new("y_med_geo");
+///
+/// Type: `f32`
+pub const Y_MED_GEO: crate::Column<YMedGeo> = crate::Column::new();
+
+/// Identifies the column [`Y_MED_GEO`](const@Y_MED_GEO).
+pub enum YMedGeo {}
+
+impl crate::ColumnSpec for YMedGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "y_med_geo";
+}
 
 /// Percentile 50 of the Galactocentric cartesian Y coordinate (kinegeometric posterior)
 ///
 /// Unit: kpc
-pub const Y_MED_KINEGEO: crate::Column<Table, f32> = crate::Column::new("y_med_kinegeo");
+///
+/// Type: `f32`
+pub const Y_MED_KINEGEO: crate::Column<YMedKinegeo> = crate::Column::new();
+
+/// Identifies the column [`Y_MED_KINEGEO`](const@Y_MED_KINEGEO).
+pub enum YMedKinegeo {}
+
+impl crate::ColumnSpec for YMedKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "y_med_kinegeo";
+}
 
 /// Percentile 84 of the Galactocentric cartesian Z coordinate (geometric posterior)
 ///
 /// Unit: kpc
-pub const Z_HI_GEO: crate::Column<Table, f32> = crate::Column::new("z_hi_geo");
+///
+/// Type: `f32`
+pub const Z_HI_GEO: crate::Column<ZHiGeo> = crate::Column::new();
+
+/// Identifies the column [`Z_HI_GEO`](const@Z_HI_GEO).
+pub enum ZHiGeo {}
+
+impl crate::ColumnSpec for ZHiGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_hi_geo";
+}
 
 /// Percentile 84 of the Galactocentric cartesian Z coordinate (kinegeometric posterior)
 ///
 /// Unit: kpc
-pub const Z_HI_KINEGEO: crate::Column<Table, f32> = crate::Column::new("z_hi_kinegeo");
+///
+/// Type: `f32`
+pub const Z_HI_KINEGEO: crate::Column<ZHiKinegeo> = crate::Column::new();
+
+/// Identifies the column [`Z_HI_KINEGEO`](const@Z_HI_KINEGEO).
+pub enum ZHiKinegeo {}
+
+impl crate::ColumnSpec for ZHiKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_hi_kinegeo";
+}
 
 /// Percentile 16 of the Galactocentric cartesian Z coordinate (geometric posterior)
 ///
 /// Unit: kpc
-pub const Z_LO_GEO: crate::Column<Table, f32> = crate::Column::new("z_lo_geo");
+///
+/// Type: `f32`
+pub const Z_LO_GEO: crate::Column<ZLoGeo> = crate::Column::new();
+
+/// Identifies the column [`Z_LO_GEO`](const@Z_LO_GEO).
+pub enum ZLoGeo {}
+
+impl crate::ColumnSpec for ZLoGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_lo_geo";
+}
 
 /// Percentile 16 of the Galactocentric cartesian Z coordinate (kinegeometric posterior)
 ///
 /// Unit: kpc
-pub const Z_LO_KINEGEO: crate::Column<Table, f32> = crate::Column::new("z_lo_kinegeo");
+///
+/// Type: `f32`
+pub const Z_LO_KINEGEO: crate::Column<ZLoKinegeo> = crate::Column::new();
+
+/// Identifies the column [`Z_LO_KINEGEO`](const@Z_LO_KINEGEO).
+pub enum ZLoKinegeo {}
+
+impl crate::ColumnSpec for ZLoKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_lo_kinegeo";
+}
 
 /// Percentile 50 of the Galactocentric cartesian Z coordinate (geometric posterior)
 ///
 /// Unit: kpc
-pub const Z_MED_GEO: crate::Column<Table, f32> = crate::Column::new("z_med_geo");
+///
+/// Type: `f32`
+pub const Z_MED_GEO: crate::Column<ZMedGeo> = crate::Column::new();
+
+/// Identifies the column [`Z_MED_GEO`](const@Z_MED_GEO).
+pub enum ZMedGeo {}
+
+impl crate::ColumnSpec for ZMedGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_med_geo";
+}
 
 /// Percentile 50 of the Galactocentric cartesian Z coordinate (kinegeometric posterior)
 ///
 /// Unit: kpc
-pub const Z_MED_KINEGEO: crate::Column<Table, f32> = crate::Column::new("z_med_kinegeo");
+///
+/// Type: `f32`
+pub const Z_MED_KINEGEO: crate::Column<ZMedKinegeo> = crate::Column::new();
+
+/// Identifies the column [`Z_MED_KINEGEO`](const@Z_MED_KINEGEO).
+pub enum ZMedKinegeo {}
+
+impl crate::ColumnSpec for ZMedKinegeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_med_kinegeo";
+}

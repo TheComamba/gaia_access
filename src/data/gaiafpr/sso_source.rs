@@ -15,32 +15,131 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// standard MPC denomination of the asteroid
-pub const DENOMINATION: crate::Column<Table, String> = crate::Column::new("denomination");
+///
+/// Type: `String`
+pub const DENOMINATION: crate::Column<Denomination> = crate::Column::new();
+
+/// Identifies the column [`DENOMINATION`](const@DENOMINATION).
+pub enum Denomination {}
+
+impl crate::ColumnSpec for Denomination {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "denomination";
+}
 
 /// TCB epoch for the state vector
 ///
 /// Unit: d
-pub const EPOCH_STATE_VECTOR: crate::Column<Table, f64> = crate::Column::new("epoch_state_vector");
+///
+/// Type: `f64`
+pub const EPOCH_STATE_VECTOR: crate::Column<EpochStateVector> = crate::Column::new();
+
+/// Identifies the column [`EPOCH_STATE_VECTOR`](const@EPOCH_STATE_VECTOR).
+pub enum EpochStateVector {}
+
+impl crate::ColumnSpec for EpochStateVector {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch_state_vector";
+}
 
 /// Heliocentric State Vector at reference Epoch
-pub const H_STATE_VECTOR: crate::Column<Table, Vec<f64>> = crate::Column::new("h_state_vector");
+///
+/// Type: `Vec<f64>`
+pub const H_STATE_VECTOR: crate::Column<HStateVector> = crate::Column::new();
+
+/// Identifies the column [`H_STATE_VECTOR`](const@H_STATE_VECTOR).
+pub enum HStateVector {}
+
+impl crate::ColumnSpec for HStateVector {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "h_state_vector";
+}
 
 /// Covariance matrix of the State Vector
-pub const H_STATE_VECTOR_VAR_COVAR_MATRIX: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("h_state_vector_var_covar_matrix");
+///
+/// Type: `Vec<f64>`
+pub const H_STATE_VECTOR_VAR_COVAR_MATRIX: crate::Column<HStateVectorVarCovarMatrix> =
+    crate::Column::new();
+
+/// Identifies the column [`H_STATE_VECTOR_VAR_COVAR_MATRIX`](const@H_STATE_VECTOR_VAR_COVAR_MATRIX).
+pub enum HStateVectorVarCovarMatrix {}
+
+impl crate::ColumnSpec for HStateVectorVarCovarMatrix {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "h_state_vector_var_covar_matrix";
+}
 
 /// Minor Planet number
-pub const NUMBER_MP: crate::Column<Table, i64> = crate::Column::new("number_mp");
+///
+/// Type: `i64`
+pub const NUMBER_MP: crate::Column<NumberMp> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_MP`](const@NUMBER_MP).
+pub enum NumberMp {}
+
+impl crate::ColumnSpec for NumberMp {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "number_mp";
+}
 
 /// number of observations
-pub const NUM_OF_OBS: crate::Column<Table, i32> = crate::Column::new("num_of_obs");
+///
+/// Type: `i32`
+pub const NUM_OF_OBS: crate::Column<NumOfObs> = crate::Column::new();
+
+/// Identifies the column [`NUM_OF_OBS`](const@NUM_OF_OBS).
+pub enum NumOfObs {}
+
+impl crate::ColumnSpec for NumOfObs {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "num_of_obs";
+}
 
 /// var-covar matrix on elliptical elements at reference Epoch
-pub const ORBITAL_ELEMENTS_VAR_COVAR_MATRIX: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("orbital_elements_var_covar_matrix");
+///
+/// Type: `Vec<f64>`
+pub const ORBITAL_ELEMENTS_VAR_COVAR_MATRIX: crate::Column<OrbitalElementsVarCovarMatrix> =
+    crate::Column::new();
+
+/// Identifies the column [`ORBITAL_ELEMENTS_VAR_COVAR_MATRIX`](const@ORBITAL_ELEMENTS_VAR_COVAR_MATRIX).
+pub enum OrbitalElementsVarCovarMatrix {}
+
+impl crate::ColumnSpec for OrbitalElementsVarCovarMatrix {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "orbital_elements_var_covar_matrix";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

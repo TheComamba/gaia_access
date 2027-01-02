@@ -15,28 +15,115 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Ratio between the combined astrometric errors
-pub const ASTROMETRIC_ERROR_RATIO: crate::Column<Table, f32> =
-    crate::Column::new("astrometric_error_ratio");
+///
+/// Type: `f32`
+pub const ASTROMETRIC_ERROR_RATIO: crate::Column<AstrometricErrorRatio> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_ERROR_RATIO`](const@ASTROMETRIC_ERROR_RATIO).
+pub enum AstrometricErrorRatio {}
+
+impl crate::ColumnSpec for AstrometricErrorRatio {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astrometric_error_ratio";
+}
 
 /// Unique source identifier for crowded fields
-pub const CF_SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("cf_source_id");
+///
+/// Type: `i64`
+pub const CF_SOURCE_ID: crate::Column<CfSourceId> = crate::Column::new();
+
+/// Identifies the column [`CF_SOURCE_ID`](const@CF_SOURCE_ID).
+pub enum CfSourceId {}
+
+impl crate::ColumnSpec for CfSourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "cf_source_id";
+}
 
 /// Rule applied to the astrometric solution selection for this source
-pub const RULE: crate::Column<Table, String> = crate::Column::new("rule");
+///
+/// Type: `String`
+pub const RULE: crate::Column<Rule> = crate::Column::new();
+
+/// Identifies the column [`RULE`](const@RULE).
+pub enum Rule {}
+
+impl crate::ColumnSpec for Rule {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "rule";
+}
 
 /// Unique source identifier for Gaia Source Environment (SEA)
-pub const SEA_SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("sea_source_id");
+///
+/// Type: `i64`
+pub const SEA_SOURCE_ID: crate::Column<SeaSourceId> = crate::Column::new();
+
+/// Identifies the column [`SEA_SOURCE_ID`](const@SEA_SOURCE_ID).
+pub enum SeaSourceId {}
+
+impl crate::ColumnSpec for SeaSourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "sea_source_id";
+}
 
 /// Distance between sources
 ///
 /// Unit: mas
-pub const SEPARATION: crate::Column<Table, f32> = crate::Column::new("separation");
+///
+/// Type: `f32`
+pub const SEPARATION: crate::Column<Separation> = crate::Column::new();
+
+/// Identifies the column [`SEPARATION`](const@SEPARATION).
+pub enum Separation {}
+
+impl crate::ColumnSpec for Separation {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "separation";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier for IDU-AGIS
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Match winner
-pub const WINNER: crate::Column<Table, String> = crate::Column::new("winner");
+///
+/// Type: `String`
+pub const WINNER: crate::Column<Winner> = crate::Column::new();
+
+/// Identifies the column [`WINNER`](const@WINNER).
+pub enum Winner {}
+
+impl crate::ColumnSpec for Winner {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "winner";
+}

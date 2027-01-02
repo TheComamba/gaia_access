@@ -1,3 +1,5 @@
+use std::fmt::Debug;
+
 use crate::response::Cell;
 
 /// A type that a column of the archive can have.
@@ -9,7 +11,7 @@ use crate::response::Cell;
 ///
 /// Arrays of `f64` and `f32` can contain `NaN`, and in some columns often do. A column that is not an array appears to
 /// be null instead: the archive sends a computed scalar `NaN` as null, so it cannot be told apart from a missing value.
-pub trait Value: sealed::Value {}
+pub trait Value: sealed::Value + Clone + Debug {}
 
 /// A [`Value`] that conditions can compare for equality: everything except arrays.
 pub trait Comparable: Value {

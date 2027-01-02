@@ -17,32 +17,131 @@ pub fn query() -> crate::Query<Table> {
 /// AC position of the window
 ///
 /// Unit: pixel
-pub const AC: crate::Column<Table, i16> = crate::Column::new("ac");
+///
+/// Type: `i16`
+pub const AC: crate::Column<Ac> = crate::Column::new();
+
+/// Identifies the column [`AC`](const@AC).
+pub enum Ac {}
+
+impl crate::ColumnSpec for Ac {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "ac";
+}
 
 /// Acquisition time (OBMT)
 ///
 /// Unit: ns
-pub const ACQ_TIME: crate::Column<Table, i64> = crate::Column::new("acq_time");
+///
+/// Type: `i64`
+pub const ACQ_TIME: crate::Column<AcqTime> = crate::Column::new();
+
+/// Identifies the column [`ACQ_TIME`](const@ACQ_TIME).
+pub enum AcqTime {}
+
+impl crate::ColumnSpec for AcqTime {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "acq_time";
+}
 
 /// Unique identifier of the BAM Measurement
-pub const BAM_ID: crate::Column<Table, i64> = crate::Column::new("bam_id");
+///
+/// Type: `i64`
+pub const BAM_ID: crate::Column<BamId> = crate::Column::new();
+
+/// Identifies the column [`BAM_ID`](const@BAM_ID).
+pub enum BamId {}
+
+impl crate::ColumnSpec for BamId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "bam_id";
+}
 
 /// Row of BAM CCD
-pub const CCD_ROW: crate::Column<Table, i16> = crate::Column::new("ccd_row");
+///
+/// Type: `i16`
+pub const CCD_ROW: crate::Column<CcdRow> = crate::Column::new();
+
+/// Identifies the column [`CCD_ROW`](const@CCD_ROW).
+pub enum CcdRow {}
+
+impl crate::ColumnSpec for CcdRow {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "ccd_row";
+}
 
 /// FoV associated with this BA measurement
-pub const FOV: crate::Column<Table, i16> = crate::Column::new("fov");
+///
+/// Type: `i16`
+pub const FOV: crate::Column<Fov> = crate::Column::new();
+
+/// Identifies the column [`FOV`](const@FOV).
+pub enum Fov {}
+
+impl crate::ColumnSpec for Fov {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "fov";
+}
 
 /// Number of SP4 packets composing this Observation
-pub const NUM_PACKETS: crate::Column<Table, i16> = crate::Column::new("num_packets");
+///
+/// Type: `i16`
+pub const NUM_PACKETS: crate::Column<NumPackets> = crate::Column::new();
+
+/// Identifies the column [`NUM_PACKETS`](const@NUM_PACKETS).
+pub enum NumPackets {}
+
+impl crate::ColumnSpec for NumPackets {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_packets";
+}
 
 /// BAM pattern
 ///
 /// Unit: adu
-pub const SAMPLES: crate::Column<Table, Vec<i32>> = crate::Column::new("samples");
+///
+/// Type: `Vec<i32>`
+pub const SAMPLES: crate::Column<Samples> = crate::Column::new();
+
+/// Identifies the column [`SAMPLES`](const@SAMPLES).
+pub enum Samples {}
+
+impl crate::ColumnSpec for Samples {
+    type Table = Table;
+    type Value = Vec<i32>;
+    const NAME: &'static str = "samples";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Commands acknowledged
-pub const SW_CMD_ACK: crate::Column<Table, i16> = crate::Column::new("sw_cmd_ack");
+///
+/// Type: `i16`
+pub const SW_CMD_ACK: crate::Column<SwCmdAck> = crate::Column::new();
+
+/// Identifies the column [`SW_CMD_ACK`](const@SW_CMD_ACK).
+pub enum SwCmdAck {}
+
+impl crate::ColumnSpec for SwCmdAck {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "sw_cmd_ack";
+}

@@ -17,39 +17,149 @@ pub fn query() -> crate::Query<Table> {
 /// Gaiacentric epoch TCB(Gaia)
 ///
 /// Unit: d
-pub const EPOCH: crate::Column<Table, f64> = crate::Column::new("epoch");
+///
+/// Type: `f64`
+pub const EPOCH: crate::Column<Epoch> = crate::Column::new();
+
+/// Identifies the column [`EPOCH`](const@EPOCH).
+pub enum Epoch {}
+
+impl crate::ColumnSpec for Epoch {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch";
+}
 
 /// minor planet number attributed by MPC
-pub const NUMBER_MP: crate::Column<Table, i64> = crate::Column::new("number_mp");
+///
+/// Type: `i64`
+pub const NUMBER_MP: crate::Column<NumberMp> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_MP`](const@NUMBER_MP).
+pub enum NumberMp {}
+
+impl crate::ColumnSpec for NumberMp {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "number_mp";
+}
 
 /// Observation Identifier
-pub const OBSERVATION_ID: crate::Column<Table, i64> = crate::Column::new("observation_id");
+///
+/// Type: `i64`
+pub const OBSERVATION_ID: crate::Column<ObservationId> = crate::Column::new();
+
+/// Identifies the column [`OBSERVATION_ID`](const@OBSERVATION_ID).
+pub enum ObservationId {}
+
+impl crate::ColumnSpec for ObservationId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "observation_id";
+}
 
 /// post-orbital fit residual AC
 ///
 /// Unit: mas
-pub const RESIDUAL_AC: crate::Column<Table, f64> = crate::Column::new("residual_ac");
+///
+/// Type: `f64`
+pub const RESIDUAL_AC: crate::Column<ResidualAc> = crate::Column::new();
+
+/// Identifies the column [`RESIDUAL_AC`](const@RESIDUAL_AC).
+pub enum ResidualAc {}
+
+impl crate::ColumnSpec for ResidualAc {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "residual_ac";
+}
 
 /// post-orbital fit residual AL
 ///
 /// Unit: mas
-pub const RESIDUAL_AL: crate::Column<Table, f64> = crate::Column::new("residual_al");
+///
+/// Type: `f64`
+pub const RESIDUAL_AL: crate::Column<ResidualAl> = crate::Column::new();
+
+/// Identifies the column [`RESIDUAL_AL`](const@RESIDUAL_AL).
+pub enum ResidualAl {}
+
+impl crate::ColumnSpec for ResidualAl {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "residual_al";
+}
 
 /// post-orbital fit residual in Dec
 ///
 /// Unit: mas
-pub const RESIDUAL_DEC: crate::Column<Table, f64> = crate::Column::new("residual_dec");
+///
+/// Type: `f64`
+pub const RESIDUAL_DEC: crate::Column<ResidualDec> = crate::Column::new();
+
+/// Identifies the column [`RESIDUAL_DEC`](const@RESIDUAL_DEC).
+pub enum ResidualDec {}
+
+impl crate::ColumnSpec for ResidualDec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "residual_dec";
+}
 
 /// post-orbital fit residual in RA\*cos(Dec)
 ///
 /// Unit: mas
-pub const RESIDUAL_RA: crate::Column<Table, f64> = crate::Column::new("residual_ra");
+///
+/// Type: `f64`
+pub const RESIDUAL_RA: crate::Column<ResidualRa> = crate::Column::new();
+
+/// Identifies the column [`RESIDUAL_RA`](const@RESIDUAL_RA).
+pub enum ResidualRa {}
+
+impl crate::ColumnSpec for ResidualRa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "residual_ra";
+}
 
 /// observation not rejected by orbital fit
-pub const SELECTED: crate::Column<Table, bool> = crate::Column::new("selected");
+///
+/// Type: `bool`
+pub const SELECTED: crate::Column<Selected> = crate::Column::new();
+
+/// Identifies the column [`SELECTED`](const@SELECTED).
+pub enum Selected {}
+
+impl crate::ColumnSpec for Selected {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "selected";
+}
 
 /// Source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Transit Identifier
-pub const TRANSIT_ID: crate::Column<Table, i64> = crate::Column::new("transit_id");
+///
+/// Type: `i64`
+pub const TRANSIT_ID: crate::Column<TransitId> = crate::Column::new();
+
+/// Identifies the column [`TRANSIT_ID`](const@TRANSIT_ID).
+pub enum TransitId {}
+
+impl crate::ColumnSpec for TransitId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "transit_id";
+}

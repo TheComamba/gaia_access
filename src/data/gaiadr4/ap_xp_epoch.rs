@@ -17,38 +17,136 @@ pub fn query() -> crate::Query<Table> {
 /// Halpha pseudo-equivalent width estimated from epoch RP spectrum
 ///
 /// Unit: nm
-pub const EW_ESPUCD_HALPHA: crate::Column<Table, f32> = crate::Column::new("ew_espucd_halpha");
+///
+/// Type: `f32`
+pub const EW_ESPUCD_HALPHA: crate::Column<EwEspucdHalpha> = crate::Column::new();
+
+/// Identifies the column [`EW_ESPUCD_HALPHA`](const@EW_ESPUCD_HALPHA).
+pub enum EwEspucdHalpha {}
+
+impl crate::ColumnSpec for EwEspucdHalpha {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ew_espucd_halpha";
+}
 
 /// Halpha pseudo-equivalent width uncertainty estimated from epoch RP spectrum
 ///
 /// Unit: nm
-pub const EW_ESPUCD_HALPHA_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("ew_espucd_halpha_uncertainty");
+///
+/// Type: `f32`
+pub const EW_ESPUCD_HALPHA_UNCERTAINTY: crate::Column<EwEspucdHalphaUncertainty> =
+    crate::Column::new();
+
+/// Identifies the column [`EW_ESPUCD_HALPHA_UNCERTAINTY`](const@EW_ESPUCD_HALPHA_UNCERTAINTY).
+pub enum EwEspucdHalphaUncertainty {}
+
+impl crate::ColumnSpec for EwEspucdHalphaUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ew_espucd_halpha_uncertainty";
+}
 
 /// Flag describing the quality of the epoch RP spectra
-pub const FLAGS_ESPUCD: crate::Column<Table, i32> = crate::Column::new("flags_espucd");
+///
+/// Type: `i32`
+pub const FLAGS_ESPUCD: crate::Column<FlagsEspucd> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_ESPUCD`](const@FLAGS_ESPUCD).
+pub enum FlagsEspucd {}
+
+impl crate::ColumnSpec for FlagsEspucd {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "flags_espucd";
+}
 
 /// Barycentric light-travel time corrected timestamp for each observation
 ///
 /// Unit: d
-pub const OBSERVATION_TIME: crate::Column<Table, f64> = crate::Column::new("observation_time");
+///
+/// Type: `f64`
+pub const OBSERVATION_TIME: crate::Column<ObservationTime> = crate::Column::new();
+
+/// Identifies the column [`OBSERVATION_TIME`](const@OBSERVATION_TIME).
+pub enum ObservationTime {}
+
+impl crate::ColumnSpec for ObservationTime {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "observation_time";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Effective temperature estimated from the epoch RP spectrum
 ///
 /// Unit: K
-pub const TEFF_ESPUCD: crate::Column<Table, f32> = crate::Column::new("teff_espucd");
+///
+/// Type: `f32`
+pub const TEFF_ESPUCD: crate::Column<TeffEspucd> = crate::Column::new();
+
+/// Identifies the column [`TEFF_ESPUCD`](const@TEFF_ESPUCD).
+pub enum TeffEspucd {}
+
+impl crate::ColumnSpec for TeffEspucd {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_espucd";
+}
 
 /// Effective temperature uncertainty for the corresponding epoch RP spectrum
 ///
 /// Unit: K
-pub const TEFF_ESPUCD_UNCERTAINTY: crate::Column<Table, f32> =
-    crate::Column::new("teff_espucd_uncertainty");
+///
+/// Type: `f32`
+pub const TEFF_ESPUCD_UNCERTAINTY: crate::Column<TeffEspucdUncertainty> = crate::Column::new();
+
+/// Identifies the column [`TEFF_ESPUCD_UNCERTAINTY`](const@TEFF_ESPUCD_UNCERTAINTY).
+pub enum TeffEspucdUncertainty {}
+
+impl crate::ColumnSpec for TeffEspucdUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_espucd_uncertainty";
+}
 
 /// Transit Identifier
-pub const TRANSIT_ID: crate::Column<Table, i64> = crate::Column::new("transit_id");
+///
+/// Type: `i64`
+pub const TRANSIT_ID: crate::Column<TransitId> = crate::Column::new();
+
+/// Identifies the column [`TRANSIT_ID`](const@TRANSIT_ID).
+pub enum TransitId {}
+
+impl crate::ColumnSpec for TransitId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "transit_id";
+}

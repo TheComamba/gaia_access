@@ -15,13 +15,43 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// External Catalogue source identifier
-pub const CLEAN_TMASS_PSC_XSC_OID: crate::Column<Table, i32> =
-    crate::Column::new("clean_tmass_psc_xsc_oid");
+///
+/// Type: `i32`
+pub const CLEAN_TMASS_PSC_XSC_OID: crate::Column<CleanTmassPscXscOid> = crate::Column::new();
+
+/// Identifies the column [`CLEAN_TMASS_PSC_XSC_OID`](const@CLEAN_TMASS_PSC_XSC_OID).
+pub enum CleanTmassPscXscOid {}
+
+impl crate::ColumnSpec for CleanTmassPscXscOid {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "clean_tmass_psc_xsc_oid";
+}
 
 /// Original 2MASS PSC source identifier
-pub const ORIGINAL_PSC_SOURCE_ID: crate::Column<Table, String> =
-    crate::Column::new("original_psc_source_id");
+///
+/// Type: `String`
+pub const ORIGINAL_PSC_SOURCE_ID: crate::Column<OriginalPscSourceId> = crate::Column::new();
+
+/// Identifies the column [`ORIGINAL_PSC_SOURCE_ID`](const@ORIGINAL_PSC_SOURCE_ID).
+pub enum OriginalPscSourceId {}
+
+impl crate::ColumnSpec for OriginalPscSourceId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "original_psc_source_id";
+}
 
 /// Original 2MASS XSC source identifier
-pub const ORIGINAL_XSC_SOURCE_ID: crate::Column<Table, String> =
-    crate::Column::new("original_xsc_source_id");
+///
+/// Type: `String`
+pub const ORIGINAL_XSC_SOURCE_ID: crate::Column<OriginalXscSourceId> = crate::Column::new();
+
+/// Identifies the column [`ORIGINAL_XSC_SOURCE_ID`](const@ORIGINAL_XSC_SOURCE_ID).
+pub enum OriginalXscSourceId {}
+
+impl crate::ColumnSpec for OriginalXscSourceId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "original_xsc_source_id";
+}

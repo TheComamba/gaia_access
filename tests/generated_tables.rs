@@ -4,7 +4,9 @@
 
 #![cfg(all(feature = "gaiadr3", feature = "gaiadr4"))]
 
-use gaia_access::{Column, Condition, Error, Query, Selection, Table, gaiadr3, gaiadr4};
+use gaia_access::{
+    Column, ColumnSpec, Condition, Contains, Error, Query, Selection, Table, gaiadr3, gaiadr4,
+};
 
 #[test]
 fn a_typical_query_is_rendered() {
@@ -24,39 +26,40 @@ fn a_typical_query_is_rendered() {
 
 #[test]
 fn the_same_column_belongs_to_the_table_of_its_module() {
-    fn table_of<T: Table, V>(_: Column<T, V>) -> &'static str {
-        T::NAME
+    fn table_of<C: ColumnSpec>(_: Column<C>) -> &'static str {
+        C::Table::NAME
     }
     assert_eq!(table_of(gaiadr3::gaia_source::RA), "gaiadr3.gaia_source");
     assert_eq!(table_of(gaiadr4::gaia_source::RA), "gaiadr4.gaia_source");
 }
 
 #[test]
-fn row_types_follow_from_the_columns() {
+fn types_of_values_follow_from_the_columns() {
     use gaiadr3::{gaia_source as gs, vari_cepheid as vc};
 
-    /// Compiles only if the selection has this type of row.
-    fn check<T: Table, Row>(_: impl Selection<T, Row = Row>) {}
-    check::<_, Option<i64>>(gs::SOURCE_ID);
-    check::<_, String>(gs::DESIGNATION.required());
-    check::<_, (f64, Option<f32>, Option<bool>)>((
-        gs::RA.required(),
-        gs::TEFF_GSPPHOT,
-        gs::HAS_RVS,
-    ));
-    check::<_, Option<Vec<f32>>>(vc::FUND_FREQ1_HARMONIC_AMPL_G);
+    /// Compiles only if reading the column from a row of this selection gives a value of type `V`.
+    fn check<V, S, C: ColumnSpec, I>(_: S, _: Column<C>)
+    where
+        S: Selection<C::Table> + Contains<C, I, Output = V>,
+    {
+    }
+    check::<Option<i64>, _, _, _>(gs::SOURCE_ID, gs::SOURCE_ID);
+    check::<String, _, _, _>(gs::DESIGNATION.required(), gs::DESIGNATION);
+    let selection = (gs::RA.required(), (gs::TEFF_GSPPHOT, gs::HAS_RVS));
+    check::<f64, _, _, _>(selection, gs::RA);
+    check::<Option<f32>, _, _, _>(selection, gs::TEFF_GSPPHOT);
+    check::<Option<bool>, _, _, _>(selection, gs::HAS_RVS);
+    let ampl = vc::FUND_FREQ1_HARMONIC_AMPL_G;
+    check::<Option<Vec<f32>>, _, _, _>(ampl, ampl);
 }
 
 #[test]
 fn users_can_write_functions_for_any_table() {
-    fn near<T: Table>(ra: Column<T, f64>, center: f64) -> Condition<T> {
+    fn near<C: ColumnSpec<Value = f64>>(ra: Column<C>, center: f64) -> Condition<C::Table> {
         ra.between(center - 1.0, center + 1.0)
     }
-    fn adql<T: Table>(ra: Column<T, f64>, center: f64) -> Result<String, Error> {
-        Query::<T>::new()
-            .select(ra)
-            .filter(near(ra, center))
-            .to_adql()
+    fn adql<C: ColumnSpec<Value = f64>>(ra: Column<C>, center: f64) -> Result<String, Error> {
+        Query::new().select(ra).filter(near(ra, center)).to_adql()
     }
     assert_eq!(
         adql(gaiadr4::gaia_source::RA, 5.0).unwrap(),

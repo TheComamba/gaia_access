@@ -17,713 +17,2267 @@ pub fn query() -> crate::Query<Table> {
 /// Abundance of Aluminum \[Al/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const ALFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("alfe_gspspec");
+///
+/// Type: `f32`
+pub const ALFE_GSPSPEC: crate::Column<AlfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`ALFE_GSPSPEC`](const@ALFE_GSPSPEC).
+pub enum AlfeGspspec {}
+
+impl crate::ColumnSpec for AlfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alfe_gspspec";
+}
 
 /// Uncertainty estimation of \[Al/Fe\] abundance using N lines of the element using epoch RVS spectra
 ///
 /// Unit: 'dex'
-pub const ALFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("alfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const ALFE_GSPSPEC_LINESCATTER: crate::Column<AlfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`ALFE_GSPSPEC_LINESCATTER`](const@ALFE_GSPSPEC_LINESCATTER).
+pub enum AlfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for AlfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Aluminum \[Al/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const ALFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("alfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const ALFE_GSPSPEC_LOWER: crate::Column<AlfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`ALFE_GSPSPEC_LOWER`](const@ALFE_GSPSPEC_LOWER).
+pub enum AlfeGspspecLower {}
+
+impl crate::ColumnSpec for AlfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alfe_gspspec_lower";
+}
 
 /// Number of lines used for \[Al/Fe\] abundance estimation from epoch RVS spectra
-pub const ALFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("alfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const ALFE_GSPSPEC_NLINES: crate::Column<AlfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`ALFE_GSPSPEC_NLINES`](const@ALFE_GSPSPEC_NLINES).
+pub enum AlfeGspspecNlines {}
+
+impl crate::ColumnSpec for AlfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "alfe_gspspec_nlines";
+}
 
 /// Minimum value of \[Al/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const ALFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("alfe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const ALFE_GSPSPEC_ULIM: crate::Column<AlfeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`ALFE_GSPSPEC_ULIM`](const@ALFE_GSPSPEC_ULIM).
+pub enum AlfeGspspecUlim {}
+
+impl crate::ColumnSpec for AlfeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alfe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Aluminum \[Al/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const ALFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("alfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const ALFE_GSPSPEC_UPPER: crate::Column<AlfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`ALFE_GSPSPEC_UPPER`](const@ALFE_GSPSPEC_UPPER).
+pub enum AlfeGspspecUpper {}
+
+impl crate::ColumnSpec for AlfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alfe_gspspec_upper";
+}
 
 /// Abundance of alpha-elements \[alpha/Fe\] with respect to iron from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const ALPHAFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("alphafe_gspspec");
+///
+/// Type: `f32`
+pub const ALPHAFE_GSPSPEC: crate::Column<AlphafeGspspec> = crate::Column::new();
+
+/// Identifies the column [`ALPHAFE_GSPSPEC`](const@ALPHAFE_GSPSPEC).
+pub enum AlphafeGspspec {}
+
+impl crate::ColumnSpec for AlphafeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alphafe_gspspec";
+}
 
 /// 16th percentile of the abundance of alpha-elements \[alpha/Fe\] with respect to iron from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const ALPHAFE_GSPSPEC_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("alphafe_gspspec_lower");
+///
+/// Type: `f32`
+pub const ALPHAFE_GSPSPEC_LOWER: crate::Column<AlphafeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`ALPHAFE_GSPSPEC_LOWER`](const@ALPHAFE_GSPSPEC_LOWER).
+pub enum AlphafeGspspecLower {}
+
+impl crate::ColumnSpec for AlphafeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alphafe_gspspec_lower";
+}
 
 /// 84th percentile of the abundance of alpha-elements \[alpha/Fe\] with respect to iron from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const ALPHAFE_GSPSPEC_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("alphafe_gspspec_upper");
+///
+/// Type: `f32`
+pub const ALPHAFE_GSPSPEC_UPPER: crate::Column<AlphafeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`ALPHAFE_GSPSPEC_UPPER`](const@ALPHAFE_GSPSPEC_UPPER).
+pub enum AlphafeGspspecUpper {}
+
+impl crate::ColumnSpec for AlphafeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alphafe_gspspec_upper";
+}
 
 /// Abundance of Calcium \[Ca/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const CAFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("cafe_gspspec");
+///
+/// Type: `f32`
+pub const CAFE_GSPSPEC: crate::Column<CafeGspspec> = crate::Column::new();
+
+/// Identifies the column [`CAFE_GSPSPEC`](const@CAFE_GSPSPEC).
+pub enum CafeGspspec {}
+
+impl crate::ColumnSpec for CafeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cafe_gspspec";
+}
 
 /// Uncertainty estimation of \[Ca/Fe\] abundance determined from epoch RVS spectra using N lines of the element
 ///
 /// Unit: 'dex'
-pub const CAFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("cafe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const CAFE_GSPSPEC_LINESCATTER: crate::Column<CafeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`CAFE_GSPSPEC_LINESCATTER`](const@CAFE_GSPSPEC_LINESCATTER).
+pub enum CafeGspspecLinescatter {}
+
+impl crate::ColumnSpec for CafeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cafe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Calcium \[Ca/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const CAFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("cafe_gspspec_lower");
+///
+/// Type: `f32`
+pub const CAFE_GSPSPEC_LOWER: crate::Column<CafeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`CAFE_GSPSPEC_LOWER`](const@CAFE_GSPSPEC_LOWER).
+pub enum CafeGspspecLower {}
+
+impl crate::ColumnSpec for CafeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cafe_gspspec_lower";
+}
 
 /// Number of lines used for \[Ca/Fe\] abundance estimation from epoch RVS spectra
-pub const CAFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("cafe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const CAFE_GSPSPEC_NLINES: crate::Column<CafeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`CAFE_GSPSPEC_NLINES`](const@CAFE_GSPSPEC_NLINES).
+pub enum CafeGspspecNlines {}
+
+impl crate::ColumnSpec for CafeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "cafe_gspspec_nlines";
+}
 
 /// Minimum value of \[Ca/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const CAFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("cafe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const CAFE_GSPSPEC_ULIM: crate::Column<CafeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`CAFE_GSPSPEC_ULIM`](const@CAFE_GSPSPEC_ULIM).
+pub enum CafeGspspecUlim {}
+
+impl crate::ColumnSpec for CafeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cafe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Calcium \[Ca/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const CAFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("cafe_gspspec_upper");
+///
+/// Type: `f32`
+pub const CAFE_GSPSPEC_UPPER: crate::Column<CafeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`CAFE_GSPSPEC_UPPER`](const@CAFE_GSPSPEC_UPPER).
+pub enum CafeGspspecUpper {}
+
+impl crate::ColumnSpec for CafeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cafe_gspspec_upper";
+}
 
 /// Abundance of Cerium \[Ce/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const CEFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("cefe_gspspec");
+///
+/// Type: `f32`
+pub const CEFE_GSPSPEC: crate::Column<CefeGspspec> = crate::Column::new();
+
+/// Identifies the column [`CEFE_GSPSPEC`](const@CEFE_GSPSPEC).
+pub enum CefeGspspec {}
+
+impl crate::ColumnSpec for CefeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cefe_gspspec";
+}
 
 /// Uncertainty estimation of \[Ce/Fe\] abundance determined from epoch RVS spectra using N lines of the element
 ///
 /// Unit: 'dex'
-pub const CEFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("cefe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const CEFE_GSPSPEC_LINESCATTER: crate::Column<CefeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`CEFE_GSPSPEC_LINESCATTER`](const@CEFE_GSPSPEC_LINESCATTER).
+pub enum CefeGspspecLinescatter {}
+
+impl crate::ColumnSpec for CefeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cefe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Cerium \[Ce/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const CEFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("cefe_gspspec_lower");
+///
+/// Type: `f32`
+pub const CEFE_GSPSPEC_LOWER: crate::Column<CefeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`CEFE_GSPSPEC_LOWER`](const@CEFE_GSPSPEC_LOWER).
+pub enum CefeGspspecLower {}
+
+impl crate::ColumnSpec for CefeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cefe_gspspec_lower";
+}
 
 /// Number of lines used for \[Ce/Fe\] abundance estimation from epoch RVS spectra
-pub const CEFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("cefe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const CEFE_GSPSPEC_NLINES: crate::Column<CefeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`CEFE_GSPSPEC_NLINES`](const@CEFE_GSPSPEC_NLINES).
+pub enum CefeGspspecNlines {}
+
+impl crate::ColumnSpec for CefeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "cefe_gspspec_nlines";
+}
 
 /// Minimum value of \[Ce/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const CEFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("cefe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const CEFE_GSPSPEC_ULIM: crate::Column<CefeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`CEFE_GSPSPEC_ULIM`](const@CEFE_GSPSPEC_ULIM).
+pub enum CefeGspspecUlim {}
+
+impl crate::ColumnSpec for CefeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cefe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Cerium \[Ce/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const CEFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("cefe_gspspec_upper");
+///
+/// Type: `f32`
+pub const CEFE_GSPSPEC_UPPER: crate::Column<CefeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`CEFE_GSPSPEC_UPPER`](const@CEFE_GSPSPEC_UPPER).
+pub enum CefeGspspecUpper {}
+
+impl crate::ColumnSpec for CefeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "cefe_gspspec_upper";
+}
 
 /// Abundance of Chlorine \[Cl/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const CLFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("clfe_gspspec");
+///
+/// Type: `f32`
+pub const CLFE_GSPSPEC: crate::Column<ClfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`CLFE_GSPSPEC`](const@CLFE_GSPSPEC).
+pub enum ClfeGspspec {}
+
+impl crate::ColumnSpec for ClfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "clfe_gspspec";
+}
 
 /// Uncertainty estimation of \[Cl/Fe\] abundance using N lines of the element using epoch RVS spectra
 ///
 /// Unit: 'dex'
-pub const CLFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("clfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const CLFE_GSPSPEC_LINESCATTER: crate::Column<ClfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`CLFE_GSPSPEC_LINESCATTER`](const@CLFE_GSPSPEC_LINESCATTER).
+pub enum ClfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for ClfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "clfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Chlorine \[Cl/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const CLFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("clfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const CLFE_GSPSPEC_LOWER: crate::Column<ClfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`CLFE_GSPSPEC_LOWER`](const@CLFE_GSPSPEC_LOWER).
+pub enum ClfeGspspecLower {}
+
+impl crate::ColumnSpec for ClfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "clfe_gspspec_lower";
+}
 
 /// Number of lines used for \[Cl/Fe\] abundance estimation from epoch RVS spectra
-pub const CLFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("clfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const CLFE_GSPSPEC_NLINES: crate::Column<ClfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`CLFE_GSPSPEC_NLINES`](const@CLFE_GSPSPEC_NLINES).
+pub enum ClfeGspspecNlines {}
+
+impl crate::ColumnSpec for ClfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "clfe_gspspec_nlines";
+}
 
 /// Minimum value of \[Cl/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const CLFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("clfe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const CLFE_GSPSPEC_ULIM: crate::Column<ClfeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`CLFE_GSPSPEC_ULIM`](const@CLFE_GSPSPEC_ULIM).
+pub enum ClfeGspspecUlim {}
+
+impl crate::ColumnSpec for ClfeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "clfe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Chlorine \[Cl/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const CLFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("clfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const CLFE_GSPSPEC_UPPER: crate::Column<ClfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`CLFE_GSPSPEC_UPPER`](const@CLFE_GSPSPEC_UPPER).
+pub enum ClfeGspspecUpper {}
+
+impl crate::ColumnSpec for ClfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "clfe_gspspec_upper";
+}
 
 /// Abundance of Chromium \[Cr/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const CRFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("crfe_gspspec");
+///
+/// Type: `f32`
+pub const CRFE_GSPSPEC: crate::Column<CrfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`CRFE_GSPSPEC`](const@CRFE_GSPSPEC).
+pub enum CrfeGspspec {}
+
+impl crate::ColumnSpec for CrfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "crfe_gspspec";
+}
 
 /// Uncertainty estimation of \[Cr/Fe\] abundance determined from epoch RVS spectra using N lines of the element
 ///
 /// Unit: 'dex'
-pub const CRFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("crfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const CRFE_GSPSPEC_LINESCATTER: crate::Column<CrfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`CRFE_GSPSPEC_LINESCATTER`](const@CRFE_GSPSPEC_LINESCATTER).
+pub enum CrfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for CrfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "crfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Chromium \[Cr/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const CRFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("crfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const CRFE_GSPSPEC_LOWER: crate::Column<CrfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`CRFE_GSPSPEC_LOWER`](const@CRFE_GSPSPEC_LOWER).
+pub enum CrfeGspspecLower {}
+
+impl crate::ColumnSpec for CrfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "crfe_gspspec_lower";
+}
 
 /// Number of lines used for \[Cr/Fe\] abundance estimation from epoch RVS spectra
-pub const CRFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("crfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const CRFE_GSPSPEC_NLINES: crate::Column<CrfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`CRFE_GSPSPEC_NLINES`](const@CRFE_GSPSPEC_NLINES).
+pub enum CrfeGspspecNlines {}
+
+impl crate::ColumnSpec for CrfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "crfe_gspspec_nlines";
+}
 
 /// Minimum value of \[Cr/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const CRFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("crfe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const CRFE_GSPSPEC_ULIM: crate::Column<CrfeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`CRFE_GSPSPEC_ULIM`](const@CRFE_GSPSPEC_ULIM).
+pub enum CrfeGspspecUlim {}
+
+impl crate::ColumnSpec for CrfeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "crfe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Chromium \[Cr/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const CRFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("crfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const CRFE_GSPSPEC_UPPER: crate::Column<CrfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`CRFE_GSPSPEC_UPPER`](const@CRFE_GSPSPEC_UPPER).
+pub enum CrfeGspspecUpper {}
+
+impl crate::ColumnSpec for CrfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "crfe_gspspec_upper";
+}
 
 /// Radial velocity deviation from CU6 solution from GSP-Spec
 ///
 /// Unit: km.s\*\*-1
-pub const DELTA_RV_GSPSPEC: crate::Column<Table, f64> = crate::Column::new("delta_rv_gspspec");
+///
+/// Type: `f64`
+pub const DELTA_RV_GSPSPEC: crate::Column<DeltaRvGspspec> = crate::Column::new();
+
+/// Identifies the column [`DELTA_RV_GSPSPEC`](const@DELTA_RV_GSPSPEC).
+pub enum DeltaRvGspspec {}
+
+impl crate::ColumnSpec for DeltaRvGspspec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "delta_rv_gspspec";
+}
 
 /// Abundance of ionised iron \[FeII/M\] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const FEIIM_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("feiim_gspspec");
+///
+/// Type: `f32`
+pub const FEIIM_GSPSPEC: crate::Column<FeiimGspspec> = crate::Column::new();
+
+/// Identifies the column [`FEIIM_GSPSPEC`](const@FEIIM_GSPSPEC).
+pub enum FeiimGspspec {}
+
+impl crate::ColumnSpec for FeiimGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feiim_gspspec";
+}
 
 /// Uncertainty estimation of \[FeII/M\] abundance determined from epoch RVS spectra using N lines of the element
 ///
 /// Unit: 'dex'
-pub const FEIIM_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("feiim_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const FEIIM_GSPSPEC_LINESCATTER: crate::Column<FeiimGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`FEIIM_GSPSPEC_LINESCATTER`](const@FEIIM_GSPSPEC_LINESCATTER).
+pub enum FeiimGspspecLinescatter {}
+
+impl crate::ColumnSpec for FeiimGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feiim_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of ionised iron \[FeII/M\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const FEIIM_GSPSPEC_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("feiim_gspspec_lower");
+///
+/// Type: `f32`
+pub const FEIIM_GSPSPEC_LOWER: crate::Column<FeiimGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`FEIIM_GSPSPEC_LOWER`](const@FEIIM_GSPSPEC_LOWER).
+pub enum FeiimGspspecLower {}
+
+impl crate::ColumnSpec for FeiimGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feiim_gspspec_lower";
+}
 
 /// Number of lines used for \[FeII/M\] abundance estimation from epoch RVS spectra
-pub const FEIIM_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("feiim_gspspec_nlines");
+///
+/// Type: `i32`
+pub const FEIIM_GSPSPEC_NLINES: crate::Column<FeiimGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`FEIIM_GSPSPEC_NLINES`](const@FEIIM_GSPSPEC_NLINES).
+pub enum FeiimGspspecNlines {}
+
+impl crate::ColumnSpec for FeiimGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "feiim_gspspec_nlines";
+}
 
 /// Minimum value of \[FeII/M\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const FEIIM_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("feiim_gspspec_ulim");
+///
+/// Type: `f32`
+pub const FEIIM_GSPSPEC_ULIM: crate::Column<FeiimGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`FEIIM_GSPSPEC_ULIM`](const@FEIIM_GSPSPEC_ULIM).
+pub enum FeiimGspspecUlim {}
+
+impl crate::ColumnSpec for FeiimGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feiim_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of ionised iron \[FeII/M\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const FEIIM_GSPSPEC_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("feiim_gspspec_upper");
+///
+/// Type: `f32`
+pub const FEIIM_GSPSPEC_UPPER: crate::Column<FeiimGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`FEIIM_GSPSPEC_UPPER`](const@FEIIM_GSPSPEC_UPPER).
+pub enum FeiimGspspecUpper {}
+
+impl crate::ColumnSpec for FeiimGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feiim_gspspec_upper";
+}
 
 /// Abundance of neutral iron \[Fe/M\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const FEM_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("fem_gspspec");
+///
+/// Type: `f32`
+pub const FEM_GSPSPEC: crate::Column<FemGspspec> = crate::Column::new();
+
+/// Identifies the column [`FEM_GSPSPEC`](const@FEM_GSPSPEC).
+pub enum FemGspspec {}
+
+impl crate::ColumnSpec for FemGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fem_gspspec";
+}
 
 /// Uncertainty estimation of \[Fe/M\] abundance determined from epoch RVS spectra using N lines of the element
 ///
 /// Unit: 'dex'
-pub const FEM_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("fem_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const FEM_GSPSPEC_LINESCATTER: crate::Column<FemGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`FEM_GSPSPEC_LINESCATTER`](const@FEM_GSPSPEC_LINESCATTER).
+pub enum FemGspspecLinescatter {}
+
+impl crate::ColumnSpec for FemGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fem_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of neutral iron \[Fe/M\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const FEM_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("fem_gspspec_lower");
+///
+/// Type: `f32`
+pub const FEM_GSPSPEC_LOWER: crate::Column<FemGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`FEM_GSPSPEC_LOWER`](const@FEM_GSPSPEC_LOWER).
+pub enum FemGspspecLower {}
+
+impl crate::ColumnSpec for FemGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fem_gspspec_lower";
+}
 
 /// Number of lines used for \[Fe/M\] abundance estimation from epoch RVS spectra
-pub const FEM_GSPSPEC_NLINES: crate::Column<Table, i32> = crate::Column::new("fem_gspspec_nlines");
+///
+/// Type: `i32`
+pub const FEM_GSPSPEC_NLINES: crate::Column<FemGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`FEM_GSPSPEC_NLINES`](const@FEM_GSPSPEC_NLINES).
+pub enum FemGspspecNlines {}
+
+impl crate::ColumnSpec for FemGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "fem_gspspec_nlines";
+}
 
 /// Minimum value of \[Fe/M\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const FEM_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("fem_gspspec_ulim");
+///
+/// Type: `f32`
+pub const FEM_GSPSPEC_ULIM: crate::Column<FemGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`FEM_GSPSPEC_ULIM`](const@FEM_GSPSPEC_ULIM).
+pub enum FemGspspecUlim {}
+
+impl crate::ColumnSpec for FemGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fem_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of neutral iron \[Fe/M\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const FEM_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("fem_gspspec_upper");
+///
+/// Type: `f32`
+pub const FEM_GSPSPEC_UPPER: crate::Column<FemGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`FEM_GSPSPEC_UPPER`](const@FEM_GSPSPEC_UPPER).
+pub enum FemGspspecUpper {}
+
+impl crate::ColumnSpec for FemGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fem_gspspec_upper";
+}
 
 /// Catalogue flags for the GSP-Spec MatisseGauguin analysis of epoch RVS spectra
-pub const FLAGS_GSPSPEC: crate::Column<Table, String> = crate::Column::new("flags_gspspec");
+///
+/// Type: `String`
+pub const FLAGS_GSPSPEC: crate::Column<FlagsGspspec> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_GSPSPEC`](const@FLAGS_GSPSPEC).
+pub enum FlagsGspspec {}
+
+impl crate::ColumnSpec for FlagsGspspec {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flags_gspspec";
+}
 
 /// Abundance of Hafnium \[Hf/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const HFFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("hffe_gspspec");
+///
+/// Type: `f32`
+pub const HFFE_GSPSPEC: crate::Column<HffeGspspec> = crate::Column::new();
+
+/// Identifies the column [`HFFE_GSPSPEC`](const@HFFE_GSPSPEC).
+pub enum HffeGspspec {}
+
+impl crate::ColumnSpec for HffeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hffe_gspspec";
+}
 
 /// Uncertainty estimation of \[Hf/Fe\] abundance using N lines of the element using epoch RVS spectra
 ///
 /// Unit: 'dex'
-pub const HFFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("hffe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const HFFE_GSPSPEC_LINESCATTER: crate::Column<HffeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`HFFE_GSPSPEC_LINESCATTER`](const@HFFE_GSPSPEC_LINESCATTER).
+pub enum HffeGspspecLinescatter {}
+
+impl crate::ColumnSpec for HffeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hffe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Hafnium \[Hf/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const HFFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("hffe_gspspec_lower");
+///
+/// Type: `f32`
+pub const HFFE_GSPSPEC_LOWER: crate::Column<HffeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`HFFE_GSPSPEC_LOWER`](const@HFFE_GSPSPEC_LOWER).
+pub enum HffeGspspecLower {}
+
+impl crate::ColumnSpec for HffeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hffe_gspspec_lower";
+}
 
 /// Number of lines used for \[Hf/Fe\] abundance estimation from epoch RVS spectra
-pub const HFFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("hffe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const HFFE_GSPSPEC_NLINES: crate::Column<HffeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`HFFE_GSPSPEC_NLINES`](const@HFFE_GSPSPEC_NLINES).
+pub enum HffeGspspecNlines {}
+
+impl crate::ColumnSpec for HffeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "hffe_gspspec_nlines";
+}
 
 /// Minimum value of \[Hf/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const HFFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("hffe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const HFFE_GSPSPEC_ULIM: crate::Column<HffeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`HFFE_GSPSPEC_ULIM`](const@HFFE_GSPSPEC_ULIM).
+pub enum HffeGspspecUlim {}
+
+impl crate::ColumnSpec for HffeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hffe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Hafnium \[Hf/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const HFFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("hffe_gspspec_upper");
+///
+/// Type: `f32`
+pub const HFFE_GSPSPEC_UPPER: crate::Column<HffeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`HFFE_GSPSPEC_UPPER`](const@HFFE_GSPSPEC_UPPER).
+pub enum HffeGspspecUpper {}
+
+impl crate::ColumnSpec for HffeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hffe_gspspec_upper";
+}
 
 /// Abundance of Potassium \[K/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const KFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("kfe_gspspec");
+///
+/// Type: `f32`
+pub const KFE_GSPSPEC: crate::Column<KfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`KFE_GSPSPEC`](const@KFE_GSPSPEC).
+pub enum KfeGspspec {}
+
+impl crate::ColumnSpec for KfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "kfe_gspspec";
+}
 
 /// Uncertainty estimation of \[K/Fe\] abundance using N lines of the element using epoch RVS spectra
 ///
 /// Unit: 'dex'
-pub const KFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("kfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const KFE_GSPSPEC_LINESCATTER: crate::Column<KfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`KFE_GSPSPEC_LINESCATTER`](const@KFE_GSPSPEC_LINESCATTER).
+pub enum KfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for KfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "kfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Potassium \[K/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const KFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("kfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const KFE_GSPSPEC_LOWER: crate::Column<KfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`KFE_GSPSPEC_LOWER`](const@KFE_GSPSPEC_LOWER).
+pub enum KfeGspspecLower {}
+
+impl crate::ColumnSpec for KfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "kfe_gspspec_lower";
+}
 
 /// Number of lines used for \[K/Fe\] abundance estimation from epoch RVS spectra
-pub const KFE_GSPSPEC_NLINES: crate::Column<Table, i32> = crate::Column::new("kfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const KFE_GSPSPEC_NLINES: crate::Column<KfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`KFE_GSPSPEC_NLINES`](const@KFE_GSPSPEC_NLINES).
+pub enum KfeGspspecNlines {}
+
+impl crate::ColumnSpec for KfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "kfe_gspspec_nlines";
+}
 
 /// Minimum value of \[K/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const KFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("kfe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const KFE_GSPSPEC_ULIM: crate::Column<KfeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`KFE_GSPSPEC_ULIM`](const@KFE_GSPSPEC_ULIM).
+pub enum KfeGspspecUlim {}
+
+impl crate::ColumnSpec for KfeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "kfe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Potassium \[K/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const KFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("kfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const KFE_GSPSPEC_UPPER: crate::Column<KfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`KFE_GSPSPEC_UPPER`](const@KFE_GSPSPEC_UPPER).
+pub enum KfeGspspecUpper {}
+
+impl crate::ColumnSpec for KfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "kfe_gspspec_upper";
+}
 
 /// Logarithm of the goodness-of-fit for the GSP-Spec MatisseGauguin epoch parameters
-pub const LOGCHISQ_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("logchisq_gspspec");
+///
+/// Type: `f32`
+pub const LOGCHISQ_GSPSPEC: crate::Column<LogchisqGspspec> = crate::Column::new();
+
+/// Identifies the column [`LOGCHISQ_GSPSPEC`](const@LOGCHISQ_GSPSPEC).
+pub enum LogchisqGspspec {}
+
+impl crate::ColumnSpec for LogchisqGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logchisq_gspspec";
+}
 
 /// Logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("logg_gspspec");
+///
+/// Type: `f32`
+pub const LOGG_GSPSPEC: crate::Column<LoggGspspec> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPSPEC`](const@LOGG_GSPSPEC).
+pub enum LoggGspspec {}
+
+impl crate::ColumnSpec for LoggGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspspec";
+}
 
 /// 16th percentile of the logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("logg_gspspec_lower");
+///
+/// Type: `f32`
+pub const LOGG_GSPSPEC_LOWER: crate::Column<LoggGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPSPEC_LOWER`](const@LOGG_GSPSPEC_LOWER).
+pub enum LoggGspspecLower {}
+
+impl crate::ColumnSpec for LoggGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspspec_lower";
+}
 
 /// 84th percentile of the logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("logg_gspspec_upper");
+///
+/// Type: `f32`
+pub const LOGG_GSPSPEC_UPPER: crate::Column<LoggGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPSPEC_UPPER`](const@LOGG_GSPSPEC_UPPER).
+pub enum LoggGspspecUpper {}
+
+impl crate::ColumnSpec for LoggGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspspec_upper";
+}
 
 /// Abundance of Magnesium \[Mg/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const MGFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("mgfe_gspspec");
+///
+/// Type: `f32`
+pub const MGFE_GSPSPEC: crate::Column<MgfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`MGFE_GSPSPEC`](const@MGFE_GSPSPEC).
+pub enum MgfeGspspec {}
+
+impl crate::ColumnSpec for MgfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mgfe_gspspec";
+}
 
 /// Uncertainty estimation of \[Mg/Fe\] abundance determined from epoch RVS spectra using N lines of the element
 ///
 /// Unit: 'dex'
-pub const MGFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("mgfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const MGFE_GSPSPEC_LINESCATTER: crate::Column<MgfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`MGFE_GSPSPEC_LINESCATTER`](const@MGFE_GSPSPEC_LINESCATTER).
+pub enum MgfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for MgfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mgfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Magnesium \[Mg/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const MGFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("mgfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const MGFE_GSPSPEC_LOWER: crate::Column<MgfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`MGFE_GSPSPEC_LOWER`](const@MGFE_GSPSPEC_LOWER).
+pub enum MgfeGspspecLower {}
+
+impl crate::ColumnSpec for MgfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mgfe_gspspec_lower";
+}
 
 /// Number of lines used for \[Mg/Fe\] abundance estimation from epoch RVS spectra
-pub const MGFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("mgfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const MGFE_GSPSPEC_NLINES: crate::Column<MgfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`MGFE_GSPSPEC_NLINES`](const@MGFE_GSPSPEC_NLINES).
+pub enum MgfeGspspecNlines {}
+
+impl crate::ColumnSpec for MgfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "mgfe_gspspec_nlines";
+}
 
 /// Minimum value of \[Mg/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const MGFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("mgfe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const MGFE_GSPSPEC_ULIM: crate::Column<MgfeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`MGFE_GSPSPEC_ULIM`](const@MGFE_GSPSPEC_ULIM).
+pub enum MgfeGspspecUlim {}
+
+impl crate::ColumnSpec for MgfeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mgfe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Magnesium \[Mg/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const MGFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("mgfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const MGFE_GSPSPEC_UPPER: crate::Column<MgfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`MGFE_GSPSPEC_UPPER`](const@MGFE_GSPSPEC_UPPER).
+pub enum MgfeGspspecUpper {}
+
+impl crate::ColumnSpec for MgfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mgfe_gspspec_upper";
+}
 
 /// Global metallicity \[M/H\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const MH_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("mh_gspspec");
+///
+/// Type: `f32`
+pub const MH_GSPSPEC: crate::Column<MhGspspec> = crate::Column::new();
+
+/// Identifies the column [`MH_GSPSPEC`](const@MH_GSPSPEC).
+pub enum MhGspspec {}
+
+impl crate::ColumnSpec for MhGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_gspspec";
+}
 
 /// 16th percentile of global metallicity \[M/H\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const MH_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("mh_gspspec_lower");
+///
+/// Type: `f32`
+pub const MH_GSPSPEC_LOWER: crate::Column<MhGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`MH_GSPSPEC_LOWER`](const@MH_GSPSPEC_LOWER).
+pub enum MhGspspecLower {}
+
+impl crate::ColumnSpec for MhGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_gspspec_lower";
+}
 
 /// 84th percentile of global metallicity \[M/H\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const MH_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("mh_gspspec_upper");
+///
+/// Type: `f32`
+pub const MH_GSPSPEC_UPPER: crate::Column<MhGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`MH_GSPSPEC_UPPER`](const@MH_GSPSPEC_UPPER).
+pub enum MhGspspecUpper {}
+
+impl crate::ColumnSpec for MhGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_gspspec_upper";
+}
 
 /// Abundance of Sodium \[Na/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const NAFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("nafe_gspspec");
+///
+/// Type: `f32`
+pub const NAFE_GSPSPEC: crate::Column<NafeGspspec> = crate::Column::new();
+
+/// Identifies the column [`NAFE_GSPSPEC`](const@NAFE_GSPSPEC).
+pub enum NafeGspspec {}
+
+impl crate::ColumnSpec for NafeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nafe_gspspec";
+}
 
 /// Uncertainty estimation of \[Na/Fe\] abundance using N lines of the element using epoch RVS spectra
 ///
 /// Unit: 'dex'
-pub const NAFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("nafe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const NAFE_GSPSPEC_LINESCATTER: crate::Column<NafeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`NAFE_GSPSPEC_LINESCATTER`](const@NAFE_GSPSPEC_LINESCATTER).
+pub enum NafeGspspecLinescatter {}
+
+impl crate::ColumnSpec for NafeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nafe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Sodium \[Na/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const NAFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("nafe_gspspec_lower");
+///
+/// Type: `f32`
+pub const NAFE_GSPSPEC_LOWER: crate::Column<NafeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`NAFE_GSPSPEC_LOWER`](const@NAFE_GSPSPEC_LOWER).
+pub enum NafeGspspecLower {}
+
+impl crate::ColumnSpec for NafeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nafe_gspspec_lower";
+}
 
 /// Number of lines used for \[Na/Fe\] abundance estimation from epoch RVS spectra
-pub const NAFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("nafe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const NAFE_GSPSPEC_NLINES: crate::Column<NafeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`NAFE_GSPSPEC_NLINES`](const@NAFE_GSPSPEC_NLINES).
+pub enum NafeGspspecNlines {}
+
+impl crate::ColumnSpec for NafeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "nafe_gspspec_nlines";
+}
 
 /// Minimum value of \[Na/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const NAFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("nafe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const NAFE_GSPSPEC_ULIM: crate::Column<NafeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`NAFE_GSPSPEC_ULIM`](const@NAFE_GSPSPEC_ULIM).
+pub enum NafeGspspecUlim {}
+
+impl crate::ColumnSpec for NafeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nafe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Sodium \[Na/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const NAFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("nafe_gspspec_upper");
+///
+/// Type: `f32`
+pub const NAFE_GSPSPEC_UPPER: crate::Column<NafeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`NAFE_GSPSPEC_UPPER`](const@NAFE_GSPSPEC_UPPER).
+pub enum NafeGspspecUpper {}
+
+impl crate::ColumnSpec for NafeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nafe_gspspec_upper";
+}
 
 /// Abundance of neodymium \[Nd/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const NDFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("ndfe_gspspec");
+///
+/// Type: `f32`
+pub const NDFE_GSPSPEC: crate::Column<NdfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`NDFE_GSPSPEC`](const@NDFE_GSPSPEC).
+pub enum NdfeGspspec {}
+
+impl crate::ColumnSpec for NdfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ndfe_gspspec";
+}
 
 /// Uncertainty estimation of \[Nd/Fe\] abundance determined from epoch RVS spectra using N lines of the element
 ///
 /// Unit: 'dex'
-pub const NDFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("ndfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const NDFE_GSPSPEC_LINESCATTER: crate::Column<NdfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`NDFE_GSPSPEC_LINESCATTER`](const@NDFE_GSPSPEC_LINESCATTER).
+pub enum NdfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for NdfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ndfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of neodymium \[Nd/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const NDFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("ndfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const NDFE_GSPSPEC_LOWER: crate::Column<NdfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`NDFE_GSPSPEC_LOWER`](const@NDFE_GSPSPEC_LOWER).
+pub enum NdfeGspspecLower {}
+
+impl crate::ColumnSpec for NdfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ndfe_gspspec_lower";
+}
 
 /// Number of lines used for \[Nd/Fe\] abundance estimation from epoch RVS spectra
-pub const NDFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("ndfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const NDFE_GSPSPEC_NLINES: crate::Column<NdfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`NDFE_GSPSPEC_NLINES`](const@NDFE_GSPSPEC_NLINES).
+pub enum NdfeGspspecNlines {}
+
+impl crate::ColumnSpec for NdfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "ndfe_gspspec_nlines";
+}
 
 /// Minimum value of \[Nd/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const NDFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("ndfe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const NDFE_GSPSPEC_ULIM: crate::Column<NdfeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`NDFE_GSPSPEC_ULIM`](const@NDFE_GSPSPEC_ULIM).
+pub enum NdfeGspspecUlim {}
+
+impl crate::ColumnSpec for NdfeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ndfe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of neodymium \[Nd/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const NDFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("ndfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const NDFE_GSPSPEC_UPPER: crate::Column<NdfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`NDFE_GSPSPEC_UPPER`](const@NDFE_GSPSPEC_UPPER).
+pub enum NdfeGspspecUpper {}
+
+impl crate::ColumnSpec for NdfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ndfe_gspspec_upper";
+}
 
 /// Abundance of Nitrogen \[N/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const NFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("nfe_gspspec");
+///
+/// Type: `f32`
+pub const NFE_GSPSPEC: crate::Column<NfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`NFE_GSPSPEC`](const@NFE_GSPSPEC).
+pub enum NfeGspspec {}
+
+impl crate::ColumnSpec for NfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nfe_gspspec";
+}
 
 /// Uncertainty estimation of \[N/Fe\] abundance determined from epoch RVS spectra using N lines of the element
 ///
 /// Unit: 'dex'
-pub const NFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("nfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const NFE_GSPSPEC_LINESCATTER: crate::Column<NfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`NFE_GSPSPEC_LINESCATTER`](const@NFE_GSPSPEC_LINESCATTER).
+pub enum NfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for NfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Nitrogen \[N/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const NFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("nfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const NFE_GSPSPEC_LOWER: crate::Column<NfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`NFE_GSPSPEC_LOWER`](const@NFE_GSPSPEC_LOWER).
+pub enum NfeGspspecLower {}
+
+impl crate::ColumnSpec for NfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nfe_gspspec_lower";
+}
 
 /// Number of lines used for \[N/Fe\] abundance estimation from epoch RVS spectra
-pub const NFE_GSPSPEC_NLINES: crate::Column<Table, i32> = crate::Column::new("nfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const NFE_GSPSPEC_NLINES: crate::Column<NfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`NFE_GSPSPEC_NLINES`](const@NFE_GSPSPEC_NLINES).
+pub enum NfeGspspecNlines {}
+
+impl crate::ColumnSpec for NfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "nfe_gspspec_nlines";
+}
 
 /// Minimum value of \[N/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const NFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("nfe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const NFE_GSPSPEC_ULIM: crate::Column<NfeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`NFE_GSPSPEC_ULIM`](const@NFE_GSPSPEC_ULIM).
+pub enum NfeGspspecUlim {}
+
+impl crate::ColumnSpec for NfeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nfe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Nitrogen \[N/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const NFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("nfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const NFE_GSPSPEC_UPPER: crate::Column<NfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`NFE_GSPSPEC_UPPER`](const@NFE_GSPSPEC_UPPER).
+pub enum NfeGspspecUpper {}
+
+impl crate::ColumnSpec for NfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nfe_gspspec_upper";
+}
 
 /// Abundance of Nickel \[Ni/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const NIFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("nife_gspspec");
+///
+/// Type: `f32`
+pub const NIFE_GSPSPEC: crate::Column<NifeGspspec> = crate::Column::new();
+
+/// Identifies the column [`NIFE_GSPSPEC`](const@NIFE_GSPSPEC).
+pub enum NifeGspspec {}
+
+impl crate::ColumnSpec for NifeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nife_gspspec";
+}
 
 /// Uncertainty estimation of \[Ni/Fe\] abundance using N lines of the element using epoch RVS spectra
 ///
 /// Unit: 'dex'
-pub const NIFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("nife_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const NIFE_GSPSPEC_LINESCATTER: crate::Column<NifeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`NIFE_GSPSPEC_LINESCATTER`](const@NIFE_GSPSPEC_LINESCATTER).
+pub enum NifeGspspecLinescatter {}
+
+impl crate::ColumnSpec for NifeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nife_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Nickel \[Ni/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const NIFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("nife_gspspec_lower");
+///
+/// Type: `f32`
+pub const NIFE_GSPSPEC_LOWER: crate::Column<NifeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`NIFE_GSPSPEC_LOWER`](const@NIFE_GSPSPEC_LOWER).
+pub enum NifeGspspecLower {}
+
+impl crate::ColumnSpec for NifeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nife_gspspec_lower";
+}
 
 /// Number of lines used for \[Ni/Fe\] abundance estimation from epoch RVS spectra
-pub const NIFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("nife_gspspec_nlines");
+///
+/// Type: `i32`
+pub const NIFE_GSPSPEC_NLINES: crate::Column<NifeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`NIFE_GSPSPEC_NLINES`](const@NIFE_GSPSPEC_NLINES).
+pub enum NifeGspspecNlines {}
+
+impl crate::ColumnSpec for NifeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "nife_gspspec_nlines";
+}
 
 /// Minimum value of \[Ni/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const NIFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("nife_gspspec_ulim");
+///
+/// Type: `f32`
+pub const NIFE_GSPSPEC_ULIM: crate::Column<NifeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`NIFE_GSPSPEC_ULIM`](const@NIFE_GSPSPEC_ULIM).
+pub enum NifeGspspecUlim {}
+
+impl crate::ColumnSpec for NifeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nife_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Nickel \[Ni/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const NIFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("nife_gspspec_upper");
+///
+/// Type: `f32`
+pub const NIFE_GSPSPEC_UPPER: crate::Column<NifeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`NIFE_GSPSPEC_UPPER`](const@NIFE_GSPSPEC_UPPER).
+pub enum NifeGspspecUpper {}
+
+impl crate::ColumnSpec for NifeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nife_gspspec_upper";
+}
 
 /// Barycentric light-travel time corrected timestamp for each observation
 ///
 /// Unit: d
-pub const OBSERVATION_TIME: crate::Column<Table, f64> = crate::Column::new("observation_time");
+///
+/// Type: `f64`
+pub const OBSERVATION_TIME: crate::Column<ObservationTime> = crate::Column::new();
+
+/// Identifies the column [`OBSERVATION_TIME`](const@OBSERVATION_TIME).
+pub enum ObservationTime {}
+
+impl crate::ColumnSpec for ObservationTime {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "observation_time";
+}
 
 /// Abundance of Phosphorus \[P/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const PFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("pfe_gspspec");
+///
+/// Type: `f32`
+pub const PFE_GSPSPEC: crate::Column<PfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`PFE_GSPSPEC`](const@PFE_GSPSPEC).
+pub enum PfeGspspec {}
+
+impl crate::ColumnSpec for PfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pfe_gspspec";
+}
 
 /// Uncertainty estimation of \[P/Fe\] abundance using N lines of the element using epoch RVS spectra
 ///
 /// Unit: 'dex'
-pub const PFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("pfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const PFE_GSPSPEC_LINESCATTER: crate::Column<PfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`PFE_GSPSPEC_LINESCATTER`](const@PFE_GSPSPEC_LINESCATTER).
+pub enum PfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for PfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Phosphorus \[P/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const PFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("pfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const PFE_GSPSPEC_LOWER: crate::Column<PfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`PFE_GSPSPEC_LOWER`](const@PFE_GSPSPEC_LOWER).
+pub enum PfeGspspecLower {}
+
+impl crate::ColumnSpec for PfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pfe_gspspec_lower";
+}
 
 /// Number of lines used for \[P/Fe\] abundance estimation from epoch RVS spectra
-pub const PFE_GSPSPEC_NLINES: crate::Column<Table, i32> = crate::Column::new("pfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const PFE_GSPSPEC_NLINES: crate::Column<PfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`PFE_GSPSPEC_NLINES`](const@PFE_GSPSPEC_NLINES).
+pub enum PfeGspspecNlines {}
+
+impl crate::ColumnSpec for PfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "pfe_gspspec_nlines";
+}
 
 /// Minimum value of \[P/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const PFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("pfe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const PFE_GSPSPEC_ULIM: crate::Column<PfeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`PFE_GSPSPEC_ULIM`](const@PFE_GSPSPEC_ULIM).
+pub enum PfeGspspecUlim {}
+
+impl crate::ColumnSpec for PfeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pfe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Phosphorus \[P/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const PFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("pfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const PFE_GSPSPEC_UPPER: crate::Column<PfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`PFE_GSPSPEC_UPPER`](const@PFE_GSPSPEC_UPPER).
+pub enum PfeGspspecUpper {}
+
+impl crate::ColumnSpec for PfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pfe_gspspec_upper";
+}
 
 /// Abundance of Sulphur \[S/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const SFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("sfe_gspspec");
+///
+/// Type: `f32`
+pub const SFE_GSPSPEC: crate::Column<SfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`SFE_GSPSPEC`](const@SFE_GSPSPEC).
+pub enum SfeGspspec {}
+
+impl crate::ColumnSpec for SfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sfe_gspspec";
+}
 
 /// Uncertainty estimation of \[S/Fe\] abundance determined from epoch RVS spectra using N lines of the element
 ///
 /// Unit: 'dex'
-pub const SFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("sfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const SFE_GSPSPEC_LINESCATTER: crate::Column<SfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`SFE_GSPSPEC_LINESCATTER`](const@SFE_GSPSPEC_LINESCATTER).
+pub enum SfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for SfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Sulphur \[S/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const SFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("sfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const SFE_GSPSPEC_LOWER: crate::Column<SfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`SFE_GSPSPEC_LOWER`](const@SFE_GSPSPEC_LOWER).
+pub enum SfeGspspecLower {}
+
+impl crate::ColumnSpec for SfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sfe_gspspec_lower";
+}
 
 /// Number of lines used for \[S/Fe\] abundance estimation from epoch RVS spectra
-pub const SFE_GSPSPEC_NLINES: crate::Column<Table, i32> = crate::Column::new("sfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const SFE_GSPSPEC_NLINES: crate::Column<SfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`SFE_GSPSPEC_NLINES`](const@SFE_GSPSPEC_NLINES).
+pub enum SfeGspspecNlines {}
+
+impl crate::ColumnSpec for SfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "sfe_gspspec_nlines";
+}
 
 /// Minimum value of \[S/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const SFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("sfe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const SFE_GSPSPEC_ULIM: crate::Column<SfeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`SFE_GSPSPEC_ULIM`](const@SFE_GSPSPEC_ULIM).
+pub enum SfeGspspecUlim {}
+
+impl crate::ColumnSpec for SfeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sfe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Sulphur \[S/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const SFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("sfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const SFE_GSPSPEC_UPPER: crate::Column<SfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`SFE_GSPSPEC_UPPER`](const@SFE_GSPSPEC_UPPER).
+pub enum SfeGspspecUpper {}
+
+impl crate::ColumnSpec for SfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sfe_gspspec_upper";
+}
 
 /// Abundance of Silicon \[Si/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const SIFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("sife_gspspec");
+///
+/// Type: `f32`
+pub const SIFE_GSPSPEC: crate::Column<SifeGspspec> = crate::Column::new();
+
+/// Identifies the column [`SIFE_GSPSPEC`](const@SIFE_GSPSPEC).
+pub enum SifeGspspec {}
+
+impl crate::ColumnSpec for SifeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sife_gspspec";
+}
 
 /// Uncertainty estimation of \[Si/Fe\] abundance determined from epoch RVS spectra using N lines of the element
 ///
 /// Unit: 'dex'
-pub const SIFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("sife_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const SIFE_GSPSPEC_LINESCATTER: crate::Column<SifeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`SIFE_GSPSPEC_LINESCATTER`](const@SIFE_GSPSPEC_LINESCATTER).
+pub enum SifeGspspecLinescatter {}
+
+impl crate::ColumnSpec for SifeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sife_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of silicon \[Si/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const SIFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("sife_gspspec_lower");
+///
+/// Type: `f32`
+pub const SIFE_GSPSPEC_LOWER: crate::Column<SifeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`SIFE_GSPSPEC_LOWER`](const@SIFE_GSPSPEC_LOWER).
+pub enum SifeGspspecLower {}
+
+impl crate::ColumnSpec for SifeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sife_gspspec_lower";
+}
 
 /// Number of lines used for \[Si/Fe\] abundance estimation from epoch RVS spectra
-pub const SIFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("sife_gspspec_nlines");
+///
+/// Type: `i32`
+pub const SIFE_GSPSPEC_NLINES: crate::Column<SifeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`SIFE_GSPSPEC_NLINES`](const@SIFE_GSPSPEC_NLINES).
+pub enum SifeGspspecNlines {}
+
+impl crate::ColumnSpec for SifeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "sife_gspspec_nlines";
+}
 
 /// Minimum value of \[Si/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const SIFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("sife_gspspec_ulim");
+///
+/// Type: `f32`
+pub const SIFE_GSPSPEC_ULIM: crate::Column<SifeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`SIFE_GSPSPEC_ULIM`](const@SIFE_GSPSPEC_ULIM).
+pub enum SifeGspspecUlim {}
+
+impl crate::ColumnSpec for SifeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sife_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of silicon \[Si/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const SIFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("sife_gspspec_upper");
+///
+/// Type: `f32`
+pub const SIFE_GSPSPEC_UPPER: crate::Column<SifeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`SIFE_GSPSPEC_UPPER`](const@SIFE_GSPSPEC_UPPER).
+pub enum SifeGspspecUpper {}
+
+impl crate::ColumnSpec for SifeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sife_gspspec_upper";
+}
 
 /// Abundance of Samarium \[Sm/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const SMFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("smfe_gspspec");
+///
+/// Type: `f32`
+pub const SMFE_GSPSPEC: crate::Column<SmfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`SMFE_GSPSPEC`](const@SMFE_GSPSPEC).
+pub enum SmfeGspspec {}
+
+impl crate::ColumnSpec for SmfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "smfe_gspspec";
+}
 
 /// Uncertainty estimation of \[Sm/Fe\] abundance using N lines of the element using epoch RVS spectra
 ///
 /// Unit: 'dex'
-pub const SMFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("smfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const SMFE_GSPSPEC_LINESCATTER: crate::Column<SmfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`SMFE_GSPSPEC_LINESCATTER`](const@SMFE_GSPSPEC_LINESCATTER).
+pub enum SmfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for SmfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "smfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Samarium \[Sm/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const SMFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("smfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const SMFE_GSPSPEC_LOWER: crate::Column<SmfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`SMFE_GSPSPEC_LOWER`](const@SMFE_GSPSPEC_LOWER).
+pub enum SmfeGspspecLower {}
+
+impl crate::ColumnSpec for SmfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "smfe_gspspec_lower";
+}
 
 /// Number of lines used for \[Sm/Fe\] abundance estimation from epoch RVS spectra
-pub const SMFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("smfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const SMFE_GSPSPEC_NLINES: crate::Column<SmfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`SMFE_GSPSPEC_NLINES`](const@SMFE_GSPSPEC_NLINES).
+pub enum SmfeGspspecNlines {}
+
+impl crate::ColumnSpec for SmfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "smfe_gspspec_nlines";
+}
 
 /// Minimum value of \[Sm/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const SMFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("smfe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const SMFE_GSPSPEC_ULIM: crate::Column<SmfeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`SMFE_GSPSPEC_ULIM`](const@SMFE_GSPSPEC_ULIM).
+pub enum SmfeGspspecUlim {}
+
+impl crate::ColumnSpec for SmfeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "smfe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Samarium \[Sm/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const SMFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("smfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const SMFE_GSPSPEC_UPPER: crate::Column<SmfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`SMFE_GSPSPEC_UPPER`](const@SMFE_GSPSPEC_UPPER).
+pub enum SmfeGspspecUpper {}
+
+impl crate::ColumnSpec for SmfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "smfe_gspspec_upper";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Abundance of Strontium \[Sr/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const SRFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("srfe_gspspec");
+///
+/// Type: `f32`
+pub const SRFE_GSPSPEC: crate::Column<SrfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`SRFE_GSPSPEC`](const@SRFE_GSPSPEC).
+pub enum SrfeGspspec {}
+
+impl crate::ColumnSpec for SrfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "srfe_gspspec";
+}
 
 /// Uncertainty estimation of \[Sr/Fe\] abundance using N lines of the element using epoch RVS spectra
 ///
 /// Unit: 'dex'
-pub const SRFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("srfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const SRFE_GSPSPEC_LINESCATTER: crate::Column<SrfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`SRFE_GSPSPEC_LINESCATTER`](const@SRFE_GSPSPEC_LINESCATTER).
+pub enum SrfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for SrfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "srfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Strontium \[Sr/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const SRFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("srfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const SRFE_GSPSPEC_LOWER: crate::Column<SrfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`SRFE_GSPSPEC_LOWER`](const@SRFE_GSPSPEC_LOWER).
+pub enum SrfeGspspecLower {}
+
+impl crate::ColumnSpec for SrfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "srfe_gspspec_lower";
+}
 
 /// Number of lines used for \[Sr/Fe\] abundance estimation from epoch RVS spectra
-pub const SRFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("srfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const SRFE_GSPSPEC_NLINES: crate::Column<SrfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`SRFE_GSPSPEC_NLINES`](const@SRFE_GSPSPEC_NLINES).
+pub enum SrfeGspspecNlines {}
+
+impl crate::ColumnSpec for SrfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "srfe_gspspec_nlines";
+}
 
 /// Minimum value of \[Sr/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const SRFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("srfe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const SRFE_GSPSPEC_ULIM: crate::Column<SrfeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`SRFE_GSPSPEC_ULIM`](const@SRFE_GSPSPEC_ULIM).
+pub enum SrfeGspspecUlim {}
+
+impl crate::ColumnSpec for SrfeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "srfe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Strontium \[Sr/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const SRFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("srfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const SRFE_GSPSPEC_UPPER: crate::Column<SrfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`SRFE_GSPSPEC_UPPER`](const@SRFE_GSPSPEC_UPPER).
+pub enum SrfeGspspecUpper {}
+
+impl crate::ColumnSpec for SrfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "srfe_gspspec_upper";
+}
 
 /// Effective temperature from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: K
-pub const TEFF_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("teff_gspspec");
+///
+/// Type: `f32`
+pub const TEFF_GSPSPEC: crate::Column<TeffGspspec> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPSPEC`](const@TEFF_GSPSPEC).
+pub enum TeffGspspec {}
+
+impl crate::ColumnSpec for TeffGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspspec";
+}
 
 /// 16th percentile of effective temperature from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: K
-pub const TEFF_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("teff_gspspec_lower");
+///
+/// Type: `f32`
+pub const TEFF_GSPSPEC_LOWER: crate::Column<TeffGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPSPEC_LOWER`](const@TEFF_GSPSPEC_LOWER).
+pub enum TeffGspspecLower {}
+
+impl crate::ColumnSpec for TeffGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspspec_lower";
+}
 
 /// 84th percentile of effective temperature from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: K
-pub const TEFF_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("teff_gspspec_upper");
+///
+/// Type: `f32`
+pub const TEFF_GSPSPEC_UPPER: crate::Column<TeffGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPSPEC_UPPER`](const@TEFF_GSPSPEC_UPPER).
+pub enum TeffGspspecUpper {}
+
+impl crate::ColumnSpec for TeffGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspspec_upper";
+}
 
 /// Abundance of Titanium \[Ti/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const TIFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("tife_gspspec");
+///
+/// Type: `f32`
+pub const TIFE_GSPSPEC: crate::Column<TifeGspspec> = crate::Column::new();
+
+/// Identifies the column [`TIFE_GSPSPEC`](const@TIFE_GSPSPEC).
+pub enum TifeGspspec {}
+
+impl crate::ColumnSpec for TifeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "tife_gspspec";
+}
 
 /// Uncertainty estimation of \[Ti/Fe\] abundance determined from epoch RVS spectra using N lines of the element
 ///
 /// Unit: 'dex'
-pub const TIFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("tife_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const TIFE_GSPSPEC_LINESCATTER: crate::Column<TifeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`TIFE_GSPSPEC_LINESCATTER`](const@TIFE_GSPSPEC_LINESCATTER).
+pub enum TifeGspspecLinescatter {}
+
+impl crate::ColumnSpec for TifeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "tife_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Titanium \[Ti/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const TIFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("tife_gspspec_lower");
+///
+/// Type: `f32`
+pub const TIFE_GSPSPEC_LOWER: crate::Column<TifeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`TIFE_GSPSPEC_LOWER`](const@TIFE_GSPSPEC_LOWER).
+pub enum TifeGspspecLower {}
+
+impl crate::ColumnSpec for TifeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "tife_gspspec_lower";
+}
 
 /// Number of lines used for \[Ti/Fe\] abundance estimation from epoch RVS spectra
-pub const TIFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("tife_gspspec_nlines");
+///
+/// Type: `i32`
+pub const TIFE_GSPSPEC_NLINES: crate::Column<TifeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`TIFE_GSPSPEC_NLINES`](const@TIFE_GSPSPEC_NLINES).
+pub enum TifeGspspecNlines {}
+
+impl crate::ColumnSpec for TifeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "tife_gspspec_nlines";
+}
 
 /// Minimum value of \[Ti/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const TIFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("tife_gspspec_ulim");
+///
+/// Type: `f32`
+pub const TIFE_GSPSPEC_ULIM: crate::Column<TifeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`TIFE_GSPSPEC_ULIM`](const@TIFE_GSPSPEC_ULIM).
+pub enum TifeGspspecUlim {}
+
+impl crate::ColumnSpec for TifeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "tife_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Titanium \[Ti/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const TIFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("tife_gspspec_upper");
+///
+/// Type: `f32`
+pub const TIFE_GSPSPEC_UPPER: crate::Column<TifeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`TIFE_GSPSPEC_UPPER`](const@TIFE_GSPSPEC_UPPER).
+pub enum TifeGspspecUpper {}
+
+impl crate::ColumnSpec for TifeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "tife_gspspec_upper";
+}
 
 /// Transit Identifier
-pub const TRANSIT_ID: crate::Column<Table, i64> = crate::Column::new("transit_id");
+///
+/// Type: `i64`
+pub const TRANSIT_ID: crate::Column<TransitId> = crate::Column::new();
+
+/// Identifies the column [`TRANSIT_ID`](const@TRANSIT_ID).
+pub enum TransitId {}
+
+impl crate::ColumnSpec for TransitId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "transit_id";
+}
 
 /// Abundance of Zirconium \[Zr/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
 ///
 /// Unit: 'dex'
-pub const ZRFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("zrfe_gspspec");
+///
+/// Type: `f32`
+pub const ZRFE_GSPSPEC: crate::Column<ZrfeGspspec> = crate::Column::new();
+
+/// Identifies the column [`ZRFE_GSPSPEC`](const@ZRFE_GSPSPEC).
+pub enum ZrfeGspspec {}
+
+impl crate::ColumnSpec for ZrfeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zrfe_gspspec";
+}
 
 /// Uncertainty estimation of \[Zr/Fe\] abundance determined from epoch RVS spectra using N lines of the element
 ///
 /// Unit: 'dex'
-pub const ZRFE_GSPSPEC_LINESCATTER: crate::Column<Table, f32> =
-    crate::Column::new("zrfe_gspspec_linescatter");
+///
+/// Type: `f32`
+pub const ZRFE_GSPSPEC_LINESCATTER: crate::Column<ZrfeGspspecLinescatter> = crate::Column::new();
+
+/// Identifies the column [`ZRFE_GSPSPEC_LINESCATTER`](const@ZRFE_GSPSPEC_LINESCATTER).
+pub enum ZrfeGspspecLinescatter {}
+
+impl crate::ColumnSpec for ZrfeGspspecLinescatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zrfe_gspspec_linescatter";
+}
 
 /// 16th percentile of the abundance of Zirconium \[Zr/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const ZRFE_GSPSPEC_LOWER: crate::Column<Table, f32> = crate::Column::new("zrfe_gspspec_lower");
+///
+/// Type: `f32`
+pub const ZRFE_GSPSPEC_LOWER: crate::Column<ZrfeGspspecLower> = crate::Column::new();
+
+/// Identifies the column [`ZRFE_GSPSPEC_LOWER`](const@ZRFE_GSPSPEC_LOWER).
+pub enum ZrfeGspspecLower {}
+
+impl crate::ColumnSpec for ZrfeGspspecLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zrfe_gspspec_lower";
+}
 
 /// Number of lines used for \[Zr/Fe\] abundance estimation from epoch RVS spectra
-pub const ZRFE_GSPSPEC_NLINES: crate::Column<Table, i32> =
-    crate::Column::new("zrfe_gspspec_nlines");
+///
+/// Type: `i32`
+pub const ZRFE_GSPSPEC_NLINES: crate::Column<ZrfeGspspecNlines> = crate::Column::new();
+
+/// Identifies the column [`ZRFE_GSPSPEC_NLINES`](const@ZRFE_GSPSPEC_NLINES).
+pub enum ZrfeGspspecNlines {}
+
+impl crate::ColumnSpec for ZrfeGspspecNlines {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "zrfe_gspspec_nlines";
+}
 
 /// Minimum value of \[Zr/Fe\] that can be measured.
 ///
 /// Unit: 'dex'
-pub const ZRFE_GSPSPEC_ULIM: crate::Column<Table, f32> = crate::Column::new("zrfe_gspspec_ulim");
+///
+/// Type: `f32`
+pub const ZRFE_GSPSPEC_ULIM: crate::Column<ZrfeGspspecUlim> = crate::Column::new();
+
+/// Identifies the column [`ZRFE_GSPSPEC_ULIM`](const@ZRFE_GSPSPEC_ULIM).
+pub enum ZrfeGspspecUlim {}
+
+impl crate::ColumnSpec for ZrfeGspspecUlim {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zrfe_gspspec_ulim";
+}
 
 /// 84th percentile of the abundance of Zirconium \[Zr/Fe\] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
 ///
 /// Unit: 'dex'
-pub const ZRFE_GSPSPEC_UPPER: crate::Column<Table, f32> = crate::Column::new("zrfe_gspspec_upper");
+///
+/// Type: `f32`
+pub const ZRFE_GSPSPEC_UPPER: crate::Column<ZrfeGspspecUpper> = crate::Column::new();
+
+/// Identifies the column [`ZRFE_GSPSPEC_UPPER`](const@ZRFE_GSPSPEC_UPPER).
+pub enum ZrfeGspspecUpper {}
+
+impl crate::ColumnSpec for ZrfeGspspecUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zrfe_gspspec_upper";
+}

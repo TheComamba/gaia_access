@@ -33,58 +33,201 @@ pub fn query() -> crate::Query<Table> {
 /// Time \[Julian Date in TCB at barycentre for FOV1 - 2455197.5\]
 ///
 /// Unit: d
-pub const BJD_FOV1: crate::Column<Table, f64> = crate::Column::new("bjd_fov1");
+///
+/// Type: `f64`
+pub const BJD_FOV1: crate::Column<BjdFov1> = crate::Column::new();
+
+/// Identifies the column [`BJD_FOV1`](const@BJD_FOV1).
+pub enum BjdFov1 {}
+
+impl crate::ColumnSpec for BjdFov1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "bjd_fov1";
+}
 
 /// Time \[Julian Date in TCB at barycentre for FOV2 - 2455197.5\]
 ///
 /// Unit: d
-pub const BJD_FOV2: crate::Column<Table, f64> = crate::Column::new("bjd_fov2");
+///
+/// Type: `f64`
+pub const BJD_FOV2: crate::Column<BjdFov2> = crate::Column::new();
+
+/// Identifies the column [`BJD_FOV2`](const@BJD_FOV2).
+pub enum BjdFov2 {}
+
+impl crate::ColumnSpec for BjdFov2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "bjd_fov2";
+}
 
 /// Declination of FOV1 centre
 ///
 /// Unit: deg
-pub const DEC_FOV1: crate::Column<Table, f32> = crate::Column::new("dec_fov1");
+///
+/// Type: `f32`
+pub const DEC_FOV1: crate::Column<DecFov1> = crate::Column::new();
+
+/// Identifies the column [`DEC_FOV1`](const@DEC_FOV1).
+pub enum DecFov1 {}
+
+impl crate::ColumnSpec for DecFov1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dec_fov1";
+}
 
 /// Declination of FOV2 centre
 ///
 /// Unit: deg
-pub const DEC_FOV2: crate::Column<Table, f32> = crate::Column::new("dec_fov2");
+///
+/// Type: `f32`
+pub const DEC_FOV2: crate::Column<DecFov2> = crate::Column::new();
+
+/// Identifies the column [`DEC_FOV2`](const@DEC_FOV2).
+pub enum DecFov2 {}
+
+impl crate::ColumnSpec for DecFov2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dec_fov2";
+}
 
 /// FOV1 HEALPix level 12
-pub const HEAL_PIX_FOV1: crate::Column<Table, i32> = crate::Column::new("heal_pix_fov1");
+///
+/// Type: `i32`
+pub const HEAL_PIX_FOV1: crate::Column<HealPixFov1> = crate::Column::new();
+
+/// Identifies the column [`HEAL_PIX_FOV1`](const@HEAL_PIX_FOV1).
+pub enum HealPixFov1 {}
+
+impl crate::ColumnSpec for HealPixFov1 {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "heal_pix_fov1";
+}
 
 /// FOV2 HEALPix level 12
-pub const HEAL_PIX_FOV2: crate::Column<Table, i32> = crate::Column::new("heal_pix_fov2");
+///
+/// Type: `i32`
+pub const HEAL_PIX_FOV2: crate::Column<HealPixFov2> = crate::Column::new();
+
+/// Identifies the column [`HEAL_PIX_FOV2`](const@HEAL_PIX_FOV2).
+pub enum HealPixFov2 {}
+
+impl crate::ColumnSpec for HealPixFov2 {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "heal_pix_fov2";
+}
 
 /// Time \[Julian Date in TCB at Gaia - 2455197.5\]
 ///
 /// Unit: d
-pub const JD_TIME: crate::Column<Table, f64> = crate::Column::new("jd_time");
+///
+/// Type: `f64`
+pub const JD_TIME: crate::Column<JdTime> = crate::Column::new();
+
+/// Identifies the column [`JD_TIME`](const@JD_TIME).
+pub enum JdTime {}
+
+impl crate::ColumnSpec for JdTime {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "jd_time";
+}
 
 /// Time at Gaia (OBMT)
 ///
 /// Unit: ns
-pub const OBMT_TIME: crate::Column<Table, i64> = crate::Column::new("obmt_time");
+///
+/// Type: `i64`
+pub const OBMT_TIME: crate::Column<ObmtTime> = crate::Column::new();
+
+/// Identifies the column [`OBMT_TIME`](const@OBMT_TIME).
+pub enum ObmtTime {}
+
+impl crate::ColumnSpec for ObmtTime {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "obmt_time";
+}
 
 /// Right Ascension of FOV1 centre
 ///
 /// Unit: deg
-pub const RA_FOV1: crate::Column<Table, f32> = crate::Column::new("ra_fov1");
+///
+/// Type: `f32`
+pub const RA_FOV1: crate::Column<RaFov1> = crate::Column::new();
+
+/// Identifies the column [`RA_FOV1`](const@RA_FOV1).
+pub enum RaFov1 {}
+
+impl crate::ColumnSpec for RaFov1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra_fov1";
+}
 
 /// Right ascension of FOV2 centre
 ///
 /// Unit: deg
-pub const RA_FOV2: crate::Column<Table, f32> = crate::Column::new("ra_fov2");
+///
+/// Type: `f32`
+pub const RA_FOV2: crate::Column<RaFov2> = crate::Column::new();
+
+/// Identifies the column [`RA_FOV2`](const@RA_FOV2).
+pub enum RaFov2 {}
+
+impl crate::ColumnSpec for RaFov2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra_fov2";
+}
 
 /// Scan position angle of FOV1
 ///
 /// Unit: deg
-pub const SCAN_ANGLE_FOV1: crate::Column<Table, f32> = crate::Column::new("scan_angle_fov1");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_FOV1: crate::Column<ScanAngleFov1> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_FOV1`](const@SCAN_ANGLE_FOV1).
+pub enum ScanAngleFov1 {}
+
+impl crate::ColumnSpec for ScanAngleFov1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_fov1";
+}
 
 /// Scan position angle of FOV2
 ///
 /// Unit: deg
-pub const SCAN_ANGLE_FOV2: crate::Column<Table, f32> = crate::Column::new("scan_angle_fov2");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE_FOV2: crate::Column<ScanAngleFov2> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE_FOV2`](const@SCAN_ANGLE_FOV2).
+pub enum ScanAngleFov2 {}
+
+impl crate::ColumnSpec for ScanAngleFov2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle_fov2";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}

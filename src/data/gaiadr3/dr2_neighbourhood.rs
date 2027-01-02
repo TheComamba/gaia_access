@@ -23,20 +23,73 @@ pub fn query() -> crate::Query<Table> {
 /// Angular distance between the two sources
 ///
 /// Unit: mas
-pub const ANGULAR_DISTANCE: crate::Column<Table, f32> = crate::Column::new("angular_distance");
+///
+/// Type: `f32`
+pub const ANGULAR_DISTANCE: crate::Column<AngularDistance> = crate::Column::new();
+
+/// Identifies the column [`ANGULAR_DISTANCE`](const@ANGULAR_DISTANCE).
+pub enum AngularDistance {}
+
+impl crate::ColumnSpec for AngularDistance {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "angular_distance";
+}
 
 /// Source identifier in Gaia DR2
-pub const DR2_SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("dr2_source_id");
+///
+/// Type: `i64`
+pub const DR2_SOURCE_ID: crate::Column<Dr2SourceId> = crate::Column::new();
+
+/// Identifies the column [`DR2_SOURCE_ID`](const@DR2_SOURCE_ID).
+pub enum Dr2SourceId {}
+
+impl crate::ColumnSpec for Dr2SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "dr2_source_id";
+}
 
 /// Source identifier in Gaia E/DR3
-pub const DR3_SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("dr3_source_id");
+///
+/// Type: `i64`
+pub const DR3_SOURCE_ID: crate::Column<Dr3SourceId> = crate::Column::new();
+
+/// Identifies the column [`DR3_SOURCE_ID`](const@DR3_SOURCE_ID).
+pub enum Dr3SourceId {}
+
+impl crate::ColumnSpec for Dr3SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "dr3_source_id";
+}
 
 /// G band magnitude difference between the sources
 ///
 /// Unit: mag
-pub const MAGNITUDE_DIFFERENCE: crate::Column<Table, f32> =
-    crate::Column::new("magnitude_difference");
+///
+/// Type: `f32`
+pub const MAGNITUDE_DIFFERENCE: crate::Column<MagnitudeDifference> = crate::Column::new();
+
+/// Identifies the column [`MAGNITUDE_DIFFERENCE`](const@MAGNITUDE_DIFFERENCE).
+pub enum MagnitudeDifference {}
+
+impl crate::ColumnSpec for MagnitudeDifference {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "magnitude_difference";
+}
 
 /// Flag indicating whether E/DR3 coordinates were proper motion corrected
-pub const PROPER_MOTION_PROPAGATION: crate::Column<Table, bool> =
-    crate::Column::new("proper_motion_propagation");
+///
+/// Type: `bool`
+pub const PROPER_MOTION_PROPAGATION: crate::Column<ProperMotionPropagation> = crate::Column::new();
+
+/// Identifies the column [`PROPER_MOTION_PROPAGATION`](const@PROPER_MOTION_PROPAGATION).
+pub enum ProperMotionPropagation {}
+
+impl crate::ColumnSpec for ProperMotionPropagation {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "proper_motion_propagation";
+}

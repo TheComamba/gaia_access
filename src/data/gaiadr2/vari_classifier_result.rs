@@ -15,16 +15,71 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Name of best class, see table VariClassifierDefinition for details of the class
-pub const BEST_CLASS_NAME: crate::Column<Table, String> = crate::Column::new("best_class_name");
+///
+/// Type: `String`
+pub const BEST_CLASS_NAME: crate::Column<BestClassName> = crate::Column::new();
+
+/// Identifies the column [`BEST_CLASS_NAME`](const@BEST_CLASS_NAME).
+pub enum BestClassName {}
+
+impl crate::ColumnSpec for BestClassName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "best_class_name";
+}
 
 /// Score of the best class
-pub const BEST_CLASS_SCORE: crate::Column<Table, f64> = crate::Column::new("best_class_score");
+///
+/// Type: `f64`
+pub const BEST_CLASS_SCORE: crate::Column<BestClassScore> = crate::Column::new();
+
+/// Identifies the column [`BEST_CLASS_SCORE`](const@BEST_CLASS_SCORE).
+pub enum BestClassScore {}
+
+impl crate::ColumnSpec for BestClassScore {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "best_class_score";
+}
 
 /// Classifier name used to produce this result, use for lookup in VariClassifierDefinition table
-pub const CLASSIFIER_NAME: crate::Column<Table, String> = crate::Column::new("classifier_name");
+///
+/// Type: `String`
+pub const CLASSIFIER_NAME: crate::Column<ClassifierName> = crate::Column::new();
+
+/// Identifies the column [`CLASSIFIER_NAME`](const@CLASSIFIER_NAME).
+pub enum ClassifierName {}
+
+impl crate::ColumnSpec for ClassifierName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classifier_name";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

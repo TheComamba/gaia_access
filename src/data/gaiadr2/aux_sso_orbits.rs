@@ -17,80 +17,289 @@ pub fn query() -> crate::Query<Table> {
 /// semimajor axis
 ///
 /// Unit: AU
-pub const A: crate::Column<Table, f64> = crate::Column::new("a");
+///
+/// Type: `f64`
+pub const A: crate::Column<A> = crate::Column::new();
+
+/// Identifies the column [`A`](const@A).
+pub enum A {}
+
+impl crate::ColumnSpec for A {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a";
+}
 
 /// current orbit uncertainty
 ///
 /// Unit: arcsec
-pub const CEU: crate::Column<Table, f64> = crate::Column::new("ceu");
+///
+/// Type: `f64`
+pub const CEU: crate::Column<Ceu> = crate::Column::new();
+
+/// Identifies the column [`CEU`](const@CEU).
+pub enum Ceu {}
+
+impl crate::ColumnSpec for Ceu {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ceu";
+}
 
 /// date of the CEU
 ///
 /// Unit: 'yyyymmdd'
-pub const CEU_EPOCH: crate::Column<Table, String> = crate::Column::new("ceu_epoch");
+///
+/// Type: `String`
+pub const CEU_EPOCH: crate::Column<CeuEpoch> = crate::Column::new();
+
+/// Identifies the column [`CEU_EPOCH`](const@CEU_EPOCH).
+pub enum CeuEpoch {}
+
+impl crate::ColumnSpec for CeuEpoch {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "ceu_epoch";
+}
 
 /// rate of change of the orbit uncertainty
 ///
 /// Unit: mas.s\*\*-1
-pub const CEU_RATE: crate::Column<Table, f64> = crate::Column::new("ceu_rate");
+///
+/// Type: `f64`
+pub const CEU_RATE: crate::Column<CeuRate> = crate::Column::new();
+
+/// Identifies the column [`CEU_RATE`](const@CEU_RATE).
+pub enum CeuRate {}
+
+impl crate::ColumnSpec for CeuRate {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ceu_rate";
+}
 
 /// object specific flags
-pub const CODE: crate::Column<Table, i32> = crate::Column::new("code");
+///
+/// Type: `i32`
+pub const CODE: crate::Column<Code> = crate::Column::new();
+
+/// Identifies the column [`CODE`](const@CODE).
+pub enum Code {}
+
+impl crate::ColumnSpec for Code {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "code";
+}
 
 /// MPC name
-pub const DESIGNATION: crate::Column<Table, String> = crate::Column::new("designation");
+///
+/// Type: `String`
+pub const DESIGNATION: crate::Column<Designation> = crate::Column::new();
+
+/// Identifies the column [`DESIGNATION`](const@DESIGNATION).
+pub enum Designation {}
+
+impl crate::ColumnSpec for Designation {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "designation";
+}
 
 /// orbit eccentricity
-pub const ECCENTRICITY: crate::Column<Table, f64> = crate::Column::new("eccentricity");
+///
+/// Type: `f64`
+pub const ECCENTRICITY: crate::Column<Eccentricity> = crate::Column::new();
+
+/// Identifies the column [`ECCENTRICITY`](const@ECCENTRICITY).
+pub enum Eccentricity {}
+
+impl crate::ColumnSpec for Eccentricity {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "eccentricity";
+}
 
 /// orbit inclination
 ///
 /// Unit: deg
-pub const INCLINATION: crate::Column<Table, f64> = crate::Column::new("inclination");
+///
+/// Type: `f64`
+pub const INCLINATION: crate::Column<Inclination> = crate::Column::new();
+
+/// Identifies the column [`INCLINATION`](const@INCLINATION).
+pub enum Inclination {}
+
+impl crate::ColumnSpec for Inclination {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "inclination";
+}
 
 /// absolute magnitude
 ///
 /// Unit: mag
-pub const MAG_H: crate::Column<Table, f64> = crate::Column::new("mag_h");
+///
+/// Type: `f64`
+pub const MAG_H: crate::Column<MagH> = crate::Column::new();
+
+/// Identifies the column [`MAG_H`](const@MAG_H).
+pub enum MagH {}
+
+impl crate::ColumnSpec for MagH {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mag_h";
+}
 
 /// longitude of ascending node
 ///
 /// Unit: deg
-pub const NODE_OMEGA: crate::Column<Table, f64> = crate::Column::new("node_omega");
+///
+/// Type: `f64`
+pub const NODE_OMEGA: crate::Column<NodeOmega> = crate::Column::new();
+
+/// Identifies the column [`NODE_OMEGA`](const@NODE_OMEGA).
+pub enum NodeOmega {}
+
+impl crate::ColumnSpec for NodeOmega {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "node_omega";
+}
 
 /// Asteroid MPC number
-pub const NUMBER_MP: crate::Column<Table, i64> = crate::Column::new("number_mp");
+///
+/// Type: `i64`
+pub const NUMBER_MP: crate::Column<NumberMp> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_MP`](const@NUMBER_MP).
+pub enum NumberMp {}
+
+impl crate::ColumnSpec for NumberMp {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "number_mp";
+}
 
 /// arc spanned by the observations
 ///
 /// Unit: d
-pub const OBS_ARC: crate::Column<Table, i64> = crate::Column::new("obs_arc");
+///
+/// Type: `i64`
+pub const OBS_ARC: crate::Column<ObsArc> = crate::Column::new();
+
+/// Identifies the column [`OBS_ARC`](const@OBS_ARC).
+pub enum ObsArc {}
+
+impl crate::ColumnSpec for ObsArc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "obs_arc";
+}
 
 /// number of observations used
-pub const OBS_NUM: crate::Column<Table, i64> = crate::Column::new("obs_num");
+///
+/// Type: `i64`
+pub const OBS_NUM: crate::Column<ObsNum> = crate::Column::new();
+
+/// Identifies the column [`OBS_NUM`](const@OBS_NUM).
+pub enum ObsNum {}
+
+impl crate::ColumnSpec for ObsNum {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "obs_num";
+}
 
 /// argument of perihelion
 ///
 /// Unit: deg
-pub const OMEGA: crate::Column<Table, f64> = crate::Column::new("omega");
+///
+/// Type: `f64`
+pub const OMEGA: crate::Column<Omega> = crate::Column::new();
+
+/// Identifies the column [`OMEGA`](const@OMEGA).
+pub enum Omega {}
+
+impl crate::ColumnSpec for Omega {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "omega";
+}
 
 /// date of orbit computation
 ///
 /// Unit: 'yyyymmdd'
-pub const ORB_DATE: crate::Column<Table, String> = crate::Column::new("orb_date");
+///
+/// Type: `String`
+pub const ORB_DATE: crate::Column<OrbDate> = crate::Column::new();
+
+/// Identifies the column [`ORB_DATE`](const@ORB_DATE).
+pub enum OrbDate {}
+
+impl crate::ColumnSpec for OrbDate {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "orb_date";
+}
 
 /// mean anomaly
 ///
 /// Unit: deg
-pub const ORB_M: crate::Column<Table, f64> = crate::Column::new("orb_m");
+///
+/// Type: `f64`
+pub const ORB_M: crate::Column<OrbM> = crate::Column::new();
+
+/// Identifies the column [`ORB_M`](const@ORB_M).
+pub enum OrbM {}
+
+impl crate::ColumnSpec for OrbM {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "orb_m";
+}
 
 /// epoch of osculation
 ///
 /// Unit: 'yyyymmdd'
-pub const OSC_EPOCH: crate::Column<Table, String> = crate::Column::new("osc_epoch");
+///
+/// Type: `String`
+pub const OSC_EPOCH: crate::Column<OscEpoch> = crate::Column::new();
+
+/// Identifies the column [`OSC_EPOCH`](const@OSC_EPOCH).
+pub enum OscEpoch {}
+
+impl crate::ColumnSpec for OscEpoch {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "osc_epoch";
+}
 
 /// slope parameter
-pub const SLOPE_G: crate::Column<Table, f64> = crate::Column::new("slope_g");
+///
+/// Type: `f64`
+pub const SLOPE_G: crate::Column<SlopeG> = crate::Column::new();
+
+/// Identifies the column [`SLOPE_G`](const@SLOPE_G).
+pub enum SlopeG {}
+
+impl crate::ColumnSpec for SlopeG {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "slope_g";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}

@@ -15,131 +15,527 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Spectral type
-pub const CLASS: crate::Column<Table, String> = crate::Column::new("class");
+///
+/// Type: `String`
+pub const CLASS: crate::Column<Class> = crate::Column::new();
+
+/// Identifies the column [`CLASS`](const@CLASS).
+pub enum Class {}
+
+impl crate::ColumnSpec for Class {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "class";
+}
 
 /// Declination from input catalog
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Fiber pointing declination
 ///
 /// Unit: deg
-pub const DEC_OBS: crate::Column<Table, f64> = crate::Column::new("dec_obs");
+///
+/// Type: `f64`
+pub const DEC_OBS: crate::Column<DecObs> = crate::Column::new();
+
+/// Identifies the column [`DEC_OBS`](const@DEC_OBS).
+pub enum DecObs {}
+
+impl crate::ColumnSpec for DecObs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec_obs";
+}
 
 /// Target designation
-pub const DESIGNATION: crate::Column<Table, String> = crate::Column::new("designation");
+///
+/// Type: `String`
+pub const DESIGNATION: crate::Column<Designation> = crate::Column::new();
+
+/// Identifies the column [`DESIGNATION`](const@DESIGNATION).
+pub enum Designation {}
+
+impl crate::ColumnSpec for Designation {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "designation";
+}
 
 /// Fiber ID of object
-pub const FIBERID: crate::Column<Table, i16> = crate::Column::new("fiberid");
+///
+/// Type: `i16`
+pub const FIBERID: crate::Column<Fiberid> = crate::Column::new();
+
+/// Identifies the column [`FIBERID`](const@FIBERID).
+pub enum Fiberid {}
+
+impl crate::ColumnSpec for Fiberid {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "fiberid";
+}
 
 /// Possible fiber problems
-pub const FIBERMASK: crate::Column<Table, i16> = crate::Column::new("fibermask");
+///
+/// Type: `i16`
+pub const FIBERMASK: crate::Column<Fibermask> = crate::Column::new();
+
+/// Identifies the column [`FIBERMASK`](const@FIBERMASK).
+pub enum Fibermask {}
+
+impl crate::ColumnSpec for Fibermask {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "fibermask";
+}
 
 /// Fiber Type of target \[Obj, Sky, F-std, Unused, PosErr, Dead\]
-pub const FIBERTYPE: crate::Column<Table, String> = crate::Column::new("fibertype");
+///
+/// Type: `String`
+pub const FIBERTYPE: crate::Column<Fibertype> = crate::Column::new();
+
+/// Identifies the column [`FIBERTYPE`](const@FIBERTYPE).
+pub enum Fibertype {}
+
+impl crate::ColumnSpec for Fibertype {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "fibertype";
+}
 
 /// For each LAMOST source, the equatorial coordinates ("ura" and "udec" in table 10) used to calculate "uid" were from which survey (Pan-STARRS, Gaia or LAMOST), "gp_id" gives the corresponding source identifier in that survey.
-pub const GP_ID: crate::Column<Table, i64> = crate::Column::new("gp_id");
+///
+/// Type: `i64`
+pub const GP_ID: crate::Column<GpId> = crate::Column::new();
+
+/// Identifies the column [`GP_ID`](const@GP_ID).
+pub enum GpId {}
+
+impl crate::ColumnSpec for GpId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "gp_id";
+}
 
 /// Local modified Julian day
 ///
 /// Unit: d
-pub const LMJD: crate::Column<Table, i32> = crate::Column::new("lmjd");
+///
+/// Type: `i32`
+pub const LMJD: crate::Column<Lmjd> = crate::Column::new();
+
+/// Identifies the column [`LMJD`](const@LMJD).
+pub enum Lmjd {}
+
+impl crate::ColumnSpec for Lmjd {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "lmjd";
+}
 
 /// Pan-STARRS g band magnitude
-pub const MAG_PS_G: crate::Column<Table, f64> = crate::Column::new("mag_ps_g");
+///
+/// Type: `f64`
+pub const MAG_PS_G: crate::Column<MagPsG> = crate::Column::new();
+
+/// Identifies the column [`MAG_PS_G`](const@MAG_PS_G).
+pub enum MagPsG {}
+
+impl crate::ColumnSpec for MagPsG {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mag_ps_g";
+}
 
 /// Pan-STARRS i band magnitude
 ///
 /// Unit: mag
-pub const MAG_PS_I: crate::Column<Table, f64> = crate::Column::new("mag_ps_i");
+///
+/// Type: `f64`
+pub const MAG_PS_I: crate::Column<MagPsI> = crate::Column::new();
+
+/// Identifies the column [`MAG_PS_I`](const@MAG_PS_I).
+pub enum MagPsI {}
+
+impl crate::ColumnSpec for MagPsI {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mag_ps_i";
+}
 
 /// Pan-STARRS r band magnitude
 ///
 /// Unit: mag
-pub const MAG_PS_R: crate::Column<Table, f64> = crate::Column::new("mag_ps_r");
+///
+/// Type: `f64`
+pub const MAG_PS_R: crate::Column<MagPsR> = crate::Column::new();
+
+/// Identifies the column [`MAG_PS_R`](const@MAG_PS_R).
+pub enum MagPsR {}
+
+impl crate::ColumnSpec for MagPsR {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mag_ps_r";
+}
 
 /// Pan-STARRS y band magnitude
 ///
 /// Unit: mag
-pub const MAG_PS_Y: crate::Column<Table, f64> = crate::Column::new("mag_ps_y");
+///
+/// Type: `f64`
+pub const MAG_PS_Y: crate::Column<MagPsY> = crate::Column::new();
+
+/// Identifies the column [`MAG_PS_Y`](const@MAG_PS_Y).
+pub enum MagPsY {}
+
+impl crate::ColumnSpec for MagPsY {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mag_ps_y";
+}
 
 /// Pan-STARRS z band magnitude
 ///
 /// Unit: mag
-pub const MAG_PS_Z: crate::Column<Table, f64> = crate::Column::new("mag_ps_z");
+///
+/// Type: `f64`
+pub const MAG_PS_Z: crate::Column<MagPsZ> = crate::Column::new();
+
+/// Identifies the column [`MAG_PS_Z`](const@MAG_PS_Z).
+pub enum MagPsZ {}
+
+impl crate::ColumnSpec for MagPsZ {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mag_ps_z";
+}
 
 /// Modified Julian Day
 ///
 /// Unit: d
-pub const MJD: crate::Column<Table, i32> = crate::Column::new("mjd");
+///
+/// Type: `i32`
+pub const MJD: crate::Column<Mjd> = crate::Column::new();
+
+/// Identifies the column [`MJD`](const@MJD).
+pub enum Mjd {}
+
+impl crate::ColumnSpec for Mjd {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "mjd";
+}
 
 /// Target Observation Date
-pub const OBSDATE: crate::Column<Table, String> = crate::Column::new("obsdate");
+///
+/// Type: `String`
+pub const OBSDATE: crate::Column<Obsdate> = crate::Column::new();
+
+/// Identifies the column [`OBSDATE`](const@OBSDATE).
+pub enum Obsdate {}
+
+impl crate::ColumnSpec for Obsdate {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "obsdate";
+}
 
 /// Unique Spectra ID
-pub const OBSID: crate::Column<Table, i32> = crate::Column::new("obsid");
+///
+/// Type: `i32`
+pub const OBSID: crate::Column<Obsid> = crate::Column::new();
+
+/// Identifies the column [`OBSID`](const@OBSID).
+pub enum Obsid {}
+
+impl crate::ColumnSpec for Obsid {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "obsid";
+}
 
 /// Whether there is a fiber offset during observation
-pub const OFFSETS: crate::Column<Table, i16> = crate::Column::new("offsets");
+///
+/// Type: `i16`
+pub const OFFSETS: crate::Column<Offsets> = crate::Column::new();
+
+/// Identifies the column [`OFFSETS`](const@OFFSETS).
+pub enum Offsets {}
+
+impl crate::ColumnSpec for Offsets {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "offsets";
+}
 
 /// If the "offsets" field is true, "offsets_v" gives the offset distance from the target’s coordinator in input catalog
 ///
 /// Unit: arcsec
-pub const OFFSETS_V: crate::Column<Table, f64> = crate::Column::new("offsets_v");
+///
+/// Type: `f64`
+pub const OFFSETS_V: crate::Column<OffsetsV> = crate::Column::new();
+
+/// Identifies the column [`OFFSETS_V`](const@OFFSETS_V).
+pub enum OffsetsV {}
+
+impl crate::ColumnSpec for OffsetsV {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "offsets_v";
+}
 
 /// Plan Name
-pub const PLANID: crate::Column<Table, String> = crate::Column::new("planid");
+///
+/// Type: `String`
+pub const PLANID: crate::Column<Planid> = crate::Column::new();
+
+/// Identifies the column [`PLANID`](const@PLANID).
+pub enum Planid {}
+
+impl crate::ColumnSpec for Planid {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "planid";
+}
 
 /// The column `postcard_url`. (No further description available)
-pub const POSTCARD_URL: crate::Column<Table, String> = crate::Column::new("postcard_url");
+///
+/// Type: `String`
+pub const POSTCARD_URL: crate::Column<PostcardUrl> = crate::Column::new();
+
+/// Identifies the column [`POSTCARD_URL`](const@POSTCARD_URL).
+pub enum PostcardUrl {}
+
+impl crate::ColumnSpec for PostcardUrl {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "postcard_url";
+}
 
 /// The column `product_url`. (No further description available)
-pub const PRODUCT_URL: crate::Column<Table, String> = crate::Column::new("product_url");
+///
+/// Type: `String`
+pub const PRODUCT_URL: crate::Column<ProductUrl> = crate::Column::new();
+
+/// Identifies the column [`PRODUCT_URL`](const@PRODUCT_URL).
+pub enum ProductUrl {}
+
+impl crate::ColumnSpec for ProductUrl {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "product_url";
+}
 
 /// The objID in the Pan-STARRS catalog
-pub const PS_ID: crate::Column<Table, i64> = crate::Column::new("ps_id");
+///
+/// Type: `i64`
+pub const PS_ID: crate::Column<PsId> = crate::Column::new();
+
+/// Identifies the column [`PS_ID`](const@PS_ID).
+pub enum PsId {}
+
+impl crate::ColumnSpec for PsId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "ps_id";
+}
 
 /// Right Ascension from input catalog
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Fiber pointing right ascension
 ///
 /// Unit: deg
-pub const RA_OBS: crate::Column<Table, f64> = crate::Column::new("ra_obs");
+///
+/// Type: `f64`
+pub const RA_OBS: crate::Column<RaObs> = crate::Column::new();
+
+/// Identifies the column [`RA_OBS`](const@RA_OBS).
+pub enum RaObs {}
+
+impl crate::ColumnSpec for RaObs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_obs";
+}
 
 /// Signal-to-noise ratio of g filter
-pub const SNRG: crate::Column<Table, f64> = crate::Column::new("snrg");
+///
+/// Type: `f64`
+pub const SNRG: crate::Column<Snrg> = crate::Column::new();
+
+/// Identifies the column [`SNRG`](const@SNRG).
+pub enum Snrg {}
+
+impl crate::ColumnSpec for Snrg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "snrg";
+}
 
 /// Signal-to-noise ratio of i filter
-pub const SNRI: crate::Column<Table, f64> = crate::Column::new("snri");
+///
+/// Type: `f64`
+pub const SNRI: crate::Column<Snri> = crate::Column::new();
+
+/// Identifies the column [`SNRI`](const@SNRI).
+pub enum Snri {}
+
+impl crate::ColumnSpec for Snri {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "snri";
+}
 
 /// Signal-to-noise ratio of r filter
-pub const SNRR: crate::Column<Table, f64> = crate::Column::new("snrr");
+///
+/// Type: `f64`
+pub const SNRR: crate::Column<Snrr> = crate::Column::new();
+
+/// Identifies the column [`SNRR`](const@SNRR).
+pub enum Snrr {}
+
+impl crate::ColumnSpec for Snrr {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "snrr";
+}
 
 /// Signal-to-noise ratio of u filter
-pub const SNRU: crate::Column<Table, f64> = crate::Column::new("snru");
+///
+/// Type: `f64`
+pub const SNRU: crate::Column<Snru> = crate::Column::new();
+
+/// Identifies the column [`SNRU`](const@SNRU).
+pub enum Snru {}
+
+impl crate::ColumnSpec for Snru {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "snru";
+}
 
 /// Signal-to-noise ratio of z filter
-pub const SNRZ: crate::Column<Table, f64> = crate::Column::new("snrz");
+///
+/// Type: `f64`
+pub const SNRZ: crate::Column<Snrz> = crate::Column::new();
+
+/// Identifies the column [`SNRZ`](const@SNRZ).
+pub enum Snrz {}
+
+impl crate::ColumnSpec for Snrz {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "snrz";
+}
 
 /// Spectrograph ID
-pub const SPID: crate::Column<Table, i16> = crate::Column::new("spid");
+///
+/// Type: `i16`
+pub const SPID: crate::Column<Spid> = crate::Column::new();
+
+/// Identifies the column [`SPID`](const@SPID).
+pub enum Spid {}
+
+impl crate::ColumnSpec for Spid {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "spid";
+}
 
 /// Stellar spectral type
-pub const SUBCLASS: crate::Column<Table, String> = crate::Column::new("subclass");
+///
+/// Type: `String`
+pub const SUBCLASS: crate::Column<Subclass> = crate::Column::new();
+
+/// Identifies the column [`SUBCLASS`](const@SUBCLASS).
+pub enum Subclass {}
+
+impl crate::ColumnSpec for Subclass {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "subclass";
+}
 
 /// Unique source identifier calculated with the "ura" and "udec" in table 10
-pub const UID: crate::Column<Table, String> = crate::Column::new("uid");
+///
+/// Type: `String`
+pub const UID: crate::Column<Uid> = crate::Column::new();
+
+/// Identifies the column [`UID`](const@UID).
+pub enum Uid {}
+
+impl crate::ColumnSpec for Uid {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "uid";
+}
 
 /// It has two values of 0 and 1, 1 represents the FITS file provides the normalized spectrum, and 0 means it does not. The normalized flux is in the data array of extension 1.
-pub const WITH_NORM_FLUX: crate::Column<Table, i16> = crate::Column::new("with_norm_flux");
+///
+/// Type: `i16`
+pub const WITH_NORM_FLUX: crate::Column<WithNormFlux> = crate::Column::new();
+
+/// Identifies the column [`WITH_NORM_FLUX`](const@WITH_NORM_FLUX).
+pub enum WithNormFlux {}
+
+impl crate::ColumnSpec for WithNormFlux {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "with_norm_flux";
+}
 
 /// Redshift
-pub const Z: crate::Column<Table, f64> = crate::Column::new("z");
+///
+/// Type: `f64`
+pub const Z: crate::Column<Z> = crate::Column::new();
+
+/// Identifies the column [`Z`](const@Z).
+pub enum Z {}
+
+impl crate::ColumnSpec for Z {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "z";
+}
 
 /// Redshift uncertainty
-pub const Z_ERR: crate::Column<Table, f64> = crate::Column::new("z_err");
+///
+/// Type: `f64`
+pub const Z_ERR: crate::Column<ZErr> = crate::Column::new();
+
+/// Identifies the column [`Z_ERR`](const@Z_ERR).
+pub enum ZErr {}
+
+impl crate::ColumnSpec for ZErr {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "z_err";
+}

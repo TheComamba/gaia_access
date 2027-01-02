@@ -17,28 +17,103 @@ pub fn query() -> crate::Query<Table> {
 /// Barycentric radial velocity
 ///
 /// Unit: km.s\*\*-1
-pub const RADIAL_VELOCITY: crate::Column<Table, f64> = crate::Column::new("radial_velocity");
+///
+/// Type: `f64`
+pub const RADIAL_VELOCITY: crate::Column<RadialVelocity> = crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY`](const@RADIAL_VELOCITY).
+pub enum RadialVelocity {}
+
+impl crate::ColumnSpec for RadialVelocity {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "radial_velocity";
+}
 
 /// Barycentric radial velocity error
 ///
 /// Unit: km.s\*\*-1
-pub const RADIAL_VELOCITY_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("radial_velocity_error");
+///
+/// Type: `f64`
+pub const RADIAL_VELOCITY_ERROR: crate::Column<RadialVelocityError> = crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY_ERROR`](const@RADIAL_VELOCITY_ERROR).
+pub enum RadialVelocityError {}
+
+impl crate::ColumnSpec for RadialVelocityError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "radial_velocity_error";
+}
 
 /// Rejected by DPAC variability processing (or variability analysis)
-pub const REJECTED_BY_VARIABILITY: crate::Column<Table, bool> =
-    crate::Column::new("rejected_by_variability");
+///
+/// Type: `bool`
+pub const REJECTED_BY_VARIABILITY: crate::Column<RejectedByVariability> = crate::Column::new();
+
+/// Identifies the column [`REJECTED_BY_VARIABILITY`](const@REJECTED_BY_VARIABILITY).
+pub enum RejectedByVariability {}
+
+impl crate::ColumnSpec for RejectedByVariability {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "rejected_by_variability";
+}
 
 /// Observing time of the transit
 ///
 /// Unit: d
-pub const RV_OBS_TIME: crate::Column<Table, f64> = crate::Column::new("rv_obs_time");
+///
+/// Type: `f64`
+pub const RV_OBS_TIME: crate::Column<RvObsTime> = crate::Column::new();
+
+/// Identifies the column [`RV_OBS_TIME`](const@RV_OBS_TIME).
+pub enum RvObsTime {}
+
+impl crate::ColumnSpec for RvObsTime {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "rv_obs_time";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier (unique within a particular Data Release)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Transit unique identifier
-pub const TRANSIT_ID: crate::Column<Table, i64> = crate::Column::new("transit_id");
+///
+/// Type: `i64`
+pub const TRANSIT_ID: crate::Column<TransitId> = crate::Column::new();
+
+/// Identifies the column [`TRANSIT_ID`](const@TRANSIT_ID).
+pub enum TransitId {}
+
+impl crate::ColumnSpec for TransitId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "transit_id";
+}

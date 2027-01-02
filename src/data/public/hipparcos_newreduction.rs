@@ -17,100 +17,342 @@ pub fn query() -> crate::Query<Table> {
 /// Colour index
 ///
 /// Unit: mag
-pub const B_V: crate::Column<Table, f64> = crate::Column::new("b_v");
+///
+/// Type: `f64`
+pub const B_V: crate::Column<BV> = crate::Column::new();
+
+/// Identifies the column [`B_V`](const@B_V).
+pub enum BV {}
+
+impl crate::ColumnSpec for BV {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "b_v";
+}
 
 /// Declination in ICRS, Ep=1991.25
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Declination in ICRS, Ep=1991.25
 ///
 /// Unit: rad
-pub const DE_RAD: crate::Column<Table, f64> = crate::Column::new("de_rad");
+///
+/// Type: `f64`
+pub const DE_RAD: crate::Column<DeRad> = crate::Column::new();
+
+/// Identifies the column [`DE_RAD`](const@DE_RAD).
+pub enum DeRad {}
+
+impl crate::ColumnSpec for DeRad {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "de_rad";
+}
 
 /// Formal error on colour index
 ///
 /// Unit: mag
-pub const E_B_V: crate::Column<Table, f64> = crate::Column::new("e_b_v");
+///
+/// Type: `f64`
+pub const E_B_V: crate::Column<EBV> = crate::Column::new();
+
+/// Identifies the column [`E_B_V`](const@E_B_V).
+pub enum EBV {}
+
+impl crate::ColumnSpec for EBV {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_b_v";
+}
 
 /// Formal error on DErad
 ///
 /// Unit: mas
-pub const E_DE_RAD: crate::Column<Table, f64> = crate::Column::new("e_de_rad");
+///
+/// Type: `f64`
+pub const E_DE_RAD: crate::Column<EDeRad> = crate::Column::new();
+
+/// Identifies the column [`E_DE_RAD`](const@E_DE_RAD).
+pub enum EDeRad {}
+
+impl crate::ColumnSpec for EDeRad {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_de_rad";
+}
 
 /// Error on mean Hpmag
 ///
 /// Unit: mag
-pub const E_HP_MAG: crate::Column<Table, f64> = crate::Column::new("e_hp_mag");
+///
+/// Type: `f64`
+pub const E_HP_MAG: crate::Column<EHpMag> = crate::Column::new();
+
+/// Identifies the column [`E_HP_MAG`](const@E_HP_MAG).
+pub enum EHpMag {}
+
+impl crate::ColumnSpec for EHpMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_hp_mag";
+}
 
 /// Formal error on Plx
 ///
 /// Unit: mas
-pub const E_PLX: crate::Column<Table, f64> = crate::Column::new("e_plx");
+///
+/// Type: `f64`
+pub const E_PLX: crate::Column<EPlx> = crate::Column::new();
+
+/// Identifies the column [`E_PLX`](const@E_PLX).
+pub enum EPlx {}
+
+impl crate::ColumnSpec for EPlx {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_plx";
+}
 
 /// Formal error on pmDE
 ///
 /// Unit: mas.yr\*\*-1
-pub const E_PM_DE: crate::Column<Table, f64> = crate::Column::new("e_pm_de");
+///
+/// Type: `f64`
+pub const E_PM_DE: crate::Column<EPmDe> = crate::Column::new();
+
+/// Identifies the column [`E_PM_DE`](const@E_PM_DE).
+pub enum EPmDe {}
+
+impl crate::ColumnSpec for EPmDe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_pm_de";
+}
 
 /// Formal error on pmRA
 ///
 /// Unit: mas.yr\*\*-1
-pub const E_PM_RA: crate::Column<Table, f64> = crate::Column::new("e_pm_ra");
+///
+/// Type: `f64`
+pub const E_PM_RA: crate::Column<EPmRa> = crate::Column::new();
+
+/// Identifies the column [`E_PM_RA`](const@E_PM_RA).
+pub enum EPmRa {}
+
+impl crate::ColumnSpec for EPmRa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_pm_ra";
+}
 
 /// Formal error on RArad
 ///
 /// Unit: mas
-pub const E_RA_RAD: crate::Column<Table, f64> = crate::Column::new("e_ra_rad");
+///
+/// Type: `f64`
+pub const E_RA_RAD: crate::Column<ERaRad> = crate::Column::new();
+
+/// Identifies the column [`E_RA_RAD`](const@E_RA_RAD).
+pub enum ERaRad {}
+
+impl crate::ColumnSpec for ERaRad {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_ra_rad";
+}
 
 /// Percentage rejected data
-pub const F1: crate::Column<Table, i32> = crate::Column::new("f1");
+///
+/// Type: `i32`
+pub const F1: crate::Column<F1> = crate::Column::new();
+
+/// Identifies the column [`F1`](const@F1).
+pub enum F1 {}
+
+impl crate::ColumnSpec for F1 {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "f1";
+}
 
 /// Goodness of fit
-pub const F2: crate::Column<Table, f64> = crate::Column::new("f2");
+///
+/// Type: `f64`
+pub const F2: crate::Column<F2> = crate::Column::new();
+
+/// Identifies the column [`F2`](const@F2).
+pub enum F2 {}
+
+impl crate::ColumnSpec for F2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "f2";
+}
 
 /// Hipparcos identifier
-pub const HIP: crate::Column<Table, i32> = crate::Column::new("hip");
+///
+/// Type: `i32`
+pub const HIP: crate::Column<Hip> = crate::Column::new();
+
+/// Identifies the column [`HIP`](const@HIP).
+pub enum Hip {}
+
+impl crate::ColumnSpec for Hip {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "hip";
+}
 
 /// Hipparcos magnitude
 ///
 /// Unit: mag
-pub const HP_MAG: crate::Column<Table, f64> = crate::Column::new("hp_mag");
+///
+/// Type: `f64`
+pub const HP_MAG: crate::Column<HpMag> = crate::Column::new();
+
+/// Identifies the column [`HP_MAG`](const@HP_MAG).
+pub enum HpMag {}
+
+impl crate::ColumnSpec for HpMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "hp_mag";
+}
 
 /// Entry in one of the suppl.catalogues
-pub const IC: crate::Column<Table, i32> = crate::Column::new("ic");
+///
+/// Type: `i32`
+pub const IC: crate::Column<Ic> = crate::Column::new();
+
+/// Identifies the column [`IC`](const@IC).
+pub enum Ic {}
+
+impl crate::ColumnSpec for Ic {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "ic";
+}
 
 /// Number of components
-pub const NC: crate::Column<Table, i32> = crate::Column::new("nc");
+///
+/// Type: `i32`
+pub const NC: crate::Column<Nc> = crate::Column::new();
+
+/// Identifies the column [`NC`](const@NC).
+pub enum Nc {}
+
+impl crate::ColumnSpec for Nc {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "nc";
+}
 
 /// Number of field transits used
-pub const NTR: crate::Column<Table, i32> = crate::Column::new("ntr");
+///
+/// Type: `i32`
+pub const NTR: crate::Column<Ntr> = crate::Column::new();
+
+/// Identifies the column [`NTR`](const@NTR).
+pub enum Ntr {}
+
+impl crate::ColumnSpec for Ntr {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "ntr";
+}
 
 /// Parallax
 ///
 /// Unit: mas
-pub const PLX: crate::Column<Table, f64> = crate::Column::new("plx");
+///
+/// Type: `f64`
+pub const PLX: crate::Column<Plx> = crate::Column::new();
+
+/// Identifies the column [`PLX`](const@PLX).
+pub enum Plx {}
+
+impl crate::ColumnSpec for Plx {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "plx";
+}
 
 /// Proper motion in Declination
 ///
 /// Unit: mas.yr\*\*-1
-pub const PM_DE: crate::Column<Table, f64> = crate::Column::new("pm_de");
+///
+/// Type: `f64`
+pub const PM_DE: crate::Column<PmDe> = crate::Column::new();
+
+/// Identifies the column [`PM_DE`](const@PM_DE).
+pub enum PmDe {}
+
+impl crate::ColumnSpec for PmDe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pm_de";
+}
 
 /// Proper motion in Right Ascension
 ///
 /// Unit: mas.yr\*\*-1
-pub const PM_RA: crate::Column<Table, f64> = crate::Column::new("pm_ra");
+///
+/// Type: `f64`
+pub const PM_RA: crate::Column<PmRa> = crate::Column::new();
+
+/// Identifies the column [`PM_RA`](const@PM_RA).
+pub enum PmRa {}
+
+impl crate::ColumnSpec for PmRa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pm_ra";
+}
 
 /// Right Ascension in ICRS, Ep=1991.25
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Right Ascension in ICRS, Ep=1991.25
 ///
 /// Unit: rad
-pub const RA_RAD: crate::Column<Table, f64> = crate::Column::new("ra_rad");
+///
+/// Type: `f64`
+pub const RA_RAD: crate::Column<RaRad> = crate::Column::new();
+
+/// Identifies the column [`RA_RAD`](const@RA_RAD).
+pub enum RaRad {}
+
+impl crate::ColumnSpec for RaRad {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_rad";
+}
 
 /// \[0,159\] Solution type new reduction
 ///
@@ -119,100 +361,331 @@ pub const RA_RAD: crate::Column<Table, f64> = crate::Column::new("ra_rad");
 /// - s describes the type of solution adopted: 1 = stochastic solution (dispersion is given in the 'var' column) 3 = VIM solution (additional parameters in file hipvim.dat) 5 = 5-parameter solution (this file) 7 = 7-parameter solution (additional parameters in hip7p.dat) 9 = 9-parameter solution (additional parameters in hip9p.dat)
 ///
 /// - d describes peculiarities, as a combination of values: 0 = single star 1 = double star 2 = variable in the system with amplitude \> 0.2mag 4 = astrometry refers to the photocenter 8 = measurements concern the secondary (fainter) in the double system
-pub const SN: crate::Column<Table, i32> = crate::Column::new("sn");
+///
+/// Type: `i32`
+pub const SN: crate::Column<Sn> = crate::Column::new();
+
+/// Identifies the column [`SN`](const@SN).
+pub enum Sn {}
+
+impl crate::ColumnSpec for Sn {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "sn";
+}
 
 /// \[0,5\] Solution type old reduction
 ///
 /// as follows: 0 = standard 5-parameter solution 1 = 7- or 9-parameter solution 2 = stochastic solution 3 = double and multiple stars 4 = orbital binary as resolved in the published catalog 5 = VIM (variability-induced mover) solution
-pub const SO: crate::Column<Table, i32> = crate::Column::new("so");
+///
+/// Type: `i32`
+pub const SO: crate::Column<So> = crate::Column::new();
+
+/// Identifies the column [`SO`](const@SO).
+pub enum So {}
+
+impl crate::ColumnSpec for So {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "so";
+}
 
 /// Scatter of Hpmag
 ///
 /// Unit: mag
-pub const S_HP: crate::Column<Table, f64> = crate::Column::new("s_hp");
+///
+/// Type: `f64`
+pub const S_HP: crate::Column<SHp> = crate::Column::new();
+
+/// Identifies the column [`S_HP`](const@S_HP).
+pub enum SHp {}
+
+impl crate::ColumnSpec for SHp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "s_hp";
+}
 
 /// Upper-triangular weight matrix element 1
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U1: crate::Column<Table, f64> = crate::Column::new("u1");
+///
+/// Type: `f64`
+pub const U1: crate::Column<U1> = crate::Column::new();
+
+/// Identifies the column [`U1`](const@U1).
+pub enum U1 {}
+
+impl crate::ColumnSpec for U1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u1";
+}
 
 /// Upper-triangular weight matrix element 10
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U10: crate::Column<Table, f64> = crate::Column::new("u10");
+///
+/// Type: `f64`
+pub const U10: crate::Column<U10> = crate::Column::new();
+
+/// Identifies the column [`U10`](const@U10).
+pub enum U10 {}
+
+impl crate::ColumnSpec for U10 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u10";
+}
 
 /// Upper-triangular weight matrix element 11
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U11: crate::Column<Table, f64> = crate::Column::new("u11");
+///
+/// Type: `f64`
+pub const U11: crate::Column<U11> = crate::Column::new();
+
+/// Identifies the column [`U11`](const@U11).
+pub enum U11 {}
+
+impl crate::ColumnSpec for U11 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u11";
+}
 
 /// Upper-triangular weight matrix element 12
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U12: crate::Column<Table, f64> = crate::Column::new("u12");
+///
+/// Type: `f64`
+pub const U12: crate::Column<U12> = crate::Column::new();
+
+/// Identifies the column [`U12`](const@U12).
+pub enum U12 {}
+
+impl crate::ColumnSpec for U12 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u12";
+}
 
 /// Upper-triangular weight matrix element 13
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U13: crate::Column<Table, f64> = crate::Column::new("u13");
+///
+/// Type: `f64`
+pub const U13: crate::Column<U13> = crate::Column::new();
+
+/// Identifies the column [`U13`](const@U13).
+pub enum U13 {}
+
+impl crate::ColumnSpec for U13 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u13";
+}
 
 /// Upper-triangular weight matrix element 14
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U14: crate::Column<Table, f64> = crate::Column::new("u14");
+///
+/// Type: `f64`
+pub const U14: crate::Column<U14> = crate::Column::new();
+
+/// Identifies the column [`U14`](const@U14).
+pub enum U14 {}
+
+impl crate::ColumnSpec for U14 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u14";
+}
 
 /// Upper-triangular weight matrix element 15
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U15: crate::Column<Table, f64> = crate::Column::new("u15");
+///
+/// Type: `f64`
+pub const U15: crate::Column<U15> = crate::Column::new();
+
+/// Identifies the column [`U15`](const@U15).
+pub enum U15 {}
+
+impl crate::ColumnSpec for U15 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u15";
+}
 
 /// Upper-triangular weight matrix element 2
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U2: crate::Column<Table, f64> = crate::Column::new("u2");
+///
+/// Type: `f64`
+pub const U2: crate::Column<U2> = crate::Column::new();
+
+/// Identifies the column [`U2`](const@U2).
+pub enum U2 {}
+
+impl crate::ColumnSpec for U2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u2";
+}
 
 /// Upper-triangular weight matrix element 3
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U3: crate::Column<Table, f64> = crate::Column::new("u3");
+///
+/// Type: `f64`
+pub const U3: crate::Column<U3> = crate::Column::new();
+
+/// Identifies the column [`U3`](const@U3).
+pub enum U3 {}
+
+impl crate::ColumnSpec for U3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u3";
+}
 
 /// Upper-triangular weight matrix element 4
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U4: crate::Column<Table, f64> = crate::Column::new("u4");
+///
+/// Type: `f64`
+pub const U4: crate::Column<U4> = crate::Column::new();
+
+/// Identifies the column [`U4`](const@U4).
+pub enum U4 {}
+
+impl crate::ColumnSpec for U4 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u4";
+}
 
 /// Upper-triangular weight matrix element 5
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U5: crate::Column<Table, f64> = crate::Column::new("u5");
+///
+/// Type: `f64`
+pub const U5: crate::Column<U5> = crate::Column::new();
+
+/// Identifies the column [`U5`](const@U5).
+pub enum U5 {}
+
+impl crate::ColumnSpec for U5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u5";
+}
 
 /// Upper-triangular weight matrix element 6
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U6: crate::Column<Table, f64> = crate::Column::new("u6");
+///
+/// Type: `f64`
+pub const U6: crate::Column<U6> = crate::Column::new();
+
+/// Identifies the column [`U6`](const@U6).
+pub enum U6 {}
+
+impl crate::ColumnSpec for U6 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u6";
+}
 
 /// Upper-triangular weight matrix element 7
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U7: crate::Column<Table, f64> = crate::Column::new("u7");
+///
+/// Type: `f64`
+pub const U7: crate::Column<U7> = crate::Column::new();
+
+/// Identifies the column [`U7`](const@U7).
+pub enum U7 {}
+
+impl crate::ColumnSpec for U7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u7";
+}
 
 /// Upper-triangular weight matrix element 8
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U8: crate::Column<Table, f64> = crate::Column::new("u8");
+///
+/// Type: `f64`
+pub const U8: crate::Column<U8> = crate::Column::new();
+
+/// Identifies the column [`U8`](const@U8).
+pub enum U8 {}
+
+impl crate::ColumnSpec for U8 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u8";
+}
 
 /// Upper-triangular weight matrix element 9
 ///
 /// The upper-triangular weight matrix U is related to the covariance matrix C by C-1 = ∼U U (∼U represents transposed U) The elements Ui forming the upper triangular matrix are stored as ± -+ \| (1) (2) (4) (7) (11) \| \| 0 (3) (5) (8) (12) \| \| 0 0 (6) (9) (13) \| \| 0 0 0 (10) (14) \| \| 0 0 0 0 (15) \| ± -+ on the astrometric parameters RA, Dec, plx, pmRA, pmDE, and derivatives of proper motions for 7- and 9-parameter solutions.
-pub const U9: crate::Column<Table, f64> = crate::Column::new("u9");
+///
+/// Type: `f64`
+pub const U9: crate::Column<U9> = crate::Column::new();
+
+/// Identifies the column [`U9`](const@U9).
+pub enum U9 {}
+
+impl crate::ColumnSpec for U9 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u9";
+}
 
 /// \[0,2\] Reference to variability annex
-pub const VA: crate::Column<Table, i32> = crate::Column::new("va");
+///
+/// Type: `i32`
+pub const VA: crate::Column<Va> = crate::Column::new();
+
+/// Identifies the column [`VA`](const@VA).
+pub enum Va {}
+
+impl crate::ColumnSpec for Va {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "va";
+}
 
 /// Cosmic dispersion added (stochastic solution)
-pub const VAR: crate::Column<Table, f64> = crate::Column::new("var");
+///
+/// Type: `f64`
+pub const VAR: crate::Column<Var> = crate::Column::new();
+
+/// Identifies the column [`VAR`](const@VAR).
+pub enum Var {}
+
+impl crate::ColumnSpec for Var {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "var";
+}
 
 /// V-I colour index
 ///
 /// Unit: mag
-pub const V_I: crate::Column<Table, f64> = crate::Column::new("v_i");
+///
+/// Type: `f64`
+pub const V_I: crate::Column<VI> = crate::Column::new();
+
+/// Identifies the column [`V_I`](const@V_I).
+pub enum VI {}
+
+impl crate::ColumnSpec for VI {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "v_i";
+}

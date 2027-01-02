@@ -15,96 +15,389 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Anderson-Darling statistical test
-pub const ANDERSON_DARLING: crate::Column<Table, f32> = crate::Column::new("anderson_darling");
+///
+/// Type: `f32`
+pub const ANDERSON_DARLING: crate::Column<AndersonDarling> = crate::Column::new();
+
+/// Identifies the column [`ANDERSON_DARLING`](const@ANDERSON_DARLING).
+pub enum AndersonDarling {}
+
+impl crate::ColumnSpec for AndersonDarling {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "anderson_darling";
+}
 
 /// Percentage of points beyond one standard deviation from the magnitude weighted mean
-pub const BEYOND1STD: crate::Column<Table, f32> = crate::Column::new("beyond1std");
+///
+/// Type: `f32`
+pub const BEYOND1STD: crate::Column<Beyond1std> = crate::Column::new();
+
+/// Identifies the column [`BEYOND1STD`](const@BEYOND1STD).
+pub enum Beyond1std {}
+
+impl crate::ColumnSpec for Beyond1std {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "beyond1std";
+}
 
 /// Powerful index for quantifying variability
-pub const ETA_E: crate::Column<Table, f32> = crate::Column::new("eta_e");
+///
+/// Type: `f32`
+pub const ETA_E: crate::Column<EtaE> = crate::Column::new();
+
+/// Identifies the column [`ETA_E`](const@ETA_E).
+pub enum EtaE {}
+
+impl crate::ColumnSpec for EtaE {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "eta_e";
+}
 
 /// Fractional variability in the G band
-pub const FRACTIONAL_VARIABILITY_G: crate::Column<Table, f32> =
-    crate::Column::new("fractional_variability_g");
+///
+/// Type: `f32`
+pub const FRACTIONAL_VARIABILITY_G: crate::Column<FractionalVariabilityG> = crate::Column::new();
+
+/// Identifies the column [`FRACTIONAL_VARIABILITY_G`](const@FRACTIONAL_VARIABILITY_G).
+pub enum FractionalVariabilityG {}
+
+impl crate::ColumnSpec for FractionalVariabilityG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fractional_variability_g";
+}
 
 /// Fraction of photometric FoV measurements within the one tenth of the total range of magnitude above and below the median magnitude in the G band
-pub const FRACTION_OBS_NEAR_MEDIAN_MAG: crate::Column<Table, f32> =
-    crate::Column::new("fraction_obs_near_median_mag");
+///
+/// Type: `f32`
+pub const FRACTION_OBS_NEAR_MEDIAN_MAG: crate::Column<FractionObsNearMedianMag> =
+    crate::Column::new();
+
+/// Identifies the column [`FRACTION_OBS_NEAR_MEDIAN_MAG`](const@FRACTION_OBS_NEAR_MEDIAN_MAG).
+pub enum FractionObsNearMedianMag {}
+
+impl crate::ColumnSpec for FractionObsNearMedianMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fraction_obs_near_median_mag";
+}
 
 /// Robust measure of skew in the G band
-pub const G_SKEW: crate::Column<Table, f32> = crate::Column::new("g_skew");
+///
+/// Type: `f32`
+pub const G_SKEW: crate::Column<GSkew> = crate::Column::new();
+
+/// Identifies the column [`G_SKEW`](const@G_SKEW).
+pub enum GSkew {}
+
+impl crate::ColumnSpec for GSkew {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_skew";
+}
 
 /// Half the difference between the median of the maximum 5% and the median of the minimum 5% magnitudes
 ///
 /// Unit: mag
-pub const HALF_RANGE_G: crate::Column<Table, f32> = crate::Column::new("half_range_g");
+///
+/// Type: `f32`
+pub const HALF_RANGE_G: crate::Column<HalfRangeG> = crate::Column::new();
+
+/// Identifies the column [`HALF_RANGE_G`](const@HALF_RANGE_G).
+pub enum HalfRangeG {}
+
+impl crate::ColumnSpec for HalfRangeG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "half_range_g";
+}
 
 /// Slope of a linear fit to the light-curve in magnitude
 ///
 /// Unit: mag
-pub const LINEAR_TREND: crate::Column<Table, f32> = crate::Column::new("linear_trend");
+///
+/// Type: `f32`
+pub const LINEAR_TREND: crate::Column<LinearTrend> = crate::Column::new();
+
+/// Identifies the column [`LINEAR_TREND`](const@LINEAR_TREND).
+pub enum LinearTrend {}
+
+impl crate::ColumnSpec for LinearTrend {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "linear_trend";
+}
 
 /// Maximum absolute deviation from the median magnitude over the median magnitude
-pub const MAX_DEVIATION_OVER_MEDIAN_MAG: crate::Column<Table, f32> =
-    crate::Column::new("max_deviation_over_median_mag");
+///
+/// Type: `f32`
+pub const MAX_DEVIATION_OVER_MEDIAN_MAG: crate::Column<MaxDeviationOverMedianMag> =
+    crate::Column::new();
+
+/// Identifies the column [`MAX_DEVIATION_OVER_MEDIAN_MAG`](const@MAX_DEVIATION_OVER_MEDIAN_MAG).
+pub enum MaxDeviationOverMedianMag {}
+
+impl crate::ColumnSpec for MaxDeviationOverMedianMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "max_deviation_over_median_mag";
+}
 
 /// Maximum absolute magnitude slope between two consecutive observations
 ///
 /// Unit: mag
-pub const MAX_SLOPE: crate::Column<Table, f32> = crate::Column::new("max_slope");
+///
+/// Type: `f32`
+pub const MAX_SLOPE: crate::Column<MaxSlope> = crate::Column::new();
+
+/// Identifies the column [`MAX_SLOPE`](const@MAX_SLOPE).
+pub enum MaxSlope {}
+
+impl crate::ColumnSpec for MaxSlope {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "max_slope";
+}
 
 /// Variability index
-pub const MEAN_VARIANCE: crate::Column<Table, f32> = crate::Column::new("mean_variance");
+///
+/// Type: `f32`
+pub const MEAN_VARIANCE: crate::Column<MeanVariance> = crate::Column::new();
+
+/// Identifies the column [`MEAN_VARIANCE`](const@MEAN_VARIANCE).
+pub enum MeanVariance {}
+
+impl crate::ColumnSpec for MeanVariance {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mean_variance";
+}
 
 /// Non-quasar variability metric in the G band
-pub const NON_QSO_VARIABILITY: crate::Column<Table, f32> =
-    crate::Column::new("non_qso_variability");
+///
+/// Type: `f32`
+pub const NON_QSO_VARIABILITY: crate::Column<NonQsoVariability> = crate::Column::new();
+
+/// Identifies the column [`NON_QSO_VARIABILITY`](const@NON_QSO_VARIABILITY).
+pub enum NonQsoVariability {}
+
+impl crate::ColumnSpec for NonQsoVariability {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "non_qso_variability";
+}
 
 /// Ratio between all pairs of consecutive magnitude measurements that have positive slope minus those that have negative slope, and the total number of pairs
-pub const PAIR_SLOPE_TREND: crate::Column<Table, f32> = crate::Column::new("pair_slope_trend");
+///
+/// Type: `f32`
+pub const PAIR_SLOPE_TREND: crate::Column<PairSlopeTrend> = crate::Column::new();
+
+/// Identifies the column [`PAIR_SLOPE_TREND`](const@PAIR_SLOPE_TREND).
+pub enum PairSlopeTrend {}
+
+impl crate::ColumnSpec for PairSlopeTrend {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pair_slope_trend";
+}
 
 /// Quasar variability metric in the G band
-pub const QSO_VARIABILITY: crate::Column<Table, f32> = crate::Column::new("qso_variability");
+///
+/// Type: `f32`
+pub const QSO_VARIABILITY: crate::Column<QsoVariability> = crate::Column::new();
+
+/// Identifies the column [`QSO_VARIABILITY`](const@QSO_VARIABILITY).
+pub enum QsoVariability {}
+
+impl crate::ColumnSpec for QsoVariability {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "qso_variability";
+}
 
 /// Range of cumulative sum
-pub const RANGE_CUMULATIVE_SUM: crate::Column<Table, f32> =
-    crate::Column::new("range_cumulative_sum");
+///
+/// Type: `f32`
+pub const RANGE_CUMULATIVE_SUM: crate::Column<RangeCumulativeSum> = crate::Column::new();
+
+/// Identifies the column [`RANGE_CUMULATIVE_SUM`](const@RANGE_CUMULATIVE_SUM).
+pub enum RangeCumulativeSum {}
+
+impl crate::ColumnSpec for RangeCumulativeSum {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "range_cumulative_sum";
+}
 
 /// Flux percentile ratio mid20
-pub const RATIO_MID20: crate::Column<Table, f32> = crate::Column::new("ratio_mid20");
+///
+/// Type: `f32`
+pub const RATIO_MID20: crate::Column<RatioMid20> = crate::Column::new();
+
+/// Identifies the column [`RATIO_MID20`](const@RATIO_MID20).
+pub enum RatioMid20 {}
+
+impl crate::ColumnSpec for RatioMid20 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ratio_mid20";
+}
 
 /// Flux percentile ratio mid35
-pub const RATIO_MID35: crate::Column<Table, f32> = crate::Column::new("ratio_mid35");
+///
+/// Type: `f32`
+pub const RATIO_MID35: crate::Column<RatioMid35> = crate::Column::new();
+
+/// Identifies the column [`RATIO_MID35`](const@RATIO_MID35).
+pub enum RatioMid35 {}
+
+impl crate::ColumnSpec for RatioMid35 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ratio_mid35";
+}
 
 /// Flux percentile ratio mid50
-pub const RATIO_MID50: crate::Column<Table, f32> = crate::Column::new("ratio_mid50");
+///
+/// Type: `f32`
+pub const RATIO_MID50: crate::Column<RatioMid50> = crate::Column::new();
+
+/// Identifies the column [`RATIO_MID50`](const@RATIO_MID50).
+pub enum RatioMid50 {}
+
+impl crate::ColumnSpec for RatioMid50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ratio_mid50";
+}
 
 /// Flux percentile ratio mid65
-pub const RATIO_MID65: crate::Column<Table, f32> = crate::Column::new("ratio_mid65");
+///
+/// Type: `f32`
+pub const RATIO_MID65: crate::Column<RatioMid65> = crate::Column::new();
+
+/// Identifies the column [`RATIO_MID65`](const@RATIO_MID65).
+pub enum RatioMid65 {}
+
+impl crate::ColumnSpec for RatioMid65 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ratio_mid65";
+}
 
 /// Flux percentile ratio mid80
-pub const RATIO_MID80: crate::Column<Table, f32> = crate::Column::new("ratio_mid80");
+///
+/// Type: `f32`
+pub const RATIO_MID80: crate::Column<RatioMid80> = crate::Column::new();
+
+/// Identifies the column [`RATIO_MID80`](const@RATIO_MID80).
+pub enum RatioMid80 {}
+
+impl crate::ColumnSpec for RatioMid80 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ratio_mid80";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Stetson K index
-pub const STETSON_K: crate::Column<Table, f32> = crate::Column::new("stetson_k");
+///
+/// Type: `f32`
+pub const STETSON_K: crate::Column<StetsonK> = crate::Column::new();
+
+/// Identifies the column [`STETSON_K`](const@STETSON_K).
+pub enum StetsonK {}
+
+impl crate::ColumnSpec for StetsonK {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "stetson_k";
+}
 
 /// Stetson L index
-pub const STETSON_L: crate::Column<Table, f32> = crate::Column::new("stetson_l");
+///
+/// Type: `f32`
+pub const STETSON_L: crate::Column<StetsonL> = crate::Column::new();
+
+/// Identifies the column [`STETSON_L`](const@STETSON_L).
+pub enum StetsonL {}
+
+impl crate::ColumnSpec for StetsonL {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "stetson_l";
+}
 
 /// Index of the first-order structure function in the G band
-pub const STRUCTURE_FUNCTION_INDEX: crate::Column<Table, f32> =
-    crate::Column::new("structure_function_index");
+///
+/// Type: `f32`
+pub const STRUCTURE_FUNCTION_INDEX: crate::Column<StructureFunctionIndex> = crate::Column::new();
+
+/// Identifies the column [`STRUCTURE_FUNCTION_INDEX`](const@STRUCTURE_FUNCTION_INDEX).
+pub enum StructureFunctionIndex {}
+
+impl crate::ColumnSpec for StructureFunctionIndex {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "structure_function_index";
+}
 
 /// Standard deviation of the index of the structure function
-pub const STRUCTURE_FUNCTION_INDEX_SCATTER: crate::Column<Table, f32> =
-    crate::Column::new("structure_function_index_scatter");
+///
+/// Type: `f32`
+pub const STRUCTURE_FUNCTION_INDEX_SCATTER: crate::Column<StructureFunctionIndexScatter> =
+    crate::Column::new();
+
+/// Identifies the column [`STRUCTURE_FUNCTION_INDEX_SCATTER`](const@STRUCTURE_FUNCTION_INDEX_SCATTER).
+pub enum StructureFunctionIndexScatter {}
+
+impl crate::ColumnSpec for StructureFunctionIndexScatter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "structure_function_index_scatter";
+}
 
 /// Ratio of the difference between the 95th and 5th percentiles over the median flux
-pub const TRIMMED_RANGE_OVER_MEDIAN_FLUX: crate::Column<Table, f32> =
-    crate::Column::new("trimmed_range_over_median_flux");
+///
+/// Type: `f32`
+pub const TRIMMED_RANGE_OVER_MEDIAN_FLUX: crate::Column<TrimmedRangeOverMedianFlux> =
+    crate::Column::new();
+
+/// Identifies the column [`TRIMMED_RANGE_OVER_MEDIAN_FLUX`](const@TRIMMED_RANGE_OVER_MEDIAN_FLUX).
+pub enum TrimmedRangeOverMedianFlux {}
+
+impl crate::ColumnSpec for TrimmedRangeOverMedianFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "trimmed_range_over_median_flux";
+}

@@ -15,10 +15,43 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// The column `from_column`. (No further description available)
-pub const FROM_COLUMN: crate::Column<Table, String> = crate::Column::new("from_column");
+///
+/// Type: `String`
+pub const FROM_COLUMN: crate::Column<FromColumn> = crate::Column::new();
+
+/// Identifies the column [`FROM_COLUMN`](const@FROM_COLUMN).
+pub enum FromColumn {}
+
+impl crate::ColumnSpec for FromColumn {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "from_column";
+}
 
 /// The column `key_id`. (No further description available)
-pub const KEY_ID: crate::Column<Table, String> = crate::Column::new("key_id");
+///
+/// Type: `String`
+pub const KEY_ID: crate::Column<KeyId> = crate::Column::new();
+
+/// Identifies the column [`KEY_ID`](const@KEY_ID).
+pub enum KeyId {}
+
+impl crate::ColumnSpec for KeyId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "key_id";
+}
 
 /// The column `target_column`. (No further description available)
-pub const TARGET_COLUMN: crate::Column<Table, String> = crate::Column::new("target_column");
+///
+/// Type: `String`
+pub const TARGET_COLUMN: crate::Column<TargetColumn> = crate::Column::new();
+
+/// Identifies the column [`TARGET_COLUMN`](const@TARGET_COLUMN).
+pub enum TargetColumn {}
+
+impl crate::ColumnSpec for TargetColumn {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "target_column";
+}

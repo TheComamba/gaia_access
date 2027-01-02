@@ -17,30 +17,107 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Correction factor applied to obtain the total SED flux
-pub const FTOT_FOBS: crate::Column<Table, f32> = crate::Column::new("ftot_fobs");
+///
+/// Type: `f32`
+pub const FTOT_FOBS: crate::Column<FtotFobs> = crate::Column::new();
+
+/// Identifies the column [`FTOT_FOBS`](const@FTOT_FOBS).
+pub enum FtotFobs {}
+
+impl crate::ColumnSpec for FtotFobs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ftot_fobs";
+}
 
 /// Bolometric luminosity in solar units
 ///
 /// Unit: solLum
-pub const LUM: crate::Column<Table, f32> = crate::Column::new("lum");
+///
+/// Type: `f32`
+pub const LUM: crate::Column<Lum> = crate::Column::new();
+
+/// Identifies the column [`LUM`](const@LUM).
+pub enum Lum {}
+
+impl crate::ColumnSpec for Lum {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lum";
+}
 
 /// Uncertainty in bolometric luminosity
 ///
 /// Unit: solLum
-pub const LUM_UNCERTAINTY: crate::Column<Table, f32> = crate::Column::new("lum_uncertainty");
+///
+/// Type: `f32`
+pub const LUM_UNCERTAINTY: crate::Column<LumUncertainty> = crate::Column::new();
+
+/// Identifies the column [`LUM_UNCERTAINTY`](const@LUM_UNCERTAINTY).
+pub enum LumUncertainty {}
+
+impl crate::ColumnSpec for LumUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lum_uncertainty";
+}
 
 /// Radius in solar unit
 ///
 /// Unit: solRad
-pub const RADIUS: crate::Column<Table, f32> = crate::Column::new("radius");
+///
+/// Type: `f32`
+pub const RADIUS: crate::Column<Radius> = crate::Column::new();
+
+/// Identifies the column [`RADIUS`](const@RADIUS).
+pub enum Radius {}
+
+impl crate::ColumnSpec for Radius {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius";
+}
 
 /// Uncertainty in radius
 ///
 /// Unit: solRad
-pub const RADIUS_UNCERTAINTY: crate::Column<Table, f32> = crate::Column::new("radius_uncertainty");
+///
+/// Type: `f32`
+pub const RADIUS_UNCERTAINTY: crate::Column<RadiusUncertainty> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_UNCERTAINTY`](const@RADIUS_UNCERTAINTY).
+pub enum RadiusUncertainty {}
+
+impl crate::ColumnSpec for RadiusUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_uncertainty";
+}
 
 /// Reduced chi-square of the SED fit
-pub const REDUCED_CHI2: crate::Column<Table, f32> = crate::Column::new("reduced_chi2");
+///
+/// Type: `f32`
+pub const REDUCED_CHI2: crate::Column<ReducedChi2> = crate::Column::new();
+
+/// Identifies the column [`REDUCED_CHI2`](const@REDUCED_CHI2).
+pub enum ReducedChi2 {}
+
+impl crate::ColumnSpec for ReducedChi2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "reduced_chi2";
+}
 
 /// Unique source identifier (unique within a particular Data Release)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

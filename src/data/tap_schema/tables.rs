@@ -15,28 +15,127 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// The column `db_table_name`. (No further description available)
-pub const DB_TABLE_NAME: crate::Column<Table, String> = crate::Column::new("db_table_name");
+///
+/// Type: `String`
+pub const DB_TABLE_NAME: crate::Column<DbTableName> = crate::Column::new();
+
+/// Identifies the column [`DB_TABLE_NAME`](const@DB_TABLE_NAME).
+pub enum DbTableName {}
+
+impl crate::ColumnSpec for DbTableName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "db_table_name";
+}
 
 /// The column `description`. (No further description available)
-pub const DESCRIPTION: crate::Column<Table, String> = crate::Column::new("description");
+///
+/// Type: `String`
+pub const DESCRIPTION: crate::Column<Description> = crate::Column::new();
+
+/// Identifies the column [`DESCRIPTION`](const@DESCRIPTION).
+pub enum Description {}
+
+impl crate::ColumnSpec for Description {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "description";
+}
 
 /// The column `schema_name`. (No further description available)
-pub const SCHEMA_NAME: crate::Column<Table, String> = crate::Column::new("schema_name");
+///
+/// Type: `String`
+pub const SCHEMA_NAME: crate::Column<SchemaName> = crate::Column::new();
+
+/// Identifies the column [`SCHEMA_NAME`](const@SCHEMA_NAME).
+pub enum SchemaName {}
+
+impl crate::ColumnSpec for SchemaName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "schema_name";
+}
 
 /// The column `"size"`. (No further description available)
-pub const SIZE: crate::Column<Table, i64> = crate::Column::new("\"size\"");
+///
+/// Type: `i64`
+pub const SIZE: crate::Column<Size> = crate::Column::new();
+
+/// Identifies the column [`SIZE`](const@SIZE).
+pub enum Size {}
+
+impl crate::ColumnSpec for Size {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "\"size\"";
+}
 
 /// The column `size_bytes`. (No further description available)
-pub const SIZE_BYTES: crate::Column<Table, i64> = crate::Column::new("size_bytes");
+///
+/// Type: `i64`
+pub const SIZE_BYTES: crate::Column<SizeBytes> = crate::Column::new();
+
+/// Identifies the column [`SIZE_BYTES`](const@SIZE_BYTES).
+pub enum SizeBytes {}
+
+impl crate::ColumnSpec for SizeBytes {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "size_bytes";
+}
 
 /// The column `table_index`. (No further description available)
-pub const TABLE_INDEX: crate::Column<Table, i32> = crate::Column::new("table_index");
+///
+/// Type: `i32`
+pub const TABLE_INDEX: crate::Column<TableIndex> = crate::Column::new();
+
+/// Identifies the column [`TABLE_INDEX`](const@TABLE_INDEX).
+pub enum TableIndex {}
+
+impl crate::ColumnSpec for TableIndex {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "table_index";
+}
 
 /// The column `table_name`. (No further description available)
-pub const TABLE_NAME: crate::Column<Table, String> = crate::Column::new("table_name");
+///
+/// Type: `String`
+pub const TABLE_NAME: crate::Column<TableName> = crate::Column::new();
+
+/// Identifies the column [`TABLE_NAME`](const@TABLE_NAME).
+pub enum TableName {}
+
+impl crate::ColumnSpec for TableName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "table_name";
+}
 
 /// The column `table_type`. (No further description available)
-pub const TABLE_TYPE: crate::Column<Table, String> = crate::Column::new("table_type");
+///
+/// Type: `String`
+pub const TABLE_TYPE: crate::Column<TableType> = crate::Column::new();
+
+/// Identifies the column [`TABLE_TYPE`](const@TABLE_TYPE).
+pub enum TableType {}
+
+impl crate::ColumnSpec for TableType {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "table_type";
+}
 
 /// The column `utype`. (No further description available)
-pub const UTYPE: crate::Column<Table, String> = crate::Column::new("utype");
+///
+/// Type: `String`
+pub const UTYPE: crate::Column<Utype> = crate::Column::new();
+
+/// Identifies the column [`UTYPE`](const@UTYPE).
+pub enum Utype {}
+
+impl crate::ColumnSpec for Utype {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "utype";
+}

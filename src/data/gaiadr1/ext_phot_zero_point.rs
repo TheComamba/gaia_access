@@ -17,35 +17,109 @@ pub fn query() -> crate::Query<Table> {
 /// The magnitude zero point on the Vega scale for the BP passband.
 ///
 /// Unit: mag
-pub const BP_MAG_ZERO_POINT: crate::Column<Table, f64> = crate::Column::new("bp_mag_zero_point");
+///
+/// Type: `f64`
+pub const BP_MAG_ZERO_POINT: crate::Column<BpMagZeroPoint> = crate::Column::new();
+
+/// Identifies the column [`BP_MAG_ZERO_POINT`](const@BP_MAG_ZERO_POINT).
+pub enum BpMagZeroPoint {}
+
+impl crate::ColumnSpec for BpMagZeroPoint {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "bp_mag_zero_point";
+}
 
 /// Error on the magnitude zero point for the G passband.
 ///
 /// Unit: mag
-pub const BP_MAG_ZERO_POINT_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("bp_mag_zero_point_error");
+///
+/// Type: `f64`
+pub const BP_MAG_ZERO_POINT_ERROR: crate::Column<BpMagZeroPointError> = crate::Column::new();
+
+/// Identifies the column [`BP_MAG_ZERO_POINT_ERROR`](const@BP_MAG_ZERO_POINT_ERROR).
+pub enum BpMagZeroPointError {}
+
+impl crate::ColumnSpec for BpMagZeroPointError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "bp_mag_zero_point_error";
+}
 
 /// The magnitude zero point on the Vega scale for the G passband.
 ///
 /// Unit: mag
-pub const G_MAG_ZERO_POINT: crate::Column<Table, f64> = crate::Column::new("g_mag_zero_point");
+///
+/// Type: `f64`
+pub const G_MAG_ZERO_POINT: crate::Column<GMagZeroPoint> = crate::Column::new();
+
+/// Identifies the column [`G_MAG_ZERO_POINT`](const@G_MAG_ZERO_POINT).
+pub enum GMagZeroPoint {}
+
+impl crate::ColumnSpec for GMagZeroPoint {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_mag_zero_point";
+}
 
 /// Error on the magnitude zero point for the G passband.
 ///
 /// Unit: mag
-pub const G_MAG_ZERO_POINT_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("g_mag_zero_point_error");
+///
+/// Type: `f64`
+pub const G_MAG_ZERO_POINT_ERROR: crate::Column<GMagZeroPointError> = crate::Column::new();
+
+/// Identifies the column [`G_MAG_ZERO_POINT_ERROR`](const@G_MAG_ZERO_POINT_ERROR).
+pub enum GMagZeroPointError {}
+
+impl crate::ColumnSpec for GMagZeroPointError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_mag_zero_point_error";
+}
 
 /// The magnitude zero point on the Vega scale for the RP passband.
 ///
 /// Unit: mag
-pub const RP_MAG_ZERO_POINT: crate::Column<Table, f64> = crate::Column::new("rp_mag_zero_point");
+///
+/// Type: `f64`
+pub const RP_MAG_ZERO_POINT: crate::Column<RpMagZeroPoint> = crate::Column::new();
+
+/// Identifies the column [`RP_MAG_ZERO_POINT`](const@RP_MAG_ZERO_POINT).
+pub enum RpMagZeroPoint {}
+
+impl crate::ColumnSpec for RpMagZeroPoint {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "rp_mag_zero_point";
+}
 
 /// Error on the magnitude zero point for the RP passband.
 ///
 /// Unit: mag
-pub const RP_MAG_ZERO_POINT_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("rp_mag_zero_point_error");
+///
+/// Type: `f64`
+pub const RP_MAG_ZERO_POINT_ERROR: crate::Column<RpMagZeroPointError> = crate::Column::new();
+
+/// Identifies the column [`RP_MAG_ZERO_POINT_ERROR`](const@RP_MAG_ZERO_POINT_ERROR).
+pub enum RpMagZeroPointError {}
+
+impl crate::ColumnSpec for RpMagZeroPointError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "rp_mag_zero_point_error";
+}
 
 /// All Gaia data processed by the Data Processing and Analysis Consortium comes tagged with a solution identifier. This is a numeric field attached to each table row that can be used to unequivocally identify the version of all the subsystems that where used in the generation of the data as well as the input data used. It is mainly for internal DPAC use but is included in the published data releases to enable end users to examine the provenance of processed data products. To decode a given solution ID visit
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
