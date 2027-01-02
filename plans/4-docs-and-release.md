@@ -33,7 +33,8 @@ Verify: `cargo test --all-features --doc` passes offline, and `cargo doc --all-f
 - Set the version in `Cargo.toml` to `0.3.0`, without `-pre`.
 - Add a `# [0.3.0]` entry to [CHANGELOG.md](../CHANGELOG.md), in the style of the existing entries:
   - `BREAKING`: the redesigned API, with a before-and-after example, and the features per schema. For example,
-    `gaiadr3_gaia_source` becomes `gaiadr3`.
+    `gaiadr3_gaia_source` becomes `gaiadr3`. Thresholds for `float` columns are now `f32`, so a star stored as 6.7 is no
+    longer `< 6.7`.
   - `Added`: Gaia DR4, typed values, more conditions, `fetch_batched`, `count`, `fetch_adql`, and
     `Client` with `retry`.
   - `Fixed`: silently truncated results, precision of large integers, queries on boolean and array columns, null

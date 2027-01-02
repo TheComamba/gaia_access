@@ -22,6 +22,9 @@ use crate::{Comparable, Condition, Ordered, Table, Value};
 /// gaia_source::PHOT_G_MEAN_MAG.lt(threshold as f32);
 /// ```
 ///
+/// The conversion matters for a value exactly at the threshold. `6.7_f32` is slightly smaller than `6.7_f64`, so a star
+/// whose magnitude is given as 6.7 would be `< 6.7_f64`. It is not `< 6.7_f32`, and only `6.7_f32` is equal to it.
+///
 /// A value of another type does not compile:
 ///
 /// ```compile_fail,E0308
