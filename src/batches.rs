@@ -15,8 +15,8 @@ use crate::{Client, Column, Error, Query, Selection, Table, client::ROW_LIMIT, s
 ///
 /// # Errors
 ///
-/// After an error that can go away, the next step repeats the failed request. No rows are lost or returned twice, so a
-/// long download can go on when the archive was overloaded for a while:
+/// The archive is often overloaded for minutes. A long download should therefore use a client that
+/// [repeats](Client::retry) requests:
 ///
 /// ```no_run
 /// # mod gaia_source {
@@ -30,31 +30,24 @@ use crate::{Client, Column, Error, Query, Selection, Table, client::ROW_LIMIT, s
 /// #     pub const RA: Column<Table, f64> = Column::new("ra");
 /// #     pub const PHOT_G_MEAN_MAG: Column<Table, f32> = Column::new("phot_g_mean_mag");
 /// # }
-/// use std::{thread::sleep, time::Duration};
+/// use std::time::Duration;
 ///
-/// use gaia_access::Error;
+/// use gaia_access::Client;
 /// use gaia_source as gs;
 ///
+/// let client = Client::new().retry(10, Duration::from_secs(20));
 /// let query = gs::query()
 ///     .select(gs::RA.required())
 ///     .filter(gs::PHOT_G_MEAN_MAG.lt(11.0));
 /// let mut stars = Vec::new();
-/// let mut failures = 0;
-/// for batch in query.fetch_batched(gs::SOURCE_ID) {
-///     match batch {
-///         Ok(rows) => {
-///             stars.extend(rows);
-///             failures = 0;
-///         }
-///         Err(Error::Service { status: 503, .. }) if failures < 10 => {
-///             failures += 1;
-///             sleep(Duration::from_secs(20));
-///         }
-///         Err(error) => return Err(error),
-///     }
+/// for batch in client.fetch_batched(&query, gs::SOURCE_ID) {
+///     stars.extend(batch?);
 /// }
 /// # Ok::<(), gaia_access::Error>(())
 /// ```
+///
+/// If an error that can go away is returned all the same, the next step repeats the failed request. No rows are lost or
+/// returned twice, so the download can still go on.
 ///
 /// An error that does not go away is returned once and ends the iterator. These are:
 ///
@@ -67,7 +60,7 @@ use crate::{Client, Column, Error, Query, Selection, Table, client::ROW_LIMIT, s
 /// [`batch_size`](Batches::batch_size) lets the iterator go on where it stopped, because another size can help.
 ///
 /// **All other errors do not end the iterator**, even if they last, for example because there is no network. A loop
-/// that skips them may never end. Stop at the first error, or limit the number of retries as above.
+/// that skips them may never end. Stop at the first error, or limit how often the loop goes on after one.
 ///
 /// [`Error::Truncated`] means that the rows with the same key, or those with none, fill a whole batch, so that this key
 /// cannot divide them. Use another key, or leave out the latter with a filter on
@@ -267,6 +260,8 @@ impl<T, S: fmt::Debug> fmt::Debug for Batches<T, S> {
 
 #[cfg(test)]
 mod tests {
+    use std::time::Duration;
+
     use super::*;
     use crate::{
         test_server::{Answer, Server},
@@ -570,6 +565,22 @@ mod tests {
             &server,
             &[FIRST, FIRST, after, after, after, after, after, null, null],
         );
+    }
+
+    #[test]
+    fn the_client_can_repeat_every_batch() {
+        let server = Server::start([
+            overloaded(),
+            rows(&[(1, Some(1))]),
+            overloaded(),
+            rows(&[(2, None)]),
+        ]);
+        let query = query().select(INT.required());
+        let client = server.client().retry(1, Duration::ZERO);
+        let batches = client.fetch_batched(&query, LONG).batch_size(3);
+        let batches: Result<Vec<_>, _> = batches.collect();
+        assert_eq!(batches.unwrap(), [[1], [2]]);
+        assert_requests(&server, &[FIRST, FIRST, NULL, NULL]);
     }
 
     #[test]

@@ -12,7 +12,8 @@ this PR is merged.
 ### 1. Update the documentation — open
 
 - [README.md](../README.md) and `src/lib.rs`: new examples based on `gaiadr4`, one feature per schema, version `0.3.0`, and
-  sections on null values, the 50,000-row limit and `fetch_adql`. The column `teff_gspphot` is called `teff` in
+  sections on null values, the 50,000-row limit, `fetch_adql` and `Client::retry`. Show the last one early, because
+  a plain `fetch()` fails whenever the archive is overloaded. The column `teff_gspphot` is called `teff` in
   DR4's `gaia_source`. Correct "hundreds of thousands of stars" in `src/lib.rs` to "over one billion stars".
 - Mark examples that need the network as `no_run`.
 - `Cargo.toml`: add the section below, outside the generated part. docs.rs builds only default features unless
@@ -33,7 +34,8 @@ Verify: `cargo test --all-features --doc` passes offline, and `cargo doc --all-f
 - Add a `# [0.3.0]` entry to [CHANGELOG.md](../CHANGELOG.md), in the style of the existing entries:
   - `BREAKING`: the redesigned API, with a before-and-after example, and the features per schema. For example,
     `gaiadr3_gaia_source` becomes `gaiadr3`.
-  - `Added`: Gaia DR4, typed values, more conditions, `fetch_batched`, `fetch_adql` and `Client`.
+  - `Added`: Gaia DR4, typed values, more conditions, `fetch_batched`, `fetch_adql`, and `Client` with
+    `retry`.
   - `Fixed`: silently truncated results, precision of large integers, queries on boolean and array columns, null
     metadata, responses over 10 MB, and lost error messages.
 

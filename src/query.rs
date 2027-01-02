@@ -170,6 +170,8 @@ impl<T: Table, S: Selection<T>> Query<T, S> {
     /// This is a shortcut for [`Client::fetch`] with default settings. A result that reaches the archive's
     /// limit of 50,000 rows is an error, see there. Use [`fetch_batched`](Query::fetch_batched) for larger results.
     ///
+    /// The archive is often overloaded, which is an error as well. [`Client::retry`] repeats the request instead.
+    ///
     /// ```no_run
     /// # struct GaiaSource;
     /// # impl gaia_access::Table for GaiaSource {

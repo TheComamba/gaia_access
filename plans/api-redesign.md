@@ -116,13 +116,16 @@ pub mod gaia_source {
 ### Sending
 
 - `Query` only describes a query. `to_adql()` shows it, and `fetch()` sends it with default settings.
-- `Client` holds endpoint, timeout and size limit: `client.fetch(&query)`. Requests use POST, so long queries
+- `Client` holds endpoint, timeout, size limit and retries: `client.fetch(&query)`. Requests use POST, so long queries
   do not run into URL limits.
 - `client.fetch_adql("…")` takes any ADQL and returns column names and untyped values. It covers joins, sky regions and
   aggregates until the builder does. It does not interpret the query, so 50,000 rows are always reported as
   truncated, even with `TOP 50000`.
 - A timeout and an answer above the size limit are `Error::Http`. `HttpError::is_timeout()` and `is_too_large()` tell
   them apart, because repeating the request only helps with the former.
+- `client.retry(10, Duration::from_secs(20))` repeats each request while the archive answers HTTP 503 or 429, in all
+  methods that send. Other errors are not repeated: ten timeouts would take 100 minutes. It is off by default, because a
+  plain `fetch()` should not block for minutes without a visible reason.
 - The crate stays blocking.
 
 ### More than 50,000 rows
@@ -141,7 +144,7 @@ for batch in query.fetch_batched(gs::SOURCE_ID) {
 - Each request sorts by the key and continues after the last key seen (`WHERE source_id > … ORDER BY source_id`).
   The key is always added to the request, even if it is selected as well, but does not appear in the rows.
 - After an error that can go away, calling `next()` again repeats the same batch. The archive often answers HTTP 503
-  when busy, and a long download should not have to start over. Callers have to limit their retries.
+  when busy, and a long download should not have to start over. `Client::retry` does this without a loop.
 - An error that does not go away, such as a rejected query, is returned once and ends the iterator. Otherwise, a loop
   that skips errors would never end. Setting another `batch_size` lets it go on.
 - `.top(n)` limits the total over all batches.

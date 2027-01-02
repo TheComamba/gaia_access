@@ -1,4 +1,4 @@
-use std::{io::Read, time::Duration};
+use std::{io::Read, thread::sleep, time::Duration};
 
 use ureq::http::header::LOCATION;
 
@@ -61,6 +61,9 @@ pub struct Client {
     endpoint: String,
     timeout: Duration,
     max_response_size: usize,
+    /// How often to repeat a request that the archive turned away.
+    retries: u32,
+    retry_delay: Duration,
 }
 
 impl Client {
@@ -70,6 +73,8 @@ impl Client {
             endpoint: ENDPOINT.to_string(),
             timeout: TIMEOUT,
             max_response_size: MAX_RESPONSE_SIZE,
+            retries: 0,
+            retry_delay: Duration::ZERO,
         }
     }
 
@@ -99,6 +104,31 @@ impl Client {
     /// a higher limit, for example with [`Batches::batch_size`].
     pub fn max_response_size(mut self, bytes: usize) -> Self {
         self.max_response_size = bytes;
+        self
+    }
+
+    /// Repeats a request up to `retries` times while the archive is too busy to accept it, and waits for `delay` before
+    /// each repetition. By default, nothing is repeated.
+    ///
+    /// The archive is often overloaded for minutes, and then answers with HTTP status 503. Repeating the request after
+    /// about 20 seconds usually works:
+    ///
+    /// ```
+    /// use std::time::Duration;
+    ///
+    /// use gaia_access::Client;
+    ///
+    /// let client = Client::new().retry(10, Duration::from_secs(20));
+    /// ```
+    ///
+    /// Only the statuses 503 and 429 ("Too Many Requests") are repeated. All other errors are returned at once, and so
+    /// is the last of these when no repetition is left.
+    ///
+    /// The number applies to each request, so every batch of [`fetch_batched`](Client::fetch_batched) can be repeated
+    /// this often. The [timeout](Client::timeout) applies to each repetition and does not include the delay.
+    pub fn retry(mut self, retries: u32, delay: Duration) -> Self {
+        self.retries = retries;
+        self.retry_delay = delay;
         self
     }
 
@@ -207,8 +237,18 @@ impl Client {
         response.into_untyped_rows()
     }
 
-    /// Sends a single request. The result can be truncated.
+    /// Sends a request, and repeats it as set by [`retry`](Client::retry). The result can be truncated.
     pub(crate) fn send(&self, adql: &str) -> Result<Response, Error> {
+        for _ in 0..self.retries {
+            match self.send_once(adql) {
+                Err(error) if error.is_busy() => sleep(self.retry_delay),
+                result => return result,
+            }
+        }
+        self.send_once(adql)
+    }
+
+    fn send_once(&self, adql: &str) -> Result<Response, Error> {
         let http_error = |error| Error::Http(HttpError::new(error, self.timeout));
         let config = ureq::post(&self.endpoint).config();
         // The unit tests only use a local server, which a proxy cannot reach.
@@ -455,6 +495,60 @@ body { background-color: white; color: black; }
         assert!(client.fetch(&query).is_err());
         assert_eq!(client.fetch(&query).unwrap(), [2]);
         assert_eq!(server.requests().len(), 3);
+    }
+
+    #[test]
+    fn requests_are_repeated_while_the_archive_is_busy() {
+        let server = Server::start([
+            Answer::new(503, OVERLOADED),
+            Answer::new(429, ""),
+            Answer::longs([1]),
+            // The next request can be repeated as often again.
+            Answer::new(503, OVERLOADED),
+            Answer::new(503, OVERLOADED),
+            Answer::longs([2]),
+        ]);
+        let client = server.client().retry(2, Duration::from_millis(50));
+        let start = Instant::now();
+        let query = query().select(LONG.required());
+        assert_eq!(client.fetch(&query).unwrap(), [1]);
+        assert!(start.elapsed() >= Duration::from_millis(100));
+        let rows = client.fetch_adql("SELECT long FROM test.table").unwrap();
+        assert_eq!(rows.rows, [[UntypedValue::Integer(2)]]);
+
+        let requests = server.requests();
+        assert_eq!(requests.len(), 6);
+        assert!(
+            requests
+                .iter()
+                .all(|request| request.adql() == "SELECT long FROM test.table")
+        );
+    }
+
+    #[test]
+    fn the_number_of_repetitions_is_limited() {
+        for retries in [0, 2] {
+            let server = Server::start([503; 4].map(|status| Answer::new(status, OVERLOADED)));
+            let client = server.client().retry(retries, Duration::ZERO);
+            let result = client.fetch(&query().select(LONG));
+            assert!(matches!(result, Err(Error::Service { status: 503, .. })));
+            assert_eq!(server.requests().len(), retries as usize + 1);
+        }
+    }
+
+    #[test]
+    fn other_errors_are_not_repeated() {
+        for answer in [
+            Answer::new(400, REJECTED),
+            Answer::new(500, ""),
+            Answer::new(200, "busy"),
+            Answer::nothing(),
+        ] {
+            let server = Server::start([answer, Answer::longs([1])]);
+            let client = server.client().retry(5, Duration::ZERO);
+            assert!(client.fetch(&query().select(LONG)).is_err());
+            assert_eq!(server.requests().len(), 1);
+        }
     }
 
     #[test]

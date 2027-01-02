@@ -30,8 +30,9 @@ Flaws found along the way but not fixed are listed in [known_flaws.md](known_fla
 - Everything is re-exported at the crate root from private modules: `Table`, `Column`, `Required`, `Value`,
   `Comparable`, `Ordered`, `Integer`, `Selection`, `Condition`, `Query`, `Client`, `Batches`, `UntypedRows`,
   `UntypedValue`, `Error`, `HttpError`.
-- [client.rs](../src/client.rs) is the only file that sends requests. `Client::send(adql)` sends one and returns the
-  parsed `Response`, without checking for truncation. `check_complete` does that, and its callers decide when.
+- [client.rs](../src/client.rs) is the only file that sends requests. `Client::send(adql)` sends one, repeats it
+  as set by `Client::retry`, and returns the parsed `Response`, without checking for truncation. `check_complete` does
+  that, and its callers decide when.
 - `Response::into_rows(&selection)` and `Response::into_untyped_rows()` in [response.rs](../src/response.rs) decode it.
 - [batches.rs](../src/batches.rs) holds `Batches`, the iterator of `fetch_batched`. Its state changes only when
   a request succeeds.
