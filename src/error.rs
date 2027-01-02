@@ -49,13 +49,13 @@ pub enum Error {
 }
 
 impl Error {
-    /// Whether the archive did not accept the request because it has too much to do: "Too Many Requests" and "Service
-    /// Unavailable".
+    /// Whether the archive did not accept or finish the request, probably because it has too much to do: "Request
+    /// Timeout", "Too Many Requests" and "Service Unavailable".
     pub(crate) fn is_busy(&self) -> bool {
         matches!(
             self,
             Error::Service {
-                status: 429 | 503,
+                status: 408 | 429 | 503,
                 ..
             }
         )

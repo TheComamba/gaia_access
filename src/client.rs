@@ -55,7 +55,7 @@ pub struct Client {
     endpoint: String,
     timeout: Duration,
     max_response_size: usize,
-    /// How often to repeat a request that the archive turned away.
+    /// How often to repeat a request that the archive was too busy to answer.
     retries: u32,
     retry_delay: Duration,
 }
@@ -101,7 +101,7 @@ impl Client {
         self
     }
 
-    /// Repeats a request up to `retries` times while the archive is too busy to accept it, and waits for `delay` before
+    /// Repeats a request up to `retries` times while the archive is too busy to answer it, and waits for `delay` before
     /// each repetition. By default, nothing is repeated.
     ///
     /// The archive is often overloaded for minutes, and then answers with HTTP status 503. Repeating the request after
@@ -115,8 +115,12 @@ impl Client {
     /// let client = Client::new().retry(10, Duration::from_secs(20));
     /// ```
     ///
-    /// Only the statuses 503 and 429 ("Too Many Requests") are repeated. All other errors are returned at once, and so
-    /// is the last of these when no repetition is left.
+    /// Only the statuses 503, 429 ("Too Many Requests") and 408 ("Request Timeout") are repeated. All other errors are
+    /// returned at once, and so is the last of these when no repetition is left.
+    ///
+    /// The archive answers with 408 when it stops a query that takes too long. This happens when it is busy, but also
+    /// when a query is too slow in general. Such a query is then repeated in vain, which can take long. Exceeding the
+    /// [timeout](Client::timeout) of the client is a different error, which is not repeated.
     ///
     /// The number applies to each request, so every batch of [`fetch_batched`](Client::fetch_batched) can be repeated
     /// this often. The [timeout](Client::timeout) applies to each repetition and does not include the delay.
@@ -524,7 +528,7 @@ body { background-color: white; color: black; }
             Answer::new(429, ""),
             Answer::longs([1]),
             // The next request can be repeated as often again.
-            Answer::new(503, OVERLOADED),
+            Answer::new(408, "Job timeout/aborted."),
             Answer::new(503, OVERLOADED),
             Answer::longs([2]),
         ]);

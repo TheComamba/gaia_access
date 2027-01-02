@@ -150,9 +150,10 @@ pub mod gaia_source {
   is the number of rows that `fetch_batched` returns. `SELECT TOP n COUNT(*)` would ignore `n`.
 - A timeout and an answer above the size limit are `Error::Http`. `HttpError::is_timeout()` and `is_too_large()` tell
   them apart, because repeating the request only helps with the former.
-- `client.retry(10, Duration::from_secs(20))` repeats each request while the archive answers HTTP 503 or 429, in all
-  methods that send. Other errors are not repeated: ten timeouts would take 100 minutes. It is off by default, because a
-  plain `fetch()` should not block for minutes without a visible reason.
+- `client.retry(10, Duration::from_secs(20))` repeats each request while the archive answers HTTP 503, 429 or 408, in
+  all methods that send. The archive answers 408 ("Job timeout/aborted.") when it stops a query, often because it is
+  busy. Other errors are not repeated, such as the timeout of the client: ten of them would take 100 minutes. It is off
+  by default, because a plain `fetch()` should not block for minutes without a visible reason.
 - The crate stays blocking.
 
 ### More than 50,000 rows
