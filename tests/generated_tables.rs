@@ -40,17 +40,17 @@ fn types_of_values_follow_from_the_columns() {
     /// Compiles only if reading the column from a row of this selection gives a value of type `V`.
     fn check<V, S, C: ColumnSpec, I>(_: S, _: Column<C>)
     where
-        S: Selection<C::Table> + Contains<C, I, Output = V>,
+        S: Selection<C::Table> + Contains<C, I, Output<'static> = V>,
     {
     }
     check::<Option<i64>, _, _, _>(gs::SOURCE_ID, gs::SOURCE_ID);
-    check::<String, _, _, _>(gs::DESIGNATION.required(), gs::DESIGNATION);
+    check::<&str, _, _, _>(gs::DESIGNATION.required(), gs::DESIGNATION);
     let selection = (gs::RA.required(), (gs::TEFF_GSPPHOT, gs::HAS_RVS));
     check::<f64, _, _, _>(selection, gs::RA);
     check::<Option<f32>, _, _, _>(selection, gs::TEFF_GSPPHOT);
     check::<Option<bool>, _, _, _>(selection, gs::HAS_RVS);
     let ampl = vc::FUND_FREQ1_HARMONIC_AMPL_G;
-    check::<Option<Vec<f32>>, _, _, _>(ampl, ampl);
+    check::<Option<&[f32]>, _, _, _>(ampl, ampl);
 }
 
 #[test]

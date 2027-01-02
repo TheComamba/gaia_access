@@ -1,6 +1,6 @@
 use std::fmt;
 
-use crate::{Column, ColumnSpec, Required, selection::sealed};
+use crate::{Column, ColumnSpec, Required, Value, selection::sealed};
 
 /// A row of a result with the [selection](crate::Selection) `S`.
 ///
@@ -55,7 +55,7 @@ use crate::{Column, ColumnSpec, Required, selection::sealed};
 /// fn describe(star: &Row<Star>) -> String {
 ///     match star.get(gs::TEFF_GSPPHOT) {
 ///         Some(temperature) => format!("{}: {temperature} K", star.get(gs::DESIGNATION)),
-///         None => star.get(gs::DESIGNATION),
+///         None => star.get(gs::DESIGNATION).to_string(),
 ///     }
 /// }
 /// # }
@@ -69,9 +69,10 @@ impl<S: sealed::Selection> Row<S> {
         Row { values }
     }
 
-    /// The value of a column: `V` if it was selected as [`required`](Column::required), otherwise `Option<V>`.
+    /// The value of a column: an `Option`, unless it was selected as [`required`](Column::required).
     ///
-    /// The row keeps the value, so text and arrays are copied with every call.
+    /// Numbers and booleans are returned as they are. Text and arrays stay in the row, which lends them as `&str` and as
+    /// a slice. Use `to_string` or `to_vec` to keep them longer than the row.
     ///
     /// A column that was not selected does not compile:
     ///
@@ -98,7 +99,7 @@ impl<S: sealed::Selection> Row<S> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn get<C: ColumnSpec, I>(&self, _column: Column<C>) -> S::Output
+    pub fn get<C: ColumnSpec, I>(&self, _column: Column<C>) -> S::Output<'_>
     where
         S: Contains<C, I>,
     {
@@ -137,7 +138,7 @@ impl<S: sealed::Selection> fmt::Debug for Row<S> {
 /// /// Takes any row with a right ascension that is required.
 /// fn hours<S, I>(row: &Row<S>) -> f64
 /// where
-///     S: Selection<gs::Table> + Contains<gs::Ra, I, Output = f64>,
+///     S: Selection<gs::Table> + for<'a> Contains<gs::Ra, I, Output<'a> = f64>,
 /// {
 ///     row.get(gs::RA) / 15.0
 /// }
@@ -149,12 +150,12 @@ impl<S: sealed::Selection> fmt::Debug for Row<S> {
     note = "add the column to the `select` of the query"
 )]
 pub trait Contains<C: ColumnSpec, I>: sealed::Selection {
-    /// What [`Row::get`] returns: the type of the column if it is required, otherwise an `Option` of it.
-    type Output;
+    /// What [`Row::get`] returns: [`Value::Borrowed`] if the column is required, otherwise an `Option` of it.
+    type Output<'a>;
 
-    /// Copies the value of the column.
+    /// Lends the value of the column.
     #[doc(hidden)]
-    fn get(values: &Self::Values) -> Self::Output;
+    fn get(values: &Self::Values) -> Self::Output<'_>;
 }
 
 /// The position of a column in itself.
@@ -164,18 +165,18 @@ pub struct Here;
 pub struct Element<const N: usize, I>(std::marker::PhantomData<I>);
 
 impl<C: ColumnSpec> Contains<C, Here> for Column<C> {
-    type Output = Option<C::Value>;
+    type Output<'a> = Option<<C::Value as Value>::Borrowed<'a>>;
 
-    fn get(value: &Option<C::Value>) -> Option<C::Value> {
-        value.clone()
+    fn get(value: &Option<C::Value>) -> Self::Output<'_> {
+        value.as_ref().map(C::Value::borrow)
     }
 }
 
 impl<C: ColumnSpec> Contains<C, Here> for Required<C> {
-    type Output = C::Value;
+    type Output<'a> = <C::Value as Value>::Borrowed<'a>;
 
-    fn get(value: &C::Value) -> C::Value {
-        value.clone()
+    fn get(value: &C::Value) -> Self::Output<'_> {
+        value.borrow()
     }
 }
 
@@ -187,9 +188,9 @@ macro_rules! impl_contains {
         where
             $element: Contains<Spec, Inner>,
         {
-            type Output = $element::Output;
+            type Output<'a> = $element::Output<'a>;
 
-            fn get(values: &Self::Values) -> Self::Output {
+            fn get(values: &Self::Values) -> Self::Output<'_> {
                 $element::get(&values.$index)
             }
         }
@@ -219,9 +220,21 @@ mod tests {
     #[test]
     fn a_single_column_gives_a_row() {
         let row = row(TEXT.required(), vec![Cell::Text("a".into())]);
-        // The row keeps its value.
         assert_eq!(row.get(TEXT), "a");
-        assert_eq!(row.get(TEXT), "a");
+    }
+
+    #[test]
+    fn text_and_arrays_are_lent_and_not_copied() {
+        let cells = vec![
+            Cell::Text("a".into()),
+            Cell::Array(vec![Cell::Integer(1), Cell::Integer(2)]),
+        ];
+        let row = row((TEXT, INTS.required()), cells);
+        let (text, ints): (Option<&str>, &[i32]) = (row.get(TEXT), row.get(INTS));
+        assert_eq!((text, ints), (Some("a"), [1, 2].as_slice()));
+        // Every call returns the same memory.
+        assert_eq!(row.get(INTS).as_ptr(), ints.as_ptr());
+        assert_eq!(row.get(TEXT).map(str::as_ptr), text.map(str::as_ptr));
     }
 
     #[test]
@@ -229,9 +242,9 @@ mod tests {
         let row = row((INT, LONG, TEXT.required()), {
             vec![Cell::Integer(1), Cell::Null, Cell::Text("a".into())]
         });
-        let (int, long, text): (Option<i32>, Option<i64>, String) =
+        let (int, long, text): (Option<i32>, Option<i64>, &str) =
             (row.get(INT), row.get(LONG), row.get(TEXT));
-        assert_eq!((int, long, text), (Some(1), None, "a".to_string()));
+        assert_eq!((int, long, text), (Some(1), None, "a"));
     }
 
     #[test]
@@ -255,7 +268,7 @@ mod tests {
     fn functions_can_take_any_row_with_a_column() {
         fn double<S, I>(row: &Row<S>) -> i32
         where
-            S: Selection<TestTable> + Contains<Int, I, Output = i32>,
+            S: Selection<TestTable> + for<'a> Contains<Int, I, Output<'a> = i32>,
         {
             row.get(INT) * 2
         }

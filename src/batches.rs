@@ -655,7 +655,7 @@ mod tests {
         let batches = client.fetch_batched(&query, SIZE).batch_size(2);
         let rows: Vec<_> = batches.flat_map(Result::unwrap).collect();
         assert_eq!(values(&rows, INT), [1, 2]);
-        assert_eq!(values(&rows, TEXT), [Some("a".to_string()), None]);
+        assert_eq!(values(&rows, TEXT), [Some("a"), None]);
         assert_eq!(values(&rows, SIZE), [Some(1), Some(2)]);
         let start = "SELECT TOP 2 int, text, \"size\", \"size\" FROM test.table WHERE \
                      ((\"size\" > 0) OR (text IS NULL)) AND (\"size\" <> 5) AND";

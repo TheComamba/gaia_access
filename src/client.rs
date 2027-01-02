@@ -455,7 +455,7 @@ body { background-color: white; color: black; }
             .fetch(&query().select((LONG.required(), TEXT)));
         let rows = rows.unwrap();
         assert_eq!(values(&rows, LONG), [54084976970554113, 1]);
-        assert_eq!(values(&rows, TEXT), [Some("é".to_string()), None]);
+        assert_eq!(values(&rows, TEXT), [Some("é"), None]);
     }
 
     #[test]

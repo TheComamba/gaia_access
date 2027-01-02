@@ -14,7 +14,7 @@ pub(crate) fn query() -> Query<TestTable> {
 }
 
 /// The values of a column in all rows.
-pub(crate) fn values<S, C: ColumnSpec, I>(rows: &[Row<S>], column: Column<C>) -> Vec<S::Output>
+pub(crate) fn values<S, C: ColumnSpec, I>(rows: &[Row<S>], column: Column<C>) -> Vec<S::Output<'_>>
 where
     S: Contains<C, I>,
 {

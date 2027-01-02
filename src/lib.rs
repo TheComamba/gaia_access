@@ -50,7 +50,7 @@
 //! # use gaia_access::gaiadr3::gaia_source as gs;
 //! # let query = gs::query().select((gs::DESIGNATION.required(), gs::TEFF_GSPPHOT));
 //! for star in query.fetch()? {
-//!     let name: String = star.get(gs::DESIGNATION);
+//!     let name: &str = star.get(gs::DESIGNATION);
 //!     let temperature: Option<f32> = star.get(gs::TEFF_GSPPHOT);
 //! }
 //! # }

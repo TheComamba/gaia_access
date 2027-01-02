@@ -57,7 +57,7 @@ fn arrays_are_read_with_and_without_types() {
         ))
         .unwrap();
     assert_eq!(result.columns, ["related_sources", "text"]);
-    let related_sources = related_sources.into_iter().map(UntypedValue::Integer);
+    let related_sources = related_sources.iter().copied().map(UntypedValue::Integer);
     assert_eq!(
         result.rows,
         [[
@@ -129,7 +129,7 @@ fn the_archive_returns_the_same_rows_in_batches_as_at_once() {
     assert!(found.iter().any(|row| row.get(SIZE).is_none()));
     let expected = client.fetch(&query).unwrap();
     assert_eq!(client.count(&query).unwrap(), found.len() as u64);
-    let [found, expected] = [found, expected].map(|rows| {
+    let [found, expected] = [&found, &expected].map(|rows| {
         let values = rows
             .iter()
             .map(|row| (row.get(TABLE_NAME), row.get(COLUMN_NAME), row.get(SIZE)));

@@ -19,7 +19,7 @@ let stars = gs::query()
     .fetch()?;
 
 for star in stars {
-    let name: String = star.get(gs::DESIGNATION);
+    let name: &str = star.get(gs::DESIGNATION);
     let ra: f64 = star.get(gs::RA);
     let temperature: Option<f32> = star.get(gs::TEFF_GSPPHOT);
 }
@@ -121,7 +121,8 @@ pub mod gaia_source {
 - A column yields `Option<T>`, because the archive does not say which columns can be null.
 - `.required()` yields `T`, and a null becomes an error naming the column. This is the distinction
   `astro_utils` makes by hand today.
-- `get` returns a copy, so that reading a number needs no `*`. Copying text costs little compared to the download.
+- `get` returns numbers and booleans by value, so they need no `*`. It lends text as `&str` and arrays as slices, so
+  nothing is copied unless the user asks for it.
 - Tuples can be nested for long selections. `fetch` is only available after `select`.
 - Functions that take rows name their type: `Row<(Required<gs::Ra>, Column<gs::TeffGspphot>)>`. Only this crate can create
   rows, so functions that should be tested without the archive better take a struct of the user.
