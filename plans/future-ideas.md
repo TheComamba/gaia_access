@@ -13,6 +13,9 @@ All of these are expected to fit in without a breaking change, but only a protot
 - **Typed joins.** They are more relevant in DR4, which spreads data over more tables. `Query`, `Condition` and
   `Selection` are each tied to a single table, so this is the idea most likely to need a breaking change.
 - **Aggregates**, such as `MAX`, and `COUNT` for groups of rows. `Query::count` only counts all of them.
+- **Rows with named fields.** Rows are tuples, so swapping two columns of the same type, such as `RA` and `DEC`, still
+  compiles. Converting the tuple with a closure does not solve this, only binding each column to a field does. A
+  `macro_rules!` macro may be enough, without the second crate that a derive macro needs.
 - **Logging in to the archive**, which may raise the row limit (not checked).
 
 ## Path to 1.0.0
