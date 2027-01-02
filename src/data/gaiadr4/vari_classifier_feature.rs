@@ -17,209 +17,674 @@ pub fn query() -> crate::Query<Table> {
 /// Top frequency from hybrid period search in cycles per day.
 ///
 /// Unit: d\*\*-1
-pub const HYBRID_FREQUENCY: crate::Column<Table, f32> = crate::Column::new("hybrid_frequency");
+///
+/// Type: `f32`
+pub const HYBRID_FREQUENCY: crate::Column<HybridFrequency> = crate::Column::new();
+
+/// Identifies the column [`HYBRID_FREQUENCY`](const@HYBRID_FREQUENCY).
+pub enum HybridFrequency {}
+
+impl crate::ColumnSpec for HybridFrequency {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hybrid_frequency";
+}
 
 /// Lafler-Kinman statistic in the BP band at top frequency from hybrid period search.
-pub const HYBRID_FREQUENCY_LK_STATISTIC_BP: crate::Column<Table, f32> =
-    crate::Column::new("hybrid_frequency_lk_statistic_bp");
+///
+/// Type: `f32`
+pub const HYBRID_FREQUENCY_LK_STATISTIC_BP: crate::Column<HybridFrequencyLkStatisticBp> =
+    crate::Column::new();
+
+/// Identifies the column [`HYBRID_FREQUENCY_LK_STATISTIC_BP`](const@HYBRID_FREQUENCY_LK_STATISTIC_BP).
+pub enum HybridFrequencyLkStatisticBp {}
+
+impl crate::ColumnSpec for HybridFrequencyLkStatisticBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hybrid_frequency_lk_statistic_bp";
+}
 
 /// Lafler-Kinman statistic in the G band at top frequency from hybrid period search.
-pub const HYBRID_FREQUENCY_LK_STATISTIC_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("hybrid_frequency_lk_statistic_g_fov");
+///
+/// Type: `f32`
+pub const HYBRID_FREQUENCY_LK_STATISTIC_G_FOV: crate::Column<HybridFrequencyLkStatisticGFov> =
+    crate::Column::new();
+
+/// Identifies the column [`HYBRID_FREQUENCY_LK_STATISTIC_G_FOV`](const@HYBRID_FREQUENCY_LK_STATISTIC_G_FOV).
+pub enum HybridFrequencyLkStatisticGFov {}
+
+impl crate::ColumnSpec for HybridFrequencyLkStatisticGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hybrid_frequency_lk_statistic_g_fov";
+}
 
 /// Lafler-Kinman statistic in the RP band at top frequency from hybrid period search.
-pub const HYBRID_FREQUENCY_LK_STATISTIC_RP: crate::Column<Table, f32> =
-    crate::Column::new("hybrid_frequency_lk_statistic_rp");
+///
+/// Type: `f32`
+pub const HYBRID_FREQUENCY_LK_STATISTIC_RP: crate::Column<HybridFrequencyLkStatisticRp> =
+    crate::Column::new();
+
+/// Identifies the column [`HYBRID_FREQUENCY_LK_STATISTIC_RP`](const@HYBRID_FREQUENCY_LK_STATISTIC_RP).
+pub enum HybridFrequencyLkStatisticRp {}
+
+impl crate::ColumnSpec for HybridFrequencyLkStatisticRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hybrid_frequency_lk_statistic_rp";
+}
 
 /// Least squares periodogram power in the BP band at top frequency from hybrid period search.
-pub const HYBRID_FREQUENCY_LS_POWER_BP: crate::Column<Table, f32> =
-    crate::Column::new("hybrid_frequency_ls_power_bp");
+///
+/// Type: `f32`
+pub const HYBRID_FREQUENCY_LS_POWER_BP: crate::Column<HybridFrequencyLsPowerBp> =
+    crate::Column::new();
+
+/// Identifies the column [`HYBRID_FREQUENCY_LS_POWER_BP`](const@HYBRID_FREQUENCY_LS_POWER_BP).
+pub enum HybridFrequencyLsPowerBp {}
+
+impl crate::ColumnSpec for HybridFrequencyLsPowerBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hybrid_frequency_ls_power_bp";
+}
 
 /// Least squares periodogram power in the G band at top frequency from hybrid period search.
-pub const HYBRID_FREQUENCY_LS_POWER_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("hybrid_frequency_ls_power_g_fov");
+///
+/// Type: `f32`
+pub const HYBRID_FREQUENCY_LS_POWER_G_FOV: crate::Column<HybridFrequencyLsPowerGFov> =
+    crate::Column::new();
+
+/// Identifies the column [`HYBRID_FREQUENCY_LS_POWER_G_FOV`](const@HYBRID_FREQUENCY_LS_POWER_G_FOV).
+pub enum HybridFrequencyLsPowerGFov {}
+
+impl crate::ColumnSpec for HybridFrequencyLsPowerGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hybrid_frequency_ls_power_g_fov";
+}
 
 /// Least squares periodogram power in the RP band at top frequency from hybrid period search.
-pub const HYBRID_FREQUENCY_LS_POWER_RP: crate::Column<Table, f32> =
-    crate::Column::new("hybrid_frequency_ls_power_rp");
+///
+/// Type: `f32`
+pub const HYBRID_FREQUENCY_LS_POWER_RP: crate::Column<HybridFrequencyLsPowerRp> =
+    crate::Column::new();
+
+/// Identifies the column [`HYBRID_FREQUENCY_LS_POWER_RP`](const@HYBRID_FREQUENCY_LS_POWER_RP).
+pub enum HybridFrequencyLsPowerRp {}
+
+impl crate::ColumnSpec for HybridFrequencyLsPowerRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hybrid_frequency_ls_power_rp";
+}
 
 /// Top frequency from least squares period search in cycles per day.
 ///
 /// Unit: d\*\*-1
-pub const LS_FREQUENCY: crate::Column<Table, f32> = crate::Column::new("ls_frequency");
+///
+/// Type: `f32`
+pub const LS_FREQUENCY: crate::Column<LsFrequency> = crate::Column::new();
+
+/// Identifies the column [`LS_FREQUENCY`](const@LS_FREQUENCY).
+pub enum LsFrequency {}
+
+impl crate::ColumnSpec for LsFrequency {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ls_frequency";
+}
 
 /// Base-10 logarithm of false alarm probability in the G band at top frequency from least squares period search.
-pub const LS_FREQUENCY_FAP_LOG10_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("ls_frequency_fap_log10_g_fov");
+///
+/// Type: `f32`
+pub const LS_FREQUENCY_FAP_LOG10_G_FOV: crate::Column<LsFrequencyFapLog10GFov> =
+    crate::Column::new();
+
+/// Identifies the column [`LS_FREQUENCY_FAP_LOG10_G_FOV`](const@LS_FREQUENCY_FAP_LOG10_G_FOV).
+pub enum LsFrequencyFapLog10GFov {}
+
+impl crate::ColumnSpec for LsFrequencyFapLog10GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ls_frequency_fap_log10_g_fov";
+}
 
 /// Lafler-Kinman statistic in the BP band at top frequency from least squares period search.
-pub const LS_FREQUENCY_LK_STATISTIC_BP: crate::Column<Table, f32> =
-    crate::Column::new("ls_frequency_lk_statistic_bp");
+///
+/// Type: `f32`
+pub const LS_FREQUENCY_LK_STATISTIC_BP: crate::Column<LsFrequencyLkStatisticBp> =
+    crate::Column::new();
+
+/// Identifies the column [`LS_FREQUENCY_LK_STATISTIC_BP`](const@LS_FREQUENCY_LK_STATISTIC_BP).
+pub enum LsFrequencyLkStatisticBp {}
+
+impl crate::ColumnSpec for LsFrequencyLkStatisticBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ls_frequency_lk_statistic_bp";
+}
 
 /// Lafler-Kinman statistic in the G band at top frequency from least squares period search.
-pub const LS_FREQUENCY_LK_STATISTIC_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("ls_frequency_lk_statistic_g_fov");
+///
+/// Type: `f32`
+pub const LS_FREQUENCY_LK_STATISTIC_G_FOV: crate::Column<LsFrequencyLkStatisticGFov> =
+    crate::Column::new();
+
+/// Identifies the column [`LS_FREQUENCY_LK_STATISTIC_G_FOV`](const@LS_FREQUENCY_LK_STATISTIC_G_FOV).
+pub enum LsFrequencyLkStatisticGFov {}
+
+impl crate::ColumnSpec for LsFrequencyLkStatisticGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ls_frequency_lk_statistic_g_fov";
+}
 
 /// Lafler-Kinman statistic in the RP band at top frequency from least squares period search.
-pub const LS_FREQUENCY_LK_STATISTIC_RP: crate::Column<Table, f32> =
-    crate::Column::new("ls_frequency_lk_statistic_rp");
+///
+/// Type: `f32`
+pub const LS_FREQUENCY_LK_STATISTIC_RP: crate::Column<LsFrequencyLkStatisticRp> =
+    crate::Column::new();
+
+/// Identifies the column [`LS_FREQUENCY_LK_STATISTIC_RP`](const@LS_FREQUENCY_LK_STATISTIC_RP).
+pub enum LsFrequencyLkStatisticRp {}
+
+impl crate::ColumnSpec for LsFrequencyLkStatisticRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ls_frequency_lk_statistic_rp";
+}
 
 /// Least squares periodogram power in the BP band at top frequency from least squares period search.
-pub const LS_FREQUENCY_LS_POWER_BP: crate::Column<Table, f32> =
-    crate::Column::new("ls_frequency_ls_power_bp");
+///
+/// Type: `f32`
+pub const LS_FREQUENCY_LS_POWER_BP: crate::Column<LsFrequencyLsPowerBp> = crate::Column::new();
+
+/// Identifies the column [`LS_FREQUENCY_LS_POWER_BP`](const@LS_FREQUENCY_LS_POWER_BP).
+pub enum LsFrequencyLsPowerBp {}
+
+impl crate::ColumnSpec for LsFrequencyLsPowerBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ls_frequency_ls_power_bp";
+}
 
 /// Least squares periodogram power in the G band at top frequency from least squares period search.
-pub const LS_FREQUENCY_LS_POWER_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("ls_frequency_ls_power_g_fov");
+///
+/// Type: `f32`
+pub const LS_FREQUENCY_LS_POWER_G_FOV: crate::Column<LsFrequencyLsPowerGFov> = crate::Column::new();
+
+/// Identifies the column [`LS_FREQUENCY_LS_POWER_G_FOV`](const@LS_FREQUENCY_LS_POWER_G_FOV).
+pub enum LsFrequencyLsPowerGFov {}
+
+impl crate::ColumnSpec for LsFrequencyLsPowerGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ls_frequency_ls_power_g_fov";
+}
 
 /// Least squares periodogram power in the RP band at top frequency from least squares period search.
-pub const LS_FREQUENCY_LS_POWER_RP: crate::Column<Table, f32> =
-    crate::Column::new("ls_frequency_ls_power_rp");
+///
+/// Type: `f32`
+pub const LS_FREQUENCY_LS_POWER_RP: crate::Column<LsFrequencyLsPowerRp> = crate::Column::new();
+
+/// Identifies the column [`LS_FREQUENCY_LS_POWER_RP`](const@LS_FREQUENCY_LS_POWER_RP).
+pub enum LsFrequencyLsPowerRp {}
+
+impl crate::ColumnSpec for LsFrequencyLsPowerRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ls_frequency_ls_power_rp";
+}
 
 /// Signal detection efficiency in the G band at top frequency from least squares period search.
-pub const LS_FREQUENCY_SDE_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("ls_frequency_sde_g_fov");
+///
+/// Type: `f32`
+pub const LS_FREQUENCY_SDE_G_FOV: crate::Column<LsFrequencySdeGFov> = crate::Column::new();
+
+/// Identifies the column [`LS_FREQUENCY_SDE_G_FOV`](const@LS_FREQUENCY_SDE_G_FOV).
+pub enum LsFrequencySdeGFov {}
+
+impl crate::ColumnSpec for LsFrequencySdeGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ls_frequency_sde_g_fov";
+}
 
 /// Median BP-G colour of all other sources within a 100 arcsecond radius of this source.
 ///
 /// Unit: mag
-pub const MEDIAN_BP_MINUS_G_FOV_R100_ARCSEC: crate::Column<Table, f32> =
-    crate::Column::new("median_bp_minus_g_fov_r100_arcsec");
+///
+/// Type: `f32`
+pub const MEDIAN_BP_MINUS_G_FOV_R100_ARCSEC: crate::Column<MedianBpMinusGFovR100Arcsec> =
+    crate::Column::new();
+
+/// Identifies the column [`MEDIAN_BP_MINUS_G_FOV_R100_ARCSEC`](const@MEDIAN_BP_MINUS_G_FOV_R100_ARCSEC).
+pub enum MedianBpMinusGFovR100Arcsec {}
+
+impl crate::ColumnSpec for MedianBpMinusGFovR100Arcsec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_bp_minus_g_fov_r100_arcsec";
+}
 
 /// Median BP-RP colour of all other sources within a 100 arcsecond radius of this source.
 ///
 /// Unit: mag
-pub const MEDIAN_BP_MINUS_RP_R100_ARCSEC: crate::Column<Table, f32> =
-    crate::Column::new("median_bp_minus_rp_r100_arcsec");
+///
+/// Type: `f32`
+pub const MEDIAN_BP_MINUS_RP_R100_ARCSEC: crate::Column<MedianBpMinusRpR100Arcsec> =
+    crate::Column::new();
+
+/// Identifies the column [`MEDIAN_BP_MINUS_RP_R100_ARCSEC`](const@MEDIAN_BP_MINUS_RP_R100_ARCSEC).
+pub enum MedianBpMinusRpR100Arcsec {}
+
+impl crate::ColumnSpec for MedianBpMinusRpR100Arcsec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_bp_minus_rp_r100_arcsec";
+}
 
 /// Median G-RP colour of all other sources within a 100 arcsecond radius of this source.
 ///
 /// Unit: mag
-pub const MEDIAN_G_FOV_MINUS_RP_R100_ARCSEC: crate::Column<Table, f32> =
-    crate::Column::new("median_g_fov_minus_rp_r100_arcsec");
+///
+/// Type: `f32`
+pub const MEDIAN_G_FOV_MINUS_RP_R100_ARCSEC: crate::Column<MedianGFovMinusRpR100Arcsec> =
+    crate::Column::new();
+
+/// Identifies the column [`MEDIAN_G_FOV_MINUS_RP_R100_ARCSEC`](const@MEDIAN_G_FOV_MINUS_RP_R100_ARCSEC).
+pub enum MedianGFovMinusRpR100Arcsec {}
+
+impl crate::ColumnSpec for MedianGFovMinusRpR100Arcsec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_g_fov_minus_rp_r100_arcsec";
+}
 
 /// Error of A1 Fourier parameter of G-band model at dominant frequency.
 ///
 /// Unit: mag
-pub const MODEL_A1_ERROR_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("model_a1_error_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_A1_ERROR_G_FOV: crate::Column<ModelA1ErrorGFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_A1_ERROR_G_FOV`](const@MODEL_A1_ERROR_G_FOV).
+pub enum ModelA1ErrorGFov {}
+
+impl crate::ColumnSpec for ModelA1ErrorGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_a1_error_g_fov";
+}
 
 /// A1 Fourier parameter of G-band model at dominant frequency.
 ///
 /// Unit: mag
-pub const MODEL_A1_G_FOV: crate::Column<Table, f32> = crate::Column::new("model_a1_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_A1_G_FOV: crate::Column<ModelA1GFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_A1_G_FOV`](const@MODEL_A1_G_FOV).
+pub enum ModelA1GFov {}
+
+impl crate::ColumnSpec for ModelA1GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_a1_g_fov";
+}
 
 /// Error of A2 Fourier parameter of G-band model at dominant frequency.
 ///
 /// Unit: mag
-pub const MODEL_A2_ERROR_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("model_a2_error_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_A2_ERROR_G_FOV: crate::Column<ModelA2ErrorGFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_A2_ERROR_G_FOV`](const@MODEL_A2_ERROR_G_FOV).
+pub enum ModelA2ErrorGFov {}
+
+impl crate::ColumnSpec for ModelA2ErrorGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_a2_error_g_fov";
+}
 
 /// A2 Fourier parameter of G-band model at dominant frequency.
 ///
 /// Unit: mag
-pub const MODEL_A2_G_FOV: crate::Column<Table, f32> = crate::Column::new("model_a2_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_A2_G_FOV: crate::Column<ModelA2GFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_A2_G_FOV`](const@MODEL_A2_G_FOV).
+pub enum ModelA2GFov {}
+
+impl crate::ColumnSpec for ModelA2GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_a2_g_fov";
+}
 
 /// Error of A3 Fourier parameter of G-band model at dominant frequency.
 ///
 /// Unit: mag
-pub const MODEL_A3_ERROR_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("model_a3_error_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_A3_ERROR_G_FOV: crate::Column<ModelA3ErrorGFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_A3_ERROR_G_FOV`](const@MODEL_A3_ERROR_G_FOV).
+pub enum ModelA3ErrorGFov {}
+
+impl crate::ColumnSpec for ModelA3ErrorGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_a3_error_g_fov";
+}
 
 /// A3 Fourier parameter of G-band model at dominant frequency.
 ///
 /// Unit: mag
-pub const MODEL_A3_G_FOV: crate::Column<Table, f32> = crate::Column::new("model_a3_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_A3_G_FOV: crate::Column<ModelA3GFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_A3_G_FOV`](const@MODEL_A3_G_FOV).
+pub enum ModelA3GFov {}
+
+impl crate::ColumnSpec for ModelA3GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_a3_g_fov";
+}
 
 /// Frequency used for modelling at dominant frequency, in cycles per day.
 ///
 /// Unit: d\*\*-1
-pub const MODEL_FREQUENCY: crate::Column<Table, f32> = crate::Column::new("model_frequency");
+///
+/// Type: `f32`
+pub const MODEL_FREQUENCY: crate::Column<ModelFrequency> = crate::Column::new();
+
+/// Identifies the column [`MODEL_FREQUENCY`](const@MODEL_FREQUENCY).
+pub enum ModelFrequency {}
+
+impl crate::ColumnSpec for ModelFrequency {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_frequency";
+}
 
 /// Error of A1 Fourier parameter of G-band model at half dominant frequency.
 ///
 /// Unit: mag
-pub const MODEL_HALF_A1_ERROR_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("model_half_a1_error_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_HALF_A1_ERROR_G_FOV: crate::Column<ModelHalfA1ErrorGFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_HALF_A1_ERROR_G_FOV`](const@MODEL_HALF_A1_ERROR_G_FOV).
+pub enum ModelHalfA1ErrorGFov {}
+
+impl crate::ColumnSpec for ModelHalfA1ErrorGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_half_a1_error_g_fov";
+}
 
 /// A1 Fourier parameter of G-band model at half dominant frequency.
 ///
 /// Unit: mag
-pub const MODEL_HALF_A1_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("model_half_a1_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_HALF_A1_G_FOV: crate::Column<ModelHalfA1GFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_HALF_A1_G_FOV`](const@MODEL_HALF_A1_G_FOV).
+pub enum ModelHalfA1GFov {}
+
+impl crate::ColumnSpec for ModelHalfA1GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_half_a1_g_fov";
+}
 
 /// Error of A2 Fourier parameter of G-band model at half dominant frequency.
 ///
 /// Unit: mag
-pub const MODEL_HALF_A2_ERROR_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("model_half_a2_error_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_HALF_A2_ERROR_G_FOV: crate::Column<ModelHalfA2ErrorGFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_HALF_A2_ERROR_G_FOV`](const@MODEL_HALF_A2_ERROR_G_FOV).
+pub enum ModelHalfA2ErrorGFov {}
+
+impl crate::ColumnSpec for ModelHalfA2ErrorGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_half_a2_error_g_fov";
+}
 
 /// A2 Fourier parameter of G-band model at half dominant frequency.
 ///
 /// Unit: mag
-pub const MODEL_HALF_A2_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("model_half_a2_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_HALF_A2_G_FOV: crate::Column<ModelHalfA2GFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_HALF_A2_G_FOV`](const@MODEL_HALF_A2_G_FOV).
+pub enum ModelHalfA2GFov {}
+
+impl crate::ColumnSpec for ModelHalfA2GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_half_a2_g_fov";
+}
 
 /// Error of A3 Fourier parameter of G-band model at half dominant frequency.
 ///
 /// Unit: mag
-pub const MODEL_HALF_A3_ERROR_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("model_half_a3_error_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_HALF_A3_ERROR_G_FOV: crate::Column<ModelHalfA3ErrorGFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_HALF_A3_ERROR_G_FOV`](const@MODEL_HALF_A3_ERROR_G_FOV).
+pub enum ModelHalfA3ErrorGFov {}
+
+impl crate::ColumnSpec for ModelHalfA3ErrorGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_half_a3_error_g_fov";
+}
 
 /// A3 Fourier parameter of G-band model at half dominant frequency.
 ///
 /// Unit: mag
-pub const MODEL_HALF_A3_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("model_half_a3_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_HALF_A3_G_FOV: crate::Column<ModelHalfA3GFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_HALF_A3_G_FOV`](const@MODEL_HALF_A3_G_FOV).
+pub enum ModelHalfA3GFov {}
+
+impl crate::ColumnSpec for ModelHalfA3GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_half_a3_g_fov";
+}
 
 /// Frequency used for modelling at half the dominant frequency, in cycles per day.
 ///
 /// Unit: d\*\*-1
-pub const MODEL_HALF_FREQUENCY: crate::Column<Table, f32> =
-    crate::Column::new("model_half_frequency");
+///
+/// Type: `f32`
+pub const MODEL_HALF_FREQUENCY: crate::Column<ModelHalfFrequency> = crate::Column::new();
+
+/// Identifies the column [`MODEL_HALF_FREQUENCY`](const@MODEL_HALF_FREQUENCY).
+pub enum ModelHalfFrequency {}
+
+impl crate::ColumnSpec for ModelHalfFrequency {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_half_frequency";
+}
 
 /// Phase offset phi2 - 2 \* phi1 of Fourier parameters of G-band model at half dominant frequency.
 ///
 /// Unit: rad
-pub const MODEL_HALF_PHI21_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("model_half_phi21_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_HALF_PHI21_G_FOV: crate::Column<ModelHalfPhi21GFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_HALF_PHI21_G_FOV`](const@MODEL_HALF_PHI21_G_FOV).
+pub enum ModelHalfPhi21GFov {}
+
+impl crate::ColumnSpec for ModelHalfPhi21GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_half_phi21_g_fov";
+}
 
 /// Phase offset phi3 - 3 \* phi1 of Fourier parameters of G-band model at half dominant frequency.
 ///
 /// Unit: rad
-pub const MODEL_HALF_PHI31_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("model_half_phi31_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_HALF_PHI31_G_FOV: crate::Column<ModelHalfPhi31GFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_HALF_PHI31_G_FOV`](const@MODEL_HALF_PHI31_G_FOV).
+pub enum ModelHalfPhi31GFov {}
+
+impl crate::ColumnSpec for ModelHalfPhi31GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_half_phi31_g_fov";
+}
 
 /// Ratio A2/A1 of Fourier parameters of G-band model at half dominant frequency.
-pub const MODEL_HALF_R21_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("model_half_r21_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_HALF_R21_G_FOV: crate::Column<ModelHalfR21GFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_HALF_R21_G_FOV`](const@MODEL_HALF_R21_G_FOV).
+pub enum ModelHalfR21GFov {}
+
+impl crate::ColumnSpec for ModelHalfR21GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_half_r21_g_fov";
+}
 
 /// Ratio A3/A1 of Fourier parameters of G-band model at half dominant frequency.
-pub const MODEL_HALF_R31_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("model_half_r31_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_HALF_R31_G_FOV: crate::Column<ModelHalfR31GFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_HALF_R31_G_FOV`](const@MODEL_HALF_R31_G_FOV).
+pub enum ModelHalfR31GFov {}
+
+impl crate::ColumnSpec for ModelHalfR31GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_half_r31_g_fov";
+}
 
 /// Phase offset phi2 - 2 \* phi1 of Fourier parameters of G-band model at dominant frequency.
 ///
 /// Unit: rad
-pub const MODEL_PHI21_G_FOV: crate::Column<Table, f32> = crate::Column::new("model_phi21_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_PHI21_G_FOV: crate::Column<ModelPhi21GFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_PHI21_G_FOV`](const@MODEL_PHI21_G_FOV).
+pub enum ModelPhi21GFov {}
+
+impl crate::ColumnSpec for ModelPhi21GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_phi21_g_fov";
+}
 
 /// Phase offset phi3 - 3 \* phi1 of Fourier parameters of G-band model at dominant frequency.
 ///
 /// Unit: rad
-pub const MODEL_PHI31_G_FOV: crate::Column<Table, f32> = crate::Column::new("model_phi31_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_PHI31_G_FOV: crate::Column<ModelPhi31GFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_PHI31_G_FOV`](const@MODEL_PHI31_G_FOV).
+pub enum ModelPhi31GFov {}
+
+impl crate::ColumnSpec for ModelPhi31GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_phi31_g_fov";
+}
 
 /// Ratio A2/A1 of Fourier parameters of G-band model at dominant frequency.
-pub const MODEL_R21_G_FOV: crate::Column<Table, f32> = crate::Column::new("model_r21_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_R21_G_FOV: crate::Column<ModelR21GFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_R21_G_FOV`](const@MODEL_R21_G_FOV).
+pub enum ModelR21GFov {}
+
+impl crate::ColumnSpec for ModelR21GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_r21_g_fov";
+}
 
 /// Ratio A3/A1 of Fourier parameters of G-band model at dominant frequency.
-pub const MODEL_R31_G_FOV: crate::Column<Table, f32> = crate::Column::new("model_r31_g_fov");
+///
+/// Type: `f32`
+pub const MODEL_R31_G_FOV: crate::Column<ModelR31GFov> = crate::Column::new();
+
+/// Identifies the column [`MODEL_R31_G_FOV`](const@MODEL_R31_G_FOV).
+pub enum ModelR31GFov {}
+
+impl crate::ColumnSpec for ModelR31GFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_r31_g_fov";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Source density in sources per square arcsecond measured within a 100 arcsecond radius of this source.
-pub const SOURCE_DENSITY_R100_ARCSEC: crate::Column<Table, f32> =
-    crate::Column::new("source_density_r100_arcsec");
+///
+/// Type: `f32`
+pub const SOURCE_DENSITY_R100_ARCSEC: crate::Column<SourceDensityR100Arcsec> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_DENSITY_R100_ARCSEC`](const@SOURCE_DENSITY_R100_ARCSEC).
+pub enum SourceDensityR100Arcsec {}
+
+impl crate::ColumnSpec for SourceDensityR100Arcsec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "source_density_r100_arcsec";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

@@ -17,37 +17,147 @@ pub fn query() -> crate::Query<Table> {
 /// Mean $A_0$ extinction parameter
 ///
 /// Unit: mag
-pub const A0: crate::Column<Table, f32> = crate::Column::new("a0");
+///
+/// Type: `f32`
+pub const A0: crate::Column<A0> = crate::Column::new();
+
+/// Identifies the column [`A0`](const@A0).
+pub enum A0 {}
+
+impl crate::ColumnSpec for A0 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a0";
+}
 
 /// Maximum $A_0$ value used for the HEALPix of interest
 ///
 /// Unit: mag
-pub const A0_MAX: crate::Column<Table, f32> = crate::Column::new("a0_max");
+///
+/// Type: `f32`
+pub const A0_MAX: crate::Column<A0Max> = crate::Column::new();
+
+/// Identifies the column [`A0_MAX`](const@A0_MAX).
+pub enum A0Max {}
+
+impl crate::ColumnSpec for A0Max {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a0_max";
+}
 
 /// Minimum $A_0$ value used for the HEALPix of interest
 ///
 /// Unit: mag
-pub const A0_MIN: crate::Column<Table, f32> = crate::Column::new("a0_min");
+///
+/// Type: `f32`
+pub const A0_MIN: crate::Column<A0Min> = crate::Column::new();
+
+/// Identifies the column [`A0_MIN`](const@A0_MIN).
+pub enum A0Min {}
+
+impl crate::ColumnSpec for A0Min {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a0_min";
+}
 
 /// Uncertainty for the mean $A_0$
 ///
 /// Unit: mag
-pub const A0_UNCERTAINTY: crate::Column<Table, f32> = crate::Column::new("a0_uncertainty");
+///
+/// Type: `f32`
+pub const A0_UNCERTAINTY: crate::Column<A0Uncertainty> = crate::Column::new();
+
+/// Identifies the column [`A0_UNCERTAINTY`](const@A0_UNCERTAINTY).
+pub enum A0Uncertainty {}
+
+impl crate::ColumnSpec for A0Uncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a0_uncertainty";
+}
 
 /// HEALPix identification
-pub const HEALPIX_ID: crate::Column<Table, i64> = crate::Column::new("healpix_id");
+///
+/// Type: `i64`
+pub const HEALPIX_ID: crate::Column<HealpixId> = crate::Column::new();
+
+/// Identifies the column [`HEALPIX_ID`](const@HEALPIX_ID).
+pub enum HealpixId {}
+
+impl crate::ColumnSpec for HealpixId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "healpix_id";
+}
 
 /// HEALPix level used
-pub const HEALPIX_LEVEL: crate::Column<Table, i16> = crate::Column::new("healpix_level");
+///
+/// Type: `i16`
+pub const HEALPIX_LEVEL: crate::Column<HealpixLevel> = crate::Column::new();
+
+/// Identifies the column [`HEALPIX_LEVEL`](const@HEALPIX_LEVEL).
+pub enum HealpixLevel {}
+
+impl crate::ColumnSpec for HealpixLevel {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "healpix_level";
+}
 
 /// Number of tracers used
-pub const NUM_TRACERS_USED: crate::Column<Table, i32> = crate::Column::new("num_tracers_used");
+///
+/// Type: `i32`
+pub const NUM_TRACERS_USED: crate::Column<NumTracersUsed> = crate::Column::new();
+
+/// Identifies the column [`NUM_TRACERS_USED`](const@NUM_TRACERS_USED).
+pub enum NumTracersUsed {}
+
+impl crate::ColumnSpec for NumTracersUsed {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "num_tracers_used";
+}
 
 /// Flag to indicate whether a given HEALPix level is the optimum (True) or not (False)
-pub const OPTIMUM_HPX_FLAG: crate::Column<Table, bool> = crate::Column::new("optimum_hpx_flag");
+///
+/// Type: `bool`
+pub const OPTIMUM_HPX_FLAG: crate::Column<OptimumHpxFlag> = crate::Column::new();
+
+/// Identifies the column [`OPTIMUM_HPX_FLAG`](const@OPTIMUM_HPX_FLAG).
+pub enum OptimumHpxFlag {}
+
+impl crate::ColumnSpec for OptimumHpxFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "optimum_hpx_flag";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Exit status for TGE
-pub const STATUS: crate::Column<Table, i16> = crate::Column::new("status");
+///
+/// Type: `i16`
+pub const STATUS: crate::Column<Status> = crate::Column::new();
+
+/// Identifies the column [`STATUS`](const@STATUS).
+pub enum Status {}
+
+impl crate::ColumnSpec for Status {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "status";
+}

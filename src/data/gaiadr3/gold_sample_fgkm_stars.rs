@@ -17,98 +17,327 @@ pub fn query() -> crate::Query<Table> {
 /// Age of the star from FLAME using stellar models, see massFlame for details
 ///
 /// Unit: Gyr
-pub const AGE_FLAME: crate::Column<Table, f32> = crate::Column::new("age_flame");
+///
+/// Type: `f32`
+pub const AGE_FLAME: crate::Column<AgeFlame> = crate::Column::new();
+
+/// Identifies the column [`AGE_FLAME`](const@AGE_FLAME).
+pub enum AgeFlame {}
+
+impl crate::ColumnSpec for AgeFlame {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_flame";
+}
 
 /// Age of the star from FLAME using stellar models, see massFlameSpec for details
 ///
 /// Unit: Gyr
-pub const AGE_FLAME_SPEC: crate::Column<Table, f32> = crate::Column::new("age_flame_spec");
+///
+/// Type: `f32`
+pub const AGE_FLAME_SPEC: crate::Column<AgeFlameSpec> = crate::Column::new();
+
+/// Identifies the column [`AGE_FLAME_SPEC`](const@AGE_FLAME_SPEC).
+pub enum AgeFlameSpec {}
+
+impl crate::ColumnSpec for AgeFlameSpec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "age_flame_spec";
+}
 
 /// Extinction in G band from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const AG_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("ag_gspphot");
+///
+/// Type: `f32`
+pub const AG_GSPPHOT: crate::Column<AgGspphot> = crate::Column::new();
+
+/// Identifies the column [`AG_GSPPHOT`](const@AG_GSPPHOT).
+pub enum AgGspphot {}
+
+impl crate::ColumnSpec for AgGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ag_gspphot";
+}
 
 /// Median abundance of alpha-elements \[alphe/Fe\] with respect to iron from GSP-Spec MatisseGauguin using RVS spectra and monte carlo realizations
 ///
 /// Unit: 'dex'
-pub const ALPHAFE_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("alphafe_gspspec");
+///
+/// Type: `f32`
+pub const ALPHAFE_GSPSPEC: crate::Column<AlphafeGspspec> = crate::Column::new();
+
+/// Identifies the column [`ALPHAFE_GSPSPEC`](const@ALPHAFE_GSPSPEC).
+pub enum AlphafeGspspec {}
+
+impl crate::ColumnSpec for AlphafeGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "alphafe_gspspec";
+}
 
 /// Reddening E(BP-RP) from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: mag
-pub const EBPMINRP_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("ebpminrp_gspphot");
+///
+/// Type: `f32`
+pub const EBPMINRP_GSPPHOT: crate::Column<EbpminrpGspphot> = crate::Column::new();
+
+/// Identifies the column [`EBPMINRP_GSPPHOT`](const@EBPMINRP_GSPPHOT).
+pub enum EbpminrpGspphot {}
+
+impl crate::ColumnSpec for EbpminrpGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebpminrp_gspphot";
+}
 
 /// Evolutionary stage of the star derived from FLAME using stellar models, see massFlame for details
-pub const EVOLSTAGE_FLAME: crate::Column<Table, i32> = crate::Column::new("evolstage_flame");
+///
+/// Type: `i32`
+pub const EVOLSTAGE_FLAME: crate::Column<EvolstageFlame> = crate::Column::new();
+
+/// Identifies the column [`EVOLSTAGE_FLAME`](const@EVOLSTAGE_FLAME).
+pub enum EvolstageFlame {}
+
+impl crate::ColumnSpec for EvolstageFlame {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "evolstage_flame";
+}
 
 /// Evolutionary stage of the star derived from FLAME using stellar models, see massFlameSpec for details
-pub const EVOLSTAGE_FLAME_SPEC: crate::Column<Table, i32> =
-    crate::Column::new("evolstage_flame_spec");
+///
+/// Type: `i32`
+pub const EVOLSTAGE_FLAME_SPEC: crate::Column<EvolstageFlameSpec> = crate::Column::new();
+
+/// Identifies the column [`EVOLSTAGE_FLAME_SPEC`](const@EVOLSTAGE_FLAME_SPEC).
+pub enum EvolstageFlameSpec {}
+
+impl crate::ColumnSpec for EvolstageFlameSpec {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "evolstage_flame_spec";
+}
 
 /// Surface gravity from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("logg_gspphot");
+///
+/// Type: `f32`
+pub const LOGG_GSPPHOT: crate::Column<LoggGspphot> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPPHOT`](const@LOGG_GSPPHOT).
+pub enum LoggGspphot {}
+
+impl crate::ColumnSpec for LoggGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspphot";
+}
 
 /// Median value of logarithm of the stellar surface gravity using RVS spectra and monte carlo realizations
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("logg_gspspec");
+///
+/// Type: `f32`
+pub const LOGG_GSPSPEC: crate::Column<LoggGspspec> = crate::Column::new();
+
+/// Identifies the column [`LOGG_GSPSPEC`](const@LOGG_GSPSPEC).
+pub enum LoggGspspec {}
+
+impl crate::ColumnSpec for LoggGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_gspspec";
+}
 
 /// Luminosity of the star from FLAME using G band magnitude, extinction (agGspphot), parallax and a bolometric correction (bcFlame)
 ///
 /// Unit: solLum
-pub const LUM_FLAME: crate::Column<Table, f32> = crate::Column::new("lum_flame");
+///
+/// Type: `f32`
+pub const LUM_FLAME: crate::Column<LumFlame> = crate::Column::new();
+
+/// Identifies the column [`LUM_FLAME`](const@LUM_FLAME).
+pub enum LumFlame {}
+
+impl crate::ColumnSpec for LumFlame {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lum_flame";
+}
 
 /// Luminosity of the star from FLAME using G band magnitude, extinction (agGspphot), parallax and a bolometric correction (bcFlameSpec)
 ///
 /// Unit: solLum
-pub const LUM_FLAME_SPEC: crate::Column<Table, f32> = crate::Column::new("lum_flame_spec");
+///
+/// Type: `f32`
+pub const LUM_FLAME_SPEC: crate::Column<LumFlameSpec> = crate::Column::new();
+
+/// Identifies the column [`LUM_FLAME_SPEC`](const@LUM_FLAME_SPEC).
+pub enum LumFlameSpec {}
+
+impl crate::ColumnSpec for LumFlameSpec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lum_flame_spec";
+}
 
 /// Mass of the star from FLAME using stellar models, lumFlame, and teffGspphot
 ///
 /// Unit: solMass
-pub const MASS_FLAME: crate::Column<Table, f32> = crate::Column::new("mass_flame");
+///
+/// Type: `f32`
+pub const MASS_FLAME: crate::Column<MassFlame> = crate::Column::new();
+
+/// Identifies the column [`MASS_FLAME`](const@MASS_FLAME).
+pub enum MassFlame {}
+
+impl crate::ColumnSpec for MassFlame {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_flame";
+}
 
 /// Mass of the star from FLAME using stellar models, lumFlameSpec, and teffGspspec
 ///
 /// Unit: solMass
-pub const MASS_FLAME_SPEC: crate::Column<Table, f32> = crate::Column::new("mass_flame_spec");
+///
+/// Type: `f32`
+pub const MASS_FLAME_SPEC: crate::Column<MassFlameSpec> = crate::Column::new();
+
+/// Identifies the column [`MASS_FLAME_SPEC`](const@MASS_FLAME_SPEC).
+pub enum MassFlameSpec {}
+
+impl crate::ColumnSpec for MassFlameSpec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_flame_spec";
+}
 
 /// Global metallicity from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: 'dex'
-pub const MH_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("mh_gspphot");
+///
+/// Type: `f32`
+pub const MH_GSPPHOT: crate::Column<MhGspphot> = crate::Column::new();
+
+/// Identifies the column [`MH_GSPPHOT`](const@MH_GSPPHOT).
+pub enum MhGspphot {}
+
+impl crate::ColumnSpec for MhGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_gspphot";
+}
 
 /// Median global metallicity \[M/H\] from GSP-Spec MatisseGauguin using RVS spectra and monte carlo realizations
 ///
 /// Unit: 'dex'
-pub const MH_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("mh_gspspec");
+///
+/// Type: `f32`
+pub const MH_GSPSPEC: crate::Column<MhGspspec> = crate::Column::new();
+
+/// Identifies the column [`MH_GSPSPEC`](const@MH_GSPSPEC).
+pub enum MhGspspec {}
+
+impl crate::ColumnSpec for MhGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mh_gspspec";
+}
 
 /// Radius of the star derived from FLAME using teffGspphot and lumFlame
 ///
 /// Unit: solRad
-pub const RADIUS_FLAME: crate::Column<Table, f32> = crate::Column::new("radius_flame");
+///
+/// Type: `f32`
+pub const RADIUS_FLAME: crate::Column<RadiusFlame> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_FLAME`](const@RADIUS_FLAME).
+pub enum RadiusFlame {}
+
+impl crate::ColumnSpec for RadiusFlame {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_flame";
+}
 
 /// Radius of the star from FLAME using teffGspspec and lumFlameSpec
 ///
 /// Unit: solRad
-pub const RADIUS_FLAME_SPEC: crate::Column<Table, f32> = crate::Column::new("radius_flame_spec");
+///
+/// Type: `f32`
+pub const RADIUS_FLAME_SPEC: crate::Column<RadiusFlameSpec> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_FLAME_SPEC`](const@RADIUS_FLAME_SPEC).
+pub enum RadiusFlameSpec {}
+
+impl crate::ColumnSpec for RadiusFlameSpec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_flame_spec";
+}
 
 /// Unique source identifier (unique within a particular Data Release)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Spectral type from ESP-HS
-pub const SPECTRALTYPE_ESPHS: crate::Column<Table, String> =
-    crate::Column::new("spectraltype_esphs");
+///
+/// Type: `String`
+pub const SPECTRALTYPE_ESPHS: crate::Column<SpectraltypeEsphs> = crate::Column::new();
+
+/// Identifies the column [`SPECTRALTYPE_ESPHS`](const@SPECTRALTYPE_ESPHS).
+pub enum SpectraltypeEsphs {}
+
+impl crate::ColumnSpec for SpectraltypeEsphs {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "spectraltype_esphs";
+}
 
 /// Effective temperature from GSP-Phot Aeneas best library using BP/RP spectra
 ///
 /// Unit: K
-pub const TEFF_GSPPHOT: crate::Column<Table, f32> = crate::Column::new("teff_gspphot");
+///
+/// Type: `f32`
+pub const TEFF_GSPPHOT: crate::Column<TeffGspphot> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPPHOT`](const@TEFF_GSPPHOT).
+pub enum TeffGspphot {}
+
+impl crate::ColumnSpec for TeffGspphot {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspphot";
+}
 
 /// Median value of the effective temperature from GSP-Spec MatisseGauguin monte carlo realizations using RVS spectra
 ///
 /// Unit: K
-pub const TEFF_GSPSPEC: crate::Column<Table, f32> = crate::Column::new("teff_gspspec");
+///
+/// Type: `f32`
+pub const TEFF_GSPSPEC: crate::Column<TeffGspspec> = crate::Column::new();
+
+/// Identifies the column [`TEFF_GSPSPEC`](const@TEFF_GSPSPEC).
+pub enum TeffGspspec {}
+
+impl crate::ColumnSpec for TeffGspspec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff_gspspec";
+}

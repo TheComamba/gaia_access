@@ -23,19 +23,73 @@ pub fn query() -> crate::Query<Table> {
 /// Angular distance between the two sources
 ///
 /// Unit: arcsec
-pub const ANGULAR_DISTANCE: crate::Column<Table, f32> = crate::Column::new("angular_distance");
+///
+/// Type: `f32`
+pub const ANGULAR_DISTANCE: crate::Column<AngularDistance> = crate::Column::new();
+
+/// Identifies the column [`ANGULAR_DISTANCE`](const@ANGULAR_DISTANCE).
+pub enum AngularDistance {}
+
+impl crate::ColumnSpec for AngularDistance {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "angular_distance";
+}
 
 /// Source identifier in Gaia DR1
-pub const DR1_SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("dr1_source_id");
+///
+/// Type: `i64`
+pub const DR1_SOURCE_ID: crate::Column<Dr1SourceId> = crate::Column::new();
+
+/// Identifies the column [`DR1_SOURCE_ID`](const@DR1_SOURCE_ID).
+pub enum Dr1SourceId {}
+
+impl crate::ColumnSpec for Dr1SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "dr1_source_id";
+}
 
 /// Source identifier in Gaia DR2
-pub const DR2_SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("dr2_source_id");
+///
+/// Type: `i64`
+pub const DR2_SOURCE_ID: crate::Column<Dr2SourceId> = crate::Column::new();
+
+/// Identifies the column [`DR2_SOURCE_ID`](const@DR2_SOURCE_ID).
+pub enum Dr2SourceId {}
+
+impl crate::ColumnSpec for Dr2SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "dr2_source_id";
+}
 
 /// G band magnitude difference between the sources
 ///
 /// Unit: mag
-pub const MAGNITUDE_DIFFERENCE: crate::Column<Table, f32> =
-    crate::Column::new("magnitude_difference");
+///
+/// Type: `f32`
+pub const MAGNITUDE_DIFFERENCE: crate::Column<MagnitudeDifference> = crate::Column::new();
+
+/// Identifies the column [`MAGNITUDE_DIFFERENCE`](const@MAGNITUDE_DIFFERENCE).
+pub enum MagnitudeDifference {}
+
+impl crate::ColumnSpec for MagnitudeDifference {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "magnitude_difference";
+}
 
 /// Rank metric indicating relative probability of a good match
-pub const RANK: crate::Column<Table, f32> = crate::Column::new("rank");
+///
+/// Type: `f32`
+pub const RANK: crate::Column<Rank> = crate::Column::new();
+
+/// Identifies the column [`RANK`](const@RANK).
+pub enum Rank {}
+
+impl crate::ColumnSpec for Rank {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rank";
+}

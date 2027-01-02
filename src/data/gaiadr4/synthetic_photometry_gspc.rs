@@ -15,273 +15,943 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Flag indicating if G mag and BP-RP colour of the source lie in the validated range
-pub const B_JKC_FLAG: crate::Column<Table, bool> = crate::Column::new("b_jkc_flag");
+///
+/// Type: `bool`
+pub const B_JKC_FLAG: crate::Column<BJkcFlag> = crate::Column::new();
+
+/// Identifies the column [`B_JKC_FLAG`](const@B_JKC_FLAG).
+pub enum BJkcFlag {}
+
+impl crate::ColumnSpec for BJkcFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "b_jkc_flag";
+}
 
 /// B flux in the Johnson-Kron-Cousins system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const B_JKC_FLUX: crate::Column<Table, f32> = crate::Column::new("b_jkc_flux");
+///
+/// Type: `f32`
+pub const B_JKC_FLUX: crate::Column<BJkcFlux> = crate::Column::new();
+
+/// Identifies the column [`B_JKC_FLUX`](const@B_JKC_FLUX).
+pub enum BJkcFlux {}
+
+impl crate::ColumnSpec for BJkcFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "b_jkc_flux";
+}
 
 /// Error on the B flux in the Johnson-Kron-Cousins system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const B_JKC_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("b_jkc_flux_error");
+///
+/// Type: `f32`
+pub const B_JKC_FLUX_ERROR: crate::Column<BJkcFluxError> = crate::Column::new();
+
+/// Identifies the column [`B_JKC_FLUX_ERROR`](const@B_JKC_FLUX_ERROR).
+pub enum BJkcFluxError {}
+
+impl crate::ColumnSpec for BJkcFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "b_jkc_flux_error";
+}
 
 /// B flux in the Johnson-Kron-Cousins system divided by its error
-pub const B_JKC_FLUX_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("b_jkc_flux_over_error");
+///
+/// Type: `f32`
+pub const B_JKC_FLUX_OVER_ERROR: crate::Column<BJkcFluxOverError> = crate::Column::new();
+
+/// Identifies the column [`B_JKC_FLUX_OVER_ERROR`](const@B_JKC_FLUX_OVER_ERROR).
+pub enum BJkcFluxOverError {}
+
+impl crate::ColumnSpec for BJkcFluxOverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "b_jkc_flux_over_error";
+}
 
 /// B magnitude in the Johnson-Kron-Cousins system
 ///
 /// Unit: mag
-pub const B_JKC_MAG: crate::Column<Table, f32> = crate::Column::new("b_jkc_mag");
+///
+/// Type: `f32`
+pub const B_JKC_MAG: crate::Column<BJkcMag> = crate::Column::new();
+
+/// Identifies the column [`B_JKC_MAG`](const@B_JKC_MAG).
+pub enum BJkcMag {}
+
+impl crate::ColumnSpec for BJkcMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "b_jkc_mag";
+}
 
 /// Flag indicating if G mag and BP-RP colour of the source lie in the validated range
-pub const F606W_ACSWFC_FLAG: crate::Column<Table, bool> = crate::Column::new("f606w_acswfc_flag");
+///
+/// Type: `bool`
+pub const F606W_ACSWFC_FLAG: crate::Column<F606wAcswfcFlag> = crate::Column::new();
+
+/// Identifies the column [`F606W_ACSWFC_FLAG`](const@F606W_ACSWFC_FLAG).
+pub enum F606wAcswfcFlag {}
+
+impl crate::ColumnSpec for F606wAcswfcFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "f606w_acswfc_flag";
+}
 
 /// F606W flux in the HST ACS/WFC system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const F606W_ACSWFC_FLUX: crate::Column<Table, f32> = crate::Column::new("f606w_acswfc_flux");
+///
+/// Type: `f32`
+pub const F606W_ACSWFC_FLUX: crate::Column<F606wAcswfcFlux> = crate::Column::new();
+
+/// Identifies the column [`F606W_ACSWFC_FLUX`](const@F606W_ACSWFC_FLUX).
+pub enum F606wAcswfcFlux {}
+
+impl crate::ColumnSpec for F606wAcswfcFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "f606w_acswfc_flux";
+}
 
 /// Error on the F606W flux in the HST ACS/WFC system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const F606W_ACSWFC_FLUX_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("f606w_acswfc_flux_error");
+///
+/// Type: `f32`
+pub const F606W_ACSWFC_FLUX_ERROR: crate::Column<F606wAcswfcFluxError> = crate::Column::new();
+
+/// Identifies the column [`F606W_ACSWFC_FLUX_ERROR`](const@F606W_ACSWFC_FLUX_ERROR).
+pub enum F606wAcswfcFluxError {}
+
+impl crate::ColumnSpec for F606wAcswfcFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "f606w_acswfc_flux_error";
+}
 
 /// F606W flux in the HST ACS/WFC system divided by its error
-pub const F606W_ACSWFC_FLUX_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("f606w_acswfc_flux_over_error");
+///
+/// Type: `f32`
+pub const F606W_ACSWFC_FLUX_OVER_ERROR: crate::Column<F606wAcswfcFluxOverError> =
+    crate::Column::new();
+
+/// Identifies the column [`F606W_ACSWFC_FLUX_OVER_ERROR`](const@F606W_ACSWFC_FLUX_OVER_ERROR).
+pub enum F606wAcswfcFluxOverError {}
+
+impl crate::ColumnSpec for F606wAcswfcFluxOverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "f606w_acswfc_flux_over_error";
+}
 
 /// F606W magnitude in the HST ACS/WFC system
 ///
 /// Unit: mag
-pub const F606W_ACSWFC_MAG: crate::Column<Table, f32> = crate::Column::new("f606w_acswfc_mag");
+///
+/// Type: `f32`
+pub const F606W_ACSWFC_MAG: crate::Column<F606wAcswfcMag> = crate::Column::new();
+
+/// Identifies the column [`F606W_ACSWFC_MAG`](const@F606W_ACSWFC_MAG).
+pub enum F606wAcswfcMag {}
+
+impl crate::ColumnSpec for F606wAcswfcMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "f606w_acswfc_mag";
+}
 
 /// Flag indicating if G mag and BP-RP colour of the source lie in the validated range
-pub const F814W_ACSWFC_FLAG: crate::Column<Table, bool> = crate::Column::new("f814w_acswfc_flag");
+///
+/// Type: `bool`
+pub const F814W_ACSWFC_FLAG: crate::Column<F814wAcswfcFlag> = crate::Column::new();
+
+/// Identifies the column [`F814W_ACSWFC_FLAG`](const@F814W_ACSWFC_FLAG).
+pub enum F814wAcswfcFlag {}
+
+impl crate::ColumnSpec for F814wAcswfcFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "f814w_acswfc_flag";
+}
 
 /// F814W flux in the HST ACS/WFC system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const F814W_ACSWFC_FLUX: crate::Column<Table, f32> = crate::Column::new("f814w_acswfc_flux");
+///
+/// Type: `f32`
+pub const F814W_ACSWFC_FLUX: crate::Column<F814wAcswfcFlux> = crate::Column::new();
+
+/// Identifies the column [`F814W_ACSWFC_FLUX`](const@F814W_ACSWFC_FLUX).
+pub enum F814wAcswfcFlux {}
+
+impl crate::ColumnSpec for F814wAcswfcFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "f814w_acswfc_flux";
+}
 
 /// Error on the F814W flux in the HST ACS/WFC system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const F814W_ACSWFC_FLUX_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("f814w_acswfc_flux_error");
+///
+/// Type: `f32`
+pub const F814W_ACSWFC_FLUX_ERROR: crate::Column<F814wAcswfcFluxError> = crate::Column::new();
+
+/// Identifies the column [`F814W_ACSWFC_FLUX_ERROR`](const@F814W_ACSWFC_FLUX_ERROR).
+pub enum F814wAcswfcFluxError {}
+
+impl crate::ColumnSpec for F814wAcswfcFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "f814w_acswfc_flux_error";
+}
 
 /// F814W flux in the HST ACS/WFC system divided by its error
-pub const F814W_ACSWFC_FLUX_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("f814w_acswfc_flux_over_error");
+///
+/// Type: `f32`
+pub const F814W_ACSWFC_FLUX_OVER_ERROR: crate::Column<F814wAcswfcFluxOverError> =
+    crate::Column::new();
+
+/// Identifies the column [`F814W_ACSWFC_FLUX_OVER_ERROR`](const@F814W_ACSWFC_FLUX_OVER_ERROR).
+pub enum F814wAcswfcFluxOverError {}
+
+impl crate::ColumnSpec for F814wAcswfcFluxOverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "f814w_acswfc_flux_over_error";
+}
 
 /// F814W magnitude in the HST ACS/WFC system
 ///
 /// Unit: mag
-pub const F814W_ACSWFC_MAG: crate::Column<Table, f32> = crate::Column::new("f814w_acswfc_mag");
+///
+/// Type: `f32`
+pub const F814W_ACSWFC_MAG: crate::Column<F814wAcswfcMag> = crate::Column::new();
+
+/// Identifies the column [`F814W_ACSWFC_MAG`](const@F814W_ACSWFC_MAG).
+pub enum F814wAcswfcMag {}
+
+impl crate::ColumnSpec for F814wAcswfcMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "f814w_acswfc_mag";
+}
 
 /// Flag indicating if G mag and BP-RP colour of the source lie in the validated range
-pub const G_SDSS_FLAG: crate::Column<Table, bool> = crate::Column::new("g_sdss_flag");
+///
+/// Type: `bool`
+pub const G_SDSS_FLAG: crate::Column<GSdssFlag> = crate::Column::new();
+
+/// Identifies the column [`G_SDSS_FLAG`](const@G_SDSS_FLAG).
+pub enum GSdssFlag {}
+
+impl crate::ColumnSpec for GSdssFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "g_sdss_flag";
+}
 
 /// g flux in the SDSS system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const G_SDSS_FLUX: crate::Column<Table, f32> = crate::Column::new("g_sdss_flux");
+///
+/// Type: `f32`
+pub const G_SDSS_FLUX: crate::Column<GSdssFlux> = crate::Column::new();
+
+/// Identifies the column [`G_SDSS_FLUX`](const@G_SDSS_FLUX).
+pub enum GSdssFlux {}
+
+impl crate::ColumnSpec for GSdssFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_sdss_flux";
+}
 
 /// Error on the g flux in the SDSS system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const G_SDSS_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("g_sdss_flux_error");
+///
+/// Type: `f32`
+pub const G_SDSS_FLUX_ERROR: crate::Column<GSdssFluxError> = crate::Column::new();
+
+/// Identifies the column [`G_SDSS_FLUX_ERROR`](const@G_SDSS_FLUX_ERROR).
+pub enum GSdssFluxError {}
+
+impl crate::ColumnSpec for GSdssFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_sdss_flux_error";
+}
 
 /// g flux in the SDSS system divided by its error
-pub const G_SDSS_FLUX_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("g_sdss_flux_over_error");
+///
+/// Type: `f32`
+pub const G_SDSS_FLUX_OVER_ERROR: crate::Column<GSdssFluxOverError> = crate::Column::new();
+
+/// Identifies the column [`G_SDSS_FLUX_OVER_ERROR`](const@G_SDSS_FLUX_OVER_ERROR).
+pub enum GSdssFluxOverError {}
+
+impl crate::ColumnSpec for GSdssFluxOverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_sdss_flux_over_error";
+}
 
 /// g magnitude in the SDSS system
 ///
 /// Unit: mag
-pub const G_SDSS_MAG: crate::Column<Table, f32> = crate::Column::new("g_sdss_mag");
+///
+/// Type: `f32`
+pub const G_SDSS_MAG: crate::Column<GSdssMag> = crate::Column::new();
+
+/// Identifies the column [`G_SDSS_MAG`](const@G_SDSS_MAG).
+pub enum GSdssMag {}
+
+impl crate::ColumnSpec for GSdssMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_sdss_mag";
+}
 
 /// Flag indicating if G mag and BP-RP colour of the source lie in the validated range
-pub const I_JKC_FLAG: crate::Column<Table, bool> = crate::Column::new("i_jkc_flag");
+///
+/// Type: `bool`
+pub const I_JKC_FLAG: crate::Column<IJkcFlag> = crate::Column::new();
+
+/// Identifies the column [`I_JKC_FLAG`](const@I_JKC_FLAG).
+pub enum IJkcFlag {}
+
+impl crate::ColumnSpec for IJkcFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "i_jkc_flag";
+}
 
 /// I flux in the Johnson-Kron-Cousins system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const I_JKC_FLUX: crate::Column<Table, f32> = crate::Column::new("i_jkc_flux");
+///
+/// Type: `f32`
+pub const I_JKC_FLUX: crate::Column<IJkcFlux> = crate::Column::new();
+
+/// Identifies the column [`I_JKC_FLUX`](const@I_JKC_FLUX).
+pub enum IJkcFlux {}
+
+impl crate::ColumnSpec for IJkcFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "i_jkc_flux";
+}
 
 /// Error on the I flux in the Johnson-Kron-Cousins system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const I_JKC_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("i_jkc_flux_error");
+///
+/// Type: `f32`
+pub const I_JKC_FLUX_ERROR: crate::Column<IJkcFluxError> = crate::Column::new();
+
+/// Identifies the column [`I_JKC_FLUX_ERROR`](const@I_JKC_FLUX_ERROR).
+pub enum IJkcFluxError {}
+
+impl crate::ColumnSpec for IJkcFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "i_jkc_flux_error";
+}
 
 /// I flux in the Johnson-Kron-Cousins system divided by its error
-pub const I_JKC_FLUX_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("i_jkc_flux_over_error");
+///
+/// Type: `f32`
+pub const I_JKC_FLUX_OVER_ERROR: crate::Column<IJkcFluxOverError> = crate::Column::new();
+
+/// Identifies the column [`I_JKC_FLUX_OVER_ERROR`](const@I_JKC_FLUX_OVER_ERROR).
+pub enum IJkcFluxOverError {}
+
+impl crate::ColumnSpec for IJkcFluxOverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "i_jkc_flux_over_error";
+}
 
 /// I magnitude in the Johnson-Kron-Cousins system
 ///
 /// Unit: mag
-pub const I_JKC_MAG: crate::Column<Table, f32> = crate::Column::new("i_jkc_mag");
+///
+/// Type: `f32`
+pub const I_JKC_MAG: crate::Column<IJkcMag> = crate::Column::new();
+
+/// Identifies the column [`I_JKC_MAG`](const@I_JKC_MAG).
+pub enum IJkcMag {}
+
+impl crate::ColumnSpec for IJkcMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "i_jkc_mag";
+}
 
 /// Flag indicating if G mag and BP-RP colour of the source lie in the validated range
-pub const I_SDSS_FLAG: crate::Column<Table, bool> = crate::Column::new("i_sdss_flag");
+///
+/// Type: `bool`
+pub const I_SDSS_FLAG: crate::Column<ISdssFlag> = crate::Column::new();
+
+/// Identifies the column [`I_SDSS_FLAG`](const@I_SDSS_FLAG).
+pub enum ISdssFlag {}
+
+impl crate::ColumnSpec for ISdssFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "i_sdss_flag";
+}
 
 /// i flux in the SDSS system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const I_SDSS_FLUX: crate::Column<Table, f32> = crate::Column::new("i_sdss_flux");
+///
+/// Type: `f32`
+pub const I_SDSS_FLUX: crate::Column<ISdssFlux> = crate::Column::new();
+
+/// Identifies the column [`I_SDSS_FLUX`](const@I_SDSS_FLUX).
+pub enum ISdssFlux {}
+
+impl crate::ColumnSpec for ISdssFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "i_sdss_flux";
+}
 
 /// Error on the i flux in the SDSS system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const I_SDSS_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("i_sdss_flux_error");
+///
+/// Type: `f32`
+pub const I_SDSS_FLUX_ERROR: crate::Column<ISdssFluxError> = crate::Column::new();
+
+/// Identifies the column [`I_SDSS_FLUX_ERROR`](const@I_SDSS_FLUX_ERROR).
+pub enum ISdssFluxError {}
+
+impl crate::ColumnSpec for ISdssFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "i_sdss_flux_error";
+}
 
 /// i flux in the SDSS system divided by its error
-pub const I_SDSS_FLUX_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("i_sdss_flux_over_error");
+///
+/// Type: `f32`
+pub const I_SDSS_FLUX_OVER_ERROR: crate::Column<ISdssFluxOverError> = crate::Column::new();
+
+/// Identifies the column [`I_SDSS_FLUX_OVER_ERROR`](const@I_SDSS_FLUX_OVER_ERROR).
+pub enum ISdssFluxOverError {}
+
+impl crate::ColumnSpec for ISdssFluxOverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "i_sdss_flux_over_error";
+}
 
 /// i magnitude in the SDSS system
 ///
 /// Unit: mag
-pub const I_SDSS_MAG: crate::Column<Table, f32> = crate::Column::new("i_sdss_mag");
+///
+/// Type: `f32`
+pub const I_SDSS_MAG: crate::Column<ISdssMag> = crate::Column::new();
+
+/// Identifies the column [`I_SDSS_MAG`](const@I_SDSS_MAG).
+pub enum ISdssMag {}
+
+impl crate::ColumnSpec for ISdssMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "i_sdss_mag";
+}
 
 /// Flag indicating if G mag and BP-RP colour of the source lie in the validated range
-pub const R_JKC_FLAG: crate::Column<Table, bool> = crate::Column::new("r_jkc_flag");
+///
+/// Type: `bool`
+pub const R_JKC_FLAG: crate::Column<RJkcFlag> = crate::Column::new();
+
+/// Identifies the column [`R_JKC_FLAG`](const@R_JKC_FLAG).
+pub enum RJkcFlag {}
+
+impl crate::ColumnSpec for RJkcFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "r_jkc_flag";
+}
 
 /// R flux in the Johnson-Kron-Cousins system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const R_JKC_FLUX: crate::Column<Table, f32> = crate::Column::new("r_jkc_flux");
+///
+/// Type: `f32`
+pub const R_JKC_FLUX: crate::Column<RJkcFlux> = crate::Column::new();
+
+/// Identifies the column [`R_JKC_FLUX`](const@R_JKC_FLUX).
+pub enum RJkcFlux {}
+
+impl crate::ColumnSpec for RJkcFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_jkc_flux";
+}
 
 /// Error on the R flux in the Johnson-Kron-Cousins system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const R_JKC_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("r_jkc_flux_error");
+///
+/// Type: `f32`
+pub const R_JKC_FLUX_ERROR: crate::Column<RJkcFluxError> = crate::Column::new();
+
+/// Identifies the column [`R_JKC_FLUX_ERROR`](const@R_JKC_FLUX_ERROR).
+pub enum RJkcFluxError {}
+
+impl crate::ColumnSpec for RJkcFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_jkc_flux_error";
+}
 
 /// R flux in the Johnson-Kron-Cousins system divided by its error
-pub const R_JKC_FLUX_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("r_jkc_flux_over_error");
+///
+/// Type: `f32`
+pub const R_JKC_FLUX_OVER_ERROR: crate::Column<RJkcFluxOverError> = crate::Column::new();
+
+/// Identifies the column [`R_JKC_FLUX_OVER_ERROR`](const@R_JKC_FLUX_OVER_ERROR).
+pub enum RJkcFluxOverError {}
+
+impl crate::ColumnSpec for RJkcFluxOverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_jkc_flux_over_error";
+}
 
 /// R magnitude in the Johnson-Kron-Cousins system
 ///
 /// Unit: mag
-pub const R_JKC_MAG: crate::Column<Table, f32> = crate::Column::new("r_jkc_mag");
+///
+/// Type: `f32`
+pub const R_JKC_MAG: crate::Column<RJkcMag> = crate::Column::new();
+
+/// Identifies the column [`R_JKC_MAG`](const@R_JKC_MAG).
+pub enum RJkcMag {}
+
+impl crate::ColumnSpec for RJkcMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_jkc_mag";
+}
 
 /// Flag indicating if G mag and BP-RP colour of the source lie in the validated range
-pub const R_SDSS_FLAG: crate::Column<Table, bool> = crate::Column::new("r_sdss_flag");
+///
+/// Type: `bool`
+pub const R_SDSS_FLAG: crate::Column<RSdssFlag> = crate::Column::new();
+
+/// Identifies the column [`R_SDSS_FLAG`](const@R_SDSS_FLAG).
+pub enum RSdssFlag {}
+
+impl crate::ColumnSpec for RSdssFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "r_sdss_flag";
+}
 
 /// r flux in the SDSS system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const R_SDSS_FLUX: crate::Column<Table, f32> = crate::Column::new("r_sdss_flux");
+///
+/// Type: `f32`
+pub const R_SDSS_FLUX: crate::Column<RSdssFlux> = crate::Column::new();
+
+/// Identifies the column [`R_SDSS_FLUX`](const@R_SDSS_FLUX).
+pub enum RSdssFlux {}
+
+impl crate::ColumnSpec for RSdssFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_sdss_flux";
+}
 
 /// Error on the r flux in the SDSS system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const R_SDSS_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("r_sdss_flux_error");
+///
+/// Type: `f32`
+pub const R_SDSS_FLUX_ERROR: crate::Column<RSdssFluxError> = crate::Column::new();
+
+/// Identifies the column [`R_SDSS_FLUX_ERROR`](const@R_SDSS_FLUX_ERROR).
+pub enum RSdssFluxError {}
+
+impl crate::ColumnSpec for RSdssFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_sdss_flux_error";
+}
 
 /// r flux in the SDSS system divided by its error
-pub const R_SDSS_FLUX_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("r_sdss_flux_over_error");
+///
+/// Type: `f32`
+pub const R_SDSS_FLUX_OVER_ERROR: crate::Column<RSdssFluxOverError> = crate::Column::new();
+
+/// Identifies the column [`R_SDSS_FLUX_OVER_ERROR`](const@R_SDSS_FLUX_OVER_ERROR).
+pub enum RSdssFluxOverError {}
+
+impl crate::ColumnSpec for RSdssFluxOverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_sdss_flux_over_error";
+}
 
 /// r magnitude in the SDSS system
 ///
 /// Unit: mag
-pub const R_SDSS_MAG: crate::Column<Table, f32> = crate::Column::new("r_sdss_mag");
+///
+/// Type: `f32`
+pub const R_SDSS_MAG: crate::Column<RSdssMag> = crate::Column::new();
+
+/// Identifies the column [`R_SDSS_MAG`](const@R_SDSS_MAG).
+pub enum RSdssMag {}
+
+impl crate::ColumnSpec for RSdssMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_sdss_mag";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier (unique within a particular Data Release)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Flag indicating if G mag and BP-RP colour of the source lie in the validated range
-pub const U_JKC_FLAG: crate::Column<Table, bool> = crate::Column::new("u_jkc_flag");
+///
+/// Type: `bool`
+pub const U_JKC_FLAG: crate::Column<UJkcFlag> = crate::Column::new();
+
+/// Identifies the column [`U_JKC_FLAG`](const@U_JKC_FLAG).
+pub enum UJkcFlag {}
+
+impl crate::ColumnSpec for UJkcFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "u_jkc_flag";
+}
 
 /// U flux in the Johnson-Kron-Cousins system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const U_JKC_FLUX: crate::Column<Table, f32> = crate::Column::new("u_jkc_flux");
+///
+/// Type: `f32`
+pub const U_JKC_FLUX: crate::Column<UJkcFlux> = crate::Column::new();
+
+/// Identifies the column [`U_JKC_FLUX`](const@U_JKC_FLUX).
+pub enum UJkcFlux {}
+
+impl crate::ColumnSpec for UJkcFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "u_jkc_flux";
+}
 
 /// Error on the U flux in the Johnson-Kron-Cousins system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const U_JKC_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("u_jkc_flux_error");
+///
+/// Type: `f32`
+pub const U_JKC_FLUX_ERROR: crate::Column<UJkcFluxError> = crate::Column::new();
+
+/// Identifies the column [`U_JKC_FLUX_ERROR`](const@U_JKC_FLUX_ERROR).
+pub enum UJkcFluxError {}
+
+impl crate::ColumnSpec for UJkcFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "u_jkc_flux_error";
+}
 
 /// U flux in the Johnson-Kron-Cousins system divided by its error
-pub const U_JKC_FLUX_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("u_jkc_flux_over_error");
+///
+/// Type: `f32`
+pub const U_JKC_FLUX_OVER_ERROR: crate::Column<UJkcFluxOverError> = crate::Column::new();
+
+/// Identifies the column [`U_JKC_FLUX_OVER_ERROR`](const@U_JKC_FLUX_OVER_ERROR).
+pub enum UJkcFluxOverError {}
+
+impl crate::ColumnSpec for UJkcFluxOverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "u_jkc_flux_over_error";
+}
 
 /// U magnitude in the Johnson-Kron-Cousins system
 ///
 /// Unit: mag
-pub const U_JKC_MAG: crate::Column<Table, f32> = crate::Column::new("u_jkc_mag");
+///
+/// Type: `f32`
+pub const U_JKC_MAG: crate::Column<UJkcMag> = crate::Column::new();
+
+/// Identifies the column [`U_JKC_MAG`](const@U_JKC_MAG).
+pub enum UJkcMag {}
+
+impl crate::ColumnSpec for UJkcMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "u_jkc_mag";
+}
 
 /// Flag indicating if G mag and BP-RP colour of the source lie in the validated range
-pub const U_SDSS_FLAG: crate::Column<Table, bool> = crate::Column::new("u_sdss_flag");
+///
+/// Type: `bool`
+pub const U_SDSS_FLAG: crate::Column<USdssFlag> = crate::Column::new();
+
+/// Identifies the column [`U_SDSS_FLAG`](const@U_SDSS_FLAG).
+pub enum USdssFlag {}
+
+impl crate::ColumnSpec for USdssFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "u_sdss_flag";
+}
 
 /// u flux in the SDSS system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const U_SDSS_FLUX: crate::Column<Table, f32> = crate::Column::new("u_sdss_flux");
+///
+/// Type: `f32`
+pub const U_SDSS_FLUX: crate::Column<USdssFlux> = crate::Column::new();
+
+/// Identifies the column [`U_SDSS_FLUX`](const@U_SDSS_FLUX).
+pub enum USdssFlux {}
+
+impl crate::ColumnSpec for USdssFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "u_sdss_flux";
+}
 
 /// Error on the u flux in the SDSS system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const U_SDSS_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("u_sdss_flux_error");
+///
+/// Type: `f32`
+pub const U_SDSS_FLUX_ERROR: crate::Column<USdssFluxError> = crate::Column::new();
+
+/// Identifies the column [`U_SDSS_FLUX_ERROR`](const@U_SDSS_FLUX_ERROR).
+pub enum USdssFluxError {}
+
+impl crate::ColumnSpec for USdssFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "u_sdss_flux_error";
+}
 
 /// u flux in the SDSS system divided by its error
-pub const U_SDSS_FLUX_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("u_sdss_flux_over_error");
+///
+/// Type: `f32`
+pub const U_SDSS_FLUX_OVER_ERROR: crate::Column<USdssFluxOverError> = crate::Column::new();
+
+/// Identifies the column [`U_SDSS_FLUX_OVER_ERROR`](const@U_SDSS_FLUX_OVER_ERROR).
+pub enum USdssFluxOverError {}
+
+impl crate::ColumnSpec for USdssFluxOverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "u_sdss_flux_over_error";
+}
 
 /// u magnitude in the SDSS system
 ///
 /// Unit: mag
-pub const U_SDSS_MAG: crate::Column<Table, f32> = crate::Column::new("u_sdss_mag");
+///
+/// Type: `f32`
+pub const U_SDSS_MAG: crate::Column<USdssMag> = crate::Column::new();
+
+/// Identifies the column [`U_SDSS_MAG`](const@U_SDSS_MAG).
+pub enum USdssMag {}
+
+impl crate::ColumnSpec for USdssMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "u_sdss_mag";
+}
 
 /// Flag indicating if G mag and BP-RP colour of the source lie in the validated range
-pub const V_JKC_FLAG: crate::Column<Table, bool> = crate::Column::new("v_jkc_flag");
+///
+/// Type: `bool`
+pub const V_JKC_FLAG: crate::Column<VJkcFlag> = crate::Column::new();
+
+/// Identifies the column [`V_JKC_FLAG`](const@V_JKC_FLAG).
+pub enum VJkcFlag {}
+
+impl crate::ColumnSpec for VJkcFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "v_jkc_flag";
+}
 
 /// V flux in the Johnson-Kron-Cousins system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const V_JKC_FLUX: crate::Column<Table, f32> = crate::Column::new("v_jkc_flux");
+///
+/// Type: `f32`
+pub const V_JKC_FLUX: crate::Column<VJkcFlux> = crate::Column::new();
+
+/// Identifies the column [`V_JKC_FLUX`](const@V_JKC_FLUX).
+pub enum VJkcFlux {}
+
+impl crate::ColumnSpec for VJkcFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "v_jkc_flux";
+}
 
 /// Error on the V flux in the Johnson-Kron-Cousins system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const V_JKC_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("v_jkc_flux_error");
+///
+/// Type: `f32`
+pub const V_JKC_FLUX_ERROR: crate::Column<VJkcFluxError> = crate::Column::new();
+
+/// Identifies the column [`V_JKC_FLUX_ERROR`](const@V_JKC_FLUX_ERROR).
+pub enum VJkcFluxError {}
+
+impl crate::ColumnSpec for VJkcFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "v_jkc_flux_error";
+}
 
 /// V flux in the Johnson-Kron-Cousins system divided by its error
-pub const V_JKC_FLUX_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("v_jkc_flux_over_error");
+///
+/// Type: `f32`
+pub const V_JKC_FLUX_OVER_ERROR: crate::Column<VJkcFluxOverError> = crate::Column::new();
+
+/// Identifies the column [`V_JKC_FLUX_OVER_ERROR`](const@V_JKC_FLUX_OVER_ERROR).
+pub enum VJkcFluxOverError {}
+
+impl crate::ColumnSpec for VJkcFluxOverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "v_jkc_flux_over_error";
+}
 
 /// V magnitude in the Johnson-Kron-Cousins system
 ///
 /// Unit: mag
-pub const V_JKC_MAG: crate::Column<Table, f32> = crate::Column::new("v_jkc_mag");
+///
+/// Type: `f32`
+pub const V_JKC_MAG: crate::Column<VJkcMag> = crate::Column::new();
+
+/// Identifies the column [`V_JKC_MAG`](const@V_JKC_MAG).
+pub enum VJkcMag {}
+
+impl crate::ColumnSpec for VJkcMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "v_jkc_mag";
+}
 
 /// Flag indicating if G mag and BP-RP colour of the source lie in the validated range
-pub const Z_SDSS_FLAG: crate::Column<Table, bool> = crate::Column::new("z_sdss_flag");
+///
+/// Type: `bool`
+pub const Z_SDSS_FLAG: crate::Column<ZSdssFlag> = crate::Column::new();
+
+/// Identifies the column [`Z_SDSS_FLAG`](const@Z_SDSS_FLAG).
+pub enum ZSdssFlag {}
+
+impl crate::ColumnSpec for ZSdssFlag {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "z_sdss_flag";
+}
 
 /// z flux in the SDSS system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const Z_SDSS_FLUX: crate::Column<Table, f32> = crate::Column::new("z_sdss_flux");
+///
+/// Type: `f32`
+pub const Z_SDSS_FLUX: crate::Column<ZSdssFlux> = crate::Column::new();
+
+/// Identifies the column [`Z_SDSS_FLUX`](const@Z_SDSS_FLUX).
+pub enum ZSdssFlux {}
+
+impl crate::ColumnSpec for ZSdssFlux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_sdss_flux";
+}
 
 /// Error on the z flux in the SDSS system
 ///
 /// Unit: W.m\*\*-2.nm\*\*-1
-pub const Z_SDSS_FLUX_ERROR: crate::Column<Table, f32> = crate::Column::new("z_sdss_flux_error");
+///
+/// Type: `f32`
+pub const Z_SDSS_FLUX_ERROR: crate::Column<ZSdssFluxError> = crate::Column::new();
+
+/// Identifies the column [`Z_SDSS_FLUX_ERROR`](const@Z_SDSS_FLUX_ERROR).
+pub enum ZSdssFluxError {}
+
+impl crate::ColumnSpec for ZSdssFluxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_sdss_flux_error";
+}
 
 /// z flux in the SDSS system divided by its error
-pub const Z_SDSS_FLUX_OVER_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("z_sdss_flux_over_error");
+///
+/// Type: `f32`
+pub const Z_SDSS_FLUX_OVER_ERROR: crate::Column<ZSdssFluxOverError> = crate::Column::new();
+
+/// Identifies the column [`Z_SDSS_FLUX_OVER_ERROR`](const@Z_SDSS_FLUX_OVER_ERROR).
+pub enum ZSdssFluxOverError {}
+
+impl crate::ColumnSpec for ZSdssFluxOverError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_sdss_flux_over_error";
+}
 
 /// z magnitude in the SDSS system
 ///
 /// Unit: mag
-pub const Z_SDSS_MAG: crate::Column<Table, f32> = crate::Column::new("z_sdss_mag");
+///
+/// Type: `f32`
+pub const Z_SDSS_MAG: crate::Column<ZSdssMag> = crate::Column::new();
+
+/// Identifies the column [`Z_SDSS_MAG`](const@Z_SDSS_MAG).
+pub enum ZSdssMag {}
+
+impl crate::ColumnSpec for ZSdssMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_sdss_mag";
+}

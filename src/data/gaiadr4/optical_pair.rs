@@ -15,19 +15,73 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Flag indicative of acceleration solution in the pair
-pub const ACCELERATION_FLAG: crate::Column<Table, i16> = crate::Column::new("acceleration_flag");
+///
+/// Type: `i16`
+pub const ACCELERATION_FLAG: crate::Column<AccelerationFlag> = crate::Column::new();
+
+/// Identifies the column [`ACCELERATION_FLAG`](const@ACCELERATION_FLAG).
+pub enum AccelerationFlag {}
+
+impl crate::ColumnSpec for AccelerationFlag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "acceleration_flag";
+}
 
 /// Angular separation
 ///
 /// Unit: mas
-pub const SEPARATION: crate::Column<Table, f64> = crate::Column::new("separation");
+///
+/// Type: `f64`
+pub const SEPARATION: crate::Column<Separation> = crate::Column::new();
+
+/// Identifies the column [`SEPARATION`](const@SEPARATION).
+pub enum Separation {}
+
+impl crate::ColumnSpec for Separation {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "separation";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Source Identifier for the primary source
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Source Identifier for the secondary source
-pub const SOURCE_ID_SECONDARY: crate::Column<Table, i64> =
-    crate::Column::new("source_id_secondary");
+///
+/// Type: `i64`
+pub const SOURCE_ID_SECONDARY: crate::Column<SourceIdSecondary> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID_SECONDARY`](const@SOURCE_ID_SECONDARY).
+pub enum SourceIdSecondary {}
+
+impl crate::ColumnSpec for SourceIdSecondary {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id_secondary";
+}

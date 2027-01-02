@@ -23,96 +23,338 @@ pub fn query() -> crate::Query<Table> {
 /// - photographic O from pOSS-I.
 ///
 /// Unit: mag
-pub const B_MAG: crate::Column<Table, f64> = crate::Column::new("b_mag");
+///
+/// Type: `f64`
+pub const B_MAG: crate::Column<BMag> = crate::Column::new();
+
+/// Identifies the column [`B_MAG`](const@B_MAG).
+pub enum BMag {}
+
+impl crate::ColumnSpec for BMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "b_mag";
+}
 
 /// coded emulsion / bandpass / filter: ———————————————————————- bcode Name Emulsion/Filter ———————————————————————- 3 B (Johnson) 7 O 103aO+no filter (POSS-I Blue) 41 BT TYCHO-B ———————————————————————-
-pub const B_MAG_CODE: crate::Column<Table, i16> = crate::Column::new("b_mag_code");
+///
+/// Type: `i16`
+pub const B_MAG_CODE: crate::Column<BMagCode> = crate::Column::new();
+
+/// Identifies the column [`B_MAG_CODE`](const@B_MAG_CODE).
+pub enum BMagCode {}
+
+impl crate::ColumnSpec for BMagCode {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "b_mag_code";
+}
 
 /// Reference error in B band. These photometric errors are not formal statistical uncertainties but raw and conservative estimates to be used for telescope operations.
 ///
 /// Unit: mag
-pub const B_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("b_mag_error");
+///
+/// Type: `f64`
+pub const B_MAG_ERROR: crate::Column<BMagError> = crate::Column::new();
+
+/// Identifies the column [`B_MAG_ERROR`](const@B_MAG_ERROR).
+pub enum BMagError {}
+
+impl crate::ColumnSpec for BMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "b_mag_error";
+}
 
 /// Image classification: 0 = “star”, i.e. point-like object 3 = “nonstar”, i.e. extended object
-pub const CLASSIFICATION: crate::Column<Table, i16> = crate::Column::new("classification");
+///
+/// Type: `i16`
+pub const CLASSIFICATION: crate::Column<Classification> = crate::Column::new();
+
+/// Identifies the column [`CLASSIFICATION`](const@CLASSIFICATION).
+pub enum Classification {}
+
+impl crate::ColumnSpec for Classification {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "classification";
+}
 
 /// J2000 declination with respect to the ICRS.
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Reference error in DEC at position epoch (positionEpoch). These astrometric errors are not formal statistical uncertainties but raw and conservative estimates to be used for telescope operations.
 ///
 /// Unit: arcsec
-pub const DEC_ERROR: crate::Column<Table, f64> = crate::Column::new("dec_error");
+///
+/// Type: `f64`
+pub const DEC_ERROR: crate::Column<DecError> = crate::Column::new();
+
+/// Identifies the column [`DEC_ERROR`](const@DEC_ERROR).
+pub enum DecError {}
+
+impl crate::ColumnSpec for DecError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec_error";
+}
 
 /// Magnitude in Rf photographic band (red).
 ///
 /// Unit: mag
-pub const FPG_MAG: crate::Column<Table, f64> = crate::Column::new("fpg_mag");
+///
+/// Type: `f64`
+pub const FPG_MAG: crate::Column<FpgMag> = crate::Column::new();
+
+/// Identifies the column [`FPG_MAG`](const@FPG_MAG).
+pub enum FpgMag {}
+
+impl crate::ColumnSpec for FpgMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "fpg_mag";
+}
 
 /// coded emulsion / bandpass / filter: ———————————————————————- bcode Name Emulsion/Filter ———————————————————————- 35 Fpg IIIaF+RG610 (POSS-II Red) 36 Fpg IIIaF+OG590 (SERC-ER/SR, AAO-R/GR) ———————————————————————-
-pub const FPG_MAG_CODE: crate::Column<Table, i16> = crate::Column::new("fpg_mag_code");
+///
+/// Type: `i16`
+pub const FPG_MAG_CODE: crate::Column<FpgMagCode> = crate::Column::new();
+
+/// Identifies the column [`FPG_MAG_CODE`](const@FPG_MAG_CODE).
+pub enum FpgMagCode {}
+
+impl crate::ColumnSpec for FpgMagCode {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "fpg_mag_code";
+}
 
 /// Reference error in Rf photographic band (red). These photometric errors are not formal statistical uncertainties but raw and conservative estimates to be used for telescope operations.
 ///
 /// Unit: mag
-pub const FPG_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("fpg_mag_error");
+///
+/// Type: `f64`
+pub const FPG_MAG_ERROR: crate::Column<FpgMagError> = crate::Column::new();
+
+/// Identifies the column [`FPG_MAG_ERROR`](const@FPG_MAG_ERROR).
+pub enum FpgMagError {}
+
+impl crate::ColumnSpec for FpgMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "fpg_mag_error";
+}
 
 /// The GSC2.3 identification is made of 10 characters, the first four representing the level-6 HTM (Hierarchical Triangular Mesh) coded in base 36 (0..9 and A..Z), and the last 6 represent a zero-filled sequence number assigned to each source upon initial detection.
-pub const GSC23_IDENTIFIER: crate::Column<Table, String> = crate::Column::new("gsc23_identifier");
+///
+/// Type: `String`
+pub const GSC23_IDENTIFIER: crate::Column<Gsc23Identifier> = crate::Column::new();
+
+/// Identifies the column [`GSC23_IDENTIFIER`](const@GSC23_IDENTIFIER).
+pub enum Gsc23Identifier {}
+
+impl crate::ColumnSpec for Gsc23Identifier {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "gsc23_identifier";
+}
 
 /// Incremental unique numeric identifier (increasing with declination). This is the only field which was not in the original GSC2.3 catalogue, but was added for cross-match purposes.
-pub const GSC23_OID: crate::Column<Table, i64> = crate::Column::new("gsc23_oid");
+///
+/// Type: `i64`
+pub const GSC23_OID: crate::Column<Gsc23Oid> = crate::Column::new();
+
+/// Identifies the column [`GSC23_OID`](const@GSC23_OID).
+pub enum Gsc23Oid {}
+
+impl crate::ColumnSpec for Gsc23Oid {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "gsc23_oid";
+}
 
 /// Magnitude in Bj photographic band (blue).
 ///
 /// Unit: mag
-pub const JPG_MAG: crate::Column<Table, f64> = crate::Column::new("jpg_mag");
+///
+/// Type: `f64`
+pub const JPG_MAG: crate::Column<JpgMag> = crate::Column::new();
+
+/// Identifies the column [`JPG_MAG`](const@JPG_MAG).
+pub enum JpgMag {}
+
+impl crate::ColumnSpec for JpgMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "jpg_mag";
+}
 
 /// coded emulsion / bandpass / filter: ———————————————————————- bcode Name Emulsion/Filter ———————————————————————- 0 Jpg IIIaJ+GG395 (SERC-J/EJ) 18 Jpg IIIaJ+GG385 (POSS-II Blue) ———————————————————————-
-pub const JPG_MAG_CODE: crate::Column<Table, i16> = crate::Column::new("jpg_mag_code");
+///
+/// Type: `i16`
+pub const JPG_MAG_CODE: crate::Column<JpgMagCode> = crate::Column::new();
+
+/// Identifies the column [`JPG_MAG_CODE`](const@JPG_MAG_CODE).
+pub enum JpgMagCode {}
+
+impl crate::ColumnSpec for JpgMagCode {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "jpg_mag_code";
+}
 
 /// Reference error in Bj photographic band (blue). These photometric errors are not formal statistical uncertainties but raw and conservative estimates to be used for telescope operations.
 ///
 /// Unit: mag
-pub const JPG_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("jpg_mag_error");
+///
+/// Type: `f64`
+pub const JPG_MAG_ERROR: crate::Column<JpgMagError> = crate::Column::new();
+
+/// Identifies the column [`JPG_MAG_ERROR`](const@JPG_MAG_ERROR).
+pub enum JpgMagError {}
+
+impl crate::ColumnSpec for JpgMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "jpg_mag_error";
+}
 
 /// This flag concerns only the Tycho stars (Status=99999900).
-pub const MULT_FLAG: crate::Column<Table, i16> = crate::Column::new("mult_flag");
+///
+/// Type: `i16`
+pub const MULT_FLAG: crate::Column<MultFlag> = crate::Column::new();
+
+/// Identifies the column [`MULT_FLAG`](const@MULT_FLAG).
+pub enum MultFlag {}
+
+impl crate::ColumnSpec for MultFlag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "mult_flag";
+}
 
 /// Magnitude in In photographic band.
 ///
 /// Unit: mag
-pub const NPG_MAG: crate::Column<Table, f64> = crate::Column::new("npg_mag");
+///
+/// Type: `f64`
+pub const NPG_MAG: crate::Column<NpgMag> = crate::Column::new();
+
+/// Identifies the column [`NPG_MAG`](const@NPG_MAG).
+pub enum NpgMag {}
+
+impl crate::ColumnSpec for NpgMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "npg_mag";
+}
 
 /// coded emulsion / bandpass / filter: ———————————————————————- bcode Name Emulsion/Filter ———————————————————————- 37 Npg IVN+RG9 (POSS-II IR) 38 Npg IVN+RG715 (SERC-IR) ———————————————————————-
-pub const NPG_MAG_CODE: crate::Column<Table, i16> = crate::Column::new("npg_mag_code");
+///
+/// Type: `i16`
+pub const NPG_MAG_CODE: crate::Column<NpgMagCode> = crate::Column::new();
+
+/// Identifies the column [`NPG_MAG_CODE`](const@NPG_MAG_CODE).
+pub enum NpgMagCode {}
+
+impl crate::ColumnSpec for NpgMagCode {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "npg_mag_code";
+}
 
 /// Reference error in In photographic band. These photometric errors are not formal statistical uncertainties but raw and conservative estimates to be used for telescope operations.
 ///
 /// Unit: mag
-pub const NPG_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("npg_mag_error");
+///
+/// Type: `f64`
+pub const NPG_MAG_ERROR: crate::Column<NpgMagError> = crate::Column::new();
+
+/// Identifies the column [`NPG_MAG_ERROR`](const@NPG_MAG_ERROR).
+pub enum NpgMagError {}
+
+impl crate::ColumnSpec for NpgMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "npg_mag_error";
+}
 
 /// Plate epoch for GSC-II objects. For Tycho-2 objects, for which RA epoch and DEC epoch are different, the RA epoch is given.
 ///
 /// Unit: yr
-pub const POSITION_EPOCH: crate::Column<Table, f64> = crate::Column::new("position_epoch");
+///
+/// Type: `f64`
+pub const POSITION_EPOCH: crate::Column<PositionEpoch> = crate::Column::new();
+
+/// Identifies the column [`POSITION_EPOCH`](const@POSITION_EPOCH).
+pub enum PositionEpoch {}
+
+impl crate::ColumnSpec for PositionEpoch {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "position_epoch";
+}
 
 /// J2000 right ascension with respect to the ICRS.
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Reference error in RA\*cos(DEC) at position epoch (positionEpoch). These astrometric errors are not formal statistical uncertainties but raw and conservative estimates to be used for telescope operations.
 ///
 /// Unit: arcsec
-pub const RA_ERROR: crate::Column<Table, f64> = crate::Column::new("ra_error");
+///
+/// Type: `f64`
+pub const RA_ERROR: crate::Column<RaError> = crate::Column::new();
+
+/// Identifies the column [`RA_ERROR`](const@RA_ERROR).
+pub enum RaError {}
+
+impl crate::ColumnSpec for RaError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_error";
+}
 
 /// The status code is a 10-digit field encoding the properties of the catalog object. This flag is 99999900 for a Tycho object and 88888800 for SKY2000 object.
 ///
 /// FPA = Fractional Pixel Allocation)
-pub const STATUS: crate::Column<Table, String> = crate::Column::new("status");
+///
+/// Type: `String`
+pub const STATUS: crate::Column<Status> = crate::Column::new();
+
+/// Identifies the column [`STATUS`](const@STATUS).
+pub enum Status {}
+
+impl crate::ColumnSpec for Status {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "status";
+}
 
 /// Magnitude in V band. This magnitude may include:
 ///
@@ -123,12 +365,45 @@ pub const STATUS: crate::Column<Table, String> = crate::Column::new("status");
 /// - Johnson V from SKY2000
 ///
 /// Unit: mag
-pub const V_MAG: crate::Column<Table, f64> = crate::Column::new("v_mag");
+///
+/// Type: `f64`
+pub const V_MAG: crate::Column<VMag> = crate::Column::new();
+
+/// Identifies the column [`V_MAG`](const@V_MAG).
+pub enum VMag {}
+
+impl crate::ColumnSpec for VMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "v_mag";
+}
 
 /// coded emulsion / bandpass / filter: ———————————————————————- bcode Name Emulsion/Filter ———————————————————————- 1 V IIaD+W12 (Pal Quick-V) 4 V (Johnson) 6 V495 IIaD+GG495 (Pal QV/AAO XV) 42 VT TYCHO-V ———————————————————————-
-pub const V_MAG_CODE: crate::Column<Table, i16> = crate::Column::new("v_mag_code");
+///
+/// Type: `i16`
+pub const V_MAG_CODE: crate::Column<VMagCode> = crate::Column::new();
+
+/// Identifies the column [`V_MAG_CODE`](const@V_MAG_CODE).
+pub enum VMagCode {}
+
+impl crate::ColumnSpec for VMagCode {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "v_mag_code";
+}
 
 /// Reference error in V band. These photometric errors are not formal statistical uncertainties but raw and conservative estimates to be used for telescope operations.
 ///
 /// Unit: mag
-pub const V_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("v_mag_error");
+///
+/// Type: `f64`
+pub const V_MAG_ERROR: crate::Column<VMagError> = crate::Column::new();
+
+/// Identifies the column [`V_MAG_ERROR`](const@V_MAG_ERROR).
+pub enum VMagError {}
+
+impl crate::ColumnSpec for VMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "v_mag_error";
+}

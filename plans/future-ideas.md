@@ -12,7 +12,7 @@ All of these are expected to fit in without a breaking change, but only a protot
 - **Sky-region searches**, a very common way to query Gaia.
 - **Typed joins.** They are more relevant in DR4, which spreads data over more tables. `Query`, `Condition` and
   `Selection` are each tied to a single table, so this is the idea most likely to need a breaking change.
-- **Aggregates**, such as `COUNT`.
+- **Aggregates**, such as `MAX`, and `COUNT` for groups of rows. `Query::count` only counts all of them.
 - **Logging in to the archive**, which may raise the row limit (not checked).
 
 ## Path to 1.0.0

@@ -17,303 +17,1101 @@ pub fn query() -> crate::Query<Table> {
 /// Maximum BP minus RP colour value for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const BPRP_COLOUR_MAX: crate::Column<Table, f32> = crate::Column::new("bprp_colour_max");
+///
+/// Type: `f32`
+pub const BPRP_COLOUR_MAX: crate::Column<BprpColourMax> = crate::Column::new();
+
+/// Identifies the column [`BPRP_COLOUR_MAX`](const@BPRP_COLOUR_MAX).
+pub enum BprpColourMax {}
+
+impl crate::ColumnSpec for BprpColourMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bprp_colour_max";
+}
 
 /// Mean of the BP minus RP colours for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const BPRP_COLOUR_MEAN: crate::Column<Table, f32> = crate::Column::new("bprp_colour_mean");
+///
+/// Type: `f32`
+pub const BPRP_COLOUR_MEAN: crate::Column<BprpColourMean> = crate::Column::new();
+
+/// Identifies the column [`BPRP_COLOUR_MEAN`](const@BPRP_COLOUR_MEAN).
+pub enum BprpColourMean {}
+
+impl crate::ColumnSpec for BprpColourMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bprp_colour_mean";
+}
 
 /// Minimum BP minus RP colour value for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const BPRP_COLOUR_MIN: crate::Column<Table, f32> = crate::Column::new("bprp_colour_min");
+///
+/// Type: `f32`
+pub const BPRP_COLOUR_MIN: crate::Column<BprpColourMin> = crate::Column::new();
+
+/// Identifies the column [`BPRP_COLOUR_MIN`](const@BPRP_COLOUR_MIN).
+pub enum BprpColourMin {}
+
+impl crate::ColumnSpec for BprpColourMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bprp_colour_min";
+}
 
 /// Standard deviation of the BP minus RP colours for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const BPRP_COLOUR_STD_DEV: crate::Column<Table, f32> =
-    crate::Column::new("bprp_colour_std_dev");
+///
+/// Type: `f32`
+pub const BPRP_COLOUR_STD_DEV: crate::Column<BprpColourStdDev> = crate::Column::new();
+
+/// Identifies the column [`BPRP_COLOUR_STD_DEV`](const@BPRP_COLOUR_STD_DEV).
+pub enum BprpColourStdDev {}
+
+impl crate::ColumnSpec for BprpColourStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bprp_colour_std_dev";
+}
 
 /// Maximum BP-band magnitude value for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const BP_MAG_MAX: crate::Column<Table, f32> = crate::Column::new("bp_mag_max");
+///
+/// Type: `f32`
+pub const BP_MAG_MAX: crate::Column<BpMagMax> = crate::Column::new();
+
+/// Identifies the column [`BP_MAG_MAX`](const@BP_MAG_MAX).
+pub enum BpMagMax {}
+
+impl crate::ColumnSpec for BpMagMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_mag_max";
+}
 
 /// Mean of the BP-band magnitudes for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const BP_MAG_MEAN: crate::Column<Table, f32> = crate::Column::new("bp_mag_mean");
+///
+/// Type: `f32`
+pub const BP_MAG_MEAN: crate::Column<BpMagMean> = crate::Column::new();
+
+/// Identifies the column [`BP_MAG_MEAN`](const@BP_MAG_MEAN).
+pub enum BpMagMean {}
+
+impl crate::ColumnSpec for BpMagMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_mag_mean";
+}
 
 /// Minimum BP-band magnitude value for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const BP_MAG_MIN: crate::Column<Table, f32> = crate::Column::new("bp_mag_min");
+///
+/// Type: `f32`
+pub const BP_MAG_MIN: crate::Column<BpMagMin> = crate::Column::new();
+
+/// Identifies the column [`BP_MAG_MIN`](const@BP_MAG_MIN).
+pub enum BpMagMin {}
+
+impl crate::ColumnSpec for BpMagMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_mag_min";
+}
 
 /// Standard deviation of the BP-band magnitudes for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const BP_MAG_STD_DEV: crate::Column<Table, f32> = crate::Column::new("bp_mag_std_dev");
+///
+/// Type: `f32`
+pub const BP_MAG_STD_DEV: crate::Column<BpMagStdDev> = crate::Column::new();
+
+/// Identifies the column [`BP_MAG_STD_DEV`](const@BP_MAG_STD_DEV).
+pub enum BpMagStdDev {}
+
+impl crate::ColumnSpec for BpMagStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_mag_std_dev";
+}
 
 /// Maximum value of the number of BP transits for the sources that belong to the neuron
-pub const BP_TRANSITS_MAX: crate::Column<Table, f32> = crate::Column::new("bp_transits_max");
+///
+/// Type: `f32`
+pub const BP_TRANSITS_MAX: crate::Column<BpTransitsMax> = crate::Column::new();
+
+/// Identifies the column [`BP_TRANSITS_MAX`](const@BP_TRANSITS_MAX).
+pub enum BpTransitsMax {}
+
+impl crate::ColumnSpec for BpTransitsMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_transits_max";
+}
 
 /// Mean value of the number of BP transits for the sources that belong to the neuron
-pub const BP_TRANSITS_MEAN: crate::Column<Table, f32> = crate::Column::new("bp_transits_mean");
+///
+/// Type: `f32`
+pub const BP_TRANSITS_MEAN: crate::Column<BpTransitsMean> = crate::Column::new();
+
+/// Identifies the column [`BP_TRANSITS_MEAN`](const@BP_TRANSITS_MEAN).
+pub enum BpTransitsMean {}
+
+impl crate::ColumnSpec for BpTransitsMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_transits_mean";
+}
 
 /// Minimum value of the number of BP transits for the sources that belong to the neuron
-pub const BP_TRANSITS_MIN: crate::Column<Table, f32> = crate::Column::new("bp_transits_min");
+///
+/// Type: `f32`
+pub const BP_TRANSITS_MIN: crate::Column<BpTransitsMin> = crate::Column::new();
+
+/// Identifies the column [`BP_TRANSITS_MIN`](const@BP_TRANSITS_MIN).
+pub enum BpTransitsMin {}
+
+impl crate::ColumnSpec for BpTransitsMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_transits_min";
+}
 
 /// Standard deviation of the number of BP transits for the sources that belong to the neuron
-pub const BP_TRANSITS_STD_DEV: crate::Column<Table, f32> =
-    crate::Column::new("bp_transits_std_dev");
+///
+/// Type: `f32`
+pub const BP_TRANSITS_STD_DEV: crate::Column<BpTransitsStdDev> = crate::Column::new();
+
+/// Identifies the column [`BP_TRANSITS_STD_DEV`](const@BP_TRANSITS_STD_DEV).
+pub enum BpTransitsStdDev {}
+
+impl crate::ColumnSpec for BpTransitsStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_transits_std_dev";
+}
 
 /// Squared Euclidean distance between the centroid XP spectrum and the neuron XP prototype
-pub const CENTROID_DISTANCE: crate::Column<Table, f32> = crate::Column::new("centroid_distance");
+///
+/// Type: `f32`
+pub const CENTROID_DISTANCE: crate::Column<CentroidDistance> = crate::Column::new();
+
+/// Identifies the column [`CENTROID_DISTANCE`](const@CENTROID_DISTANCE).
+pub enum CentroidDistance {}
+
+impl crate::ColumnSpec for CentroidDistance {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "centroid_distance";
+}
 
 /// Identifier of the Gaia source that minimizes the classification distance to the neuron
-pub const CENTROID_ID: crate::Column<Table, i64> = crate::Column::new("centroid_id");
+///
+/// Type: `i64`
+pub const CENTROID_ID: crate::Column<CentroidId> = crate::Column::new();
+
+/// Identifies the column [`CENTROID_ID`](const@CENTROID_ID).
+pub enum CentroidId {}
+
+impl crate::ColumnSpec for CentroidId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "centroid_id";
+}
 
 /// Astronomical class estimated for the neuron
-pub const CLASSLABEL: crate::Column<Table, String> = crate::Column::new("classlabel");
+///
+/// Type: `String`
+pub const CLASSLABEL: crate::Column<Classlabel> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL`](const@CLASSLABEL).
+pub enum Classlabel {}
+
+impl crate::ColumnSpec for Classlabel {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel";
+}
 
 /// Full Width at Half Maximum value for the intra-neuron distance distribution
-pub const DISTANCE_FWHM: crate::Column<Table, f32> = crate::Column::new("distance_fwhm");
+///
+/// Type: `f32`
+pub const DISTANCE_FWHM: crate::Column<DistanceFwhm> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_FWHM`](const@DISTANCE_FWHM).
+pub enum DistanceFwhm {}
+
+impl crate::ColumnSpec for DistanceFwhm {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_fwhm";
+}
 
 /// Normalized FWHM value for the intra-neuron distance distribution
-pub const DISTANCE_FWHM_NORM: crate::Column<Table, f32> = crate::Column::new("distance_fwhm_norm");
+///
+/// Type: `f32`
+pub const DISTANCE_FWHM_NORM: crate::Column<DistanceFwhmNorm> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_FWHM_NORM`](const@DISTANCE_FWHM_NORM).
+pub enum DistanceFwhmNorm {}
+
+impl crate::ColumnSpec for DistanceFwhmNorm {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_fwhm_norm";
+}
 
 /// Inter-Quartile Range value for the intra-neuron distance distribution
-pub const DISTANCE_I_Q_R: crate::Column<Table, f32> = crate::Column::new("distance_i_q_r");
+///
+/// Type: `f32`
+pub const DISTANCE_I_Q_R: crate::Column<DistanceIQR> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_I_Q_R`](const@DISTANCE_I_Q_R).
+pub enum DistanceIQR {}
+
+impl crate::ColumnSpec for DistanceIQR {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_i_q_r";
+}
 
 /// Kurtosis value for the intra-neuron distance distribution
-pub const DISTANCE_KURTOSIS: crate::Column<Table, f32> = crate::Column::new("distance_kurtosis");
+///
+/// Type: `f32`
+pub const DISTANCE_KURTOSIS: crate::Column<DistanceKurtosis> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_KURTOSIS`](const@DISTANCE_KURTOSIS).
+pub enum DistanceKurtosis {}
+
+impl crate::ColumnSpec for DistanceKurtosis {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_kurtosis";
+}
 
 /// 25th percentile value for the intra-neuron distance distribution
-pub const DISTANCE_PERCENTILE25: crate::Column<Table, f32> =
-    crate::Column::new("distance_percentile25");
+///
+/// Type: `f32`
+pub const DISTANCE_PERCENTILE25: crate::Column<DistancePercentile25> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_PERCENTILE25`](const@DISTANCE_PERCENTILE25).
+pub enum DistancePercentile25 {}
+
+impl crate::ColumnSpec for DistancePercentile25 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_percentile25";
+}
 
 /// 50th percentile value for the intra-neuron distance distribution
-pub const DISTANCE_PERCENTILE50: crate::Column<Table, f32> =
-    crate::Column::new("distance_percentile50");
+///
+/// Type: `f32`
+pub const DISTANCE_PERCENTILE50: crate::Column<DistancePercentile50> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_PERCENTILE50`](const@DISTANCE_PERCENTILE50).
+pub enum DistancePercentile50 {}
+
+impl crate::ColumnSpec for DistancePercentile50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_percentile50";
+}
 
 /// 68th percentile value for the intra-neuron distance distribution
-pub const DISTANCE_PERCENTILE68: crate::Column<Table, f32> =
-    crate::Column::new("distance_percentile68");
+///
+/// Type: `f32`
+pub const DISTANCE_PERCENTILE68: crate::Column<DistancePercentile68> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_PERCENTILE68`](const@DISTANCE_PERCENTILE68).
+pub enum DistancePercentile68 {}
+
+impl crate::ColumnSpec for DistancePercentile68 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_percentile68";
+}
 
 /// 75th percentile value for the intra-neuron distance distribution
-pub const DISTANCE_PERCENTILE75: crate::Column<Table, f32> =
-    crate::Column::new("distance_percentile75");
+///
+/// Type: `f32`
+pub const DISTANCE_PERCENTILE75: crate::Column<DistancePercentile75> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_PERCENTILE75`](const@DISTANCE_PERCENTILE75).
+pub enum DistancePercentile75 {}
+
+impl crate::ColumnSpec for DistancePercentile75 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_percentile75";
+}
 
 /// 95th percentile value for the intra-neuron distance distribution
-pub const DISTANCE_PERCENTILE95: crate::Column<Table, f32> =
-    crate::Column::new("distance_percentile95");
+///
+/// Type: `f32`
+pub const DISTANCE_PERCENTILE95: crate::Column<DistancePercentile95> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_PERCENTILE95`](const@DISTANCE_PERCENTILE95).
+pub enum DistancePercentile95 {}
+
+impl crate::ColumnSpec for DistancePercentile95 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_percentile95";
+}
 
 /// Skewness value for the intra-neuron distance distribution
-pub const DISTANCE_SKEW: crate::Column<Table, f32> = crate::Column::new("distance_skew");
+///
+/// Type: `f32`
+pub const DISTANCE_SKEW: crate::Column<DistanceSkew> = crate::Column::new();
+
+/// Identifies the column [`DISTANCE_SKEW`](const@DISTANCE_SKEW).
+pub enum DistanceSkew {}
+
+impl crate::ColumnSpec for DistanceSkew {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "distance_skew";
+}
 
 /// Maximum galactic latitude for the sources that belong to the neuron
 ///
 /// Unit: deg
-pub const GAL_LATITUDE_MAX: crate::Column<Table, f32> = crate::Column::new("gal_latitude_max");
+///
+/// Type: `f32`
+pub const GAL_LATITUDE_MAX: crate::Column<GalLatitudeMax> = crate::Column::new();
+
+/// Identifies the column [`GAL_LATITUDE_MAX`](const@GAL_LATITUDE_MAX).
+pub enum GalLatitudeMax {}
+
+impl crate::ColumnSpec for GalLatitudeMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gal_latitude_max";
+}
 
 /// Mean galactic latitude for the sources that belong to the neuron
 ///
 /// Unit: deg
-pub const GAL_LATITUDE_MEAN: crate::Column<Table, f32> = crate::Column::new("gal_latitude_mean");
+///
+/// Type: `f32`
+pub const GAL_LATITUDE_MEAN: crate::Column<GalLatitudeMean> = crate::Column::new();
+
+/// Identifies the column [`GAL_LATITUDE_MEAN`](const@GAL_LATITUDE_MEAN).
+pub enum GalLatitudeMean {}
+
+impl crate::ColumnSpec for GalLatitudeMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gal_latitude_mean";
+}
 
 /// Minimum galactic latitude for the sources that belong to the neuron
 ///
 /// Unit: deg
-pub const GAL_LATITUDE_MIN: crate::Column<Table, f32> = crate::Column::new("gal_latitude_min");
+///
+/// Type: `f32`
+pub const GAL_LATITUDE_MIN: crate::Column<GalLatitudeMin> = crate::Column::new();
+
+/// Identifies the column [`GAL_LATITUDE_MIN`](const@GAL_LATITUDE_MIN).
+pub enum GalLatitudeMin {}
+
+impl crate::ColumnSpec for GalLatitudeMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gal_latitude_min";
+}
 
 /// Standard deviation of the galactic latitude values for the sources that belong to the neuron
 ///
 /// Unit: deg
-pub const GAL_LATITUDE_STD_DEV: crate::Column<Table, f32> =
-    crate::Column::new("gal_latitude_std_dev");
+///
+/// Type: `f32`
+pub const GAL_LATITUDE_STD_DEV: crate::Column<GalLatitudeStdDev> = crate::Column::new();
+
+/// Identifies the column [`GAL_LATITUDE_STD_DEV`](const@GAL_LATITUDE_STD_DEV).
+pub enum GalLatitudeStdDev {}
+
+impl crate::ColumnSpec for GalLatitudeStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gal_latitude_std_dev";
+}
 
 /// Maximum G-band magnitude value for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const G_MAG_MAX: crate::Column<Table, f32> = crate::Column::new("g_mag_max");
+///
+/// Type: `f32`
+pub const G_MAG_MAX: crate::Column<GMagMax> = crate::Column::new();
+
+/// Identifies the column [`G_MAG_MAX`](const@G_MAG_MAX).
+pub enum GMagMax {}
+
+impl crate::ColumnSpec for GMagMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_mag_max";
+}
 
 /// Mean of the G-band magnitudes for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const G_MAG_MEAN: crate::Column<Table, f32> = crate::Column::new("g_mag_mean");
+///
+/// Type: `f32`
+pub const G_MAG_MEAN: crate::Column<GMagMean> = crate::Column::new();
+
+/// Identifies the column [`G_MAG_MEAN`](const@G_MAG_MEAN).
+pub enum GMagMean {}
+
+impl crate::ColumnSpec for GMagMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_mag_mean";
+}
 
 /// Minimum G-band magnitude value for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const G_MAG_MIN: crate::Column<Table, f32> = crate::Column::new("g_mag_min");
+///
+/// Type: `f32`
+pub const G_MAG_MIN: crate::Column<GMagMin> = crate::Column::new();
+
+/// Identifies the column [`G_MAG_MIN`](const@G_MAG_MIN).
+pub enum GMagMin {}
+
+impl crate::ColumnSpec for GMagMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_mag_min";
+}
 
 /// Standard deviation of the G-band magnitudes for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const G_MAG_STD_DEV: crate::Column<Table, f32> = crate::Column::new("g_mag_std_dev");
+///
+/// Type: `f32`
+pub const G_MAG_STD_DEV: crate::Column<GMagStdDev> = crate::Column::new();
+
+/// Identifies the column [`G_MAG_STD_DEV`](const@G_MAG_STD_DEV).
+pub enum GMagStdDev {}
+
+impl crate::ColumnSpec for GMagStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_mag_std_dev";
+}
 
 /// Number of sources populating the neuron
-pub const HITS: crate::Column<Table, i32> = crate::Column::new("hits");
+///
+/// Type: `i32`
+pub const HITS: crate::Column<Hits> = crate::Column::new();
+
+/// Identifies the column [`HITS`](const@HITS).
+pub enum Hits {}
+
+impl crate::ColumnSpec for Hits {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "hits";
+}
 
 /// Maximum value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
-pub const INTER_NEURON_DISTANCE_MAX: crate::Column<Table, f32> =
-    crate::Column::new("inter_neuron_distance_max");
+///
+/// Type: `f32`
+pub const INTER_NEURON_DISTANCE_MAX: crate::Column<InterNeuronDistanceMax> = crate::Column::new();
+
+/// Identifies the column [`INTER_NEURON_DISTANCE_MAX`](const@INTER_NEURON_DISTANCE_MAX).
+pub enum InterNeuronDistanceMax {}
+
+impl crate::ColumnSpec for InterNeuronDistanceMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "inter_neuron_distance_max";
+}
 
 /// Mean value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
-pub const INTER_NEURON_DISTANCE_MEAN: crate::Column<Table, f32> =
-    crate::Column::new("inter_neuron_distance_mean");
+///
+/// Type: `f32`
+pub const INTER_NEURON_DISTANCE_MEAN: crate::Column<InterNeuronDistanceMean> = crate::Column::new();
+
+/// Identifies the column [`INTER_NEURON_DISTANCE_MEAN`](const@INTER_NEURON_DISTANCE_MEAN).
+pub enum InterNeuronDistanceMean {}
+
+impl crate::ColumnSpec for InterNeuronDistanceMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "inter_neuron_distance_mean";
+}
 
 /// Minimum value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
-pub const INTER_NEURON_DISTANCE_MIN: crate::Column<Table, f32> =
-    crate::Column::new("inter_neuron_distance_min");
+///
+/// Type: `f32`
+pub const INTER_NEURON_DISTANCE_MIN: crate::Column<InterNeuronDistanceMin> = crate::Column::new();
+
+/// Identifies the column [`INTER_NEURON_DISTANCE_MIN`](const@INTER_NEURON_DISTANCE_MIN).
+pub enum InterNeuronDistanceMin {}
+
+impl crate::ColumnSpec for InterNeuronDistanceMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "inter_neuron_distance_min";
+}
 
 /// Standard deviation of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
-pub const INTER_NEURON_DISTANCE_STD_DEV: crate::Column<Table, f32> =
-    crate::Column::new("inter_neuron_distance_std_dev");
+///
+/// Type: `f32`
+pub const INTER_NEURON_DISTANCE_STD_DEV: crate::Column<InterNeuronDistanceStdDev> =
+    crate::Column::new();
+
+/// Identifies the column [`INTER_NEURON_DISTANCE_STD_DEV`](const@INTER_NEURON_DISTANCE_STD_DEV).
+pub enum InterNeuronDistanceStdDev {}
+
+impl crate::ColumnSpec for InterNeuronDistanceStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "inter_neuron_distance_std_dev";
+}
 
 /// Maximum squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
-pub const INTRA_NEURON_DISTANCE_MAX: crate::Column<Table, f32> =
-    crate::Column::new("intra_neuron_distance_max");
+///
+/// Type: `f32`
+pub const INTRA_NEURON_DISTANCE_MAX: crate::Column<IntraNeuronDistanceMax> = crate::Column::new();
+
+/// Identifies the column [`INTRA_NEURON_DISTANCE_MAX`](const@INTRA_NEURON_DISTANCE_MAX).
+pub enum IntraNeuronDistanceMax {}
+
+impl crate::ColumnSpec for IntraNeuronDistanceMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "intra_neuron_distance_max";
+}
 
 /// Mean value of the squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
-pub const INTRA_NEURON_DISTANCE_MEAN: crate::Column<Table, f32> =
-    crate::Column::new("intra_neuron_distance_mean");
+///
+/// Type: `f32`
+pub const INTRA_NEURON_DISTANCE_MEAN: crate::Column<IntraNeuronDistanceMean> = crate::Column::new();
+
+/// Identifies the column [`INTRA_NEURON_DISTANCE_MEAN`](const@INTRA_NEURON_DISTANCE_MEAN).
+pub enum IntraNeuronDistanceMean {}
+
+impl crate::ColumnSpec for IntraNeuronDistanceMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "intra_neuron_distance_mean";
+}
 
 /// Minimum squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
-pub const INTRA_NEURON_DISTANCE_MIN: crate::Column<Table, f32> =
-    crate::Column::new("intra_neuron_distance_min");
+///
+/// Type: `f32`
+pub const INTRA_NEURON_DISTANCE_MIN: crate::Column<IntraNeuronDistanceMin> = crate::Column::new();
+
+/// Identifies the column [`INTRA_NEURON_DISTANCE_MIN`](const@INTRA_NEURON_DISTANCE_MIN).
+pub enum IntraNeuronDistanceMin {}
+
+impl crate::ColumnSpec for IntraNeuronDistanceMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "intra_neuron_distance_min";
+}
 
 /// Standard deviation of the squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
-pub const INTRA_NEURON_DISTANCE_STD_DEV: crate::Column<Table, f32> =
-    crate::Column::new("intra_neuron_distance_std_dev");
+///
+/// Type: `f32`
+pub const INTRA_NEURON_DISTANCE_STD_DEV: crate::Column<IntraNeuronDistanceStdDev> =
+    crate::Column::new();
+
+/// Identifies the column [`INTRA_NEURON_DISTANCE_STD_DEV`](const@INTRA_NEURON_DISTANCE_STD_DEV).
+pub enum IntraNeuronDistanceStdDev {}
+
+impl crate::ColumnSpec for IntraNeuronDistanceStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "intra_neuron_distance_std_dev";
+}
 
 /// Column index of the neuron in the Self-Organised Map lattice
-pub const NEURON_COLUMN_INDEX: crate::Column<Table, i16> =
-    crate::Column::new("neuron_column_index");
+///
+/// Type: `i16`
+pub const NEURON_COLUMN_INDEX: crate::Column<NeuronColumnIndex> = crate::Column::new();
+
+/// Identifies the column [`NEURON_COLUMN_INDEX`](const@NEURON_COLUMN_INDEX).
+pub enum NeuronColumnIndex {}
+
+impl crate::ColumnSpec for NeuronColumnIndex {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "neuron_column_index";
+}
 
 /// Neuron identifier
-pub const NEURON_ID: crate::Column<Table, i64> = crate::Column::new("neuron_id");
+///
+/// Type: `i64`
+pub const NEURON_ID: crate::Column<NeuronId> = crate::Column::new();
+
+/// Identifies the column [`NEURON_ID`](const@NEURON_ID).
+pub enum NeuronId {}
+
+impl crate::ColumnSpec for NeuronId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "neuron_id";
+}
 
 /// Row index of the neuron in the Self-Organised Map lattice
-pub const NEURON_ROW_INDEX: crate::Column<Table, i16> = crate::Column::new("neuron_row_index");
+///
+/// Type: `i16`
+pub const NEURON_ROW_INDEX: crate::Column<NeuronRowIndex> = crate::Column::new();
+
+/// Identifies the column [`NEURON_ROW_INDEX`](const@NEURON_ROW_INDEX).
+pub enum NeuronRowIndex {}
+
+impl crate::ColumnSpec for NeuronRowIndex {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "neuron_row_index";
+}
 
 /// Maximum parallax value for the sources that belong to the neuron
 ///
 /// Unit: mas
-pub const PARALLAX_MAX: crate::Column<Table, f32> = crate::Column::new("parallax_max");
+///
+/// Type: `f32`
+pub const PARALLAX_MAX: crate::Column<ParallaxMax> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX_MAX`](const@PARALLAX_MAX).
+pub enum ParallaxMax {}
+
+impl crate::ColumnSpec for ParallaxMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "parallax_max";
+}
 
 /// Mean parallax value for the sources that belong to the neuron
 ///
 /// Unit: mas
-pub const PARALLAX_MEAN: crate::Column<Table, f32> = crate::Column::new("parallax_mean");
+///
+/// Type: `f32`
+pub const PARALLAX_MEAN: crate::Column<ParallaxMean> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX_MEAN`](const@PARALLAX_MEAN).
+pub enum ParallaxMean {}
+
+impl crate::ColumnSpec for ParallaxMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "parallax_mean";
+}
 
 /// Minimum parallax value for the sources that belong to the neuron
 ///
 /// Unit: mas
-pub const PARALLAX_MIN: crate::Column<Table, f32> = crate::Column::new("parallax_min");
+///
+/// Type: `f32`
+pub const PARALLAX_MIN: crate::Column<ParallaxMin> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX_MIN`](const@PARALLAX_MIN).
+pub enum ParallaxMin {}
+
+impl crate::ColumnSpec for ParallaxMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "parallax_min";
+}
 
 /// Standard deviation of the parallax values for the sources that belong to the neuron
 ///
 /// Unit: mas
-pub const PARALLAX_STD_DEV: crate::Column<Table, f32> = crate::Column::new("parallax_std_dev");
+///
+/// Type: `f32`
+pub const PARALLAX_STD_DEV: crate::Column<ParallaxStdDev> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX_STD_DEV`](const@PARALLAX_STD_DEV).
+pub enum ParallaxStdDev {}
+
+impl crate::ColumnSpec for ParallaxStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "parallax_std_dev";
+}
 
 /// Maximum value of the proper motion in declination for the sources that belong to the neuron
 ///
 /// Unit: mas.yr\*\*-1
-pub const PM_DEC_MAX: crate::Column<Table, f32> = crate::Column::new("pm_dec_max");
+///
+/// Type: `f32`
+pub const PM_DEC_MAX: crate::Column<PmDecMax> = crate::Column::new();
+
+/// Identifies the column [`PM_DEC_MAX`](const@PM_DEC_MAX).
+pub enum PmDecMax {}
+
+impl crate::ColumnSpec for PmDecMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pm_dec_max";
+}
 
 /// Mean value of the proper motion in declination for the sources that belong to the neuron
 ///
 /// Unit: mas.yr\*\*-1
-pub const PM_DEC_MEAN: crate::Column<Table, f32> = crate::Column::new("pm_dec_mean");
+///
+/// Type: `f32`
+pub const PM_DEC_MEAN: crate::Column<PmDecMean> = crate::Column::new();
+
+/// Identifies the column [`PM_DEC_MEAN`](const@PM_DEC_MEAN).
+pub enum PmDecMean {}
+
+impl crate::ColumnSpec for PmDecMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pm_dec_mean";
+}
 
 /// Minimum value of the proper motion in declination for the sources that belong to the neuron
 ///
 /// Unit: mas.yr\*\*-1
-pub const PM_DEC_MIN: crate::Column<Table, f32> = crate::Column::new("pm_dec_min");
+///
+/// Type: `f32`
+pub const PM_DEC_MIN: crate::Column<PmDecMin> = crate::Column::new();
+
+/// Identifies the column [`PM_DEC_MIN`](const@PM_DEC_MIN).
+pub enum PmDecMin {}
+
+impl crate::ColumnSpec for PmDecMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pm_dec_min";
+}
 
 /// Standard deviation of the proper motion in declination for the sources that belong to the neuron
 ///
 /// Unit: mas.yr\*\*-1
-pub const PM_DEC_STD_DEV: crate::Column<Table, f32> = crate::Column::new("pm_dec_std_dev");
+///
+/// Type: `f32`
+pub const PM_DEC_STD_DEV: crate::Column<PmDecStdDev> = crate::Column::new();
+
+/// Identifies the column [`PM_DEC_STD_DEV`](const@PM_DEC_STD_DEV).
+pub enum PmDecStdDev {}
+
+impl crate::ColumnSpec for PmDecStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pm_dec_std_dev";
+}
 
 /// Maximum value of the proper motion in right ascension for the sources that belong to the neuron
 ///
 /// Unit: mas.yr\*\*-1
-pub const PM_RA_MAX: crate::Column<Table, f32> = crate::Column::new("pm_ra_max");
+///
+/// Type: `f32`
+pub const PM_RA_MAX: crate::Column<PmRaMax> = crate::Column::new();
+
+/// Identifies the column [`PM_RA_MAX`](const@PM_RA_MAX).
+pub enum PmRaMax {}
+
+impl crate::ColumnSpec for PmRaMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pm_ra_max";
+}
 
 /// Mean value of the proper motion in right ascension for the sources that belong to the neuron
 ///
 /// Unit: mas.yr\*\*-1
-pub const PM_RA_MEAN: crate::Column<Table, f32> = crate::Column::new("pm_ra_mean");
+///
+/// Type: `f32`
+pub const PM_RA_MEAN: crate::Column<PmRaMean> = crate::Column::new();
+
+/// Identifies the column [`PM_RA_MEAN`](const@PM_RA_MEAN).
+pub enum PmRaMean {}
+
+impl crate::ColumnSpec for PmRaMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pm_ra_mean";
+}
 
 /// Minimum value of the proper motion in right ascension for the sources that belong to the neuron
 ///
 /// Unit: mas.yr\*\*-1
-pub const PM_RA_MIN: crate::Column<Table, f32> = crate::Column::new("pm_ra_min");
+///
+/// Type: `f32`
+pub const PM_RA_MIN: crate::Column<PmRaMin> = crate::Column::new();
+
+/// Identifies the column [`PM_RA_MIN`](const@PM_RA_MIN).
+pub enum PmRaMin {}
+
+impl crate::ColumnSpec for PmRaMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pm_ra_min";
+}
 
 /// Standard deviation of the proper motion in right ascension for the sources that belong to the neuron
 ///
 /// Unit: mas.yr\*\*-1
-pub const PM_RA_STD_DEV: crate::Column<Table, f32> = crate::Column::new("pm_ra_std_dev");
+///
+/// Type: `f32`
+pub const PM_RA_STD_DEV: crate::Column<PmRaStdDev> = crate::Column::new();
+
+/// Identifies the column [`PM_RA_STD_DEV`](const@PM_RA_STD_DEV).
+pub enum PmRaStdDev {}
+
+impl crate::ColumnSpec for PmRaStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pm_ra_std_dev";
+}
 
 /// Quality category assigned to the neuron, where 0 corresponds to the most homogeneous neurons and 6 to the most heterogeneous ones
-pub const QUALITY_CATEGORY: crate::Column<Table, i16> = crate::Column::new("quality_category");
+///
+/// Type: `i16`
+pub const QUALITY_CATEGORY: crate::Column<QualityCategory> = crate::Column::new();
+
+/// Identifies the column [`QUALITY_CATEGORY`](const@QUALITY_CATEGORY).
+pub enum QualityCategory {}
+
+impl crate::ColumnSpec for QualityCategory {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "quality_category";
+}
 
 /// Maximum RP-band magnitude value for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const RP_MAG_MAX: crate::Column<Table, f32> = crate::Column::new("rp_mag_max");
+///
+/// Type: `f32`
+pub const RP_MAG_MAX: crate::Column<RpMagMax> = crate::Column::new();
+
+/// Identifies the column [`RP_MAG_MAX`](const@RP_MAG_MAX).
+pub enum RpMagMax {}
+
+impl crate::ColumnSpec for RpMagMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_mag_max";
+}
 
 /// Mean of the RP-band magnitudes for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const RP_MAG_MEAN: crate::Column<Table, f32> = crate::Column::new("rp_mag_mean");
+///
+/// Type: `f32`
+pub const RP_MAG_MEAN: crate::Column<RpMagMean> = crate::Column::new();
+
+/// Identifies the column [`RP_MAG_MEAN`](const@RP_MAG_MEAN).
+pub enum RpMagMean {}
+
+impl crate::ColumnSpec for RpMagMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_mag_mean";
+}
 
 /// Minimum RP-band magnitude value for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const RP_MAG_MIN: crate::Column<Table, f32> = crate::Column::new("rp_mag_min");
+///
+/// Type: `f32`
+pub const RP_MAG_MIN: crate::Column<RpMagMin> = crate::Column::new();
+
+/// Identifies the column [`RP_MAG_MIN`](const@RP_MAG_MIN).
+pub enum RpMagMin {}
+
+impl crate::ColumnSpec for RpMagMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_mag_min";
+}
 
 /// Standard deviation of the RP-band magnitudes for the sources that belong to the neuron
 ///
 /// Unit: mag
-pub const RP_MAG_STD_DEV: crate::Column<Table, f32> = crate::Column::new("rp_mag_std_dev");
+///
+/// Type: `f32`
+pub const RP_MAG_STD_DEV: crate::Column<RpMagStdDev> = crate::Column::new();
+
+/// Identifies the column [`RP_MAG_STD_DEV`](const@RP_MAG_STD_DEV).
+pub enum RpMagStdDev {}
+
+impl crate::ColumnSpec for RpMagStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_mag_std_dev";
+}
 
 /// Maximum value of the number of RP transits for the sources that belong to the neuron
-pub const RP_TRANSITS_MAX: crate::Column<Table, f32> = crate::Column::new("rp_transits_max");
+///
+/// Type: `f32`
+pub const RP_TRANSITS_MAX: crate::Column<RpTransitsMax> = crate::Column::new();
+
+/// Identifies the column [`RP_TRANSITS_MAX`](const@RP_TRANSITS_MAX).
+pub enum RpTransitsMax {}
+
+impl crate::ColumnSpec for RpTransitsMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_transits_max";
+}
 
 /// Mean value of the number of RP transits for the sources that belong to the neuron
-pub const RP_TRANSITS_MEAN: crate::Column<Table, f32> = crate::Column::new("rp_transits_mean");
+///
+/// Type: `f32`
+pub const RP_TRANSITS_MEAN: crate::Column<RpTransitsMean> = crate::Column::new();
+
+/// Identifies the column [`RP_TRANSITS_MEAN`](const@RP_TRANSITS_MEAN).
+pub enum RpTransitsMean {}
+
+impl crate::ColumnSpec for RpTransitsMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_transits_mean";
+}
 
 /// Minimum value of the number of RP transits for the sources that belong to the neuron
-pub const RP_TRANSITS_MIN: crate::Column<Table, f32> = crate::Column::new("rp_transits_min");
+///
+/// Type: `f32`
+pub const RP_TRANSITS_MIN: crate::Column<RpTransitsMin> = crate::Column::new();
+
+/// Identifies the column [`RP_TRANSITS_MIN`](const@RP_TRANSITS_MIN).
+pub enum RpTransitsMin {}
+
+impl crate::ColumnSpec for RpTransitsMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_transits_min";
+}
 
 /// Standard deviation of the number of RP transits for the sources that belong to the neuron
-pub const RP_TRANSITS_STD_DEV: crate::Column<Table, f32> =
-    crate::Column::new("rp_transits_std_dev");
+///
+/// Type: `f32`
+pub const RP_TRANSITS_STD_DEV: crate::Column<RpTransitsStdDev> = crate::Column::new();
+
+/// Identifies the column [`RP_TRANSITS_STD_DEV`](const@RP_TRANSITS_STD_DEV).
+pub enum RpTransitsStdDev {}
+
+impl crate::ColumnSpec for RpTransitsStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_transits_std_dev";
+}
 
 /// Maximum value of the renormalised unit weight error for the sources that belong to the neuron
-pub const RUWE_MAX: crate::Column<Table, f32> = crate::Column::new("ruwe_max");
+///
+/// Type: `f32`
+pub const RUWE_MAX: crate::Column<RuweMax> = crate::Column::new();
+
+/// Identifies the column [`RUWE_MAX`](const@RUWE_MAX).
+pub enum RuweMax {}
+
+impl crate::ColumnSpec for RuweMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ruwe_max";
+}
 
 /// Mean value of the renormalised unit weight error for the sources that belong to the neuron
-pub const RUWE_MEAN: crate::Column<Table, f32> = crate::Column::new("ruwe_mean");
+///
+/// Type: `f32`
+pub const RUWE_MEAN: crate::Column<RuweMean> = crate::Column::new();
+
+/// Identifies the column [`RUWE_MEAN`](const@RUWE_MEAN).
+pub enum RuweMean {}
+
+impl crate::ColumnSpec for RuweMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ruwe_mean";
+}
 
 /// Minimum value of the renormalised unit weight error for the sources that belong to the neuron
-pub const RUWE_MIN: crate::Column<Table, f32> = crate::Column::new("ruwe_min");
+///
+/// Type: `f32`
+pub const RUWE_MIN: crate::Column<RuweMin> = crate::Column::new();
+
+/// Identifies the column [`RUWE_MIN`](const@RUWE_MIN).
+pub enum RuweMin {}
+
+impl crate::ColumnSpec for RuweMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ruwe_min";
+}
 
 /// Standard deviation of the renormalised unit weight error for the sources that belong to the neuron
-pub const RUWE_STD_DEV: crate::Column<Table, f32> = crate::Column::new("ruwe_std_dev");
+///
+/// Type: `f32`
+pub const RUWE_STD_DEV: crate::Column<RuweStdDev> = crate::Column::new();
+
+/// Identifies the column [`RUWE_STD_DEV`](const@RUWE_STD_DEV).
+pub enum RuweStdDev {}
+
+impl crate::ColumnSpec for RuweStdDev {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ruwe_std_dev";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Self-Organised Map identifier
-pub const SOM_ID: crate::Column<Table, i64> = crate::Column::new("som_id");
+///
+/// Type: `i64`
+pub const SOM_ID: crate::Column<SomId> = crate::Column::new();
+
+/// Identifies the column [`SOM_ID`](const@SOM_ID).
+pub enum SomId {}
+
+impl crate::ColumnSpec for SomId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "som_id";
+}
 
 /// Squared Euclidean distance between the reference XP template and the neuron XP prototype
-pub const TEMPLATE_DISTANCE: crate::Column<Table, f32> = crate::Column::new("template_distance");
+///
+/// Type: `f32`
+pub const TEMPLATE_DISTANCE: crate::Column<TemplateDistance> = crate::Column::new();
+
+/// Identifies the column [`TEMPLATE_DISTANCE`](const@TEMPLATE_DISTANCE).
+pub enum TemplateDistance {}
+
+impl crate::ColumnSpec for TemplateDistance {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "template_distance";
+}
 
 /// Name of the template used to describe the neuron
-pub const TEMPLATE_NAME: crate::Column<Table, String> = crate::Column::new("template_name");
+///
+/// Type: `String`
+pub const TEMPLATE_NAME: crate::Column<TemplateName> = crate::Column::new();
+
+/// Identifies the column [`TEMPLATE_NAME`](const@TEMPLATE_NAME).
+pub enum TemplateName {}
+
+impl crate::ColumnSpec for TemplateName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "template_name";
+}

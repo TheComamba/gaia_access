@@ -17,64 +17,229 @@ pub fn query() -> crate::Query<Table> {
 /// approximate G magnitude
 ///
 /// Unit: mag
-pub const APPROX_G_MAG: crate::Column<Table, f64> = crate::Column::new("approx_g_mag");
+///
+/// Type: `f64`
+pub const APPROX_G_MAG: crate::Column<ApproxGMag> = crate::Column::new();
+
+/// Identifies the column [`APPROX_G_MAG`](const@APPROX_G_MAG).
+pub enum ApproxGMag {}
+
+impl crate::ColumnSpec for ApproxGMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "approx_g_mag";
+}
 
 /// declination
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// object name
-pub const DENOMINATION: crate::Column<Table, String> = crate::Column::new("denomination");
+///
+/// Type: `String`
+pub const DENOMINATION: crate::Column<Denomination> = crate::Column::new();
+
+/// Identifies the column [`DENOMINATION`](const@DENOMINATION).
+pub enum Denomination {}
+
+impl crate::ColumnSpec for Denomination {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "denomination";
+}
 
 /// TCB epoch
 ///
 /// Unit: d
-pub const EPOCH: crate::Column<Table, f64> = crate::Column::new("epoch");
+///
+/// Type: `f64`
+pub const EPOCH: crate::Column<Epoch> = crate::Column::new();
+
+/// Identifies the column [`EPOCH`](const@EPOCH).
+pub enum Epoch {}
+
+impl crate::ColumnSpec for Epoch {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch";
+}
 
 /// Field of view
-pub const FOV: crate::Column<Table, i16> = crate::Column::new("fov");
+///
+/// Type: `i16`
+pub const FOV: crate::Column<Fov> = crate::Column::new();
+
+/// Identifies the column [`FOV`](const@FOV).
+pub enum Fov {}
+
+impl crate::ColumnSpec for Fov {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "fov";
+}
 
 /// Source number following MPC conventions
-pub const NUMBER_MP: crate::Column<Table, i64> = crate::Column::new("number_mp");
+///
+/// Type: `i64`
+pub const NUMBER_MP: crate::Column<NumberMp> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_MP`](const@NUMBER_MP).
+pub enum NumberMp {}
+
+impl crate::ColumnSpec for NumberMp {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "number_mp";
+}
 
 /// right ascension
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Transit Identifier
-pub const TRANSIT_ID: crate::Column<Table, i64> = crate::Column::new("transit_id");
+///
+/// Type: `i64`
+pub const TRANSIT_ID: crate::Column<TransitId> = crate::Column::new();
+
+/// Identifies the column [`TRANSIT_ID`](const@TRANSIT_ID).
+pub enum TransitId {}
+
+impl crate::ColumnSpec for TransitId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "transit_id";
+}
 
 /// Object type
-pub const TYPE: crate::Column<Table, i16> = crate::Column::new("type");
+///
+/// Type: `i16`
+pub const TYPE: crate::Column<Type> = crate::Column::new();
+
+/// Identifies the column [`TYPE`](const@TYPE).
+pub enum Type {}
+
+impl crate::ColumnSpec for Type {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "type";
+}
 
 /// Geocentric x velocity of Gaia
 ///
 /// Unit: AU.d\*\*-1
-pub const VX_GAIA_GEOCENTRIC: crate::Column<Table, f64> = crate::Column::new("vx_gaia_geocentric");
+///
+/// Type: `f64`
+pub const VX_GAIA_GEOCENTRIC: crate::Column<VxGaiaGeocentric> = crate::Column::new();
+
+/// Identifies the column [`VX_GAIA_GEOCENTRIC`](const@VX_GAIA_GEOCENTRIC).
+pub enum VxGaiaGeocentric {}
+
+impl crate::ColumnSpec for VxGaiaGeocentric {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "vx_gaia_geocentric";
+}
 
 /// Geocentric y velocity of Gaia
 ///
 /// Unit: AU.d\*\*-1
-pub const VY_GAIA_GEOCENTRIC: crate::Column<Table, f64> = crate::Column::new("vy_gaia_geocentric");
+///
+/// Type: `f64`
+pub const VY_GAIA_GEOCENTRIC: crate::Column<VyGaiaGeocentric> = crate::Column::new();
+
+/// Identifies the column [`VY_GAIA_GEOCENTRIC`](const@VY_GAIA_GEOCENTRIC).
+pub enum VyGaiaGeocentric {}
+
+impl crate::ColumnSpec for VyGaiaGeocentric {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "vy_gaia_geocentric";
+}
 
 /// Geocentric z velocity of Gaia
 ///
 /// Unit: AU.d\*\*-1
-pub const VZ_GAIA_GEOCENTRIC: crate::Column<Table, f64> = crate::Column::new("vz_gaia_geocentric");
+///
+/// Type: `f64`
+pub const VZ_GAIA_GEOCENTRIC: crate::Column<VzGaiaGeocentric> = crate::Column::new();
+
+/// Identifies the column [`VZ_GAIA_GEOCENTRIC`](const@VZ_GAIA_GEOCENTRIC).
+pub enum VzGaiaGeocentric {}
+
+impl crate::ColumnSpec for VzGaiaGeocentric {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "vz_gaia_geocentric";
+}
 
 /// Geocentric x position of Gaia
 ///
 /// Unit: AU
-pub const X_GAIA_GEOCENTRIC: crate::Column<Table, f64> = crate::Column::new("x_gaia_geocentric");
+///
+/// Type: `f64`
+pub const X_GAIA_GEOCENTRIC: crate::Column<XGaiaGeocentric> = crate::Column::new();
+
+/// Identifies the column [`X_GAIA_GEOCENTRIC`](const@X_GAIA_GEOCENTRIC).
+pub enum XGaiaGeocentric {}
+
+impl crate::ColumnSpec for XGaiaGeocentric {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "x_gaia_geocentric";
+}
 
 /// Geocentric y position of Gaia
 ///
 /// Unit: AU
-pub const Y_GAIA_GEOCENTRIC: crate::Column<Table, f64> = crate::Column::new("y_gaia_geocentric");
+///
+/// Type: `f64`
+pub const Y_GAIA_GEOCENTRIC: crate::Column<YGaiaGeocentric> = crate::Column::new();
+
+/// Identifies the column [`Y_GAIA_GEOCENTRIC`](const@Y_GAIA_GEOCENTRIC).
+pub enum YGaiaGeocentric {}
+
+impl crate::ColumnSpec for YGaiaGeocentric {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "y_gaia_geocentric";
+}
 
 /// Geocentric z position of Gaia
 ///
 /// Unit: AU
-pub const Z_GAIA_GEOCENTRIC: crate::Column<Table, f64> = crate::Column::new("z_gaia_geocentric");
+///
+/// Type: `f64`
+pub const Z_GAIA_GEOCENTRIC: crate::Column<ZGaiaGeocentric> = crate::Column::new();
+
+/// Identifies the column [`Z_GAIA_GEOCENTRIC`](const@Z_GAIA_GEOCENTRIC).
+pub enum ZGaiaGeocentric {}
+
+impl crate::ColumnSpec for ZGaiaGeocentric {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "z_gaia_geocentric";
+}

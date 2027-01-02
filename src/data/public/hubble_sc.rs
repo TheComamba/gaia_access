@@ -15,1820 +15,6451 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// \[Y/N\] Was absolute astrometry correction made?
-pub const ABSCORR: crate::Column<Table, String> = crate::Column::new("abscorr");
+///
+/// Type: `String`
+pub const ABSCORR: crate::Column<Abscorr> = crate::Column::new();
+
+/// Identifies the column [`ABSCORR`](const@ABSCORR).
+pub enum Abscorr {}
+
+impl crate::ColumnSpec for Abscorr {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "abscorr";
+}
 
 /// Mean magnitude using ACS with f435w filter
 ///
 /// Unit: mag
-pub const A_F435W: crate::Column<Table, f64> = crate::Column::new("a_f435w");
+///
+/// Type: `f64`
+pub const A_F435W: crate::Column<AF435w> = crate::Column::new();
+
+/// Identifies the column [`A_F435W`](const@A_F435W).
+pub enum AF435w {}
+
+impl crate::ColumnSpec for AF435w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f435w";
+}
 
 /// Number of measurements using ACS with f435w filter
-pub const A_F435W_N: crate::Column<Table, i32> = crate::Column::new("a_f435w_n");
+///
+/// Type: `i32`
+pub const A_F435W_N: crate::Column<AF435wN> = crate::Column::new();
+
+/// Identifies the column [`A_F435W_N`](const@A_F435W_N).
+pub enum AF435wN {}
+
+impl crate::ColumnSpec for AF435wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "a_f435w_n";
+}
 
 /// Standard deviation around mean magnitude using ACS with f435w filter
 ///
 /// Unit: mag
-pub const A_F435W_SIGMA: crate::Column<Table, f64> = crate::Column::new("a_f435w_sigma");
+///
+/// Type: `f64`
+pub const A_F435W_SIGMA: crate::Column<AF435wSigma> = crate::Column::new();
+
+/// Identifies the column [`A_F435W_SIGMA`](const@A_F435W_SIGMA).
+pub enum AF435wSigma {}
+
+impl crate::ColumnSpec for AF435wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f435w_sigma";
+}
 
 /// Mean magnitude using ACS with f475w filter
 ///
 /// Unit: mag
-pub const A_F475W: crate::Column<Table, f64> = crate::Column::new("a_f475w");
+///
+/// Type: `f64`
+pub const A_F475W: crate::Column<AF475w> = crate::Column::new();
+
+/// Identifies the column [`A_F475W`](const@A_F475W).
+pub enum AF475w {}
+
+impl crate::ColumnSpec for AF475w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f475w";
+}
 
 /// Number of measurements using ACS with f475w filter
-pub const A_F475W_N: crate::Column<Table, i32> = crate::Column::new("a_f475w_n");
+///
+/// Type: `i32`
+pub const A_F475W_N: crate::Column<AF475wN> = crate::Column::new();
+
+/// Identifies the column [`A_F475W_N`](const@A_F475W_N).
+pub enum AF475wN {}
+
+impl crate::ColumnSpec for AF475wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "a_f475w_n";
+}
 
 /// Standard deviation around mean magnitude using ACS with f475w filter
 ///
 /// Unit: mag
-pub const A_F475W_SIGMA: crate::Column<Table, f64> = crate::Column::new("a_f475w_sigma");
+///
+/// Type: `f64`
+pub const A_F475W_SIGMA: crate::Column<AF475wSigma> = crate::Column::new();
+
+/// Identifies the column [`A_F475W_SIGMA`](const@A_F475W_SIGMA).
+pub enum AF475wSigma {}
+
+impl crate::ColumnSpec for AF475wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f475w_sigma";
+}
 
 /// Mean magnitude using ACS with f502n filter
 ///
 /// Unit: mag
-pub const A_F502N: crate::Column<Table, f64> = crate::Column::new("a_f502n");
+///
+/// Type: `f64`
+pub const A_F502N: crate::Column<AF502n> = crate::Column::new();
+
+/// Identifies the column [`A_F502N`](const@A_F502N).
+pub enum AF502n {}
+
+impl crate::ColumnSpec for AF502n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f502n";
+}
 
 /// Number of measurements using ACS with f502n filter
-pub const A_F502N_N: crate::Column<Table, i32> = crate::Column::new("a_f502n_n");
+///
+/// Type: `i32`
+pub const A_F502N_N: crate::Column<AF502nN> = crate::Column::new();
+
+/// Identifies the column [`A_F502N_N`](const@A_F502N_N).
+pub enum AF502nN {}
+
+impl crate::ColumnSpec for AF502nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "a_f502n_n";
+}
 
 /// Standard deviation around mean magnitude using ACS with f502n filter
 ///
 /// Unit: mag
-pub const A_F502N_SIGMA: crate::Column<Table, f64> = crate::Column::new("a_f502n_sigma");
+///
+/// Type: `f64`
+pub const A_F502N_SIGMA: crate::Column<AF502nSigma> = crate::Column::new();
+
+/// Identifies the column [`A_F502N_SIGMA`](const@A_F502N_SIGMA).
+pub enum AF502nSigma {}
+
+impl crate::ColumnSpec for AF502nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f502n_sigma";
+}
 
 /// Mean magnitude using ACS with f550m filter
 ///
 /// Unit: mag
-pub const A_F550M: crate::Column<Table, f64> = crate::Column::new("a_f550m");
+///
+/// Type: `f64`
+pub const A_F550M: crate::Column<AF550m> = crate::Column::new();
+
+/// Identifies the column [`A_F550M`](const@A_F550M).
+pub enum AF550m {}
+
+impl crate::ColumnSpec for AF550m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f550m";
+}
 
 /// Number of measurements using ACS with f550m filter
-pub const A_F550M_N: crate::Column<Table, i32> = crate::Column::new("a_f550m_n");
+///
+/// Type: `i32`
+pub const A_F550M_N: crate::Column<AF550mN> = crate::Column::new();
+
+/// Identifies the column [`A_F550M_N`](const@A_F550M_N).
+pub enum AF550mN {}
+
+impl crate::ColumnSpec for AF550mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "a_f550m_n";
+}
 
 /// Standard deviation around mean magnitude using ACS with f550m filter
 ///
 /// Unit: mag
-pub const A_F550M_SIGMA: crate::Column<Table, f64> = crate::Column::new("a_f550m_sigma");
+///
+/// Type: `f64`
+pub const A_F550M_SIGMA: crate::Column<AF550mSigma> = crate::Column::new();
+
+/// Identifies the column [`A_F550M_SIGMA`](const@A_F550M_SIGMA).
+pub enum AF550mSigma {}
+
+impl crate::ColumnSpec for AF550mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f550m_sigma";
+}
 
 /// Mean magnitude using ACS with f555w filter
 ///
 /// Unit: mag
-pub const A_F555W: crate::Column<Table, f64> = crate::Column::new("a_f555w");
+///
+/// Type: `f64`
+pub const A_F555W: crate::Column<AF555w> = crate::Column::new();
+
+/// Identifies the column [`A_F555W`](const@A_F555W).
+pub enum AF555w {}
+
+impl crate::ColumnSpec for AF555w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f555w";
+}
 
 /// Number of measurements using ACS with f555w filter
-pub const A_F555W_N: crate::Column<Table, i32> = crate::Column::new("a_f555w_n");
+///
+/// Type: `i32`
+pub const A_F555W_N: crate::Column<AF555wN> = crate::Column::new();
+
+/// Identifies the column [`A_F555W_N`](const@A_F555W_N).
+pub enum AF555wN {}
+
+impl crate::ColumnSpec for AF555wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "a_f555w_n";
+}
 
 /// Standard deviation around mean magnitude using ACS with f555w filter
 ///
 /// Unit: mag
-pub const A_F555W_SIGMA: crate::Column<Table, f64> = crate::Column::new("a_f555w_sigma");
+///
+/// Type: `f64`
+pub const A_F555W_SIGMA: crate::Column<AF555wSigma> = crate::Column::new();
+
+/// Identifies the column [`A_F555W_SIGMA`](const@A_F555W_SIGMA).
+pub enum AF555wSigma {}
+
+impl crate::ColumnSpec for AF555wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f555w_sigma";
+}
 
 /// Mean magnitude using ACS with f606w filter
 ///
 /// Unit: mag
-pub const A_F606W: crate::Column<Table, f64> = crate::Column::new("a_f606w");
+///
+/// Type: `f64`
+pub const A_F606W: crate::Column<AF606w> = crate::Column::new();
+
+/// Identifies the column [`A_F606W`](const@A_F606W).
+pub enum AF606w {}
+
+impl crate::ColumnSpec for AF606w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f606w";
+}
 
 /// Number of measurements using ACS with f606w filter
-pub const A_F606W_N: crate::Column<Table, i32> = crate::Column::new("a_f606w_n");
+///
+/// Type: `i32`
+pub const A_F606W_N: crate::Column<AF606wN> = crate::Column::new();
+
+/// Identifies the column [`A_F606W_N`](const@A_F606W_N).
+pub enum AF606wN {}
+
+impl crate::ColumnSpec for AF606wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "a_f606w_n";
+}
 
 /// Standard deviation around mean magnitude using ACS with f606w filter
 ///
 /// Unit: mag
-pub const A_F606W_SIGMA: crate::Column<Table, f64> = crate::Column::new("a_f606w_sigma");
+///
+/// Type: `f64`
+pub const A_F606W_SIGMA: crate::Column<AF606wSigma> = crate::Column::new();
+
+/// Identifies the column [`A_F606W_SIGMA`](const@A_F606W_SIGMA).
+pub enum AF606wSigma {}
+
+impl crate::ColumnSpec for AF606wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f606w_sigma";
+}
 
 /// Mean magnitude using ACS with f625w filter
 ///
 /// Unit: mag
-pub const A_F625W: crate::Column<Table, f64> = crate::Column::new("a_f625w");
+///
+/// Type: `f64`
+pub const A_F625W: crate::Column<AF625w> = crate::Column::new();
+
+/// Identifies the column [`A_F625W`](const@A_F625W).
+pub enum AF625w {}
+
+impl crate::ColumnSpec for AF625w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f625w";
+}
 
 /// Number of measurements using ACS with f625w filter
-pub const A_F625W_N: crate::Column<Table, i32> = crate::Column::new("a_f625w_n");
+///
+/// Type: `i32`
+pub const A_F625W_N: crate::Column<AF625wN> = crate::Column::new();
+
+/// Identifies the column [`A_F625W_N`](const@A_F625W_N).
+pub enum AF625wN {}
+
+impl crate::ColumnSpec for AF625wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "a_f625w_n";
+}
 
 /// Standard deviation around mean magnitude using ACS with f625w filter
 ///
 /// Unit: mag
-pub const A_F625W_SIGMA: crate::Column<Table, f64> = crate::Column::new("a_f625w_sigma");
+///
+/// Type: `f64`
+pub const A_F625W_SIGMA: crate::Column<AF625wSigma> = crate::Column::new();
+
+/// Identifies the column [`A_F625W_SIGMA`](const@A_F625W_SIGMA).
+pub enum AF625wSigma {}
+
+impl crate::ColumnSpec for AF625wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f625w_sigma";
+}
 
 /// Mean magnitude using ACS with f658n filter
 ///
 /// Unit: mag
-pub const A_F658N: crate::Column<Table, f64> = crate::Column::new("a_f658n");
+///
+/// Type: `f64`
+pub const A_F658N: crate::Column<AF658n> = crate::Column::new();
+
+/// Identifies the column [`A_F658N`](const@A_F658N).
+pub enum AF658n {}
+
+impl crate::ColumnSpec for AF658n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f658n";
+}
 
 /// Number of measurements using ACS with f658n filter
-pub const A_F658N_N: crate::Column<Table, i32> = crate::Column::new("a_f658n_n");
+///
+/// Type: `i32`
+pub const A_F658N_N: crate::Column<AF658nN> = crate::Column::new();
+
+/// Identifies the column [`A_F658N_N`](const@A_F658N_N).
+pub enum AF658nN {}
+
+impl crate::ColumnSpec for AF658nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "a_f658n_n";
+}
 
 /// Standard deviation around mean magnitude using ACS with f658n filter
 ///
 /// Unit: mag
-pub const A_F658N_SIGMA: crate::Column<Table, f64> = crate::Column::new("a_f658n_sigma");
+///
+/// Type: `f64`
+pub const A_F658N_SIGMA: crate::Column<AF658nSigma> = crate::Column::new();
+
+/// Identifies the column [`A_F658N_SIGMA`](const@A_F658N_SIGMA).
+pub enum AF658nSigma {}
+
+impl crate::ColumnSpec for AF658nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f658n_sigma";
+}
 
 /// Mean magnitude using ACS with f660n filter
 ///
 /// Unit: mag
-pub const A_F660N: crate::Column<Table, f64> = crate::Column::new("a_f660n");
+///
+/// Type: `f64`
+pub const A_F660N: crate::Column<AF660n> = crate::Column::new();
+
+/// Identifies the column [`A_F660N`](const@A_F660N).
+pub enum AF660n {}
+
+impl crate::ColumnSpec for AF660n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f660n";
+}
 
 /// Number of measurements using ACS with f660n filter
-pub const A_F660N_N: crate::Column<Table, i32> = crate::Column::new("a_f660n_n");
+///
+/// Type: `i32`
+pub const A_F660N_N: crate::Column<AF660nN> = crate::Column::new();
+
+/// Identifies the column [`A_F660N_N`](const@A_F660N_N).
+pub enum AF660nN {}
+
+impl crate::ColumnSpec for AF660nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "a_f660n_n";
+}
 
 /// Standard deviation around mean magnitude using ACS with f660n filter
 ///
 /// Unit: mag
-pub const A_F660N_SIGMA: crate::Column<Table, f64> = crate::Column::new("a_f660n_sigma");
+///
+/// Type: `f64`
+pub const A_F660N_SIGMA: crate::Column<AF660nSigma> = crate::Column::new();
+
+/// Identifies the column [`A_F660N_SIGMA`](const@A_F660N_SIGMA).
+pub enum AF660nSigma {}
+
+impl crate::ColumnSpec for AF660nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f660n_sigma";
+}
 
 /// Mean magnitude using ACS with f775w filter
 ///
 /// Unit: mag
-pub const A_F775W: crate::Column<Table, f64> = crate::Column::new("a_f775w");
+///
+/// Type: `f64`
+pub const A_F775W: crate::Column<AF775w> = crate::Column::new();
+
+/// Identifies the column [`A_F775W`](const@A_F775W).
+pub enum AF775w {}
+
+impl crate::ColumnSpec for AF775w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f775w";
+}
 
 /// Number of measurements using ACS with f775w filter
-pub const A_F775W_N: crate::Column<Table, i32> = crate::Column::new("a_f775w_n");
+///
+/// Type: `i32`
+pub const A_F775W_N: crate::Column<AF775wN> = crate::Column::new();
+
+/// Identifies the column [`A_F775W_N`](const@A_F775W_N).
+pub enum AF775wN {}
+
+impl crate::ColumnSpec for AF775wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "a_f775w_n";
+}
 
 /// Standard deviation around mean magnitude using ACS with f775w filter
 ///
 /// Unit: mag
-pub const A_F775W_SIGMA: crate::Column<Table, f64> = crate::Column::new("a_f775w_sigma");
+///
+/// Type: `f64`
+pub const A_F775W_SIGMA: crate::Column<AF775wSigma> = crate::Column::new();
+
+/// Identifies the column [`A_F775W_SIGMA`](const@A_F775W_SIGMA).
+pub enum AF775wSigma {}
+
+impl crate::ColumnSpec for AF775wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f775w_sigma";
+}
 
 /// Mean magnitude using ACS with f814w filter
 ///
 /// Unit: mag
-pub const A_F814W: crate::Column<Table, f64> = crate::Column::new("a_f814w");
+///
+/// Type: `f64`
+pub const A_F814W: crate::Column<AF814w> = crate::Column::new();
+
+/// Identifies the column [`A_F814W`](const@A_F814W).
+pub enum AF814w {}
+
+impl crate::ColumnSpec for AF814w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f814w";
+}
 
 /// Number of measurements using ACS with f814w filter
-pub const A_F814W_N: crate::Column<Table, i32> = crate::Column::new("a_f814w_n");
+///
+/// Type: `i32`
+pub const A_F814W_N: crate::Column<AF814wN> = crate::Column::new();
+
+/// Identifies the column [`A_F814W_N`](const@A_F814W_N).
+pub enum AF814wN {}
+
+impl crate::ColumnSpec for AF814wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "a_f814w_n";
+}
 
 /// Standard deviation around mean magnitude using ACS with f814w filter
 ///
 /// Unit: mag
-pub const A_F814W_SIGMA: crate::Column<Table, f64> = crate::Column::new("a_f814w_sigma");
+///
+/// Type: `f64`
+pub const A_F814W_SIGMA: crate::Column<AF814wSigma> = crate::Column::new();
+
+/// Identifies the column [`A_F814W_SIGMA`](const@A_F814W_SIGMA).
+pub enum AF814wSigma {}
+
+impl crate::ColumnSpec for AF814wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f814w_sigma";
+}
 
 /// Mean magnitude using ACS with f850lp filter
 ///
 /// Unit: mag
-pub const A_F850LP: crate::Column<Table, f64> = crate::Column::new("a_f850lp");
+///
+/// Type: `f64`
+pub const A_F850LP: crate::Column<AF850lp> = crate::Column::new();
+
+/// Identifies the column [`A_F850LP`](const@A_F850LP).
+pub enum AF850lp {}
+
+impl crate::ColumnSpec for AF850lp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f850lp";
+}
 
 /// Number of measurements using ACS with f850lp filter
-pub const A_F850LP_N: crate::Column<Table, i32> = crate::Column::new("a_f850lp_n");
+///
+/// Type: `i32`
+pub const A_F850LP_N: crate::Column<AF850lpN> = crate::Column::new();
+
+/// Identifies the column [`A_F850LP_N`](const@A_F850LP_N).
+pub enum AF850lpN {}
+
+impl crate::ColumnSpec for AF850lpN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "a_f850lp_n";
+}
 
 /// Standard deviation around mean magnitude using ACS with f850lp filter
 ///
 /// Unit: mag
-pub const A_F850LP_SIGMA: crate::Column<Table, f64> = crate::Column::new("a_f850lp_sigma");
+///
+/// Type: `f64`
+pub const A_F850LP_SIGMA: crate::Column<AF850lpSigma> = crate::Column::new();
+
+/// Identifies the column [`A_F850LP_SIGMA`](const@A_F850LP_SIGMA).
+pub enum AF850lpSigma {}
+
+impl crate::ColumnSpec for AF850lpSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "a_f850lp_sigma";
+}
 
 /// Normalized (by detector and filter) mean value of concentration index defined as difference between magnitude in small and large apertures
 ///
 /// Unit: mag
-pub const CI: crate::Column<Table, f64> = crate::Column::new("ci");
+///
+/// Type: `f64`
+pub const CI: crate::Column<Ci> = crate::Column::new();
+
+/// Identifies the column [`CI`](const@CI).
+pub enum Ci {}
+
+impl crate::ColumnSpec for Ci {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ci";
+}
 
 /// Standard deviation in measurements of normalized Concentration Index
 ///
 /// Unit: mag
-pub const CI_SIGMA: crate::Column<Table, f64> = crate::Column::new("ci_sigma");
+///
+/// Type: `f64`
+pub const CI_SIGMA: crate::Column<CiSigma> = crate::Column::new();
+
+/// Identifies the column [`CI_SIGMA`](const@CI_SIGMA).
+pub enum CiSigma {}
+
+impl crate::ColumnSpec for CiSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ci_sigma";
+}
 
 /// Standard deviation of the distance (D) between source and match positions
 ///
 /// Unit: mas
-pub const DSIGMA: crate::Column<Table, f64> = crate::Column::new("dsigma");
+///
+/// Type: `f64`
+pub const DSIGMA: crate::Column<Dsigma> = crate::Column::new();
+
+/// Identifies the column [`DSIGMA`](const@DSIGMA).
+pub enum Dsigma {}
+
+impl crate::ColumnSpec for Dsigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dsigma";
+}
 
 /// E(B-V) from Schlegel et al. (1998)
 ///
 /// Unit: mag
-pub const EXTINCTION: crate::Column<Table, f32> = crate::Column::new("extinction");
+///
+/// Type: `f32`
+pub const EXTINCTION: crate::Column<Extinction> = crate::Column::new();
+
+/// Identifies the column [`EXTINCTION`](const@EXTINCTION).
+pub enum Extinction {}
+
+impl crate::ColumnSpec for Extinction {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "extinction";
+}
 
 /// Hierarchical triangular index (htm) level 20 identifier for object position
-pub const HTMID: crate::Column<Table, i64> = crate::Column::new("htmid");
+///
+/// Type: `i64`
+pub const HTMID: crate::Column<Htmid> = crate::Column::new();
+
+/// Identifies the column [`HTMID`](const@HTMID).
+pub enum Htmid {}
+
+impl crate::ColumnSpec for Htmid {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "htmid";
+}
 
 /// Mean value of the Kron radius from Source Extractor
 ///
 /// Unit: arcsec
-pub const KRONRADIUS: crate::Column<Table, f64> = crate::Column::new("kronradius");
+///
+/// Type: `f64`
+pub const KRONRADIUS: crate::Column<Kronradius> = crate::Column::new();
+
+/// Identifies the column [`KRONRADIUS`](const@KRONRADIUS).
+pub enum Kronradius {}
+
+impl crate::ColumnSpec for Kronradius {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "kronradius";
+}
 
 /// Standard deviation in measurements of Kron radius
 ///
 /// Unit: arcsec
-pub const KRONRADIUS_SIGMA: crate::Column<Table, f64> = crate::Column::new("kronradius_sigma");
+///
+/// Type: `f64`
+pub const KRONRADIUS_SIGMA: crate::Column<KronradiusSigma> = crate::Column::new();
+
+/// Identifies the column [`KRONRADIUS_SIGMA`](const@KRONRADIUS_SIGMA).
+pub enum KronradiusSigma {}
+
+impl crate::ColumnSpec for KronradiusSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "kronradius_sigma";
+}
 
 /// Declination for the match (J2000)
 ///
 /// Unit: deg
-pub const MATCHDEC: crate::Column<Table, f64> = crate::Column::new("matchdec");
+///
+/// Type: `f64`
+pub const MATCHDEC: crate::Column<Matchdec> = crate::Column::new();
+
+/// Identifies the column [`MATCHDEC`](const@MATCHDEC).
+pub enum Matchdec {}
+
+impl crate::ColumnSpec for Matchdec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "matchdec";
+}
 
 /// Right ascension for the match (J2000)
 ///
 /// Unit: deg
-pub const MATCHRA: crate::Column<Table, f64> = crate::Column::new("matchra");
+///
+/// Type: `f64`
+pub const MATCHRA: crate::Column<Matchra> = crate::Column::new();
+
+/// Identifies the column [`MATCHRA`](const@MATCHRA).
+pub enum Matchra {}
+
+impl crate::ColumnSpec for Matchra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "matchra";
+}
 
 /// Identifier for the match
-pub const MATCH_ID: crate::Column<Table, i64> = crate::Column::new("match_id");
+///
+/// Type: `i64`
+pub const MATCH_ID: crate::Column<MatchId> = crate::Column::new();
+
+/// Identifies the column [`MATCH_ID`](const@MATCH_ID).
+pub enum MatchId {}
+
+impl crate::ColumnSpec for MatchId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "match_id";
+}
 
 /// Number of filters used in the match
-pub const NUMFILTERS: crate::Column<Table, i32> = crate::Column::new("numfilters");
+///
+/// Type: `i32`
+pub const NUMFILTERS: crate::Column<Numfilters> = crate::Column::new();
+
+/// Identifies the column [`NUMFILTERS`](const@NUMFILTERS).
+pub enum Numfilters {}
+
+impl crate::ColumnSpec for Numfilters {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "numfilters";
+}
 
 /// Number of images used in the match
-pub const NUMIMAGES: crate::Column<Table, i32> = crate::Column::new("numimages");
+///
+/// Type: `i32`
+pub const NUMIMAGES: crate::Column<Numimages> = crate::Column::new();
+
+/// Identifies the column [`NUMIMAGES`](const@NUMIMAGES).
+pub enum Numimages {}
+
+impl crate::ColumnSpec for Numimages {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "numimages";
+}
 
 /// Number of visits used in the match
-pub const NUMVISITS: crate::Column<Table, i32> = crate::Column::new("numvisits");
+///
+/// Type: `i32`
+pub const NUMVISITS: crate::Column<Numvisits> = crate::Column::new();
+
+/// Identifies the column [`NUMVISITS`](const@NUMVISITS).
+pub enum Numvisits {}
+
+impl crate::ColumnSpec for Numvisits {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "numvisits";
+}
 
 /// Observation start time in MJD (Mean Julian Date)
 ///
 /// Unit: day
-pub const STARTMJD: crate::Column<Table, f64> = crate::Column::new("startmjd");
+///
+/// Type: `f64`
+pub const STARTMJD: crate::Column<Startmjd> = crate::Column::new();
+
+/// Identifies the column [`STARTMJD`](const@STARTMJD).
+pub enum Startmjd {}
+
+impl crate::ColumnSpec for Startmjd {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "startmjd";
+}
 
 /// Observation start time (YYYY-MM-DD hh:mm:ss.sss)
 ///
 /// Unit: YYYY-MM-DD
-pub const STARTTIME: crate::Column<Table, String> = crate::Column::new("starttime");
+///
+/// Type: `String`
+pub const STARTTIME: crate::Column<Starttime> = crate::Column::new();
+
+/// Identifies the column [`STARTTIME`](const@STARTTIME).
+pub enum Starttime {}
+
+impl crate::ColumnSpec for Starttime {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "starttime";
+}
 
 /// Observation stop time in MJD (Mean Julian Date)
 ///
 /// Unit: day
-pub const STOPMJD: crate::Column<Table, f64> = crate::Column::new("stopmjd");
+///
+/// Type: `f64`
+pub const STOPMJD: crate::Column<Stopmjd> = crate::Column::new();
+
+/// Identifies the column [`STOPMJD`](const@STOPMJD).
+pub enum Stopmjd {}
+
+impl crate::ColumnSpec for Stopmjd {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "stopmjd";
+}
 
 /// Observation stop time (YYYY-MM-DD hh:mm:ss.sss)
 ///
 /// Unit: YYYY-MM-DD
-pub const STOPTIME: crate::Column<Table, String> = crate::Column::new("stoptime");
+///
+/// Type: `String`
+pub const STOPTIME: crate::Column<Stoptime> = crate::Column::new();
+
+/// Identifies the column [`STOPTIME`](const@STOPTIME).
+pub enum Stoptime {}
+
+impl crate::ColumnSpec for Stoptime {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "stoptime";
+}
 
 /// Target name for one of the observations
-pub const TARGETNAME: crate::Column<Table, String> = crate::Column::new("targetname");
+///
+/// Type: `String`
+pub const TARGETNAME: crate::Column<Targetname> = crate::Column::new();
+
+/// Identifies the column [`TARGETNAME`](const@TARGETNAME).
+pub enum Targetname {}
+
+impl crate::ColumnSpec for Targetname {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "targetname";
+}
 
 /// Mean magnitude using WFPC2 with f1042m filter
 ///
 /// Unit: mag
-pub const W2_F1042M: crate::Column<Table, f64> = crate::Column::new("w2_f1042m");
+///
+/// Type: `f64`
+pub const W2_F1042M: crate::Column<W2F1042m> = crate::Column::new();
+
+/// Identifies the column [`W2_F1042M`](const@W2_F1042M).
+pub enum W2F1042m {}
+
+impl crate::ColumnSpec for W2F1042m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f1042m";
+}
 
 /// Number of measurements using WFPC2 with f1042m filter
-pub const W2_F1042M_N: crate::Column<Table, i32> = crate::Column::new("w2_f1042m_n");
+///
+/// Type: `i32`
+pub const W2_F1042M_N: crate::Column<W2F1042mN> = crate::Column::new();
+
+/// Identifies the column [`W2_F1042M_N`](const@W2_F1042M_N).
+pub enum W2F1042mN {}
+
+impl crate::ColumnSpec for W2F1042mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f1042m_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f1042m filter
 ///
 /// Unit: mag
-pub const W2_F1042M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f1042m_sigma");
+///
+/// Type: `f64`
+pub const W2_F1042M_SIGMA: crate::Column<W2F1042mSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F1042M_SIGMA`](const@W2_F1042M_SIGMA).
+pub enum W2F1042mSigma {}
+
+impl crate::ColumnSpec for W2F1042mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f1042m_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f122m filter
 ///
 /// Unit: mag
-pub const W2_F122M: crate::Column<Table, f64> = crate::Column::new("w2_f122m");
+///
+/// Type: `f64`
+pub const W2_F122M: crate::Column<W2F122m> = crate::Column::new();
+
+/// Identifies the column [`W2_F122M`](const@W2_F122M).
+pub enum W2F122m {}
+
+impl crate::ColumnSpec for W2F122m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f122m";
+}
 
 /// Number of measurements using WFPC2 with f122m filter
-pub const W2_F122M_N: crate::Column<Table, i32> = crate::Column::new("w2_f122m_n");
+///
+/// Type: `i32`
+pub const W2_F122M_N: crate::Column<W2F122mN> = crate::Column::new();
+
+/// Identifies the column [`W2_F122M_N`](const@W2_F122M_N).
+pub enum W2F122mN {}
+
+impl crate::ColumnSpec for W2F122mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f122m_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f122m filter
 ///
 /// Unit: mag
-pub const W2_F122M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f122m_sigma");
+///
+/// Type: `f64`
+pub const W2_F122M_SIGMA: crate::Column<W2F122mSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F122M_SIGMA`](const@W2_F122M_SIGMA).
+pub enum W2F122mSigma {}
+
+impl crate::ColumnSpec for W2F122mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f122m_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f160bn15 filter
 ///
 /// Unit: mag
-pub const W2_F160BN15: crate::Column<Table, f64> = crate::Column::new("w2_f160bn15");
+///
+/// Type: `f64`
+pub const W2_F160BN15: crate::Column<W2F160bn15> = crate::Column::new();
+
+/// Identifies the column [`W2_F160BN15`](const@W2_F160BN15).
+pub enum W2F160bn15 {}
+
+impl crate::ColumnSpec for W2F160bn15 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f160bn15";
+}
 
 /// Number of measurements using WFPC2 with f160bn15 filter
-pub const W2_F160BN15_N: crate::Column<Table, i32> = crate::Column::new("w2_f160bn15_n");
+///
+/// Type: `i32`
+pub const W2_F160BN15_N: crate::Column<W2F160bn15N> = crate::Column::new();
+
+/// Identifies the column [`W2_F160BN15_N`](const@W2_F160BN15_N).
+pub enum W2F160bn15N {}
+
+impl crate::ColumnSpec for W2F160bn15N {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f160bn15_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f160bn15 filter
 ///
 /// Unit: mag
-pub const W2_F160BN15_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f160bn15_sigma");
+///
+/// Type: `f64`
+pub const W2_F160BN15_SIGMA: crate::Column<W2F160bn15Sigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F160BN15_SIGMA`](const@W2_F160BN15_SIGMA).
+pub enum W2F160bn15Sigma {}
+
+impl crate::ColumnSpec for W2F160bn15Sigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f160bn15_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f160bw filter
 ///
 /// Unit: mag
-pub const W2_F160BW: crate::Column<Table, f64> = crate::Column::new("w2_f160bw");
+///
+/// Type: `f64`
+pub const W2_F160BW: crate::Column<W2F160bw> = crate::Column::new();
+
+/// Identifies the column [`W2_F160BW`](const@W2_F160BW).
+pub enum W2F160bw {}
+
+impl crate::ColumnSpec for W2F160bw {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f160bw";
+}
 
 /// Number of measurements using WFPC2 with f160bw filter
-pub const W2_F160BW_N: crate::Column<Table, i32> = crate::Column::new("w2_f160bw_n");
+///
+/// Type: `i32`
+pub const W2_F160BW_N: crate::Column<W2F160bwN> = crate::Column::new();
+
+/// Identifies the column [`W2_F160BW_N`](const@W2_F160BW_N).
+pub enum W2F160bwN {}
+
+impl crate::ColumnSpec for W2F160bwN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f160bw_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f160bw filter
 ///
 /// Unit: mag
-pub const W2_F160BW_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f160bw_sigma");
+///
+/// Type: `f64`
+pub const W2_F160BW_SIGMA: crate::Column<W2F160bwSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F160BW_SIGMA`](const@W2_F160BW_SIGMA).
+pub enum W2F160bwSigma {}
+
+impl crate::ColumnSpec for W2F160bwSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f160bw_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f170w filter
 ///
 /// Unit: mag
-pub const W2_F170W: crate::Column<Table, f64> = crate::Column::new("w2_f170w");
+///
+/// Type: `f64`
+pub const W2_F170W: crate::Column<W2F170w> = crate::Column::new();
+
+/// Identifies the column [`W2_F170W`](const@W2_F170W).
+pub enum W2F170w {}
+
+impl crate::ColumnSpec for W2F170w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f170w";
+}
 
 /// Number of measurements using WFPC2 with f170w filter
-pub const W2_F170W_N: crate::Column<Table, i32> = crate::Column::new("w2_f170w_n");
+///
+/// Type: `i32`
+pub const W2_F170W_N: crate::Column<W2F170wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F170W_N`](const@W2_F170W_N).
+pub enum W2F170wN {}
+
+impl crate::ColumnSpec for W2F170wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f170w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f170w filter
 ///
 /// Unit: mag
-pub const W2_F170W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f170w_sigma");
+///
+/// Type: `f64`
+pub const W2_F170W_SIGMA: crate::Column<W2F170wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F170W_SIGMA`](const@W2_F170W_SIGMA).
+pub enum W2F170wSigma {}
+
+impl crate::ColumnSpec for W2F170wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f170w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f185w filter
 ///
 /// Unit: mag
-pub const W2_F185W: crate::Column<Table, f64> = crate::Column::new("w2_f185w");
+///
+/// Type: `f64`
+pub const W2_F185W: crate::Column<W2F185w> = crate::Column::new();
+
+/// Identifies the column [`W2_F185W`](const@W2_F185W).
+pub enum W2F185w {}
+
+impl crate::ColumnSpec for W2F185w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f185w";
+}
 
 /// Number of measurements using WFPC2 with f185w filter
-pub const W2_F185W_N: crate::Column<Table, i32> = crate::Column::new("w2_f185w_n");
+///
+/// Type: `i32`
+pub const W2_F185W_N: crate::Column<W2F185wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F185W_N`](const@W2_F185W_N).
+pub enum W2F185wN {}
+
+impl crate::ColumnSpec for W2F185wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f185w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f185w filter
 ///
 /// Unit: mag
-pub const W2_F185W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f185w_sigma");
+///
+/// Type: `f64`
+pub const W2_F185W_SIGMA: crate::Column<W2F185wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F185W_SIGMA`](const@W2_F185W_SIGMA).
+pub enum W2F185wSigma {}
+
+impl crate::ColumnSpec for W2F185wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f185w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f218w filter
 ///
 /// Unit: mag
-pub const W2_F218W: crate::Column<Table, f64> = crate::Column::new("w2_f218w");
+///
+/// Type: `f64`
+pub const W2_F218W: crate::Column<W2F218w> = crate::Column::new();
+
+/// Identifies the column [`W2_F218W`](const@W2_F218W).
+pub enum W2F218w {}
+
+impl crate::ColumnSpec for W2F218w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f218w";
+}
 
 /// Number of measurements using WFPC2 with f218w filter
-pub const W2_F218W_N: crate::Column<Table, i32> = crate::Column::new("w2_f218w_n");
+///
+/// Type: `i32`
+pub const W2_F218W_N: crate::Column<W2F218wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F218W_N`](const@W2_F218W_N).
+pub enum W2F218wN {}
+
+impl crate::ColumnSpec for W2F218wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f218w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f218w filter
 ///
 /// Unit: mag
-pub const W2_F218W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f218w_sigma");
+///
+/// Type: `f64`
+pub const W2_F218W_SIGMA: crate::Column<W2F218wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F218W_SIGMA`](const@W2_F218W_SIGMA).
+pub enum W2F218wSigma {}
+
+impl crate::ColumnSpec for W2F218wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f218w_sigma";
+}
 
 /// Mean magnitude using WFPC2 f255w filter
 ///
 /// Unit: mag
-pub const W2_F255W: crate::Column<Table, f64> = crate::Column::new("w2_f255w");
+///
+/// Type: `f64`
+pub const W2_F255W: crate::Column<W2F255w> = crate::Column::new();
+
+/// Identifies the column [`W2_F255W`](const@W2_F255W).
+pub enum W2F255w {}
+
+impl crate::ColumnSpec for W2F255w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f255w";
+}
 
 /// Number of measurements using WFPC2 with f255w filter
-pub const W2_F255W_N: crate::Column<Table, i32> = crate::Column::new("w2_f255w_n");
+///
+/// Type: `i32`
+pub const W2_F255W_N: crate::Column<W2F255wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F255W_N`](const@W2_F255W_N).
+pub enum W2F255wN {}
+
+impl crate::ColumnSpec for W2F255wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f255w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f255w filter
 ///
 /// Unit: mag
-pub const W2_F255W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f255w_sigma");
+///
+/// Type: `f64`
+pub const W2_F255W_SIGMA: crate::Column<W2F255wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F255W_SIGMA`](const@W2_F255W_SIGMA).
+pub enum W2F255wSigma {}
+
+impl crate::ColumnSpec for W2F255wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f255w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f300w filter
 ///
 /// Unit: mag
-pub const W2_F300W: crate::Column<Table, f64> = crate::Column::new("w2_f300w");
+///
+/// Type: `f64`
+pub const W2_F300W: crate::Column<W2F300w> = crate::Column::new();
+
+/// Identifies the column [`W2_F300W`](const@W2_F300W).
+pub enum W2F300w {}
+
+impl crate::ColumnSpec for W2F300w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f300w";
+}
 
 /// Number of measurements using WFPC2 with f300w filter
-pub const W2_F300W_N: crate::Column<Table, i32> = crate::Column::new("w2_f300w_n");
+///
+/// Type: `i32`
+pub const W2_F300W_N: crate::Column<W2F300wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F300W_N`](const@W2_F300W_N).
+pub enum W2F300wN {}
+
+impl crate::ColumnSpec for W2F300wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f300w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f300w filter
 ///
 /// Unit: mag
-pub const W2_F300W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f300w_sigma");
+///
+/// Type: `f64`
+pub const W2_F300W_SIGMA: crate::Column<W2F300wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F300W_SIGMA`](const@W2_F300W_SIGMA).
+pub enum W2F300wSigma {}
+
+impl crate::ColumnSpec for W2F300wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f300w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f336w filter
 ///
 /// Unit: mag
-pub const W2_F336W: crate::Column<Table, f64> = crate::Column::new("w2_f336w");
+///
+/// Type: `f64`
+pub const W2_F336W: crate::Column<W2F336w> = crate::Column::new();
+
+/// Identifies the column [`W2_F336W`](const@W2_F336W).
+pub enum W2F336w {}
+
+impl crate::ColumnSpec for W2F336w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f336w";
+}
 
 /// Number of measurements using WFPC2 with f336w filter
-pub const W2_F336W_N: crate::Column<Table, i32> = crate::Column::new("w2_f336w_n");
+///
+/// Type: `i32`
+pub const W2_F336W_N: crate::Column<W2F336wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F336W_N`](const@W2_F336W_N).
+pub enum W2F336wN {}
+
+impl crate::ColumnSpec for W2F336wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f336w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f336w filter
 ///
 /// Unit: mag
-pub const W2_F336W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f336w_sigma");
+///
+/// Type: `f64`
+pub const W2_F336W_SIGMA: crate::Column<W2F336wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F336W_SIGMA`](const@W2_F336W_SIGMA).
+pub enum W2F336wSigma {}
+
+impl crate::ColumnSpec for W2F336wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f336w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f343n filter
 ///
 /// Unit: mag
-pub const W2_F343N: crate::Column<Table, f64> = crate::Column::new("w2_f343n");
+///
+/// Type: `f64`
+pub const W2_F343N: crate::Column<W2F343n> = crate::Column::new();
+
+/// Identifies the column [`W2_F343N`](const@W2_F343N).
+pub enum W2F343n {}
+
+impl crate::ColumnSpec for W2F343n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f343n";
+}
 
 /// Number of measurements using WFPC2 with f343n filter
-pub const W2_F343N_N: crate::Column<Table, i32> = crate::Column::new("w2_f343n_n");
+///
+/// Type: `i32`
+pub const W2_F343N_N: crate::Column<W2F343nN> = crate::Column::new();
+
+/// Identifies the column [`W2_F343N_N`](const@W2_F343N_N).
+pub enum W2F343nN {}
+
+impl crate::ColumnSpec for W2F343nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f343n_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f343n filter
 ///
 /// Unit: mag
-pub const W2_F343N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f343n_sigma");
+///
+/// Type: `f64`
+pub const W2_F343N_SIGMA: crate::Column<W2F343nSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F343N_SIGMA`](const@W2_F343N_SIGMA).
+pub enum W2F343nSigma {}
+
+impl crate::ColumnSpec for W2F343nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f343n_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f375n filter
 ///
 /// Unit: mag
-pub const W2_F375N: crate::Column<Table, f64> = crate::Column::new("w2_f375n");
+///
+/// Type: `f64`
+pub const W2_F375N: crate::Column<W2F375n> = crate::Column::new();
+
+/// Identifies the column [`W2_F375N`](const@W2_F375N).
+pub enum W2F375n {}
+
+impl crate::ColumnSpec for W2F375n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f375n";
+}
 
 /// Number of measurements using WFPC2 with f375n filter
-pub const W2_F375N_N: crate::Column<Table, i32> = crate::Column::new("w2_f375n_n");
+///
+/// Type: `i32`
+pub const W2_F375N_N: crate::Column<W2F375nN> = crate::Column::new();
+
+/// Identifies the column [`W2_F375N_N`](const@W2_F375N_N).
+pub enum W2F375nN {}
+
+impl crate::ColumnSpec for W2F375nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f375n_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f375n filter
 ///
 /// Unit: mag
-pub const W2_F375N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f375n_sigma");
+///
+/// Type: `f64`
+pub const W2_F375N_SIGMA: crate::Column<W2F375nSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F375N_SIGMA`](const@W2_F375N_SIGMA).
+pub enum W2F375nSigma {}
+
+impl crate::ColumnSpec for W2F375nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f375n_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f380w filter
 ///
 /// Unit: mag
-pub const W2_F380W: crate::Column<Table, f64> = crate::Column::new("w2_f380w");
+///
+/// Type: `f64`
+pub const W2_F380W: crate::Column<W2F380w> = crate::Column::new();
+
+/// Identifies the column [`W2_F380W`](const@W2_F380W).
+pub enum W2F380w {}
+
+impl crate::ColumnSpec for W2F380w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f380w";
+}
 
 /// Number of measurements using WFPC2 with f380w filter
-pub const W2_F380W_N: crate::Column<Table, i32> = crate::Column::new("w2_f380w_n");
+///
+/// Type: `i32`
+pub const W2_F380W_N: crate::Column<W2F380wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F380W_N`](const@W2_F380W_N).
+pub enum W2F380wN {}
+
+impl crate::ColumnSpec for W2F380wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f380w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f380w filter
 ///
 /// Unit: mag
-pub const W2_F380W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f380w_sigma");
+///
+/// Type: `f64`
+pub const W2_F380W_SIGMA: crate::Column<W2F380wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F380W_SIGMA`](const@W2_F380W_SIGMA).
+pub enum W2F380wSigma {}
+
+impl crate::ColumnSpec for W2F380wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f380w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f390n filter
 ///
 /// Unit: mag
-pub const W2_F390N: crate::Column<Table, f64> = crate::Column::new("w2_f390n");
+///
+/// Type: `f64`
+pub const W2_F390N: crate::Column<W2F390n> = crate::Column::new();
+
+/// Identifies the column [`W2_F390N`](const@W2_F390N).
+pub enum W2F390n {}
+
+impl crate::ColumnSpec for W2F390n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f390n";
+}
 
 /// Number of measurements using WFPC2 with f390n filter
-pub const W2_F390N_N: crate::Column<Table, i32> = crate::Column::new("w2_f390n_n");
+///
+/// Type: `i32`
+pub const W2_F390N_N: crate::Column<W2F390nN> = crate::Column::new();
+
+/// Identifies the column [`W2_F390N_N`](const@W2_F390N_N).
+pub enum W2F390nN {}
+
+impl crate::ColumnSpec for W2F390nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f390n_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f390n filter
 ///
 /// Unit: mag
-pub const W2_F390N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f390n_sigma");
+///
+/// Type: `f64`
+pub const W2_F390N_SIGMA: crate::Column<W2F390nSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F390N_SIGMA`](const@W2_F390N_SIGMA).
+pub enum W2F390nSigma {}
+
+impl crate::ColumnSpec for W2F390nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f390n_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f410m filter
 ///
 /// Unit: mag
-pub const W2_F410M: crate::Column<Table, f64> = crate::Column::new("w2_f410m");
+///
+/// Type: `f64`
+pub const W2_F410M: crate::Column<W2F410m> = crate::Column::new();
+
+/// Identifies the column [`W2_F410M`](const@W2_F410M).
+pub enum W2F410m {}
+
+impl crate::ColumnSpec for W2F410m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f410m";
+}
 
 /// Number of measurements using WFPC2 with f410m filter
-pub const W2_F410M_N: crate::Column<Table, i32> = crate::Column::new("w2_f410m_n");
+///
+/// Type: `i32`
+pub const W2_F410M_N: crate::Column<W2F410mN> = crate::Column::new();
+
+/// Identifies the column [`W2_F410M_N`](const@W2_F410M_N).
+pub enum W2F410mN {}
+
+impl crate::ColumnSpec for W2F410mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f410m_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f410m filter
 ///
 /// Unit: mag
-pub const W2_F410M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f410m_sigma");
+///
+/// Type: `f64`
+pub const W2_F410M_SIGMA: crate::Column<W2F410mSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F410M_SIGMA`](const@W2_F410M_SIGMA).
+pub enum W2F410mSigma {}
+
+impl crate::ColumnSpec for W2F410mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f410m_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f437n filter
 ///
 /// Unit: mag
-pub const W2_F437N: crate::Column<Table, f64> = crate::Column::new("w2_f437n");
+///
+/// Type: `f64`
+pub const W2_F437N: crate::Column<W2F437n> = crate::Column::new();
+
+/// Identifies the column [`W2_F437N`](const@W2_F437N).
+pub enum W2F437n {}
+
+impl crate::ColumnSpec for W2F437n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f437n";
+}
 
 /// Number of measurements using WFPC2 with f437n filter
-pub const W2_F437N_N: crate::Column<Table, i32> = crate::Column::new("w2_f437n_n");
+///
+/// Type: `i32`
+pub const W2_F437N_N: crate::Column<W2F437nN> = crate::Column::new();
+
+/// Identifies the column [`W2_F437N_N`](const@W2_F437N_N).
+pub enum W2F437nN {}
+
+impl crate::ColumnSpec for W2F437nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f437n_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f437n filter
 ///
 /// Unit: mag
-pub const W2_F437N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f437n_sigma");
+///
+/// Type: `f64`
+pub const W2_F437N_SIGMA: crate::Column<W2F437nSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F437N_SIGMA`](const@W2_F437N_SIGMA).
+pub enum W2F437nSigma {}
+
+impl crate::ColumnSpec for W2F437nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f437n_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f439w filter
 ///
 /// Unit: mag
-pub const W2_F439W: crate::Column<Table, f64> = crate::Column::new("w2_f439w");
+///
+/// Type: `f64`
+pub const W2_F439W: crate::Column<W2F439w> = crate::Column::new();
+
+/// Identifies the column [`W2_F439W`](const@W2_F439W).
+pub enum W2F439w {}
+
+impl crate::ColumnSpec for W2F439w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f439w";
+}
 
 /// Number of measurements using WFPC2 with f439w filter
-pub const W2_F439W_N: crate::Column<Table, i32> = crate::Column::new("w2_f439w_n");
+///
+/// Type: `i32`
+pub const W2_F439W_N: crate::Column<W2F439wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F439W_N`](const@W2_F439W_N).
+pub enum W2F439wN {}
+
+impl crate::ColumnSpec for W2F439wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f439w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f439w filter
 ///
 /// Unit: mag
-pub const W2_F439W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f439w_sigma");
+///
+/// Type: `f64`
+pub const W2_F439W_SIGMA: crate::Column<W2F439wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F439W_SIGMA`](const@W2_F439W_SIGMA).
+pub enum W2F439wSigma {}
+
+impl crate::ColumnSpec for W2F439wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f439w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f450w filter
 ///
 /// Unit: mag
-pub const W2_F450W: crate::Column<Table, f64> = crate::Column::new("w2_f450w");
+///
+/// Type: `f64`
+pub const W2_F450W: crate::Column<W2F450w> = crate::Column::new();
+
+/// Identifies the column [`W2_F450W`](const@W2_F450W).
+pub enum W2F450w {}
+
+impl crate::ColumnSpec for W2F450w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f450w";
+}
 
 /// Number of measurements using WFPC2 with f450w filter
-pub const W2_F450W_N: crate::Column<Table, i32> = crate::Column::new("w2_f450w_n");
+///
+/// Type: `i32`
+pub const W2_F450W_N: crate::Column<W2F450wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F450W_N`](const@W2_F450W_N).
+pub enum W2F450wN {}
+
+impl crate::ColumnSpec for W2F450wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f450w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f450w filter
 ///
 /// Unit: mag
-pub const W2_F450W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f450w_sigma");
+///
+/// Type: `f64`
+pub const W2_F450W_SIGMA: crate::Column<W2F450wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F450W_SIGMA`](const@W2_F450W_SIGMA).
+pub enum W2F450wSigma {}
+
+impl crate::ColumnSpec for W2F450wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f450w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f467m filter
 ///
 /// Unit: mag
-pub const W2_F467M: crate::Column<Table, f64> = crate::Column::new("w2_f467m");
+///
+/// Type: `f64`
+pub const W2_F467M: crate::Column<W2F467m> = crate::Column::new();
+
+/// Identifies the column [`W2_F467M`](const@W2_F467M).
+pub enum W2F467m {}
+
+impl crate::ColumnSpec for W2F467m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f467m";
+}
 
 /// Number of measurements using WFPC2 with f467m filter
-pub const W2_F467M_N: crate::Column<Table, i32> = crate::Column::new("w2_f467m_n");
+///
+/// Type: `i32`
+pub const W2_F467M_N: crate::Column<W2F467mN> = crate::Column::new();
+
+/// Identifies the column [`W2_F467M_N`](const@W2_F467M_N).
+pub enum W2F467mN {}
+
+impl crate::ColumnSpec for W2F467mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f467m_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f467m filter
 ///
 /// Unit: mag
-pub const W2_F467M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f467m_sigma");
+///
+/// Type: `f64`
+pub const W2_F467M_SIGMA: crate::Column<W2F467mSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F467M_SIGMA`](const@W2_F467M_SIGMA).
+pub enum W2F467mSigma {}
+
+impl crate::ColumnSpec for W2F467mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f467m_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f469n filter
 ///
 /// Unit: mag
-pub const W2_F469N: crate::Column<Table, f64> = crate::Column::new("w2_f469n");
+///
+/// Type: `f64`
+pub const W2_F469N: crate::Column<W2F469n> = crate::Column::new();
+
+/// Identifies the column [`W2_F469N`](const@W2_F469N).
+pub enum W2F469n {}
+
+impl crate::ColumnSpec for W2F469n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f469n";
+}
 
 /// Number of measurements using WFPC2 with f469n filter
-pub const W2_F469N_N: crate::Column<Table, i32> = crate::Column::new("w2_f469n_n");
+///
+/// Type: `i32`
+pub const W2_F469N_N: crate::Column<W2F469nN> = crate::Column::new();
+
+/// Identifies the column [`W2_F469N_N`](const@W2_F469N_N).
+pub enum W2F469nN {}
+
+impl crate::ColumnSpec for W2F469nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f469n_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f469n filter
 ///
 /// Unit: mag
-pub const W2_F469N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f469n_sigma");
+///
+/// Type: `f64`
+pub const W2_F469N_SIGMA: crate::Column<W2F469nSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F469N_SIGMA`](const@W2_F469N_SIGMA).
+pub enum W2F469nSigma {}
+
+impl crate::ColumnSpec for W2F469nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f469n_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f487n filter
 ///
 /// Unit: mag
-pub const W2_F487N: crate::Column<Table, f64> = crate::Column::new("w2_f487n");
+///
+/// Type: `f64`
+pub const W2_F487N: crate::Column<W2F487n> = crate::Column::new();
+
+/// Identifies the column [`W2_F487N`](const@W2_F487N).
+pub enum W2F487n {}
+
+impl crate::ColumnSpec for W2F487n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f487n";
+}
 
 /// Number of measurements using WFPC2 with f487n filter
-pub const W2_F487N_N: crate::Column<Table, i32> = crate::Column::new("w2_f487n_n");
+///
+/// Type: `i32`
+pub const W2_F487N_N: crate::Column<W2F487nN> = crate::Column::new();
+
+/// Identifies the column [`W2_F487N_N`](const@W2_F487N_N).
+pub enum W2F487nN {}
+
+impl crate::ColumnSpec for W2F487nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f487n_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f487n filter
 ///
 /// Unit: mag
-pub const W2_F487N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f487n_sigma");
+///
+/// Type: `f64`
+pub const W2_F487N_SIGMA: crate::Column<W2F487nSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F487N_SIGMA`](const@W2_F487N_SIGMA).
+pub enum W2F487nSigma {}
+
+impl crate::ColumnSpec for W2F487nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f487n_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f502n filter
 ///
 /// Unit: mag
-pub const W2_F502N: crate::Column<Table, f64> = crate::Column::new("w2_f502n");
+///
+/// Type: `f64`
+pub const W2_F502N: crate::Column<W2F502n> = crate::Column::new();
+
+/// Identifies the column [`W2_F502N`](const@W2_F502N).
+pub enum W2F502n {}
+
+impl crate::ColumnSpec for W2F502n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f502n";
+}
 
 /// Number of measurements using WFPC2 with f502n filter
-pub const W2_F502N_N: crate::Column<Table, i32> = crate::Column::new("w2_f502n_n");
+///
+/// Type: `i32`
+pub const W2_F502N_N: crate::Column<W2F502nN> = crate::Column::new();
+
+/// Identifies the column [`W2_F502N_N`](const@W2_F502N_N).
+pub enum W2F502nN {}
+
+impl crate::ColumnSpec for W2F502nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f502n_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f502n filter
 ///
 /// Unit: mag
-pub const W2_F502N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f502n_sigma");
+///
+/// Type: `f64`
+pub const W2_F502N_SIGMA: crate::Column<W2F502nSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F502N_SIGMA`](const@W2_F502N_SIGMA).
+pub enum W2F502nSigma {}
+
+impl crate::ColumnSpec for W2F502nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f502n_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f547m filter
 ///
 /// Unit: mag
-pub const W2_F547M: crate::Column<Table, f64> = crate::Column::new("w2_f547m");
+///
+/// Type: `f64`
+pub const W2_F547M: crate::Column<W2F547m> = crate::Column::new();
+
+/// Identifies the column [`W2_F547M`](const@W2_F547M).
+pub enum W2F547m {}
+
+impl crate::ColumnSpec for W2F547m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f547m";
+}
 
 /// Number of measurements using WFPC2 with f547m filter
-pub const W2_F547M_N: crate::Column<Table, i32> = crate::Column::new("w2_f547m_n");
+///
+/// Type: `i32`
+pub const W2_F547M_N: crate::Column<W2F547mN> = crate::Column::new();
+
+/// Identifies the column [`W2_F547M_N`](const@W2_F547M_N).
+pub enum W2F547mN {}
+
+impl crate::ColumnSpec for W2F547mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f547m_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f547m filter
 ///
 /// Unit: mag
-pub const W2_F547M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f547m_sigma");
+///
+/// Type: `f64`
+pub const W2_F547M_SIGMA: crate::Column<W2F547mSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F547M_SIGMA`](const@W2_F547M_SIGMA).
+pub enum W2F547mSigma {}
+
+impl crate::ColumnSpec for W2F547mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f547m_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f555w filter
 ///
 /// Unit: mag
-pub const W2_F555W: crate::Column<Table, f64> = crate::Column::new("w2_f555w");
+///
+/// Type: `f64`
+pub const W2_F555W: crate::Column<W2F555w> = crate::Column::new();
+
+/// Identifies the column [`W2_F555W`](const@W2_F555W).
+pub enum W2F555w {}
+
+impl crate::ColumnSpec for W2F555w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f555w";
+}
 
 /// Number of measurements using WFPC2 with f555w filter
-pub const W2_F555W_N: crate::Column<Table, i32> = crate::Column::new("w2_f555w_n");
+///
+/// Type: `i32`
+pub const W2_F555W_N: crate::Column<W2F555wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F555W_N`](const@W2_F555W_N).
+pub enum W2F555wN {}
+
+impl crate::ColumnSpec for W2F555wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f555w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f555w filter
 ///
 /// Unit: mag
-pub const W2_F555W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f555w_sigma");
+///
+/// Type: `f64`
+pub const W2_F555W_SIGMA: crate::Column<W2F555wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F555W_SIGMA`](const@W2_F555W_SIGMA).
+pub enum W2F555wSigma {}
+
+impl crate::ColumnSpec for W2F555wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f555w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f569w filter
 ///
 /// Unit: mag
-pub const W2_F569W: crate::Column<Table, f64> = crate::Column::new("w2_f569w");
+///
+/// Type: `f64`
+pub const W2_F569W: crate::Column<W2F569w> = crate::Column::new();
+
+/// Identifies the column [`W2_F569W`](const@W2_F569W).
+pub enum W2F569w {}
+
+impl crate::ColumnSpec for W2F569w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f569w";
+}
 
 /// Number of measurements using WFPC2 with f569w filter
-pub const W2_F569W_N: crate::Column<Table, i32> = crate::Column::new("w2_f569w_n");
+///
+/// Type: `i32`
+pub const W2_F569W_N: crate::Column<W2F569wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F569W_N`](const@W2_F569W_N).
+pub enum W2F569wN {}
+
+impl crate::ColumnSpec for W2F569wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f569w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f569w filter
 ///
 /// Unit: mag
-pub const W2_F569W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f569w_sigma");
+///
+/// Type: `f64`
+pub const W2_F569W_SIGMA: crate::Column<W2F569wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F569W_SIGMA`](const@W2_F569W_SIGMA).
+pub enum W2F569wSigma {}
+
+impl crate::ColumnSpec for W2F569wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f569w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f588n filter
 ///
 /// Unit: mag
-pub const W2_F588N: crate::Column<Table, f64> = crate::Column::new("w2_f588n");
+///
+/// Type: `f64`
+pub const W2_F588N: crate::Column<W2F588n> = crate::Column::new();
+
+/// Identifies the column [`W2_F588N`](const@W2_F588N).
+pub enum W2F588n {}
+
+impl crate::ColumnSpec for W2F588n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f588n";
+}
 
 /// Number of measurements using WFPC2 with f588n filter
-pub const W2_F588N_N: crate::Column<Table, i32> = crate::Column::new("w2_f588n_n");
+///
+/// Type: `i32`
+pub const W2_F588N_N: crate::Column<W2F588nN> = crate::Column::new();
+
+/// Identifies the column [`W2_F588N_N`](const@W2_F588N_N).
+pub enum W2F588nN {}
+
+impl crate::ColumnSpec for W2F588nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f588n_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f588n filter
 ///
 /// Unit: mag
-pub const W2_F588N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f588n_sigma");
+///
+/// Type: `f64`
+pub const W2_F588N_SIGMA: crate::Column<W2F588nSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F588N_SIGMA`](const@W2_F588N_SIGMA).
+pub enum W2F588nSigma {}
+
+impl crate::ColumnSpec for W2F588nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f588n_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f606w filter
 ///
 /// Unit: mag
-pub const W2_F606W: crate::Column<Table, f64> = crate::Column::new("w2_f606w");
+///
+/// Type: `f64`
+pub const W2_F606W: crate::Column<W2F606w> = crate::Column::new();
+
+/// Identifies the column [`W2_F606W`](const@W2_F606W).
+pub enum W2F606w {}
+
+impl crate::ColumnSpec for W2F606w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f606w";
+}
 
 /// Number of measurements using WFPC2 with f606w filter
-pub const W2_F606W_N: crate::Column<Table, i32> = crate::Column::new("w2_f606w_n");
+///
+/// Type: `i32`
+pub const W2_F606W_N: crate::Column<W2F606wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F606W_N`](const@W2_F606W_N).
+pub enum W2F606wN {}
+
+impl crate::ColumnSpec for W2F606wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f606w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f606w filter
 ///
 /// Unit: mag
-pub const W2_F606W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f606w_sigma");
+///
+/// Type: `f64`
+pub const W2_F606W_SIGMA: crate::Column<W2F606wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F606W_SIGMA`](const@W2_F606W_SIGMA).
+pub enum W2F606wSigma {}
+
+impl crate::ColumnSpec for W2F606wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f606w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f622w filter
 ///
 /// Unit: mag
-pub const W2_F622W: crate::Column<Table, f64> = crate::Column::new("w2_f622w");
+///
+/// Type: `f64`
+pub const W2_F622W: crate::Column<W2F622w> = crate::Column::new();
+
+/// Identifies the column [`W2_F622W`](const@W2_F622W).
+pub enum W2F622w {}
+
+impl crate::ColumnSpec for W2F622w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f622w";
+}
 
 /// Number of measurements using WFPC2 with f622w filter
-pub const W2_F622W_N: crate::Column<Table, i32> = crate::Column::new("w2_f622w_n");
+///
+/// Type: `i32`
+pub const W2_F622W_N: crate::Column<W2F622wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F622W_N`](const@W2_F622W_N).
+pub enum W2F622wN {}
+
+impl crate::ColumnSpec for W2F622wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f622w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f622w filter
 ///
 /// Unit: mag
-pub const W2_F622W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f622w_sigma");
+///
+/// Type: `f64`
+pub const W2_F622W_SIGMA: crate::Column<W2F622wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F622W_SIGMA`](const@W2_F622W_SIGMA).
+pub enum W2F622wSigma {}
+
+impl crate::ColumnSpec for W2F622wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f622w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f631n filter
 ///
 /// Unit: mag
-pub const W2_F631N: crate::Column<Table, f64> = crate::Column::new("w2_f631n");
+///
+/// Type: `f64`
+pub const W2_F631N: crate::Column<W2F631n> = crate::Column::new();
+
+/// Identifies the column [`W2_F631N`](const@W2_F631N).
+pub enum W2F631n {}
+
+impl crate::ColumnSpec for W2F631n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f631n";
+}
 
 /// Number of measurements using WFPC2 with f631n filter
-pub const W2_F631N_N: crate::Column<Table, i32> = crate::Column::new("w2_f631n_n");
+///
+/// Type: `i32`
+pub const W2_F631N_N: crate::Column<W2F631nN> = crate::Column::new();
+
+/// Identifies the column [`W2_F631N_N`](const@W2_F631N_N).
+pub enum W2F631nN {}
+
+impl crate::ColumnSpec for W2F631nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f631n_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f631n filter
 ///
 /// Unit: mag
-pub const W2_F631N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f631n_sigma");
+///
+/// Type: `f64`
+pub const W2_F631N_SIGMA: crate::Column<W2F631nSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F631N_SIGMA`](const@W2_F631N_SIGMA).
+pub enum W2F631nSigma {}
+
+impl crate::ColumnSpec for W2F631nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f631n_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f656n filter
 ///
 /// Unit: mag
-pub const W2_F656N: crate::Column<Table, f64> = crate::Column::new("w2_f656n");
+///
+/// Type: `f64`
+pub const W2_F656N: crate::Column<W2F656n> = crate::Column::new();
+
+/// Identifies the column [`W2_F656N`](const@W2_F656N).
+pub enum W2F656n {}
+
+impl crate::ColumnSpec for W2F656n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f656n";
+}
 
 /// Number of measurements using WFPC2 with f656n filter
-pub const W2_F656N_N: crate::Column<Table, i32> = crate::Column::new("w2_f656n_n");
+///
+/// Type: `i32`
+pub const W2_F656N_N: crate::Column<W2F656nN> = crate::Column::new();
+
+/// Identifies the column [`W2_F656N_N`](const@W2_F656N_N).
+pub enum W2F656nN {}
+
+impl crate::ColumnSpec for W2F656nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f656n_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f656n filter
 ///
 /// Unit: mag
-pub const W2_F656N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f656n_sigma");
+///
+/// Type: `f64`
+pub const W2_F656N_SIGMA: crate::Column<W2F656nSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F656N_SIGMA`](const@W2_F656N_SIGMA).
+pub enum W2F656nSigma {}
+
+impl crate::ColumnSpec for W2F656nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f656n_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f658n filter
 ///
 /// Unit: mag
-pub const W2_F658N: crate::Column<Table, f64> = crate::Column::new("w2_f658n");
+///
+/// Type: `f64`
+pub const W2_F658N: crate::Column<W2F658n> = crate::Column::new();
+
+/// Identifies the column [`W2_F658N`](const@W2_F658N).
+pub enum W2F658n {}
+
+impl crate::ColumnSpec for W2F658n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f658n";
+}
 
 /// Number of measurements using WFPC2 with f658n filter
-pub const W2_F658N_N: crate::Column<Table, i32> = crate::Column::new("w2_f658n_n");
+///
+/// Type: `i32`
+pub const W2_F658N_N: crate::Column<W2F658nN> = crate::Column::new();
+
+/// Identifies the column [`W2_F658N_N`](const@W2_F658N_N).
+pub enum W2F658nN {}
+
+impl crate::ColumnSpec for W2F658nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f658n_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f658n filter
 ///
 /// Unit: mag
-pub const W2_F658N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f658n_sigma");
+///
+/// Type: `f64`
+pub const W2_F658N_SIGMA: crate::Column<W2F658nSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F658N_SIGMA`](const@W2_F658N_SIGMA).
+pub enum W2F658nSigma {}
+
+impl crate::ColumnSpec for W2F658nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f658n_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f673n filter
 ///
 /// Unit: mag
-pub const W2_F673N: crate::Column<Table, f64> = crate::Column::new("w2_f673n");
+///
+/// Type: `f64`
+pub const W2_F673N: crate::Column<W2F673n> = crate::Column::new();
+
+/// Identifies the column [`W2_F673N`](const@W2_F673N).
+pub enum W2F673n {}
+
+impl crate::ColumnSpec for W2F673n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f673n";
+}
 
 /// Number of measurements using WFPC2 with f673n filter
-pub const W2_F673N_N: crate::Column<Table, i32> = crate::Column::new("w2_f673n_n");
+///
+/// Type: `i32`
+pub const W2_F673N_N: crate::Column<W2F673nN> = crate::Column::new();
+
+/// Identifies the column [`W2_F673N_N`](const@W2_F673N_N).
+pub enum W2F673nN {}
+
+impl crate::ColumnSpec for W2F673nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f673n_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f673n filter
 ///
 /// Unit: mag
-pub const W2_F673N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f673n_sigma");
+///
+/// Type: `f64`
+pub const W2_F673N_SIGMA: crate::Column<W2F673nSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F673N_SIGMA`](const@W2_F673N_SIGMA).
+pub enum W2F673nSigma {}
+
+impl crate::ColumnSpec for W2F673nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f673n_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f675w filter
 ///
 /// Unit: mag
-pub const W2_F675W: crate::Column<Table, f64> = crate::Column::new("w2_f675w");
+///
+/// Type: `f64`
+pub const W2_F675W: crate::Column<W2F675w> = crate::Column::new();
+
+/// Identifies the column [`W2_F675W`](const@W2_F675W).
+pub enum W2F675w {}
+
+impl crate::ColumnSpec for W2F675w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f675w";
+}
 
 /// Number of measurements using WFPC2 with f675w filter
-pub const W2_F675W_N: crate::Column<Table, i32> = crate::Column::new("w2_f675w_n");
+///
+/// Type: `i32`
+pub const W2_F675W_N: crate::Column<W2F675wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F675W_N`](const@W2_F675W_N).
+pub enum W2F675wN {}
+
+impl crate::ColumnSpec for W2F675wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f675w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f675w filter
 ///
 /// Unit: mag
-pub const W2_F675W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f675w_sigma");
+///
+/// Type: `f64`
+pub const W2_F675W_SIGMA: crate::Column<W2F675wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F675W_SIGMA`](const@W2_F675W_SIGMA).
+pub enum W2F675wSigma {}
+
+impl crate::ColumnSpec for W2F675wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f675w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f702w filter
 ///
 /// Unit: mag
-pub const W2_F702W: crate::Column<Table, f64> = crate::Column::new("w2_f702w");
+///
+/// Type: `f64`
+pub const W2_F702W: crate::Column<W2F702w> = crate::Column::new();
+
+/// Identifies the column [`W2_F702W`](const@W2_F702W).
+pub enum W2F702w {}
+
+impl crate::ColumnSpec for W2F702w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f702w";
+}
 
 /// Number of measurements using with WFPC2 f702w filter
-pub const W2_F702W_N: crate::Column<Table, i32> = crate::Column::new("w2_f702w_n");
+///
+/// Type: `i32`
+pub const W2_F702W_N: crate::Column<W2F702wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F702W_N`](const@W2_F702W_N).
+pub enum W2F702wN {}
+
+impl crate::ColumnSpec for W2F702wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f702w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f702w filter
 ///
 /// Unit: mag
-pub const W2_F702W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f702w_sigma");
+///
+/// Type: `f64`
+pub const W2_F702W_SIGMA: crate::Column<W2F702wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F702W_SIGMA`](const@W2_F702W_SIGMA).
+pub enum W2F702wSigma {}
+
+impl crate::ColumnSpec for W2F702wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f702w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f785lp filter
 ///
 /// Unit: mag
-pub const W2_F785LP: crate::Column<Table, f64> = crate::Column::new("w2_f785lp");
+///
+/// Type: `f64`
+pub const W2_F785LP: crate::Column<W2F785lp> = crate::Column::new();
+
+/// Identifies the column [`W2_F785LP`](const@W2_F785LP).
+pub enum W2F785lp {}
+
+impl crate::ColumnSpec for W2F785lp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f785lp";
+}
 
 /// Number of measurements using WFPC2 with f785lp filter
-pub const W2_F785LP_N: crate::Column<Table, i32> = crate::Column::new("w2_f785lp_n");
+///
+/// Type: `i32`
+pub const W2_F785LP_N: crate::Column<W2F785lpN> = crate::Column::new();
+
+/// Identifies the column [`W2_F785LP_N`](const@W2_F785LP_N).
+pub enum W2F785lpN {}
+
+impl crate::ColumnSpec for W2F785lpN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f785lp_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f785lp filter
 ///
 /// Unit: mag
-pub const W2_F785LP_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f785lp_sigma");
+///
+/// Type: `f64`
+pub const W2_F785LP_SIGMA: crate::Column<W2F785lpSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F785LP_SIGMA`](const@W2_F785LP_SIGMA).
+pub enum W2F785lpSigma {}
+
+impl crate::ColumnSpec for W2F785lpSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f785lp_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f791w filter
 ///
 /// Unit: mag
-pub const W2_F791W: crate::Column<Table, f64> = crate::Column::new("w2_f791w");
+///
+/// Type: `f64`
+pub const W2_F791W: crate::Column<W2F791w> = crate::Column::new();
+
+/// Identifies the column [`W2_F791W`](const@W2_F791W).
+pub enum W2F791w {}
+
+impl crate::ColumnSpec for W2F791w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f791w";
+}
 
 /// Number of measurements using WFPC2 with f791w filter
-pub const W2_F791W_N: crate::Column<Table, i32> = crate::Column::new("w2_f791w_n");
+///
+/// Type: `i32`
+pub const W2_F791W_N: crate::Column<W2F791wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F791W_N`](const@W2_F791W_N).
+pub enum W2F791wN {}
+
+impl crate::ColumnSpec for W2F791wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f791w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f791w filter
 ///
 /// Unit: mag
-pub const W2_F791W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f791w_sigma");
+///
+/// Type: `f64`
+pub const W2_F791W_SIGMA: crate::Column<W2F791wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F791W_SIGMA`](const@W2_F791W_SIGMA).
+pub enum W2F791wSigma {}
+
+impl crate::ColumnSpec for W2F791wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f791w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f814w filter
 ///
 /// Unit: mag
-pub const W2_F814W: crate::Column<Table, f64> = crate::Column::new("w2_f814w");
+///
+/// Type: `f64`
+pub const W2_F814W: crate::Column<W2F814w> = crate::Column::new();
+
+/// Identifies the column [`W2_F814W`](const@W2_F814W).
+pub enum W2F814w {}
+
+impl crate::ColumnSpec for W2F814w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f814w";
+}
 
 /// Number of measurements using WFPC2 with f814w filter
-pub const W2_F814W_N: crate::Column<Table, i32> = crate::Column::new("w2_f814w_n");
+///
+/// Type: `i32`
+pub const W2_F814W_N: crate::Column<W2F814wN> = crate::Column::new();
+
+/// Identifies the column [`W2_F814W_N`](const@W2_F814W_N).
+pub enum W2F814wN {}
+
+impl crate::ColumnSpec for W2F814wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f814w_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f814w filter
 ///
 /// Unit: mag
-pub const W2_F814W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f814w_sigma");
+///
+/// Type: `f64`
+pub const W2_F814W_SIGMA: crate::Column<W2F814wSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F814W_SIGMA`](const@W2_F814W_SIGMA).
+pub enum W2F814wSigma {}
+
+impl crate::ColumnSpec for W2F814wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f814w_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f850lp filter
 ///
 /// Unit: mag
-pub const W2_F850LP: crate::Column<Table, f64> = crate::Column::new("w2_f850lp");
+///
+/// Type: `f64`
+pub const W2_F850LP: crate::Column<W2F850lp> = crate::Column::new();
+
+/// Identifies the column [`W2_F850LP`](const@W2_F850LP).
+pub enum W2F850lp {}
+
+impl crate::ColumnSpec for W2F850lp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f850lp";
+}
 
 /// Number of measurements using WFPC2 with f850lp filter
-pub const W2_F850LP_N: crate::Column<Table, i32> = crate::Column::new("w2_f850lp_n");
+///
+/// Type: `i32`
+pub const W2_F850LP_N: crate::Column<W2F850lpN> = crate::Column::new();
+
+/// Identifies the column [`W2_F850LP_N`](const@W2_F850LP_N).
+pub enum W2F850lpN {}
+
+impl crate::ColumnSpec for W2F850lpN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f850lp_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f850lp filter
 ///
 /// Unit: mag
-pub const W2_F850LP_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f850lp_sigma");
+///
+/// Type: `f64`
+pub const W2_F850LP_SIGMA: crate::Column<W2F850lpSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F850LP_SIGMA`](const@W2_F850LP_SIGMA).
+pub enum W2F850lpSigma {}
+
+impl crate::ColumnSpec for W2F850lpSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f850lp_sigma";
+}
 
 /// Mean magnitude using WFPC2 with f953n filter
 ///
 /// Unit: mag
-pub const W2_F953N: crate::Column<Table, f64> = crate::Column::new("w2_f953n");
+///
+/// Type: `f64`
+pub const W2_F953N: crate::Column<W2F953n> = crate::Column::new();
+
+/// Identifies the column [`W2_F953N`](const@W2_F953N).
+pub enum W2F953n {}
+
+impl crate::ColumnSpec for W2F953n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f953n";
+}
 
 /// Number of measurements using WFPC2 with f953n filter
-pub const W2_F953N_N: crate::Column<Table, i32> = crate::Column::new("w2_f953n_n");
+///
+/// Type: `i32`
+pub const W2_F953N_N: crate::Column<W2F953nN> = crate::Column::new();
+
+/// Identifies the column [`W2_F953N_N`](const@W2_F953N_N).
+pub enum W2F953nN {}
+
+impl crate::ColumnSpec for W2F953nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w2_f953n_n";
+}
 
 /// Standard deviation around mean magnitude using WFPC2 with f953n filter
 ///
 /// Unit: mag
-pub const W2_F953N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w2_f953n_sigma");
+///
+/// Type: `f64`
+pub const W2_F953N_SIGMA: crate::Column<W2F953nSigma> = crate::Column::new();
+
+/// Identifies the column [`W2_F953N_SIGMA`](const@W2_F953N_SIGMA).
+pub enum W2F953nSigma {}
+
+impl crate::ColumnSpec for W2F953nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w2_f953n_sigma";
+}
 
 /// Mean magnitude using WFC3 with blank filter
 ///
 /// Unit: mag
-pub const W3_BLANK: crate::Column<Table, f64> = crate::Column::new("w3_blank");
+///
+/// Type: `f64`
+pub const W3_BLANK: crate::Column<W3Blank> = crate::Column::new();
+
+/// Identifies the column [`W3_BLANK`](const@W3_BLANK).
+pub enum W3Blank {}
+
+impl crate::ColumnSpec for W3Blank {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_blank";
+}
 
 /// Number of measurements using WFC3 with blank filter
-pub const W3_BLANK_N: crate::Column<Table, i32> = crate::Column::new("w3_blank_n");
+///
+/// Type: `i32`
+pub const W3_BLANK_N: crate::Column<W3BlankN> = crate::Column::new();
+
+/// Identifies the column [`W3_BLANK_N`](const@W3_BLANK_N).
+pub enum W3BlankN {}
+
+impl crate::ColumnSpec for W3BlankN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_blank_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with blank filter
 ///
 /// Unit: mag
-pub const W3_BLANK_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_blank_sigma");
+///
+/// Type: `f64`
+pub const W3_BLANK_SIGMA: crate::Column<W3BlankSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_BLANK_SIGMA`](const@W3_BLANK_SIGMA).
+pub enum W3BlankSigma {}
+
+impl crate::ColumnSpec for W3BlankSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_blank_sigma";
+}
 
 /// Mean magnitude using WFC3 with f098m filter
 ///
 /// Unit: mag
-pub const W3_F098M: crate::Column<Table, f64> = crate::Column::new("w3_f098m");
+///
+/// Type: `f64`
+pub const W3_F098M: crate::Column<W3F098m> = crate::Column::new();
+
+/// Identifies the column [`W3_F098M`](const@W3_F098M).
+pub enum W3F098m {}
+
+impl crate::ColumnSpec for W3F098m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f098m";
+}
 
 /// Number of measurements using WFC3 with f098m filter
-pub const W3_F098M_N: crate::Column<Table, i32> = crate::Column::new("w3_f098m_n");
+///
+/// Type: `i32`
+pub const W3_F098M_N: crate::Column<W3F098mN> = crate::Column::new();
+
+/// Identifies the column [`W3_F098M_N`](const@W3_F098M_N).
+pub enum W3F098mN {}
+
+impl crate::ColumnSpec for W3F098mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f098m_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f098m filter
 ///
 /// Unit: mag
-pub const W3_F098M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f098m_sigma");
+///
+/// Type: `f64`
+pub const W3_F098M_SIGMA: crate::Column<W3F098mSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F098M_SIGMA`](const@W3_F098M_SIGMA).
+pub enum W3F098mSigma {}
+
+impl crate::ColumnSpec for W3F098mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f098m_sigma";
+}
 
 /// Mean magnitude using WFC3 with f105w filter
 ///
 /// Unit: mag
-pub const W3_F105W: crate::Column<Table, f64> = crate::Column::new("w3_f105w");
+///
+/// Type: `f64`
+pub const W3_F105W: crate::Column<W3F105w> = crate::Column::new();
+
+/// Identifies the column [`W3_F105W`](const@W3_F105W).
+pub enum W3F105w {}
+
+impl crate::ColumnSpec for W3F105w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f105w";
+}
 
 /// Number of measurements using WFC3 with f105w filter
-pub const W3_F105W_N: crate::Column<Table, i32> = crate::Column::new("w3_f105w_n");
+///
+/// Type: `i32`
+pub const W3_F105W_N: crate::Column<W3F105wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F105W_N`](const@W3_F105W_N).
+pub enum W3F105wN {}
+
+impl crate::ColumnSpec for W3F105wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f105w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f105w filter
 ///
 /// Unit: mag
-pub const W3_F105W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f105w_sigma");
+///
+/// Type: `f64`
+pub const W3_F105W_SIGMA: crate::Column<W3F105wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F105W_SIGMA`](const@W3_F105W_SIGMA).
+pub enum W3F105wSigma {}
+
+impl crate::ColumnSpec for W3F105wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f105w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f110w filter
 ///
 /// Unit: mag
-pub const W3_F110W: crate::Column<Table, f64> = crate::Column::new("w3_f110w");
+///
+/// Type: `f64`
+pub const W3_F110W: crate::Column<W3F110w> = crate::Column::new();
+
+/// Identifies the column [`W3_F110W`](const@W3_F110W).
+pub enum W3F110w {}
+
+impl crate::ColumnSpec for W3F110w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f110w";
+}
 
 /// Number of measurements using WFC3 with f110w filter
-pub const W3_F110W_N: crate::Column<Table, i32> = crate::Column::new("w3_f110w_n");
+///
+/// Type: `i32`
+pub const W3_F110W_N: crate::Column<W3F110wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F110W_N`](const@W3_F110W_N).
+pub enum W3F110wN {}
+
+impl crate::ColumnSpec for W3F110wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f110w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f110w filter
 ///
 /// Unit: mag
-pub const W3_F110W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f110w_sigma");
+///
+/// Type: `f64`
+pub const W3_F110W_SIGMA: crate::Column<W3F110wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F110W_SIGMA`](const@W3_F110W_SIGMA).
+pub enum W3F110wSigma {}
+
+impl crate::ColumnSpec for W3F110wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f110w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f125w filter
 ///
 /// Unit: mag
-pub const W3_F125W: crate::Column<Table, f64> = crate::Column::new("w3_f125w");
+///
+/// Type: `f64`
+pub const W3_F125W: crate::Column<W3F125w> = crate::Column::new();
+
+/// Identifies the column [`W3_F125W`](const@W3_F125W).
+pub enum W3F125w {}
+
+impl crate::ColumnSpec for W3F125w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f125w";
+}
 
 /// Number of measurements using WFC3 with f125w filter
-pub const W3_F125W_N: crate::Column<Table, i32> = crate::Column::new("w3_f125w_n");
+///
+/// Type: `i32`
+pub const W3_F125W_N: crate::Column<W3F125wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F125W_N`](const@W3_F125W_N).
+pub enum W3F125wN {}
+
+impl crate::ColumnSpec for W3F125wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f125w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f125w filter
 ///
 /// Unit: mag
-pub const W3_F125W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f125w_sigma");
+///
+/// Type: `f64`
+pub const W3_F125W_SIGMA: crate::Column<W3F125wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F125W_SIGMA`](const@W3_F125W_SIGMA).
+pub enum W3F125wSigma {}
+
+impl crate::ColumnSpec for W3F125wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f125w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f126n filter
 ///
 /// Unit: mag
-pub const W3_F126N: crate::Column<Table, f64> = crate::Column::new("w3_f126n");
+///
+/// Type: `f64`
+pub const W3_F126N: crate::Column<W3F126n> = crate::Column::new();
+
+/// Identifies the column [`W3_F126N`](const@W3_F126N).
+pub enum W3F126n {}
+
+impl crate::ColumnSpec for W3F126n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f126n";
+}
 
 /// Number of measurements using WFC3 with f126n filter
-pub const W3_F126N_N: crate::Column<Table, i32> = crate::Column::new("w3_f126n_n");
+///
+/// Type: `i32`
+pub const W3_F126N_N: crate::Column<W3F126nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F126N_N`](const@W3_F126N_N).
+pub enum W3F126nN {}
+
+impl crate::ColumnSpec for W3F126nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f126n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f126n filter
 ///
 /// Unit: mag
-pub const W3_F126N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f126n_sigma");
+///
+/// Type: `f64`
+pub const W3_F126N_SIGMA: crate::Column<W3F126nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F126N_SIGMA`](const@W3_F126N_SIGMA).
+pub enum W3F126nSigma {}
+
+impl crate::ColumnSpec for W3F126nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f126n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f127m filter
 ///
 /// Unit: mag
-pub const W3_F127M: crate::Column<Table, f64> = crate::Column::new("w3_f127m");
+///
+/// Type: `f64`
+pub const W3_F127M: crate::Column<W3F127m> = crate::Column::new();
+
+/// Identifies the column [`W3_F127M`](const@W3_F127M).
+pub enum W3F127m {}
+
+impl crate::ColumnSpec for W3F127m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f127m";
+}
 
 /// Number of measurements using WFC3 with f127m filter
-pub const W3_F127M_N: crate::Column<Table, i32> = crate::Column::new("w3_f127m_n");
+///
+/// Type: `i32`
+pub const W3_F127M_N: crate::Column<W3F127mN> = crate::Column::new();
+
+/// Identifies the column [`W3_F127M_N`](const@W3_F127M_N).
+pub enum W3F127mN {}
+
+impl crate::ColumnSpec for W3F127mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f127m_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f127m filter
 ///
 /// Unit: mag
-pub const W3_F127M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f127m_sigma");
+///
+/// Type: `f64`
+pub const W3_F127M_SIGMA: crate::Column<W3F127mSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F127M_SIGMA`](const@W3_F127M_SIGMA).
+pub enum W3F127mSigma {}
+
+impl crate::ColumnSpec for W3F127mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f127m_sigma";
+}
 
 /// Mean magnitude using WFC3 with f128n filter
 ///
 /// Unit: mag
-pub const W3_F128N: crate::Column<Table, f64> = crate::Column::new("w3_f128n");
+///
+/// Type: `f64`
+pub const W3_F128N: crate::Column<W3F128n> = crate::Column::new();
+
+/// Identifies the column [`W3_F128N`](const@W3_F128N).
+pub enum W3F128n {}
+
+impl crate::ColumnSpec for W3F128n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f128n";
+}
 
 /// Number of measurements using WFC3 with f128n filter
-pub const W3_F128N_N: crate::Column<Table, i32> = crate::Column::new("w3_f128n_n");
+///
+/// Type: `i32`
+pub const W3_F128N_N: crate::Column<W3F128nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F128N_N`](const@W3_F128N_N).
+pub enum W3F128nN {}
+
+impl crate::ColumnSpec for W3F128nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f128n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f128n filter
 ///
 /// Unit: mag
-pub const W3_F128N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f128n_sigma");
+///
+/// Type: `f64`
+pub const W3_F128N_SIGMA: crate::Column<W3F128nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F128N_SIGMA`](const@W3_F128N_SIGMA).
+pub enum W3F128nSigma {}
+
+impl crate::ColumnSpec for W3F128nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f128n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f130n filter
 ///
 /// Unit: mag
-pub const W3_F130N: crate::Column<Table, f64> = crate::Column::new("w3_f130n");
+///
+/// Type: `f64`
+pub const W3_F130N: crate::Column<W3F130n> = crate::Column::new();
+
+/// Identifies the column [`W3_F130N`](const@W3_F130N).
+pub enum W3F130n {}
+
+impl crate::ColumnSpec for W3F130n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f130n";
+}
 
 /// Number of measurements using WFC3 with f130n filter
-pub const W3_F130N_N: crate::Column<Table, i32> = crate::Column::new("w3_f130n_n");
+///
+/// Type: `i32`
+pub const W3_F130N_N: crate::Column<W3F130nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F130N_N`](const@W3_F130N_N).
+pub enum W3F130nN {}
+
+impl crate::ColumnSpec for W3F130nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f130n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f130n filter
 ///
 /// Unit: mag
-pub const W3_F130N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f130n_sigma");
+///
+/// Type: `f64`
+pub const W3_F130N_SIGMA: crate::Column<W3F130nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F130N_SIGMA`](const@W3_F130N_SIGMA).
+pub enum W3F130nSigma {}
+
+impl crate::ColumnSpec for W3F130nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f130n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f132n filter
 ///
 /// Unit: mag
-pub const W3_F132N: crate::Column<Table, f64> = crate::Column::new("w3_f132n");
+///
+/// Type: `f64`
+pub const W3_F132N: crate::Column<W3F132n> = crate::Column::new();
+
+/// Identifies the column [`W3_F132N`](const@W3_F132N).
+pub enum W3F132n {}
+
+impl crate::ColumnSpec for W3F132n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f132n";
+}
 
 /// Number of measurements using WFC3 with f132n filter
-pub const W3_F132N_N: crate::Column<Table, i32> = crate::Column::new("w3_f132n_n");
+///
+/// Type: `i32`
+pub const W3_F132N_N: crate::Column<W3F132nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F132N_N`](const@W3_F132N_N).
+pub enum W3F132nN {}
+
+impl crate::ColumnSpec for W3F132nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f132n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f132n filter
 ///
 /// Unit: mag
-pub const W3_F132N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f132n_sigma");
+///
+/// Type: `f64`
+pub const W3_F132N_SIGMA: crate::Column<W3F132nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F132N_SIGMA`](const@W3_F132N_SIGMA).
+pub enum W3F132nSigma {}
+
+impl crate::ColumnSpec for W3F132nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f132n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f139m filter
 ///
 /// Unit: mag
-pub const W3_F139M: crate::Column<Table, f64> = crate::Column::new("w3_f139m");
+///
+/// Type: `f64`
+pub const W3_F139M: crate::Column<W3F139m> = crate::Column::new();
+
+/// Identifies the column [`W3_F139M`](const@W3_F139M).
+pub enum W3F139m {}
+
+impl crate::ColumnSpec for W3F139m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f139m";
+}
 
 /// Number of measurements using WFC3 with f139m filter
-pub const W3_F139M_N: crate::Column<Table, i32> = crate::Column::new("w3_f139m_n");
+///
+/// Type: `i32`
+pub const W3_F139M_N: crate::Column<W3F139mN> = crate::Column::new();
+
+/// Identifies the column [`W3_F139M_N`](const@W3_F139M_N).
+pub enum W3F139mN {}
+
+impl crate::ColumnSpec for W3F139mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f139m_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f139m filter
 ///
 /// Unit: mag
-pub const W3_F139M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f139m_sigma");
+///
+/// Type: `f64`
+pub const W3_F139M_SIGMA: crate::Column<W3F139mSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F139M_SIGMA`](const@W3_F139M_SIGMA).
+pub enum W3F139mSigma {}
+
+impl crate::ColumnSpec for W3F139mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f139m_sigma";
+}
 
 /// Mean magnitude using WFC3 with f140w filter
 ///
 /// Unit: mag
-pub const W3_F140W: crate::Column<Table, f64> = crate::Column::new("w3_f140w");
+///
+/// Type: `f64`
+pub const W3_F140W: crate::Column<W3F140w> = crate::Column::new();
+
+/// Identifies the column [`W3_F140W`](const@W3_F140W).
+pub enum W3F140w {}
+
+impl crate::ColumnSpec for W3F140w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f140w";
+}
 
 /// Number of measurements using WFC3 with f140w filter
-pub const W3_F140W_N: crate::Column<Table, i32> = crate::Column::new("w3_f140w_n");
+///
+/// Type: `i32`
+pub const W3_F140W_N: crate::Column<W3F140wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F140W_N`](const@W3_F140W_N).
+pub enum W3F140wN {}
+
+impl crate::ColumnSpec for W3F140wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f140w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f140w filter
 ///
 /// Unit: mag
-pub const W3_F140W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f140w_sigma");
+///
+/// Type: `f64`
+pub const W3_F140W_SIGMA: crate::Column<W3F140wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F140W_SIGMA`](const@W3_F140W_SIGMA).
+pub enum W3F140wSigma {}
+
+impl crate::ColumnSpec for W3F140wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f140w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f153m filter
 ///
 /// Unit: mag
-pub const W3_F153M: crate::Column<Table, f64> = crate::Column::new("w3_f153m");
+///
+/// Type: `f64`
+pub const W3_F153M: crate::Column<W3F153m> = crate::Column::new();
+
+/// Identifies the column [`W3_F153M`](const@W3_F153M).
+pub enum W3F153m {}
+
+impl crate::ColumnSpec for W3F153m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f153m";
+}
 
 /// Number of measurements using WFC3 with f153m filter
-pub const W3_F153M_N: crate::Column<Table, i32> = crate::Column::new("w3_f153m_n");
+///
+/// Type: `i32`
+pub const W3_F153M_N: crate::Column<W3F153mN> = crate::Column::new();
+
+/// Identifies the column [`W3_F153M_N`](const@W3_F153M_N).
+pub enum W3F153mN {}
+
+impl crate::ColumnSpec for W3F153mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f153m_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f153m filter
 ///
 /// Unit: mag
-pub const W3_F153M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f153m_sigma");
+///
+/// Type: `f64`
+pub const W3_F153M_SIGMA: crate::Column<W3F153mSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F153M_SIGMA`](const@W3_F153M_SIGMA).
+pub enum W3F153mSigma {}
+
+impl crate::ColumnSpec for W3F153mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f153m_sigma";
+}
 
 /// Mean magnitude using WFC3 with f160w filter
 ///
 /// Unit: mag
-pub const W3_F160W: crate::Column<Table, f64> = crate::Column::new("w3_f160w");
+///
+/// Type: `f64`
+pub const W3_F160W: crate::Column<W3F160w> = crate::Column::new();
+
+/// Identifies the column [`W3_F160W`](const@W3_F160W).
+pub enum W3F160w {}
+
+impl crate::ColumnSpec for W3F160w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f160w";
+}
 
 /// Number of measurements using WFC3 with f160w filter
-pub const W3_F160W_N: crate::Column<Table, i32> = crate::Column::new("w3_f160w_n");
+///
+/// Type: `i32`
+pub const W3_F160W_N: crate::Column<W3F160wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F160W_N`](const@W3_F160W_N).
+pub enum W3F160wN {}
+
+impl crate::ColumnSpec for W3F160wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f160w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f160w filter
 ///
 /// Unit: mag
-pub const W3_F160W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f160w_sigma");
+///
+/// Type: `f64`
+pub const W3_F160W_SIGMA: crate::Column<W3F160wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F160W_SIGMA`](const@W3_F160W_SIGMA).
+pub enum W3F160wSigma {}
+
+impl crate::ColumnSpec for W3F160wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f160w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f164n filter
 ///
 /// Unit: mag
-pub const W3_F164N: crate::Column<Table, f64> = crate::Column::new("w3_f164n");
+///
+/// Type: `f64`
+pub const W3_F164N: crate::Column<W3F164n> = crate::Column::new();
+
+/// Identifies the column [`W3_F164N`](const@W3_F164N).
+pub enum W3F164n {}
+
+impl crate::ColumnSpec for W3F164n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f164n";
+}
 
 /// Number of measurements using WFC3 with f164n filter
-pub const W3_F164N_N: crate::Column<Table, i32> = crate::Column::new("w3_f164n_n");
+///
+/// Type: `i32`
+pub const W3_F164N_N: crate::Column<W3F164nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F164N_N`](const@W3_F164N_N).
+pub enum W3F164nN {}
+
+impl crate::ColumnSpec for W3F164nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f164n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f164n filter
 ///
 /// Unit: mag
-pub const W3_F164N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f164n_sigma");
+///
+/// Type: `f64`
+pub const W3_F164N_SIGMA: crate::Column<W3F164nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F164N_SIGMA`](const@W3_F164N_SIGMA).
+pub enum W3F164nSigma {}
+
+impl crate::ColumnSpec for W3F164nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f164n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f167n filter
 ///
 /// Unit: mag
-pub const W3_F167N: crate::Column<Table, f64> = crate::Column::new("w3_f167n");
+///
+/// Type: `f64`
+pub const W3_F167N: crate::Column<W3F167n> = crate::Column::new();
+
+/// Identifies the column [`W3_F167N`](const@W3_F167N).
+pub enum W3F167n {}
+
+impl crate::ColumnSpec for W3F167n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f167n";
+}
 
 /// Number of measurements using WFC3 with f167n filter
-pub const W3_F167N_N: crate::Column<Table, i32> = crate::Column::new("w3_f167n_n");
+///
+/// Type: `i32`
+pub const W3_F167N_N: crate::Column<W3F167nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F167N_N`](const@W3_F167N_N).
+pub enum W3F167nN {}
+
+impl crate::ColumnSpec for W3F167nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f167n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f167n filter
 ///
 /// Unit: mag
-pub const W3_F167N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f167n_sigma");
+///
+/// Type: `f64`
+pub const W3_F167N_SIGMA: crate::Column<W3F167nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F167N_SIGMA`](const@W3_F167N_SIGMA).
+pub enum W3F167nSigma {}
+
+impl crate::ColumnSpec for W3F167nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f167n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f200lp filter
 ///
 /// Unit: mag
-pub const W3_F200LP: crate::Column<Table, f64> = crate::Column::new("w3_f200lp");
+///
+/// Type: `f64`
+pub const W3_F200LP: crate::Column<W3F200lp> = crate::Column::new();
+
+/// Identifies the column [`W3_F200LP`](const@W3_F200LP).
+pub enum W3F200lp {}
+
+impl crate::ColumnSpec for W3F200lp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f200lp";
+}
 
 /// Number of measurements using WFC3 with f200lp filter
-pub const W3_F200LP_N: crate::Column<Table, i32> = crate::Column::new("w3_f200lp_n");
+///
+/// Type: `i32`
+pub const W3_F200LP_N: crate::Column<W3F200lpN> = crate::Column::new();
+
+/// Identifies the column [`W3_F200LP_N`](const@W3_F200LP_N).
+pub enum W3F200lpN {}
+
+impl crate::ColumnSpec for W3F200lpN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f200lp_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f200lp filter
 ///
 /// Unit: mag
-pub const W3_F200LP_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f200lp_sigma");
+///
+/// Type: `f64`
+pub const W3_F200LP_SIGMA: crate::Column<W3F200lpSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F200LP_SIGMA`](const@W3_F200LP_SIGMA).
+pub enum W3F200lpSigma {}
+
+impl crate::ColumnSpec for W3F200lpSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f200lp_sigma";
+}
 
 /// Mean magnitude using WFC3 with f218w filter
 ///
 /// Unit: mag
-pub const W3_F218W: crate::Column<Table, f64> = crate::Column::new("w3_f218w");
+///
+/// Type: `f64`
+pub const W3_F218W: crate::Column<W3F218w> = crate::Column::new();
+
+/// Identifies the column [`W3_F218W`](const@W3_F218W).
+pub enum W3F218w {}
+
+impl crate::ColumnSpec for W3F218w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f218w";
+}
 
 /// Number of measurements using WFC3 with f218w filter
-pub const W3_F218W_N: crate::Column<Table, i32> = crate::Column::new("w3_f218w_n");
+///
+/// Type: `i32`
+pub const W3_F218W_N: crate::Column<W3F218wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F218W_N`](const@W3_F218W_N).
+pub enum W3F218wN {}
+
+impl crate::ColumnSpec for W3F218wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f218w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f218w filter
 ///
 /// Unit: mag
-pub const W3_F218W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f218w_sigma");
+///
+/// Type: `f64`
+pub const W3_F218W_SIGMA: crate::Column<W3F218wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F218W_SIGMA`](const@W3_F218W_SIGMA).
+pub enum W3F218wSigma {}
+
+impl crate::ColumnSpec for W3F218wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f218w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f225w filter
 ///
 /// Unit: mag
-pub const W3_F225W: crate::Column<Table, f64> = crate::Column::new("w3_f225w");
+///
+/// Type: `f64`
+pub const W3_F225W: crate::Column<W3F225w> = crate::Column::new();
+
+/// Identifies the column [`W3_F225W`](const@W3_F225W).
+pub enum W3F225w {}
+
+impl crate::ColumnSpec for W3F225w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f225w";
+}
 
 /// Number of measurements using WFC3 with f225w filter
-pub const W3_F225W_N: crate::Column<Table, i32> = crate::Column::new("w3_f225w_n");
+///
+/// Type: `i32`
+pub const W3_F225W_N: crate::Column<W3F225wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F225W_N`](const@W3_F225W_N).
+pub enum W3F225wN {}
+
+impl crate::ColumnSpec for W3F225wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f225w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f225w filter
 ///
 /// Unit: mag
-pub const W3_F225W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f225w_sigma");
+///
+/// Type: `f64`
+pub const W3_F225W_SIGMA: crate::Column<W3F225wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F225W_SIGMA`](const@W3_F225W_SIGMA).
+pub enum W3F225wSigma {}
+
+impl crate::ColumnSpec for W3F225wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f225w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f275w filter
 ///
 /// Unit: mag
-pub const W3_F275W: crate::Column<Table, f64> = crate::Column::new("w3_f275w");
+///
+/// Type: `f64`
+pub const W3_F275W: crate::Column<W3F275w> = crate::Column::new();
+
+/// Identifies the column [`W3_F275W`](const@W3_F275W).
+pub enum W3F275w {}
+
+impl crate::ColumnSpec for W3F275w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f275w";
+}
 
 /// Number of measurements using WFC3 with f275w filter
-pub const W3_F275W_N: crate::Column<Table, i32> = crate::Column::new("w3_f275w_n");
+///
+/// Type: `i32`
+pub const W3_F275W_N: crate::Column<W3F275wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F275W_N`](const@W3_F275W_N).
+pub enum W3F275wN {}
+
+impl crate::ColumnSpec for W3F275wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f275w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f275w filter
 ///
 /// Unit: mag
-pub const W3_F275W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f275w_sigma");
+///
+/// Type: `f64`
+pub const W3_F275W_SIGMA: crate::Column<W3F275wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F275W_SIGMA`](const@W3_F275W_SIGMA).
+pub enum W3F275wSigma {}
+
+impl crate::ColumnSpec for W3F275wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f275w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f280n filter
 ///
 /// Unit: mag
-pub const W3_F280N: crate::Column<Table, f64> = crate::Column::new("w3_f280n");
+///
+/// Type: `f64`
+pub const W3_F280N: crate::Column<W3F280n> = crate::Column::new();
+
+/// Identifies the column [`W3_F280N`](const@W3_F280N).
+pub enum W3F280n {}
+
+impl crate::ColumnSpec for W3F280n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f280n";
+}
 
 /// Number of measurements using WFC3 with f280n filter
-pub const W3_F280N_N: crate::Column<Table, i32> = crate::Column::new("w3_f280n_n");
+///
+/// Type: `i32`
+pub const W3_F280N_N: crate::Column<W3F280nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F280N_N`](const@W3_F280N_N).
+pub enum W3F280nN {}
+
+impl crate::ColumnSpec for W3F280nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f280n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f280n filter
 ///
 /// Unit: mag
-pub const W3_F280N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f280n_sigma");
+///
+/// Type: `f64`
+pub const W3_F280N_SIGMA: crate::Column<W3F280nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F280N_SIGMA`](const@W3_F280N_SIGMA).
+pub enum W3F280nSigma {}
+
+impl crate::ColumnSpec for W3F280nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f280n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f300x filter
 ///
 /// Unit: mag
-pub const W3_F300X: crate::Column<Table, f64> = crate::Column::new("w3_f300x");
+///
+/// Type: `f64`
+pub const W3_F300X: crate::Column<W3F300x> = crate::Column::new();
+
+/// Identifies the column [`W3_F300X`](const@W3_F300X).
+pub enum W3F300x {}
+
+impl crate::ColumnSpec for W3F300x {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f300x";
+}
 
 /// Number of measurements using WFC3 with f300x filter
-pub const W3_F300X_N: crate::Column<Table, i32> = crate::Column::new("w3_f300x_n");
+///
+/// Type: `i32`
+pub const W3_F300X_N: crate::Column<W3F300xN> = crate::Column::new();
+
+/// Identifies the column [`W3_F300X_N`](const@W3_F300X_N).
+pub enum W3F300xN {}
+
+impl crate::ColumnSpec for W3F300xN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f300x_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f300x filter
 ///
 /// Unit: mag
-pub const W3_F300X_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f300x_sigma");
+///
+/// Type: `f64`
+pub const W3_F300X_SIGMA: crate::Column<W3F300xSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F300X_SIGMA`](const@W3_F300X_SIGMA).
+pub enum W3F300xSigma {}
+
+impl crate::ColumnSpec for W3F300xSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f300x_sigma";
+}
 
 /// Mean magnitude using WFC3 with f336w filter
 ///
 /// Unit: mag
-pub const W3_F336W: crate::Column<Table, f64> = crate::Column::new("w3_f336w");
+///
+/// Type: `f64`
+pub const W3_F336W: crate::Column<W3F336w> = crate::Column::new();
+
+/// Identifies the column [`W3_F336W`](const@W3_F336W).
+pub enum W3F336w {}
+
+impl crate::ColumnSpec for W3F336w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f336w";
+}
 
 /// Number of measurements using WFC3 with f336w filter
-pub const W3_F336W_N: crate::Column<Table, i32> = crate::Column::new("w3_f336w_n");
+///
+/// Type: `i32`
+pub const W3_F336W_N: crate::Column<W3F336wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F336W_N`](const@W3_F336W_N).
+pub enum W3F336wN {}
+
+impl crate::ColumnSpec for W3F336wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f336w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f336w filter
 ///
 /// Unit: mag
-pub const W3_F336W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f336w_sigma");
+///
+/// Type: `f64`
+pub const W3_F336W_SIGMA: crate::Column<W3F336wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F336W_SIGMA`](const@W3_F336W_SIGMA).
+pub enum W3F336wSigma {}
+
+impl crate::ColumnSpec for W3F336wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f336w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f343n filter
 ///
 /// Unit: mag
-pub const W3_F343N: crate::Column<Table, f64> = crate::Column::new("w3_f343n");
+///
+/// Type: `f64`
+pub const W3_F343N: crate::Column<W3F343n> = crate::Column::new();
+
+/// Identifies the column [`W3_F343N`](const@W3_F343N).
+pub enum W3F343n {}
+
+impl crate::ColumnSpec for W3F343n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f343n";
+}
 
 /// Number of measurements using WFC3 with f343n filter
-pub const W3_F343N_N: crate::Column<Table, i32> = crate::Column::new("w3_f343n_n");
+///
+/// Type: `i32`
+pub const W3_F343N_N: crate::Column<W3F343nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F343N_N`](const@W3_F343N_N).
+pub enum W3F343nN {}
+
+impl crate::ColumnSpec for W3F343nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f343n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f343n filter
 ///
 /// Unit: mag
-pub const W3_F343N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f343n_sigma");
+///
+/// Type: `f64`
+pub const W3_F343N_SIGMA: crate::Column<W3F343nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F343N_SIGMA`](const@W3_F343N_SIGMA).
+pub enum W3F343nSigma {}
+
+impl crate::ColumnSpec for W3F343nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f343n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f350lp filter
 ///
 /// Unit: mag
-pub const W3_F350LP: crate::Column<Table, f64> = crate::Column::new("w3_f350lp");
+///
+/// Type: `f64`
+pub const W3_F350LP: crate::Column<W3F350lp> = crate::Column::new();
+
+/// Identifies the column [`W3_F350LP`](const@W3_F350LP).
+pub enum W3F350lp {}
+
+impl crate::ColumnSpec for W3F350lp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f350lp";
+}
 
 /// Number of measurements using WFC3 with f350lp filter
-pub const W3_F350LP_N: crate::Column<Table, i32> = crate::Column::new("w3_f350lp_n");
+///
+/// Type: `i32`
+pub const W3_F350LP_N: crate::Column<W3F350lpN> = crate::Column::new();
+
+/// Identifies the column [`W3_F350LP_N`](const@W3_F350LP_N).
+pub enum W3F350lpN {}
+
+impl crate::ColumnSpec for W3F350lpN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f350lp_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f350lp filter
 ///
 /// Unit: mag
-pub const W3_F350LP_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f350lp_sigma");
+///
+/// Type: `f64`
+pub const W3_F350LP_SIGMA: crate::Column<W3F350lpSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F350LP_SIGMA`](const@W3_F350LP_SIGMA).
+pub enum W3F350lpSigma {}
+
+impl crate::ColumnSpec for W3F350lpSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f350lp_sigma";
+}
 
 /// Mean magnitude using WFC3 with f373n filter
 ///
 /// Unit: mag
-pub const W3_F373N: crate::Column<Table, f64> = crate::Column::new("w3_f373n");
+///
+/// Type: `f64`
+pub const W3_F373N: crate::Column<W3F373n> = crate::Column::new();
+
+/// Identifies the column [`W3_F373N`](const@W3_F373N).
+pub enum W3F373n {}
+
+impl crate::ColumnSpec for W3F373n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f373n";
+}
 
 /// Number of measurements using WFC3 with f373n filter
-pub const W3_F373N_N: crate::Column<Table, i32> = crate::Column::new("w3_f373n_n");
+///
+/// Type: `i32`
+pub const W3_F373N_N: crate::Column<W3F373nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F373N_N`](const@W3_F373N_N).
+pub enum W3F373nN {}
+
+impl crate::ColumnSpec for W3F373nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f373n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f373n filter
 ///
 /// Unit: mag
-pub const W3_F373N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f373n_sigma");
+///
+/// Type: `f64`
+pub const W3_F373N_SIGMA: crate::Column<W3F373nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F373N_SIGMA`](const@W3_F373N_SIGMA).
+pub enum W3F373nSigma {}
+
+impl crate::ColumnSpec for W3F373nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f373n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f390m filter
 ///
 /// Unit: mag
-pub const W3_F390M: crate::Column<Table, f64> = crate::Column::new("w3_f390m");
+///
+/// Type: `f64`
+pub const W3_F390M: crate::Column<W3F390m> = crate::Column::new();
+
+/// Identifies the column [`W3_F390M`](const@W3_F390M).
+pub enum W3F390m {}
+
+impl crate::ColumnSpec for W3F390m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f390m";
+}
 
 /// Number of measurements using WFC3 with f390m filter
-pub const W3_F390M_N: crate::Column<Table, i32> = crate::Column::new("w3_f390m_n");
+///
+/// Type: `i32`
+pub const W3_F390M_N: crate::Column<W3F390mN> = crate::Column::new();
+
+/// Identifies the column [`W3_F390M_N`](const@W3_F390M_N).
+pub enum W3F390mN {}
+
+impl crate::ColumnSpec for W3F390mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f390m_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f390m filter
 ///
 /// Unit: mag
-pub const W3_F390M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f390m_sigma");
+///
+/// Type: `f64`
+pub const W3_F390M_SIGMA: crate::Column<W3F390mSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F390M_SIGMA`](const@W3_F390M_SIGMA).
+pub enum W3F390mSigma {}
+
+impl crate::ColumnSpec for W3F390mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f390m_sigma";
+}
 
 /// Mean magnitude using WFC3 with f390w filter
 ///
 /// Unit: mag
-pub const W3_F390W: crate::Column<Table, f64> = crate::Column::new("w3_f390w");
+///
+/// Type: `f64`
+pub const W3_F390W: crate::Column<W3F390w> = crate::Column::new();
+
+/// Identifies the column [`W3_F390W`](const@W3_F390W).
+pub enum W3F390w {}
+
+impl crate::ColumnSpec for W3F390w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f390w";
+}
 
 /// Number of measurements using WFC3 with f390w filter
-pub const W3_F390W_N: crate::Column<Table, i32> = crate::Column::new("w3_f390w_n");
+///
+/// Type: `i32`
+pub const W3_F390W_N: crate::Column<W3F390wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F390W_N`](const@W3_F390W_N).
+pub enum W3F390wN {}
+
+impl crate::ColumnSpec for W3F390wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f390w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f390w filter
 ///
 /// Unit: mag
-pub const W3_F390W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f390w_sigma");
+///
+/// Type: `f64`
+pub const W3_F390W_SIGMA: crate::Column<W3F390wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F390W_SIGMA`](const@W3_F390W_SIGMA).
+pub enum W3F390wSigma {}
+
+impl crate::ColumnSpec for W3F390wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f390w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f395n filter
 ///
 /// Unit: mag
-pub const W3_F395N: crate::Column<Table, f64> = crate::Column::new("w3_f395n");
+///
+/// Type: `f64`
+pub const W3_F395N: crate::Column<W3F395n> = crate::Column::new();
+
+/// Identifies the column [`W3_F395N`](const@W3_F395N).
+pub enum W3F395n {}
+
+impl crate::ColumnSpec for W3F395n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f395n";
+}
 
 /// Number of measurements using WFC3 with f395n filter
-pub const W3_F395N_N: crate::Column<Table, i32> = crate::Column::new("w3_f395n_n");
+///
+/// Type: `i32`
+pub const W3_F395N_N: crate::Column<W3F395nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F395N_N`](const@W3_F395N_N).
+pub enum W3F395nN {}
+
+impl crate::ColumnSpec for W3F395nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f395n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f395n filter
 ///
 /// Unit: mag
-pub const W3_F395N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f395n_sigma");
+///
+/// Type: `f64`
+pub const W3_F395N_SIGMA: crate::Column<W3F395nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F395N_SIGMA`](const@W3_F395N_SIGMA).
+pub enum W3F395nSigma {}
+
+impl crate::ColumnSpec for W3F395nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f395n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f410m filter
 ///
 /// Unit: mag
-pub const W3_F410M: crate::Column<Table, f64> = crate::Column::new("w3_f410m");
+///
+/// Type: `f64`
+pub const W3_F410M: crate::Column<W3F410m> = crate::Column::new();
+
+/// Identifies the column [`W3_F410M`](const@W3_F410M).
+pub enum W3F410m {}
+
+impl crate::ColumnSpec for W3F410m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f410m";
+}
 
 /// Number of measurements using WFC3 with f410m filter
-pub const W3_F410M_N: crate::Column<Table, i32> = crate::Column::new("w3_f410m_n");
+///
+/// Type: `i32`
+pub const W3_F410M_N: crate::Column<W3F410mN> = crate::Column::new();
+
+/// Identifies the column [`W3_F410M_N`](const@W3_F410M_N).
+pub enum W3F410mN {}
+
+impl crate::ColumnSpec for W3F410mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f410m_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f410m filter
 ///
 /// Unit: mag
-pub const W3_F410M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f410m_sigma");
+///
+/// Type: `f64`
+pub const W3_F410M_SIGMA: crate::Column<W3F410mSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F410M_SIGMA`](const@W3_F410M_SIGMA).
+pub enum W3F410mSigma {}
+
+impl crate::ColumnSpec for W3F410mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f410m_sigma";
+}
 
 /// Mean magnitude using WFC3 with f438w filter
 ///
 /// Unit: mag
-pub const W3_F438W: crate::Column<Table, f64> = crate::Column::new("w3_f438w");
+///
+/// Type: `f64`
+pub const W3_F438W: crate::Column<W3F438w> = crate::Column::new();
+
+/// Identifies the column [`W3_F438W`](const@W3_F438W).
+pub enum W3F438w {}
+
+impl crate::ColumnSpec for W3F438w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f438w";
+}
 
 /// Number of measurements using WFC3 with f438w filter
-pub const W3_F438W_N: crate::Column<Table, i32> = crate::Column::new("w3_f438w_n");
+///
+/// Type: `i32`
+pub const W3_F438W_N: crate::Column<W3F438wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F438W_N`](const@W3_F438W_N).
+pub enum W3F438wN {}
+
+impl crate::ColumnSpec for W3F438wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f438w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f438w filter
 ///
 /// Unit: mag
-pub const W3_F438W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f438w_sigma");
+///
+/// Type: `f64`
+pub const W3_F438W_SIGMA: crate::Column<W3F438wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F438W_SIGMA`](const@W3_F438W_SIGMA).
+pub enum W3F438wSigma {}
+
+impl crate::ColumnSpec for W3F438wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f438w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f467m filter
 ///
 /// Unit: mag
-pub const W3_F467M: crate::Column<Table, f64> = crate::Column::new("w3_f467m");
+///
+/// Type: `f64`
+pub const W3_F467M: crate::Column<W3F467m> = crate::Column::new();
+
+/// Identifies the column [`W3_F467M`](const@W3_F467M).
+pub enum W3F467m {}
+
+impl crate::ColumnSpec for W3F467m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f467m";
+}
 
 /// Number of measurements using WFC3 with f467m filter
-pub const W3_F467M_N: crate::Column<Table, i32> = crate::Column::new("w3_f467m_n");
+///
+/// Type: `i32`
+pub const W3_F467M_N: crate::Column<W3F467mN> = crate::Column::new();
+
+/// Identifies the column [`W3_F467M_N`](const@W3_F467M_N).
+pub enum W3F467mN {}
+
+impl crate::ColumnSpec for W3F467mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f467m_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f467m filter
 ///
 /// Unit: mag
-pub const W3_F467M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f467m_sigma");
+///
+/// Type: `f64`
+pub const W3_F467M_SIGMA: crate::Column<W3F467mSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F467M_SIGMA`](const@W3_F467M_SIGMA).
+pub enum W3F467mSigma {}
+
+impl crate::ColumnSpec for W3F467mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f467m_sigma";
+}
 
 /// Mean magnitude using WFC3 with f469n filter
 ///
 /// Unit: mag
-pub const W3_F469N: crate::Column<Table, f64> = crate::Column::new("w3_f469n");
+///
+/// Type: `f64`
+pub const W3_F469N: crate::Column<W3F469n> = crate::Column::new();
+
+/// Identifies the column [`W3_F469N`](const@W3_F469N).
+pub enum W3F469n {}
+
+impl crate::ColumnSpec for W3F469n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f469n";
+}
 
 /// Number of measurements using WFC3 with f469n filter
-pub const W3_F469N_N: crate::Column<Table, i32> = crate::Column::new("w3_f469n_n");
+///
+/// Type: `i32`
+pub const W3_F469N_N: crate::Column<W3F469nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F469N_N`](const@W3_F469N_N).
+pub enum W3F469nN {}
+
+impl crate::ColumnSpec for W3F469nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f469n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f469n filter
 ///
 /// Unit: mag
-pub const W3_F469N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f469n_sigma");
+///
+/// Type: `f64`
+pub const W3_F469N_SIGMA: crate::Column<W3F469nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F469N_SIGMA`](const@W3_F469N_SIGMA).
+pub enum W3F469nSigma {}
+
+impl crate::ColumnSpec for W3F469nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f469n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f475w filter
 ///
 /// Unit: mag
-pub const W3_F475W: crate::Column<Table, f64> = crate::Column::new("w3_f475w");
+///
+/// Type: `f64`
+pub const W3_F475W: crate::Column<W3F475w> = crate::Column::new();
+
+/// Identifies the column [`W3_F475W`](const@W3_F475W).
+pub enum W3F475w {}
+
+impl crate::ColumnSpec for W3F475w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f475w";
+}
 
 /// Number of measurements using WFC3 with f475w filter
-pub const W3_F475W_N: crate::Column<Table, i32> = crate::Column::new("w3_f475w_n");
+///
+/// Type: `i32`
+pub const W3_F475W_N: crate::Column<W3F475wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F475W_N`](const@W3_F475W_N).
+pub enum W3F475wN {}
+
+impl crate::ColumnSpec for W3F475wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f475w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f475w filter
 ///
 /// Unit: mag
-pub const W3_F475W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f475w_sigma");
+///
+/// Type: `f64`
+pub const W3_F475W_SIGMA: crate::Column<W3F475wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F475W_SIGMA`](const@W3_F475W_SIGMA).
+pub enum W3F475wSigma {}
+
+impl crate::ColumnSpec for W3F475wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f475w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f475x filter
 ///
 /// Unit: mag
-pub const W3_F475X: crate::Column<Table, f64> = crate::Column::new("w3_f475x");
+///
+/// Type: `f64`
+pub const W3_F475X: crate::Column<W3F475x> = crate::Column::new();
+
+/// Identifies the column [`W3_F475X`](const@W3_F475X).
+pub enum W3F475x {}
+
+impl crate::ColumnSpec for W3F475x {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f475x";
+}
 
 /// Number of measurements using WFC3 with f475x filter
-pub const W3_F475X_N: crate::Column<Table, i32> = crate::Column::new("w3_f475x_n");
+///
+/// Type: `i32`
+pub const W3_F475X_N: crate::Column<W3F475xN> = crate::Column::new();
+
+/// Identifies the column [`W3_F475X_N`](const@W3_F475X_N).
+pub enum W3F475xN {}
+
+impl crate::ColumnSpec for W3F475xN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f475x_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f475x filter
 ///
 /// Unit: mag
-pub const W3_F475X_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f475x_sigma");
+///
+/// Type: `f64`
+pub const W3_F475X_SIGMA: crate::Column<W3F475xSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F475X_SIGMA`](const@W3_F475X_SIGMA).
+pub enum W3F475xSigma {}
+
+impl crate::ColumnSpec for W3F475xSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f475x_sigma";
+}
 
 /// Mean magnitude using WFC3 with f487n filter
 ///
 /// Unit: mag
-pub const W3_F487N: crate::Column<Table, f64> = crate::Column::new("w3_f487n");
+///
+/// Type: `f64`
+pub const W3_F487N: crate::Column<W3F487n> = crate::Column::new();
+
+/// Identifies the column [`W3_F487N`](const@W3_F487N).
+pub enum W3F487n {}
+
+impl crate::ColumnSpec for W3F487n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f487n";
+}
 
 /// Number of measurements using WFC3 with f487n filter
-pub const W3_F487N_N: crate::Column<Table, i32> = crate::Column::new("w3_f487n_n");
+///
+/// Type: `i32`
+pub const W3_F487N_N: crate::Column<W3F487nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F487N_N`](const@W3_F487N_N).
+pub enum W3F487nN {}
+
+impl crate::ColumnSpec for W3F487nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f487n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f487n filter
 ///
 /// Unit: mag
-pub const W3_F487N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f487n_sigma");
+///
+/// Type: `f64`
+pub const W3_F487N_SIGMA: crate::Column<W3F487nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F487N_SIGMA`](const@W3_F487N_SIGMA).
+pub enum W3F487nSigma {}
+
+impl crate::ColumnSpec for W3F487nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f487n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f502n filter
 ///
 /// Unit: mag
-pub const W3_F502N: crate::Column<Table, f64> = crate::Column::new("w3_f502n");
+///
+/// Type: `f64`
+pub const W3_F502N: crate::Column<W3F502n> = crate::Column::new();
+
+/// Identifies the column [`W3_F502N`](const@W3_F502N).
+pub enum W3F502n {}
+
+impl crate::ColumnSpec for W3F502n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f502n";
+}
 
 /// Number of measurements using WFC3 with f502n filter
-pub const W3_F502N_N: crate::Column<Table, i32> = crate::Column::new("w3_f502n_n");
+///
+/// Type: `i32`
+pub const W3_F502N_N: crate::Column<W3F502nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F502N_N`](const@W3_F502N_N).
+pub enum W3F502nN {}
+
+impl crate::ColumnSpec for W3F502nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f502n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f502n filter
 ///
 /// Unit: mag
-pub const W3_F502N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f502n_sigma");
+///
+/// Type: `f64`
+pub const W3_F502N_SIGMA: crate::Column<W3F502nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F502N_SIGMA`](const@W3_F502N_SIGMA).
+pub enum W3F502nSigma {}
+
+impl crate::ColumnSpec for W3F502nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f502n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f547m filter
 ///
 /// Unit: mag
-pub const W3_F547M: crate::Column<Table, f64> = crate::Column::new("w3_f547m");
+///
+/// Type: `f64`
+pub const W3_F547M: crate::Column<W3F547m> = crate::Column::new();
+
+/// Identifies the column [`W3_F547M`](const@W3_F547M).
+pub enum W3F547m {}
+
+impl crate::ColumnSpec for W3F547m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f547m";
+}
 
 /// Number of measurements using WFC3 with f547m filter
-pub const W3_F547M_N: crate::Column<Table, i32> = crate::Column::new("w3_f547m_n");
+///
+/// Type: `i32`
+pub const W3_F547M_N: crate::Column<W3F547mN> = crate::Column::new();
+
+/// Identifies the column [`W3_F547M_N`](const@W3_F547M_N).
+pub enum W3F547mN {}
+
+impl crate::ColumnSpec for W3F547mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f547m_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f547m filter
 ///
 /// Unit: mag
-pub const W3_F547M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f547m_sigma");
+///
+/// Type: `f64`
+pub const W3_F547M_SIGMA: crate::Column<W3F547mSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F547M_SIGMA`](const@W3_F547M_SIGMA).
+pub enum W3F547mSigma {}
+
+impl crate::ColumnSpec for W3F547mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f547m_sigma";
+}
 
 /// Mean magnitude using WFC3 with f555w filter
 ///
 /// Unit: mag
-pub const W3_F555W: crate::Column<Table, f64> = crate::Column::new("w3_f555w");
+///
+/// Type: `f64`
+pub const W3_F555W: crate::Column<W3F555w> = crate::Column::new();
+
+/// Identifies the column [`W3_F555W`](const@W3_F555W).
+pub enum W3F555w {}
+
+impl crate::ColumnSpec for W3F555w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f555w";
+}
 
 /// Number of measurements using WFC3 with f555w filter
-pub const W3_F555W_N: crate::Column<Table, i32> = crate::Column::new("w3_f555w_n");
+///
+/// Type: `i32`
+pub const W3_F555W_N: crate::Column<W3F555wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F555W_N`](const@W3_F555W_N).
+pub enum W3F555wN {}
+
+impl crate::ColumnSpec for W3F555wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f555w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f555w filter
 ///
 /// Unit: mag
-pub const W3_F555W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f555w_sigma");
+///
+/// Type: `f64`
+pub const W3_F555W_SIGMA: crate::Column<W3F555wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F555W_SIGMA`](const@W3_F555W_SIGMA).
+pub enum W3F555wSigma {}
+
+impl crate::ColumnSpec for W3F555wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f555w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f600lp filter
 ///
 /// Unit: mag
-pub const W3_F600LP: crate::Column<Table, f64> = crate::Column::new("w3_f600lp");
+///
+/// Type: `f64`
+pub const W3_F600LP: crate::Column<W3F600lp> = crate::Column::new();
+
+/// Identifies the column [`W3_F600LP`](const@W3_F600LP).
+pub enum W3F600lp {}
+
+impl crate::ColumnSpec for W3F600lp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f600lp";
+}
 
 /// Number of measurements using WFC3 with f600lp filter
-pub const W3_F600LP_N: crate::Column<Table, i32> = crate::Column::new("w3_f600lp_n");
+///
+/// Type: `i32`
+pub const W3_F600LP_N: crate::Column<W3F600lpN> = crate::Column::new();
+
+/// Identifies the column [`W3_F600LP_N`](const@W3_F600LP_N).
+pub enum W3F600lpN {}
+
+impl crate::ColumnSpec for W3F600lpN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f600lp_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f600lp filter
 ///
 /// Unit: mag
-pub const W3_F600LP_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f600lp_sigma");
+///
+/// Type: `f64`
+pub const W3_F600LP_SIGMA: crate::Column<W3F600lpSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F600LP_SIGMA`](const@W3_F600LP_SIGMA).
+pub enum W3F600lpSigma {}
+
+impl crate::ColumnSpec for W3F600lpSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f600lp_sigma";
+}
 
 /// Mean magnitude using WFC3 with f606w filter
 ///
 /// Unit: mag
-pub const W3_F606W: crate::Column<Table, f64> = crate::Column::new("w3_f606w");
+///
+/// Type: `f64`
+pub const W3_F606W: crate::Column<W3F606w> = crate::Column::new();
+
+/// Identifies the column [`W3_F606W`](const@W3_F606W).
+pub enum W3F606w {}
+
+impl crate::ColumnSpec for W3F606w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f606w";
+}
 
 /// Number of measurements using WFC3 with f606w filter
-pub const W3_F606W_N: crate::Column<Table, i32> = crate::Column::new("w3_f606w_n");
+///
+/// Type: `i32`
+pub const W3_F606W_N: crate::Column<W3F606wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F606W_N`](const@W3_F606W_N).
+pub enum W3F606wN {}
+
+impl crate::ColumnSpec for W3F606wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f606w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f606w filter
 ///
 /// Unit: mag
-pub const W3_F606W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f606w_sigma");
+///
+/// Type: `f64`
+pub const W3_F606W_SIGMA: crate::Column<W3F606wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F606W_SIGMA`](const@W3_F606W_SIGMA).
+pub enum W3F606wSigma {}
+
+impl crate::ColumnSpec for W3F606wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f606w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f621m filter
 ///
 /// Unit: mag
-pub const W3_F621M: crate::Column<Table, f64> = crate::Column::new("w3_f621m");
+///
+/// Type: `f64`
+pub const W3_F621M: crate::Column<W3F621m> = crate::Column::new();
+
+/// Identifies the column [`W3_F621M`](const@W3_F621M).
+pub enum W3F621m {}
+
+impl crate::ColumnSpec for W3F621m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f621m";
+}
 
 /// Number of measurements using WFC3 with f621m filter
-pub const W3_F621M_N: crate::Column<Table, i32> = crate::Column::new("w3_f621m_n");
+///
+/// Type: `i32`
+pub const W3_F621M_N: crate::Column<W3F621mN> = crate::Column::new();
+
+/// Identifies the column [`W3_F621M_N`](const@W3_F621M_N).
+pub enum W3F621mN {}
+
+impl crate::ColumnSpec for W3F621mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f621m_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f621m filter
 ///
 /// Unit: mag
-pub const W3_F621M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f621m_sigma");
+///
+/// Type: `f64`
+pub const W3_F621M_SIGMA: crate::Column<W3F621mSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F621M_SIGMA`](const@W3_F621M_SIGMA).
+pub enum W3F621mSigma {}
+
+impl crate::ColumnSpec for W3F621mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f621m_sigma";
+}
 
 /// Mean magnitude using WFC3 with f625w filter
 ///
 /// Unit: mag
-pub const W3_F625W: crate::Column<Table, f64> = crate::Column::new("w3_f625w");
+///
+/// Type: `f64`
+pub const W3_F625W: crate::Column<W3F625w> = crate::Column::new();
+
+/// Identifies the column [`W3_F625W`](const@W3_F625W).
+pub enum W3F625w {}
+
+impl crate::ColumnSpec for W3F625w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f625w";
+}
 
 /// Number of measurements using WFC3 with f625w filter
-pub const W3_F625W_N: crate::Column<Table, i32> = crate::Column::new("w3_f625w_n");
+///
+/// Type: `i32`
+pub const W3_F625W_N: crate::Column<W3F625wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F625W_N`](const@W3_F625W_N).
+pub enum W3F625wN {}
+
+impl crate::ColumnSpec for W3F625wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f625w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f625w filter
 ///
 /// Unit: mag
-pub const W3_F625W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f625w_sigma");
+///
+/// Type: `f64`
+pub const W3_F625W_SIGMA: crate::Column<W3F625wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F625W_SIGMA`](const@W3_F625W_SIGMA).
+pub enum W3F625wSigma {}
+
+impl crate::ColumnSpec for W3F625wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f625w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f631n filter
 ///
 /// Unit: mag
-pub const W3_F631N: crate::Column<Table, f64> = crate::Column::new("w3_f631n");
+///
+/// Type: `f64`
+pub const W3_F631N: crate::Column<W3F631n> = crate::Column::new();
+
+/// Identifies the column [`W3_F631N`](const@W3_F631N).
+pub enum W3F631n {}
+
+impl crate::ColumnSpec for W3F631n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f631n";
+}
 
 /// Number of measurements using WFC3 with f631n filter
-pub const W3_F631N_N: crate::Column<Table, i32> = crate::Column::new("w3_f631n_n");
+///
+/// Type: `i32`
+pub const W3_F631N_N: crate::Column<W3F631nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F631N_N`](const@W3_F631N_N).
+pub enum W3F631nN {}
+
+impl crate::ColumnSpec for W3F631nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f631n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f631n filter
 ///
 /// Unit: mag
-pub const W3_F631N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f631n_sigma");
+///
+/// Type: `f64`
+pub const W3_F631N_SIGMA: crate::Column<W3F631nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F631N_SIGMA`](const@W3_F631N_SIGMA).
+pub enum W3F631nSigma {}
+
+impl crate::ColumnSpec for W3F631nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f631n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f645n filter
 ///
 /// Unit: mag
-pub const W3_F645N: crate::Column<Table, f64> = crate::Column::new("w3_f645n");
+///
+/// Type: `f64`
+pub const W3_F645N: crate::Column<W3F645n> = crate::Column::new();
+
+/// Identifies the column [`W3_F645N`](const@W3_F645N).
+pub enum W3F645n {}
+
+impl crate::ColumnSpec for W3F645n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f645n";
+}
 
 /// Number of measurements using WFC3 with f645n filter
-pub const W3_F645N_N: crate::Column<Table, i32> = crate::Column::new("w3_f645n_n");
+///
+/// Type: `i32`
+pub const W3_F645N_N: crate::Column<W3F645nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F645N_N`](const@W3_F645N_N).
+pub enum W3F645nN {}
+
+impl crate::ColumnSpec for W3F645nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f645n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f645n filter
 ///
 /// Unit: mag
-pub const W3_F645N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f645n_sigma");
+///
+/// Type: `f64`
+pub const W3_F645N_SIGMA: crate::Column<W3F645nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F645N_SIGMA`](const@W3_F645N_SIGMA).
+pub enum W3F645nSigma {}
+
+impl crate::ColumnSpec for W3F645nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f645n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f656n filter
 ///
 /// Unit: mag
-pub const W3_F656N: crate::Column<Table, f64> = crate::Column::new("w3_f656n");
+///
+/// Type: `f64`
+pub const W3_F656N: crate::Column<W3F656n> = crate::Column::new();
+
+/// Identifies the column [`W3_F656N`](const@W3_F656N).
+pub enum W3F656n {}
+
+impl crate::ColumnSpec for W3F656n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f656n";
+}
 
 /// Number of measurements using WFC3 with f656n filter
-pub const W3_F656N_N: crate::Column<Table, i32> = crate::Column::new("w3_f656n_n");
+///
+/// Type: `i32`
+pub const W3_F656N_N: crate::Column<W3F656nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F656N_N`](const@W3_F656N_N).
+pub enum W3F656nN {}
+
+impl crate::ColumnSpec for W3F656nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f656n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f656n filter
 ///
 /// Unit: mag
-pub const W3_F656N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f656n_sigma");
+///
+/// Type: `f64`
+pub const W3_F656N_SIGMA: crate::Column<W3F656nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F656N_SIGMA`](const@W3_F656N_SIGMA).
+pub enum W3F656nSigma {}
+
+impl crate::ColumnSpec for W3F656nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f656n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f657n filter
 ///
 /// Unit: mag
-pub const W3_F657N: crate::Column<Table, f64> = crate::Column::new("w3_f657n");
+///
+/// Type: `f64`
+pub const W3_F657N: crate::Column<W3F657n> = crate::Column::new();
+
+/// Identifies the column [`W3_F657N`](const@W3_F657N).
+pub enum W3F657n {}
+
+impl crate::ColumnSpec for W3F657n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f657n";
+}
 
 /// Number of measurements using WFC3 with f657n filter
-pub const W3_F657N_N: crate::Column<Table, i32> = crate::Column::new("w3_f657n_n");
+///
+/// Type: `i32`
+pub const W3_F657N_N: crate::Column<W3F657nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F657N_N`](const@W3_F657N_N).
+pub enum W3F657nN {}
+
+impl crate::ColumnSpec for W3F657nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f657n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f657n filter
 ///
 /// Unit: mag
-pub const W3_F657N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f657n_sigma");
+///
+/// Type: `f64`
+pub const W3_F657N_SIGMA: crate::Column<W3F657nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F657N_SIGMA`](const@W3_F657N_SIGMA).
+pub enum W3F657nSigma {}
+
+impl crate::ColumnSpec for W3F657nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f657n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f658n filter
 ///
 /// Unit: mag
-pub const W3_F658N: crate::Column<Table, f64> = crate::Column::new("w3_f658n");
+///
+/// Type: `f64`
+pub const W3_F658N: crate::Column<W3F658n> = crate::Column::new();
+
+/// Identifies the column [`W3_F658N`](const@W3_F658N).
+pub enum W3F658n {}
+
+impl crate::ColumnSpec for W3F658n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f658n";
+}
 
 /// Number of measurements using WFC3 with f658n filter
-pub const W3_F658N_N: crate::Column<Table, i32> = crate::Column::new("w3_f658n_n");
+///
+/// Type: `i32`
+pub const W3_F658N_N: crate::Column<W3F658nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F658N_N`](const@W3_F658N_N).
+pub enum W3F658nN {}
+
+impl crate::ColumnSpec for W3F658nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f658n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f658n filter
 ///
 /// Unit: mag
-pub const W3_F658N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f658n_sigma");
+///
+/// Type: `f64`
+pub const W3_F658N_SIGMA: crate::Column<W3F658nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F658N_SIGMA`](const@W3_F658N_SIGMA).
+pub enum W3F658nSigma {}
+
+impl crate::ColumnSpec for W3F658nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f658n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f665n filter
 ///
 /// Unit: mag
-pub const W3_F665N: crate::Column<Table, f64> = crate::Column::new("w3_f665n");
+///
+/// Type: `f64`
+pub const W3_F665N: crate::Column<W3F665n> = crate::Column::new();
+
+/// Identifies the column [`W3_F665N`](const@W3_F665N).
+pub enum W3F665n {}
+
+impl crate::ColumnSpec for W3F665n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f665n";
+}
 
 /// Mean magnitude using WFC3 with f665n_f6 filter
 ///
 /// Unit: mag
-pub const W3_F665N_F6: crate::Column<Table, f64> = crate::Column::new("w3_f665n_f6");
+///
+/// Type: `f64`
+pub const W3_F665N_F6: crate::Column<W3F665nF6> = crate::Column::new();
+
+/// Identifies the column [`W3_F665N_F6`](const@W3_F665N_F6).
+pub enum W3F665nF6 {}
+
+impl crate::ColumnSpec for W3F665nF6 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f665n_f6";
+}
 
 /// Number of measurements using WFC3 with f665n_f6 filter
-pub const W3_F665N_F6_N: crate::Column<Table, i32> = crate::Column::new("w3_f665n_f6_n");
+///
+/// Type: `i32`
+pub const W3_F665N_F6_N: crate::Column<W3F665nF6N> = crate::Column::new();
+
+/// Identifies the column [`W3_F665N_F6_N`](const@W3_F665N_F6_N).
+pub enum W3F665nF6N {}
+
+impl crate::ColumnSpec for W3F665nF6N {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f665n_f6_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f665n_f6 filter
 ///
 /// Unit: mag
-pub const W3_F665N_F6_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f665n_f6_sigma");
+///
+/// Type: `f64`
+pub const W3_F665N_F6_SIGMA: crate::Column<W3F665nF6Sigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F665N_F6_SIGMA`](const@W3_F665N_F6_SIGMA).
+pub enum W3F665nF6Sigma {}
+
+impl crate::ColumnSpec for W3F665nF6Sigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f665n_f6_sigma";
+}
 
 /// Number of measurements using WFC3 with f665n filter
-pub const W3_F665N_N: crate::Column<Table, i32> = crate::Column::new("w3_f665n_n");
+///
+/// Type: `i32`
+pub const W3_F665N_N: crate::Column<W3F665nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F665N_N`](const@W3_F665N_N).
+pub enum W3F665nN {}
+
+impl crate::ColumnSpec for W3F665nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f665n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f665n filter
 ///
 /// Unit: mag
-pub const W3_F665N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f665n_sigma");
+///
+/// Type: `f64`
+pub const W3_F665N_SIGMA: crate::Column<W3F665nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F665N_SIGMA`](const@W3_F665N_SIGMA).
+pub enum W3F665nSigma {}
+
+impl crate::ColumnSpec for W3F665nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f665n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f673n filter
 ///
 /// Unit: mag
-pub const W3_F673N: crate::Column<Table, f64> = crate::Column::new("w3_f673n");
+///
+/// Type: `f64`
+pub const W3_F673N: crate::Column<W3F673n> = crate::Column::new();
+
+/// Identifies the column [`W3_F673N`](const@W3_F673N).
+pub enum W3F673n {}
+
+impl crate::ColumnSpec for W3F673n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f673n";
+}
 
 /// Number of measurements using WFC3 with f673n filter
-pub const W3_F673N_N: crate::Column<Table, i32> = crate::Column::new("w3_f673n_n");
+///
+/// Type: `i32`
+pub const W3_F673N_N: crate::Column<W3F673nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F673N_N`](const@W3_F673N_N).
+pub enum W3F673nN {}
+
+impl crate::ColumnSpec for W3F673nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f673n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f673n filter
 ///
 /// Unit: mag
-pub const W3_F673N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f673n_sigma");
+///
+/// Type: `f64`
+pub const W3_F673N_SIGMA: crate::Column<W3F673nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F673N_SIGMA`](const@W3_F673N_SIGMA).
+pub enum W3F673nSigma {}
+
+impl crate::ColumnSpec for W3F673nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f673n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f680n filter
 ///
 /// Unit: mag
-pub const W3_F680N: crate::Column<Table, f64> = crate::Column::new("w3_f680n");
+///
+/// Type: `f64`
+pub const W3_F680N: crate::Column<W3F680n> = crate::Column::new();
+
+/// Identifies the column [`W3_F680N`](const@W3_F680N).
+pub enum W3F680n {}
+
+impl crate::ColumnSpec for W3F680n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f680n";
+}
 
 /// Number of measurements using WFC3 with f680n filter
-pub const W3_F680N_N: crate::Column<Table, i32> = crate::Column::new("w3_f680n_n");
+///
+/// Type: `i32`
+pub const W3_F680N_N: crate::Column<W3F680nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F680N_N`](const@W3_F680N_N).
+pub enum W3F680nN {}
+
+impl crate::ColumnSpec for W3F680nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f680n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f680n filter
 ///
 /// Unit: mag
-pub const W3_F680N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f680n_sigma");
+///
+/// Type: `f64`
+pub const W3_F680N_SIGMA: crate::Column<W3F680nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F680N_SIGMA`](const@W3_F680N_SIGMA).
+pub enum W3F680nSigma {}
+
+impl crate::ColumnSpec for W3F680nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f680n_sigma";
+}
 
 /// Mean magnitude using WFC3 with f689m filter
 ///
 /// Unit: mag
-pub const W3_F689M: crate::Column<Table, f64> = crate::Column::new("w3_f689m");
+///
+/// Type: `f64`
+pub const W3_F689M: crate::Column<W3F689m> = crate::Column::new();
+
+/// Identifies the column [`W3_F689M`](const@W3_F689M).
+pub enum W3F689m {}
+
+impl crate::ColumnSpec for W3F689m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f689m";
+}
 
 /// Number of measurements using WFC3 with f689m filter
-pub const W3_F689M_N: crate::Column<Table, i32> = crate::Column::new("w3_f689m_n");
+///
+/// Type: `i32`
+pub const W3_F689M_N: crate::Column<W3F689mN> = crate::Column::new();
+
+/// Identifies the column [`W3_F689M_N`](const@W3_F689M_N).
+pub enum W3F689mN {}
+
+impl crate::ColumnSpec for W3F689mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f689m_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f689m filter
 ///
 /// Unit: mag
-pub const W3_F689M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f689m_sigma");
+///
+/// Type: `f64`
+pub const W3_F689M_SIGMA: crate::Column<W3F689mSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F689M_SIGMA`](const@W3_F689M_SIGMA).
+pub enum W3F689mSigma {}
+
+impl crate::ColumnSpec for W3F689mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f689m_sigma";
+}
 
 /// Mean magnitude using WFC3 with f763m filter
 ///
 /// Unit: mag
-pub const W3_F763M: crate::Column<Table, f64> = crate::Column::new("w3_f763m");
+///
+/// Type: `f64`
+pub const W3_F763M: crate::Column<W3F763m> = crate::Column::new();
+
+/// Identifies the column [`W3_F763M`](const@W3_F763M).
+pub enum W3F763m {}
+
+impl crate::ColumnSpec for W3F763m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f763m";
+}
 
 /// Number of measurements using WFC3 with f763m filter
-pub const W3_F763M_N: crate::Column<Table, i32> = crate::Column::new("w3_f763m_n");
+///
+/// Type: `i32`
+pub const W3_F763M_N: crate::Column<W3F763mN> = crate::Column::new();
+
+/// Identifies the column [`W3_F763M_N`](const@W3_F763M_N).
+pub enum W3F763mN {}
+
+impl crate::ColumnSpec for W3F763mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f763m_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f763m filter
 ///
 /// Unit: mag
-pub const W3_F763M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f763m_sigma");
+///
+/// Type: `f64`
+pub const W3_F763M_SIGMA: crate::Column<W3F763mSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F763M_SIGMA`](const@W3_F763M_SIGMA).
+pub enum W3F763mSigma {}
+
+impl crate::ColumnSpec for W3F763mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f763m_sigma";
+}
 
 /// Mean magnitude using WFC3 with f775w filter
 ///
 /// Unit: mag
-pub const W3_F775W: crate::Column<Table, f64> = crate::Column::new("w3_f775w");
+///
+/// Type: `f64`
+pub const W3_F775W: crate::Column<W3F775w> = crate::Column::new();
+
+/// Identifies the column [`W3_F775W`](const@W3_F775W).
+pub enum W3F775w {}
+
+impl crate::ColumnSpec for W3F775w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f775w";
+}
 
 /// Number of measurements using WFC3 with f775w filter
-pub const W3_F775W_N: crate::Column<Table, i32> = crate::Column::new("w3_f775w_n");
+///
+/// Type: `i32`
+pub const W3_F775W_N: crate::Column<W3F775wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F775W_N`](const@W3_F775W_N).
+pub enum W3F775wN {}
+
+impl crate::ColumnSpec for W3F775wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f775w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f775w filter
 ///
 /// Unit: mag
-pub const W3_F775W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f775w_sigma");
+///
+/// Type: `f64`
+pub const W3_F775W_SIGMA: crate::Column<W3F775wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F775W_SIGMA`](const@W3_F775W_SIGMA).
+pub enum W3F775wSigma {}
+
+impl crate::ColumnSpec for W3F775wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f775w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f814w filter
 ///
 /// Unit: mag
-pub const W3_F814W: crate::Column<Table, f64> = crate::Column::new("w3_f814w");
+///
+/// Type: `f64`
+pub const W3_F814W: crate::Column<W3F814w> = crate::Column::new();
+
+/// Identifies the column [`W3_F814W`](const@W3_F814W).
+pub enum W3F814w {}
+
+impl crate::ColumnSpec for W3F814w {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f814w";
+}
 
 /// Number of measurements using WFC3 with f814w filter
-pub const W3_F814W_N: crate::Column<Table, i32> = crate::Column::new("w3_f814w_n");
+///
+/// Type: `i32`
+pub const W3_F814W_N: crate::Column<W3F814wN> = crate::Column::new();
+
+/// Identifies the column [`W3_F814W_N`](const@W3_F814W_N).
+pub enum W3F814wN {}
+
+impl crate::ColumnSpec for W3F814wN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f814w_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f814w filter
 ///
 /// Unit: mag
-pub const W3_F814W_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f814w_sigma");
+///
+/// Type: `f64`
+pub const W3_F814W_SIGMA: crate::Column<W3F814wSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F814W_SIGMA`](const@W3_F814W_SIGMA).
+pub enum W3F814wSigma {}
+
+impl crate::ColumnSpec for W3F814wSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f814w_sigma";
+}
 
 /// Mean magnitude using WFC3 with f845m filter
 ///
 /// Unit: mag
-pub const W3_F845M: crate::Column<Table, f64> = crate::Column::new("w3_f845m");
+///
+/// Type: `f64`
+pub const W3_F845M: crate::Column<W3F845m> = crate::Column::new();
+
+/// Identifies the column [`W3_F845M`](const@W3_F845M).
+pub enum W3F845m {}
+
+impl crate::ColumnSpec for W3F845m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f845m";
+}
 
 /// Number of measurements using WFC3 with f845m filter
-pub const W3_F845M_N: crate::Column<Table, i32> = crate::Column::new("w3_f845m_n");
+///
+/// Type: `i32`
+pub const W3_F845M_N: crate::Column<W3F845mN> = crate::Column::new();
+
+/// Identifies the column [`W3_F845M_N`](const@W3_F845M_N).
+pub enum W3F845mN {}
+
+impl crate::ColumnSpec for W3F845mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f845m_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f845m filter
 ///
 /// Unit: mag
-pub const W3_F845M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f845m_sigma");
+///
+/// Type: `f64`
+pub const W3_F845M_SIGMA: crate::Column<W3F845mSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F845M_SIGMA`](const@W3_F845M_SIGMA).
+pub enum W3F845mSigma {}
+
+impl crate::ColumnSpec for W3F845mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f845m_sigma";
+}
 
 /// Mean magnitude using WFC3 with f850lp filter
 ///
 /// Unit: mag
-pub const W3_F850LP: crate::Column<Table, f64> = crate::Column::new("w3_f850lp");
+///
+/// Type: `f64`
+pub const W3_F850LP: crate::Column<W3F850lp> = crate::Column::new();
+
+/// Identifies the column [`W3_F850LP`](const@W3_F850LP).
+pub enum W3F850lp {}
+
+impl crate::ColumnSpec for W3F850lp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f850lp";
+}
 
 /// Number of measurements using WFC3 with f850lp filter
-pub const W3_F850LP_N: crate::Column<Table, i32> = crate::Column::new("w3_f850lp_n");
+///
+/// Type: `i32`
+pub const W3_F850LP_N: crate::Column<W3F850lpN> = crate::Column::new();
+
+/// Identifies the column [`W3_F850LP_N`](const@W3_F850LP_N).
+pub enum W3F850lpN {}
+
+impl crate::ColumnSpec for W3F850lpN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f850lp_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f850lp filter
 ///
 /// Unit: mag
-pub const W3_F850LP_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f850lp_sigma");
+///
+/// Type: `f64`
+pub const W3_F850LP_SIGMA: crate::Column<W3F850lpSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F850LP_SIGMA`](const@W3_F850LP_SIGMA).
+pub enum W3F850lpSigma {}
+
+impl crate::ColumnSpec for W3F850lpSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f850lp_sigma";
+}
 
 /// Mean magnitude using WFC3 with f953n filter
 ///
 /// Unit: mag
-pub const W3_F953N: crate::Column<Table, f64> = crate::Column::new("w3_f953n");
+///
+/// Type: `f64`
+pub const W3_F953N: crate::Column<W3F953n> = crate::Column::new();
+
+/// Identifies the column [`W3_F953N`](const@W3_F953N).
+pub enum W3F953n {}
+
+impl crate::ColumnSpec for W3F953n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f953n";
+}
 
 /// Number of measurements using WFC3 with f953n filter
-pub const W3_F953N_N: crate::Column<Table, i32> = crate::Column::new("w3_f953n_n");
+///
+/// Type: `i32`
+pub const W3_F953N_N: crate::Column<W3F953nN> = crate::Column::new();
+
+/// Identifies the column [`W3_F953N_N`](const@W3_F953N_N).
+pub enum W3F953nN {}
+
+impl crate::ColumnSpec for W3F953nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_f953n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with f953n filter
 ///
 /// Unit: mag
-pub const W3_F953N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_f953n_sigma");
+///
+/// Type: `f64`
+pub const W3_F953N_SIGMA: crate::Column<W3F953nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_F953N_SIGMA`](const@W3_F953N_SIGMA).
+pub enum W3F953nSigma {}
+
+impl crate::ColumnSpec for W3F953nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_f953n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq232n filter
 ///
 /// Unit: mag
-pub const W3_FQ232N: crate::Column<Table, f64> = crate::Column::new("w3_fq232n");
+///
+/// Type: `f64`
+pub const W3_FQ232N: crate::Column<W3Fq232n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ232N`](const@W3_FQ232N).
+pub enum W3Fq232n {}
+
+impl crate::ColumnSpec for W3Fq232n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq232n";
+}
 
 /// Number of measurements using WFC3 with fq232n filter
-pub const W3_FQ232N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq232n_n");
+///
+/// Type: `i32`
+pub const W3_FQ232N_N: crate::Column<W3Fq232nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ232N_N`](const@W3_FQ232N_N).
+pub enum W3Fq232nN {}
+
+impl crate::ColumnSpec for W3Fq232nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq232n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq232n filter
 ///
 /// Unit: mag
-pub const W3_FQ232N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq232n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ232N_SIGMA: crate::Column<W3Fq232nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ232N_SIGMA`](const@W3_FQ232N_SIGMA).
+pub enum W3Fq232nSigma {}
+
+impl crate::ColumnSpec for W3Fq232nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq232n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq243n filter
 ///
 /// Unit: mag
-pub const W3_FQ243N: crate::Column<Table, f64> = crate::Column::new("w3_fq243n");
+///
+/// Type: `f64`
+pub const W3_FQ243N: crate::Column<W3Fq243n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ243N`](const@W3_FQ243N).
+pub enum W3Fq243n {}
+
+impl crate::ColumnSpec for W3Fq243n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq243n";
+}
 
 /// Number of measurements using WFC3 with fq243n filter
-pub const W3_FQ243N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq243n_n");
+///
+/// Type: `i32`
+pub const W3_FQ243N_N: crate::Column<W3Fq243nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ243N_N`](const@W3_FQ243N_N).
+pub enum W3Fq243nN {}
+
+impl crate::ColumnSpec for W3Fq243nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq243n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq243n filter
 ///
 /// Unit: mag
-pub const W3_FQ243N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq243n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ243N_SIGMA: crate::Column<W3Fq243nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ243N_SIGMA`](const@W3_FQ243N_SIGMA).
+pub enum W3Fq243nSigma {}
+
+impl crate::ColumnSpec for W3Fq243nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq243n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq378n filter
 ///
 /// Unit: mag
-pub const W3_FQ378N: crate::Column<Table, f64> = crate::Column::new("w3_fq378n");
+///
+/// Type: `f64`
+pub const W3_FQ378N: crate::Column<W3Fq378n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ378N`](const@W3_FQ378N).
+pub enum W3Fq378n {}
+
+impl crate::ColumnSpec for W3Fq378n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq378n";
+}
 
 /// Number of measurements using WFC3 with fq378n filter
-pub const W3_FQ378N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq378n_n");
+///
+/// Type: `i32`
+pub const W3_FQ378N_N: crate::Column<W3Fq378nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ378N_N`](const@W3_FQ378N_N).
+pub enum W3Fq378nN {}
+
+impl crate::ColumnSpec for W3Fq378nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq378n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq378n filter
 ///
 /// Unit: mag
-pub const W3_FQ378N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq378n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ378N_SIGMA: crate::Column<W3Fq378nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ378N_SIGMA`](const@W3_FQ378N_SIGMA).
+pub enum W3Fq378nSigma {}
+
+impl crate::ColumnSpec for W3Fq378nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq378n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq387n filter
 ///
 /// Unit: mag
-pub const W3_FQ387N: crate::Column<Table, f64> = crate::Column::new("w3_fq387n");
+///
+/// Type: `f64`
+pub const W3_FQ387N: crate::Column<W3Fq387n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ387N`](const@W3_FQ387N).
+pub enum W3Fq387n {}
+
+impl crate::ColumnSpec for W3Fq387n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq387n";
+}
 
 /// Number of measurements using WFC3 with fq387n filter
-pub const W3_FQ387N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq387n_n");
+///
+/// Type: `i32`
+pub const W3_FQ387N_N: crate::Column<W3Fq387nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ387N_N`](const@W3_FQ387N_N).
+pub enum W3Fq387nN {}
+
+impl crate::ColumnSpec for W3Fq387nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq387n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq387n filter
 ///
 /// Unit: mag
-pub const W3_FQ387N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq387n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ387N_SIGMA: crate::Column<W3Fq387nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ387N_SIGMA`](const@W3_FQ387N_SIGMA).
+pub enum W3Fq387nSigma {}
+
+impl crate::ColumnSpec for W3Fq387nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq387n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq422m filter
 ///
 /// Unit: mag
-pub const W3_FQ422M: crate::Column<Table, f64> = crate::Column::new("w3_fq422m");
+///
+/// Type: `f64`
+pub const W3_FQ422M: crate::Column<W3Fq422m> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ422M`](const@W3_FQ422M).
+pub enum W3Fq422m {}
+
+impl crate::ColumnSpec for W3Fq422m {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq422m";
+}
 
 /// Number of measurements using WFC3 with fq422m filter
-pub const W3_FQ422M_N: crate::Column<Table, i32> = crate::Column::new("w3_fq422m_n");
+///
+/// Type: `i32`
+pub const W3_FQ422M_N: crate::Column<W3Fq422mN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ422M_N`](const@W3_FQ422M_N).
+pub enum W3Fq422mN {}
+
+impl crate::ColumnSpec for W3Fq422mN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq422m_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq422m filter
 ///
 /// Unit: mag
-pub const W3_FQ422M_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq422m_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ422M_SIGMA: crate::Column<W3Fq422mSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ422M_SIGMA`](const@W3_FQ422M_SIGMA).
+pub enum W3Fq422mSigma {}
+
+impl crate::ColumnSpec for W3Fq422mSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq422m_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq436n filter
 ///
 /// Unit: mag
-pub const W3_FQ436N: crate::Column<Table, f64> = crate::Column::new("w3_fq436n");
+///
+/// Type: `f64`
+pub const W3_FQ436N: crate::Column<W3Fq436n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ436N`](const@W3_FQ436N).
+pub enum W3Fq436n {}
+
+impl crate::ColumnSpec for W3Fq436n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq436n";
+}
 
 /// Number of measurements using WFC3 with fq436n filter
-pub const W3_FQ436N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq436n_n");
+///
+/// Type: `i32`
+pub const W3_FQ436N_N: crate::Column<W3Fq436nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ436N_N`](const@W3_FQ436N_N).
+pub enum W3Fq436nN {}
+
+impl crate::ColumnSpec for W3Fq436nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq436n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq436n filter
 ///
 /// Unit: mag
-pub const W3_FQ436N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq436n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ436N_SIGMA: crate::Column<W3Fq436nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ436N_SIGMA`](const@W3_FQ436N_SIGMA).
+pub enum W3Fq436nSigma {}
+
+impl crate::ColumnSpec for W3Fq436nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq436n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq437n filter
 ///
 /// Unit: mag
-pub const W3_FQ437N: crate::Column<Table, f64> = crate::Column::new("w3_fq437n");
+///
+/// Type: `f64`
+pub const W3_FQ437N: crate::Column<W3Fq437n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ437N`](const@W3_FQ437N).
+pub enum W3Fq437n {}
+
+impl crate::ColumnSpec for W3Fq437n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq437n";
+}
 
 /// Number of measurements using WFC3 with fq437n filter
-pub const W3_FQ437N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq437n_n");
+///
+/// Type: `i32`
+pub const W3_FQ437N_N: crate::Column<W3Fq437nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ437N_N`](const@W3_FQ437N_N).
+pub enum W3Fq437nN {}
+
+impl crate::ColumnSpec for W3Fq437nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq437n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq437n filter
 ///
 /// Unit: mag
-pub const W3_FQ437N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq437n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ437N_SIGMA: crate::Column<W3Fq437nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ437N_SIGMA`](const@W3_FQ437N_SIGMA).
+pub enum W3Fq437nSigma {}
+
+impl crate::ColumnSpec for W3Fq437nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq437n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq492n filter
 ///
 /// Unit: mag
-pub const W3_FQ492N: crate::Column<Table, f64> = crate::Column::new("w3_fq492n");
+///
+/// Type: `f64`
+pub const W3_FQ492N: crate::Column<W3Fq492n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ492N`](const@W3_FQ492N).
+pub enum W3Fq492n {}
+
+impl crate::ColumnSpec for W3Fq492n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq492n";
+}
 
 /// Number of measurements using WFC3 with fq492n filter
-pub const W3_FQ492N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq492n_n");
+///
+/// Type: `i32`
+pub const W3_FQ492N_N: crate::Column<W3Fq492nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ492N_N`](const@W3_FQ492N_N).
+pub enum W3Fq492nN {}
+
+impl crate::ColumnSpec for W3Fq492nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq492n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq492n filter
 ///
 /// Unit: mag
-pub const W3_FQ492N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq492n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ492N_SIGMA: crate::Column<W3Fq492nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ492N_SIGMA`](const@W3_FQ492N_SIGMA).
+pub enum W3Fq492nSigma {}
+
+impl crate::ColumnSpec for W3Fq492nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq492n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq508n filter
 ///
 /// Unit: mag
-pub const W3_FQ508N: crate::Column<Table, f64> = crate::Column::new("w3_fq508n");
+///
+/// Type: `f64`
+pub const W3_FQ508N: crate::Column<W3Fq508n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ508N`](const@W3_FQ508N).
+pub enum W3Fq508n {}
+
+impl crate::ColumnSpec for W3Fq508n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq508n";
+}
 
 /// Number of measurements using WFC3 with fq508n filter
-pub const W3_FQ508N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq508n_n");
+///
+/// Type: `i32`
+pub const W3_FQ508N_N: crate::Column<W3Fq508nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ508N_N`](const@W3_FQ508N_N).
+pub enum W3Fq508nN {}
+
+impl crate::ColumnSpec for W3Fq508nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq508n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq508n filter
 ///
 /// Unit: mag
-pub const W3_FQ508N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq508n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ508N_SIGMA: crate::Column<W3Fq508nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ508N_SIGMA`](const@W3_FQ508N_SIGMA).
+pub enum W3Fq508nSigma {}
+
+impl crate::ColumnSpec for W3Fq508nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq508n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq575n filter
 ///
 /// Unit: mag
-pub const W3_FQ575N: crate::Column<Table, f64> = crate::Column::new("w3_fq575n");
+///
+/// Type: `f64`
+pub const W3_FQ575N: crate::Column<W3Fq575n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ575N`](const@W3_FQ575N).
+pub enum W3Fq575n {}
+
+impl crate::ColumnSpec for W3Fq575n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq575n";
+}
 
 /// Number of measurements using WFC3 with fq575n filter
-pub const W3_FQ575N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq575n_n");
+///
+/// Type: `i32`
+pub const W3_FQ575N_N: crate::Column<W3Fq575nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ575N_N`](const@W3_FQ575N_N).
+pub enum W3Fq575nN {}
+
+impl crate::ColumnSpec for W3Fq575nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq575n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq575n filter
 ///
 /// Unit: mag
-pub const W3_FQ575N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq575n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ575N_SIGMA: crate::Column<W3Fq575nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ575N_SIGMA`](const@W3_FQ575N_SIGMA).
+pub enum W3Fq575nSigma {}
+
+impl crate::ColumnSpec for W3Fq575nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq575n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq619n filter
 ///
 /// Unit: mag
-pub const W3_FQ619N: crate::Column<Table, f64> = crate::Column::new("w3_fq619n");
+///
+/// Type: `f64`
+pub const W3_FQ619N: crate::Column<W3Fq619n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ619N`](const@W3_FQ619N).
+pub enum W3Fq619n {}
+
+impl crate::ColumnSpec for W3Fq619n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq619n";
+}
 
 /// Number of measurements using WFC3 with fq619n filter
-pub const W3_FQ619N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq619n_n");
+///
+/// Type: `i32`
+pub const W3_FQ619N_N: crate::Column<W3Fq619nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ619N_N`](const@W3_FQ619N_N).
+pub enum W3Fq619nN {}
+
+impl crate::ColumnSpec for W3Fq619nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq619n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq619n filter
 ///
 /// Unit: mag
-pub const W3_FQ619N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq619n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ619N_SIGMA: crate::Column<W3Fq619nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ619N_SIGMA`](const@W3_FQ619N_SIGMA).
+pub enum W3Fq619nSigma {}
+
+impl crate::ColumnSpec for W3Fq619nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq619n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq634n filter
 ///
 /// Unit: mag
-pub const W3_FQ634N: crate::Column<Table, f64> = crate::Column::new("w3_fq634n");
+///
+/// Type: `f64`
+pub const W3_FQ634N: crate::Column<W3Fq634n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ634N`](const@W3_FQ634N).
+pub enum W3Fq634n {}
+
+impl crate::ColumnSpec for W3Fq634n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq634n";
+}
 
 /// Number of measurements using WFC3 with fq634n filter
-pub const W3_FQ634N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq634n_n");
+///
+/// Type: `i32`
+pub const W3_FQ634N_N: crate::Column<W3Fq634nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ634N_N`](const@W3_FQ634N_N).
+pub enum W3Fq634nN {}
+
+impl crate::ColumnSpec for W3Fq634nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq634n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq634n filter
 ///
 /// Unit: mag
-pub const W3_FQ634N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq634n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ634N_SIGMA: crate::Column<W3Fq634nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ634N_SIGMA`](const@W3_FQ634N_SIGMA).
+pub enum W3Fq634nSigma {}
+
+impl crate::ColumnSpec for W3Fq634nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq634n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq672n filter
 ///
 /// Unit: mag
-pub const W3_FQ672N: crate::Column<Table, f64> = crate::Column::new("w3_fq672n");
+///
+/// Type: `f64`
+pub const W3_FQ672N: crate::Column<W3Fq672n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ672N`](const@W3_FQ672N).
+pub enum W3Fq672n {}
+
+impl crate::ColumnSpec for W3Fq672n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq672n";
+}
 
 /// Number of measurements using WFC3 with fq672n filter
-pub const W3_FQ672N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq672n_n");
+///
+/// Type: `i32`
+pub const W3_FQ672N_N: crate::Column<W3Fq672nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ672N_N`](const@W3_FQ672N_N).
+pub enum W3Fq672nN {}
+
+impl crate::ColumnSpec for W3Fq672nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq672n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq672n filter
 ///
 /// Unit: mag
-pub const W3_FQ672N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq672n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ672N_SIGMA: crate::Column<W3Fq672nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ672N_SIGMA`](const@W3_FQ672N_SIGMA).
+pub enum W3Fq672nSigma {}
+
+impl crate::ColumnSpec for W3Fq672nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq672n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq674n filter
 ///
 /// Unit: mag
-pub const W3_FQ674N: crate::Column<Table, f64> = crate::Column::new("w3_fq674n");
+///
+/// Type: `f64`
+pub const W3_FQ674N: crate::Column<W3Fq674n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ674N`](const@W3_FQ674N).
+pub enum W3Fq674n {}
+
+impl crate::ColumnSpec for W3Fq674n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq674n";
+}
 
 /// Number of measurements using WFC3 with fq674n filter
-pub const W3_FQ674N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq674n_n");
+///
+/// Type: `i32`
+pub const W3_FQ674N_N: crate::Column<W3Fq674nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ674N_N`](const@W3_FQ674N_N).
+pub enum W3Fq674nN {}
+
+impl crate::ColumnSpec for W3Fq674nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq674n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq674n filter
 ///
 /// Unit: mag
-pub const W3_FQ674N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq674n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ674N_SIGMA: crate::Column<W3Fq674nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ674N_SIGMA`](const@W3_FQ674N_SIGMA).
+pub enum W3Fq674nSigma {}
+
+impl crate::ColumnSpec for W3Fq674nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq674n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq727n filter
 ///
 /// Unit: mag
-pub const W3_FQ727N: crate::Column<Table, f64> = crate::Column::new("w3_fq727n");
+///
+/// Type: `f64`
+pub const W3_FQ727N: crate::Column<W3Fq727n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ727N`](const@W3_FQ727N).
+pub enum W3Fq727n {}
+
+impl crate::ColumnSpec for W3Fq727n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq727n";
+}
 
 /// Number of measurements using WFC3 with fq727n filter
-pub const W3_FQ727N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq727n_n");
+///
+/// Type: `i32`
+pub const W3_FQ727N_N: crate::Column<W3Fq727nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ727N_N`](const@W3_FQ727N_N).
+pub enum W3Fq727nN {}
+
+impl crate::ColumnSpec for W3Fq727nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq727n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq727n filter
 ///
 /// Unit: mag
-pub const W3_FQ727N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq727n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ727N_SIGMA: crate::Column<W3Fq727nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ727N_SIGMA`](const@W3_FQ727N_SIGMA).
+pub enum W3Fq727nSigma {}
+
+impl crate::ColumnSpec for W3Fq727nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq727n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq750n filter
 ///
 /// Unit: mag
-pub const W3_FQ750N: crate::Column<Table, f64> = crate::Column::new("w3_fq750n");
+///
+/// Type: `f64`
+pub const W3_FQ750N: crate::Column<W3Fq750n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ750N`](const@W3_FQ750N).
+pub enum W3Fq750n {}
+
+impl crate::ColumnSpec for W3Fq750n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq750n";
+}
 
 /// Number of measurements using WFC3 with fq750n filter
-pub const W3_FQ750N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq750n_n");
+///
+/// Type: `i32`
+pub const W3_FQ750N_N: crate::Column<W3Fq750nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ750N_N`](const@W3_FQ750N_N).
+pub enum W3Fq750nN {}
+
+impl crate::ColumnSpec for W3Fq750nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq750n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq750n filter
 ///
 /// Unit: mag
-pub const W3_FQ750N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq750n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ750N_SIGMA: crate::Column<W3Fq750nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ750N_SIGMA`](const@W3_FQ750N_SIGMA).
+pub enum W3Fq750nSigma {}
+
+impl crate::ColumnSpec for W3Fq750nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq750n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq889n filter
 ///
 /// Unit: mag
-pub const W3_FQ889N: crate::Column<Table, f64> = crate::Column::new("w3_fq889n");
+///
+/// Type: `f64`
+pub const W3_FQ889N: crate::Column<W3Fq889n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ889N`](const@W3_FQ889N).
+pub enum W3Fq889n {}
+
+impl crate::ColumnSpec for W3Fq889n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq889n";
+}
 
 /// Number of measurements using WFC3 with fq889n filter
-pub const W3_FQ889N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq889n_n");
+///
+/// Type: `i32`
+pub const W3_FQ889N_N: crate::Column<W3Fq889nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ889N_N`](const@W3_FQ889N_N).
+pub enum W3Fq889nN {}
+
+impl crate::ColumnSpec for W3Fq889nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq889n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq889n filter
 ///
 /// Unit: mag
-pub const W3_FQ889N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq889n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ889N_SIGMA: crate::Column<W3Fq889nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ889N_SIGMA`](const@W3_FQ889N_SIGMA).
+pub enum W3Fq889nSigma {}
+
+impl crate::ColumnSpec for W3Fq889nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq889n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq906n filter
 ///
 /// Unit: mag
-pub const W3_FQ906N: crate::Column<Table, f64> = crate::Column::new("w3_fq906n");
+///
+/// Type: `f64`
+pub const W3_FQ906N: crate::Column<W3Fq906n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ906N`](const@W3_FQ906N).
+pub enum W3Fq906n {}
+
+impl crate::ColumnSpec for W3Fq906n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq906n";
+}
 
 /// Number of measurements using WFC3 with fq906n filter
-pub const W3_FQ906N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq906n_n");
+///
+/// Type: `i32`
+pub const W3_FQ906N_N: crate::Column<W3Fq906nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ906N_N`](const@W3_FQ906N_N).
+pub enum W3Fq906nN {}
+
+impl crate::ColumnSpec for W3Fq906nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq906n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq906n filter
 ///
 /// Unit: mag
-pub const W3_FQ906N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq906n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ906N_SIGMA: crate::Column<W3Fq906nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ906N_SIGMA`](const@W3_FQ906N_SIGMA).
+pub enum W3Fq906nSigma {}
+
+impl crate::ColumnSpec for W3Fq906nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq906n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq924n filter
 ///
 /// Unit: mag
-pub const W3_FQ924N: crate::Column<Table, f64> = crate::Column::new("w3_fq924n");
+///
+/// Type: `f64`
+pub const W3_FQ924N: crate::Column<W3Fq924n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ924N`](const@W3_FQ924N).
+pub enum W3Fq924n {}
+
+impl crate::ColumnSpec for W3Fq924n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq924n";
+}
 
 /// Number of measurements using WFC3 with fq924n filter
-pub const W3_FQ924N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq924n_n");
+///
+/// Type: `i32`
+pub const W3_FQ924N_N: crate::Column<W3Fq924nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ924N_N`](const@W3_FQ924N_N).
+pub enum W3Fq924nN {}
+
+impl crate::ColumnSpec for W3Fq924nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq924n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq924n filter
 ///
 /// Unit: mag
-pub const W3_FQ924N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq924n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ924N_SIGMA: crate::Column<W3Fq924nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ924N_SIGMA`](const@W3_FQ924N_SIGMA).
+pub enum W3Fq924nSigma {}
+
+impl crate::ColumnSpec for W3Fq924nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq924n_sigma";
+}
 
 /// Mean magnitude using WFC3 with fq937n filter
 ///
 /// Unit: mag
-pub const W3_FQ937N: crate::Column<Table, f64> = crate::Column::new("w3_fq937n");
+///
+/// Type: `f64`
+pub const W3_FQ937N: crate::Column<W3Fq937n> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ937N`](const@W3_FQ937N).
+pub enum W3Fq937n {}
+
+impl crate::ColumnSpec for W3Fq937n {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq937n";
+}
 
 /// Number of measurements using WFC3 with fq937n filter
-pub const W3_FQ937N_N: crate::Column<Table, i32> = crate::Column::new("w3_fq937n_n");
+///
+/// Type: `i32`
+pub const W3_FQ937N_N: crate::Column<W3Fq937nN> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ937N_N`](const@W3_FQ937N_N).
+pub enum W3Fq937nN {}
+
+impl crate::ColumnSpec for W3Fq937nN {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_fq937n_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with fq937n filter
 ///
 /// Unit: mag
-pub const W3_FQ937N_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_fq937n_sigma");
+///
+/// Type: `f64`
+pub const W3_FQ937N_SIGMA: crate::Column<W3Fq937nSigma> = crate::Column::new();
+
+/// Identifies the column [`W3_FQ937N_SIGMA`](const@W3_FQ937N_SIGMA).
+pub enum W3Fq937nSigma {}
+
+impl crate::ColumnSpec for W3Fq937nSigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_fq937n_sigma";
+}
 
 /// Mean magnitude using WFC3 with g102 filter
 ///
 /// Unit: mag
-pub const W3_G102: crate::Column<Table, f64> = crate::Column::new("w3_g102");
+///
+/// Type: `f64`
+pub const W3_G102: crate::Column<W3G102> = crate::Column::new();
+
+/// Identifies the column [`W3_G102`](const@W3_G102).
+pub enum W3G102 {}
+
+impl crate::ColumnSpec for W3G102 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_g102";
+}
 
 /// Number of measurements using WFC3 with g102 filter
-pub const W3_G102_N: crate::Column<Table, i32> = crate::Column::new("w3_g102_n");
+///
+/// Type: `i32`
+pub const W3_G102_N: crate::Column<W3G102N> = crate::Column::new();
+
+/// Identifies the column [`W3_G102_N`](const@W3_G102_N).
+pub enum W3G102N {}
+
+impl crate::ColumnSpec for W3G102N {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_g102_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with g102 filter
 ///
 /// Unit: mag
-pub const W3_G102_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_g102_sigma");
+///
+/// Type: `f64`
+pub const W3_G102_SIGMA: crate::Column<W3G102Sigma> = crate::Column::new();
+
+/// Identifies the column [`W3_G102_SIGMA`](const@W3_G102_SIGMA).
+pub enum W3G102Sigma {}
+
+impl crate::ColumnSpec for W3G102Sigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_g102_sigma";
+}
 
 /// Mean magnitude using WFC3 with g141 filter
 ///
 /// Unit: mag
-pub const W3_G141: crate::Column<Table, f64> = crate::Column::new("w3_g141");
+///
+/// Type: `f64`
+pub const W3_G141: crate::Column<W3G141> = crate::Column::new();
+
+/// Identifies the column [`W3_G141`](const@W3_G141).
+pub enum W3G141 {}
+
+impl crate::ColumnSpec for W3G141 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_g141";
+}
 
 /// Number of measurements using WFC3 with g141 filter
-pub const W3_G141_N: crate::Column<Table, i32> = crate::Column::new("w3_g141_n");
+///
+/// Type: `i32`
+pub const W3_G141_N: crate::Column<W3G141N> = crate::Column::new();
+
+/// Identifies the column [`W3_G141_N`](const@W3_G141_N).
+pub enum W3G141N {}
+
+impl crate::ColumnSpec for W3G141N {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_g141_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with g141 filter
 ///
 /// Unit: mag
-pub const W3_G141_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_g141_sigma");
+///
+/// Type: `f64`
+pub const W3_G141_SIGMA: crate::Column<W3G141Sigma> = crate::Column::new();
+
+/// Identifies the column [`W3_G141_SIGMA`](const@W3_G141_SIGMA).
+pub enum W3G141Sigma {}
+
+impl crate::ColumnSpec for W3G141Sigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_g141_sigma";
+}
 
 /// Mean magnitude using WFC3 with g280 filter
 ///
 /// Unit: mag
-pub const W3_G280: crate::Column<Table, f64> = crate::Column::new("w3_g280");
+///
+/// Type: `f64`
+pub const W3_G280: crate::Column<W3G280> = crate::Column::new();
+
+/// Identifies the column [`W3_G280`](const@W3_G280).
+pub enum W3G280 {}
+
+impl crate::ColumnSpec for W3G280 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_g280";
+}
 
 /// Number of measurements using WFC3 with g280 filter
-pub const W3_G280_N: crate::Column<Table, i32> = crate::Column::new("w3_g280_n");
+///
+/// Type: `i32`
+pub const W3_G280_N: crate::Column<W3G280N> = crate::Column::new();
+
+/// Identifies the column [`W3_G280_N`](const@W3_G280_N).
+pub enum W3G280N {}
+
+impl crate::ColumnSpec for W3G280N {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "w3_g280_n";
+}
 
 /// Standard deviation around mean magnitude using WFC3 with g280 filter
 ///
 /// Unit: mag
-pub const W3_G280_SIGMA: crate::Column<Table, f64> = crate::Column::new("w3_g280_sigma");
+///
+/// Type: `f64`
+pub const W3_G280_SIGMA: crate::Column<W3G280Sigma> = crate::Column::new();
+
+/// Identifies the column [`W3_G280_SIGMA`](const@W3_G280_SIGMA).
+pub enum W3G280Sigma {}
+
+impl crate::ColumnSpec for W3G280Sigma {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "w3_g280_sigma";
+}
 
 /// X coordinate of object position on unit celestial sphere
-pub const X: crate::Column<Table, f64> = crate::Column::new("x");
+///
+/// Type: `f64`
+pub const X: crate::Column<X> = crate::Column::new();
+
+/// Identifies the column [`X`](const@X).
+pub enum X {}
+
+impl crate::ColumnSpec for X {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "x";
+}
 
 /// Y coordinate of object position on unit celestial sphere
-pub const Y: crate::Column<Table, f64> = crate::Column::new("y");
+///
+/// Type: `f64`
+pub const Y: crate::Column<Y> = crate::Column::new();
+
+/// Identifies the column [`Y`](const@Y).
+pub enum Y {}
+
+impl crate::ColumnSpec for Y {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "y";
+}
 
 /// Z coordinate of object position on unit celestial sphere
-pub const Z: crate::Column<Table, f64> = crate::Column::new("z");
+///
+/// Type: `f64`
+pub const Z: crate::Column<Z> = crate::Column::new();
+
+/// Identifies the column [`Z`](const@Z).
+pub enum Z {}
+
+impl crate::ColumnSpec for Z {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "z";
+}

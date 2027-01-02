@@ -17,50 +17,167 @@ pub fn query() -> crate::Query<Table> {
 /// Half peak-to-peak amplitude in the G band of the best frequency
 ///
 /// Unit: mag
-pub const AMPLITUDE_G_FREQ1: crate::Column<Table, f32> = crate::Column::new("amplitude_g_freq1");
+///
+/// Type: `f32`
+pub const AMPLITUDE_G_FREQ1: crate::Column<AmplitudeGFreq1> = crate::Column::new();
+
+/// Identifies the column [`AMPLITUDE_G_FREQ1`](const@AMPLITUDE_G_FREQ1).
+pub enum AmplitudeGFreq1 {}
+
+impl crate::ColumnSpec for AmplitudeGFreq1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "amplitude_g_freq1";
+}
 
 /// Half peak-to-peak amplitude in the G band of the second harmonic of the best frequency
 ///
 /// Unit: mag
-pub const AMPLITUDE_G_FREQ1_HARM2: crate::Column<Table, f32> =
-    crate::Column::new("amplitude_g_freq1_harm2");
+///
+/// Type: `f32`
+pub const AMPLITUDE_G_FREQ1_HARM2: crate::Column<AmplitudeGFreq1Harm2> = crate::Column::new();
+
+/// Identifies the column [`AMPLITUDE_G_FREQ1_HARM2`](const@AMPLITUDE_G_FREQ1_HARM2).
+pub enum AmplitudeGFreq1Harm2 {}
+
+impl crate::ColumnSpec for AmplitudeGFreq1Harm2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "amplitude_g_freq1_harm2";
+}
 
 /// Half peak-to-peak amplitude in the G band of the third harmonic of the best frequency
 ///
 /// Unit: mag
-pub const AMPLITUDE_G_FREQ1_HARM3: crate::Column<Table, f32> =
-    crate::Column::new("amplitude_g_freq1_harm3");
+///
+/// Type: `f32`
+pub const AMPLITUDE_G_FREQ1_HARM3: crate::Column<AmplitudeGFreq1Harm3> = crate::Column::new();
+
+/// Identifies the column [`AMPLITUDE_G_FREQ1_HARM3`](const@AMPLITUDE_G_FREQ1_HARM3).
+pub enum AmplitudeGFreq1Harm3 {}
+
+impl crate::ColumnSpec for AmplitudeGFreq1Harm3 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "amplitude_g_freq1_harm3";
+}
 
 /// False alarm probability corresponding to the best frequency
-pub const FAP_G_FREQ1: crate::Column<Table, f32> = crate::Column::new("fap_g_freq1");
+///
+/// Type: `f32`
+pub const FAP_G_FREQ1: crate::Column<FapGFreq1> = crate::Column::new();
+
+/// Identifies the column [`FAP_G_FREQ1`](const@FAP_G_FREQ1).
+pub enum FapGFreq1 {}
+
+impl crate::ColumnSpec for FapGFreq1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fap_g_freq1";
+}
 
 /// Best frequency
 ///
 /// Unit: d\*\*-1
-pub const FREQUENCY1: crate::Column<Table, f64> = crate::Column::new("frequency1");
+///
+/// Type: `f64`
+pub const FREQUENCY1: crate::Column<Frequency1> = crate::Column::new();
+
+/// Identifies the column [`FREQUENCY1`](const@FREQUENCY1).
+pub enum Frequency1 {}
+
+impl crate::ColumnSpec for Frequency1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "frequency1";
+}
 
 /// Number of significant harmonics of the best frequency
-pub const NUM_HARMONICS: crate::Column<Table, i16> = crate::Column::new("num_harmonics");
+///
+/// Type: `i16`
+pub const NUM_HARMONICS: crate::Column<NumHarmonics> = crate::Column::new();
+
+/// Identifies the column [`NUM_HARMONICS`](const@NUM_HARMONICS).
+pub enum NumHarmonics {}
+
+impl crate::ColumnSpec for NumHarmonics {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_harmonics";
+}
 
 /// Phase of the oscillation in the G band corresponding to best frequency
 ///
 /// Unit: rad
-pub const PHASE_G_FREQ1: crate::Column<Table, f32> = crate::Column::new("phase_g_freq1");
+///
+/// Type: `f32`
+pub const PHASE_G_FREQ1: crate::Column<PhaseGFreq1> = crate::Column::new();
+
+/// Identifies the column [`PHASE_G_FREQ1`](const@PHASE_G_FREQ1).
+pub enum PhaseGFreq1 {}
+
+impl crate::ColumnSpec for PhaseGFreq1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phase_g_freq1";
+}
 
 /// Phase of the oscillation in the G band corresponding to the second harmonic of the best frequency
 ///
 /// Unit: rad
-pub const PHASE_G_FREQ1_HARM2: crate::Column<Table, f32> =
-    crate::Column::new("phase_g_freq1_harm2");
+///
+/// Type: `f32`
+pub const PHASE_G_FREQ1_HARM2: crate::Column<PhaseGFreq1Harm2> = crate::Column::new();
+
+/// Identifies the column [`PHASE_G_FREQ1_HARM2`](const@PHASE_G_FREQ1_HARM2).
+pub enum PhaseGFreq1Harm2 {}
+
+impl crate::ColumnSpec for PhaseGFreq1Harm2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phase_g_freq1_harm2";
+}
 
 /// Phase of the oscillation in the G band corresponding to the third harmonic of the best frequency
 ///
 /// Unit: rad
-pub const PHASE_G_FREQ1_HARM3: crate::Column<Table, f32> =
-    crate::Column::new("phase_g_freq1_harm3");
+///
+/// Type: `f32`
+pub const PHASE_G_FREQ1_HARM3: crate::Column<PhaseGFreq1Harm3> = crate::Column::new();
+
+/// Identifies the column [`PHASE_G_FREQ1_HARM3`](const@PHASE_G_FREQ1_HARM3).
+pub enum PhaseGFreq1Harm3 {}
+
+impl crate::ColumnSpec for PhaseGFreq1Harm3 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "phase_g_freq1_harm3";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

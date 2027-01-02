@@ -23,8 +23,29 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Original External Catalogue source identifier
-pub const ORIGINAL_EXT_SOURCE_ID: crate::Column<Table, String> =
-    crate::Column::new("original_ext_source_id");
+///
+/// Type: `String`
+pub const ORIGINAL_EXT_SOURCE_ID: crate::Column<OriginalExtSourceId> = crate::Column::new();
+
+/// Identifies the column [`ORIGINAL_EXT_SOURCE_ID`](const@ORIGINAL_EXT_SOURCE_ID).
+pub enum OriginalExtSourceId {}
+
+impl crate::ColumnSpec for OriginalExtSourceId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "original_ext_source_id";
+}
 
 /// External Catalogue source identifier
-pub const RAVEDR6_OID: crate::Column<Table, i32> = crate::Column::new("ravedr6_oid");
+///
+/// Type: `i32`
+pub const RAVEDR6_OID: crate::Column<Ravedr6Oid> = crate::Column::new();
+
+/// Identifies the column [`RAVEDR6_OID`](const@RAVEDR6_OID).
+pub enum Ravedr6Oid {}
+
+impl crate::ColumnSpec for Ravedr6Oid {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "ravedr6_oid";
+}

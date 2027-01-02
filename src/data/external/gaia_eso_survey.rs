@@ -17,195 +17,657 @@ pub fn query() -> crate::Query<Table> {
 /// Aluminium Abundance
 ///
 /// Unit: dex
-pub const AL1: crate::Column<Table, f32> = crate::Column::new("al1");
+///
+/// Type: `f32`
+pub const AL1: crate::Column<Al1> = crate::Column::new();
+
+/// Identifies the column [`AL1`](const@AL1).
+pub enum Al1 {}
+
+impl crate::ColumnSpec for Al1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "al1";
+}
 
 /// Ionized Barium Abundance
 ///
 /// Unit: dex
-pub const BA2: crate::Column<Table, f32> = crate::Column::new("ba2");
+///
+/// Type: `f32`
+pub const BA2: crate::Column<Ba2> = crate::Column::new();
+
+/// Identifies the column [`BA2`](const@BA2).
+pub enum Ba2 {}
+
+impl crate::ColumnSpec for Ba2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ba2";
+}
 
 /// Calcium Abundance
 ///
 /// Unit: dex
-pub const CA1: crate::Column<Table, f32> = crate::Column::new("ca1");
+///
+/// Type: `f32`
+pub const CA1: crate::Column<Ca1> = crate::Column::new();
+
+/// Identifies the column [`CA1`](const@CA1).
+pub enum Ca1 {}
+
+impl crate::ColumnSpec for Ca1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ca1";
+}
 
 /// Declination
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Coordinate epoch
 ///
 /// Unit: year
-pub const EPOCH: crate::Column<Table, f64> = crate::Column::new("epoch");
+///
+/// Type: `f64`
+pub const EPOCH: crate::Column<Epoch> = crate::Column::new();
+
+/// Identifies the column [`EPOCH`](const@EPOCH).
+pub enum Epoch {}
+
+impl crate::ColumnSpec for Epoch {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "epoch";
+}
 
 /// Ionized Europium Abundance
 ///
 /// Unit: dex
-pub const EU2: crate::Column<Table, f32> = crate::Column::new("eu2");
+///
+/// Type: `f32`
+pub const EU2: crate::Column<Eu2> = crate::Column::new();
+
+/// Identifies the column [`EU2`](const@EU2).
+pub enum Eu2 {}
+
+impl crate::ColumnSpec for Eu2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "eu2";
+}
 
 /// LI(6708A) equivalent width
 ///
 /// Unit: Angstrom
-pub const EW_LI: crate::Column<Table, f32> = crate::Column::new("ew_li");
+///
+/// Type: `f32`
+pub const EW_LI: crate::Column<EwLi> = crate::Column::new();
+
+/// Identifies the column [`EW_LI`](const@EW_LI).
+pub enum EwLi {}
+
+impl crate::ColumnSpec for EwLi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ew_li";
+}
 
 /// Error on ALI
 ///
 /// Unit: dex
-pub const E_AL1: crate::Column<Table, f32> = crate::Column::new("e_al1");
+///
+/// Type: `f32`
+pub const E_AL1: crate::Column<EAl1> = crate::Column::new();
+
+/// Identifies the column [`E_AL1`](const@E_AL1).
+pub enum EAl1 {}
+
+impl crate::ColumnSpec for EAl1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_al1";
+}
 
 /// Error on BA2
 ///
 /// Unit: dex
-pub const E_BA2: crate::Column<Table, f32> = crate::Column::new("e_ba2");
+///
+/// Type: `f32`
+pub const E_BA2: crate::Column<EBa2> = crate::Column::new();
+
+/// Identifies the column [`E_BA2`](const@E_BA2).
+pub enum EBa2 {}
+
+impl crate::ColumnSpec for EBa2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_ba2";
+}
 
 /// Error on CA1
 ///
 /// Unit: dex
-pub const E_CA1: crate::Column<Table, f32> = crate::Column::new("e_ca1");
+///
+/// Type: `f32`
+pub const E_CA1: crate::Column<ECa1> = crate::Column::new();
+
+/// Identifies the column [`E_CA1`](const@E_CA1).
+pub enum ECa1 {}
+
+impl crate::ColumnSpec for ECa1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_ca1";
+}
 
 /// Error on EU2
 ///
 /// Unit: dex
-pub const E_EU2: crate::Column<Table, f32> = crate::Column::new("e_eu2");
+///
+/// Type: `f32`
+pub const E_EU2: crate::Column<EEu2> = crate::Column::new();
+
+/// Identifies the column [`E_EU2`](const@E_EU2).
+pub enum EEu2 {}
+
+impl crate::ColumnSpec for EEu2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_eu2";
+}
 
 /// Error on EW_LI
 ///
 /// Unit: Angstrom
-pub const E_EW_LI: crate::Column<Table, f32> = crate::Column::new("e_ew_li");
+///
+/// Type: `f32`
+pub const E_EW_LI: crate::Column<EEwLi> = crate::Column::new();
+
+/// Identifies the column [`E_EW_LI`](const@E_EW_LI).
+pub enum EEwLi {}
+
+impl crate::ColumnSpec for EEwLi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_ew_li";
+}
 
 /// Error on FEH
 ///
 /// Unit: dex
-pub const E_FEH: crate::Column<Table, f32> = crate::Column::new("e_feh");
+///
+/// Type: `f32`
+pub const E_FEH: crate::Column<EFeh> = crate::Column::new();
+
+/// Identifies the column [`E_FEH`](const@E_FEH).
+pub enum EFeh {}
+
+impl crate::ColumnSpec for EFeh {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_feh";
+}
 
 /// Error on LI1
 ///
 /// Unit: dex
-pub const E_LI1: crate::Column<Table, f32> = crate::Column::new("e_li1");
+///
+/// Type: `f32`
+pub const E_LI1: crate::Column<ELi1> = crate::Column::new();
+
+/// Identifies the column [`E_LI1`](const@E_LI1).
+pub enum ELi1 {}
+
+impl crate::ColumnSpec for ELi1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_li1";
+}
 
 /// Error on LOGG
 ///
 /// Unit: log(cm/s\*\*2)
-pub const E_LOGG: crate::Column<Table, f32> = crate::Column::new("e_logg");
+///
+/// Type: `f32`
+pub const E_LOGG: crate::Column<ELogg> = crate::Column::new();
+
+/// Identifies the column [`E_LOGG`](const@E_LOGG).
+pub enum ELogg {}
+
+impl crate::ColumnSpec for ELogg {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_logg";
+}
 
 /// Error on MG1
 ///
 /// Unit: dex
-pub const E_MG1: crate::Column<Table, f32> = crate::Column::new("e_mg1");
+///
+/// Type: `f32`
+pub const E_MG1: crate::Column<EMg1> = crate::Column::new();
+
+/// Identifies the column [`E_MG1`](const@E_MG1).
+pub enum EMg1 {}
+
+impl crate::ColumnSpec for EMg1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_mg1";
+}
 
 /// Error on NI1
 ///
 /// Unit: dex
-pub const E_NI1: crate::Column<Table, f32> = crate::Column::new("e_ni1");
+///
+/// Type: `f32`
+pub const E_NI1: crate::Column<ENi1> = crate::Column::new();
+
+/// Identifies the column [`E_NI1`](const@E_NI1).
+pub enum ENi1 {}
+
+impl crate::ColumnSpec for ENi1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_ni1";
+}
 
 /// Error O1
 ///
 /// Unit: dex
-pub const E_O1: crate::Column<Table, f32> = crate::Column::new("e_o1");
+///
+/// Type: `f32`
+pub const E_O1: crate::Column<EO1> = crate::Column::new();
+
+/// Identifies the column [`E_O1`](const@E_O1).
+pub enum EO1 {}
+
+impl crate::ColumnSpec for EO1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_o1";
+}
 
 /// Error on SI1
 ///
 /// Unit: dex
-pub const E_SI1: crate::Column<Table, f32> = crate::Column::new("e_si1");
+///
+/// Type: `f32`
+pub const E_SI1: crate::Column<ESi1> = crate::Column::new();
+
+/// Identifies the column [`E_SI1`](const@E_SI1).
+pub enum ESi1 {}
+
+impl crate::ColumnSpec for ESi1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_si1";
+}
 
 /// Error on TEFF
 ///
 /// Unit: K
-pub const E_TEFF: crate::Column<Table, f32> = crate::Column::new("e_teff");
+///
+/// Type: `f32`
+pub const E_TEFF: crate::Column<ETeff> = crate::Column::new();
+
+/// Identifies the column [`E_TEFF`](const@E_TEFF).
+pub enum ETeff {}
+
+impl crate::ColumnSpec for ETeff {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_teff";
+}
 
 /// Error on TI1
 ///
 /// Unit: dex
-pub const E_TI1: crate::Column<Table, f32> = crate::Column::new("e_ti1");
+///
+/// Type: `f32`
+pub const E_TI1: crate::Column<ETi1> = crate::Column::new();
+
+/// Identifies the column [`E_TI1`](const@E_TI1).
+pub enum ETi1 {}
+
+impl crate::ColumnSpec for ETi1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_ti1";
+}
 
 /// Error on VRAD
 ///
 /// Unit: km s-1
-pub const E_VRAD: crate::Column<Table, f32> = crate::Column::new("e_vrad");
+///
+/// Type: `f32`
+pub const E_VRAD: crate::Column<EVrad> = crate::Column::new();
+
+/// Identifies the column [`E_VRAD`](const@E_VRAD).
+pub enum EVrad {}
+
+impl crate::ColumnSpec for EVrad {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_vrad";
+}
 
 /// Error on VSINI
 ///
 /// Unit: km s-1
-pub const E_VSINI: crate::Column<Table, f32> = crate::Column::new("e_vsini");
+///
+/// Type: `f32`
+pub const E_VSINI: crate::Column<EVsini> = crate::Column::new();
+
+/// Identifies the column [`E_VSINI`](const@E_VSINI).
+pub enum EVsini {}
+
+impl crate::ColumnSpec for EVsini {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_vsini";
+}
 
 /// Metallicity from Fe lines
 ///
 /// Unit: dex
-pub const FEH: crate::Column<Table, f32> = crate::Column::new("feh");
+///
+/// Type: `f32`
+pub const FEH: crate::Column<Feh> = crate::Column::new();
+
+/// Identifies the column [`FEH`](const@FEH).
+pub enum Feh {}
+
+impl crate::ColumnSpec for Feh {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "feh";
+}
 
 /// GES field name
-pub const GES_FLD: crate::Column<Table, String> = crate::Column::new("ges_fld");
+///
+/// Type: `String`
+pub const GES_FLD: crate::Column<GesFld> = crate::Column::new();
+
+/// Identifies the column [`GES_FLD`](const@GES_FLD).
+pub enum GesFld {}
+
+impl crate::ColumnSpec for GesFld {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "ges_fld";
+}
 
 /// GES Classification System of Target Programmes
-pub const GES_TYPE: crate::Column<Table, String> = crate::Column::new("ges_type");
+///
+/// Type: `String`
+pub const GES_TYPE: crate::Column<GesType> = crate::Column::new();
+
+/// Identifies the column [`GES_TYPE`](const@GES_TYPE).
+pub enum GesType {}
+
+impl crate::ColumnSpec for GesType {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "ges_type";
+}
 
 /// Neutral Lithium Abundance
 ///
 /// Unit: dex
-pub const LI1: crate::Column<Table, f32> = crate::Column::new("li1");
+///
+/// Type: `f32`
+pub const LI1: crate::Column<Li1> = crate::Column::new();
+
+/// Identifies the column [`LI1`](const@LI1).
+pub enum Li1 {}
+
+impl crate::ColumnSpec for Li1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "li1";
+}
 
 /// Flag on EW_LI (0 = detection, 1 = lower limit)
-pub const LIM_EW_LI: crate::Column<Table, i16> = crate::Column::new("lim_ew_li");
+///
+/// Type: `i16`
+pub const LIM_EW_LI: crate::Column<LimEwLi> = crate::Column::new();
+
+/// Identifies the column [`LIM_EW_LI`](const@LIM_EW_LI).
+pub enum LimEwLi {}
+
+impl crate::ColumnSpec for LimEwLi {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "lim_ew_li";
+}
 
 /// Flag on LI Measurement type (0 = detection, 1 = lower limit)
-pub const LIM_LI1: crate::Column<Table, i16> = crate::Column::new("lim_li1");
+///
+/// Type: `i16`
+pub const LIM_LI1: crate::Column<LimLi1> = crate::Column::new();
+
+/// Identifies the column [`LIM_LI1`](const@LIM_LI1).
+pub enum LimLi1 {}
+
+impl crate::ColumnSpec for LimLi1 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "lim_li1";
+}
 
 /// Flag on VSINI (0 = detection, 1 = lower limit)
-pub const LIM_VSINI: crate::Column<Table, i16> = crate::Column::new("lim_vsini");
+///
+/// Type: `i16`
+pub const LIM_VSINI: crate::Column<LimVsini> = crate::Column::new();
+
+/// Identifies the column [`LIM_VSINI`](const@LIM_VSINI).
+pub enum LimVsini {}
+
+impl crate::ColumnSpec for LimVsini {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "lim_vsini";
+}
 
 /// Log Surface Gravity (gravity in cm/s\*\*2)
 ///
 /// Unit: log(cm/s\*\*2)
-pub const LOGG: crate::Column<Table, f32> = crate::Column::new("logg");
+///
+/// Type: `f32`
+pub const LOGG: crate::Column<Logg> = crate::Column::new();
+
+/// Identifies the column [`LOGG`](const@LOGG).
+pub enum Logg {}
+
+impl crate::ColumnSpec for Logg {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg";
+}
 
 /// Magnesium Abundance
 ///
 /// Unit: dex
-pub const MG1: crate::Column<Table, f32> = crate::Column::new("mg1");
+///
+/// Type: `f32`
+pub const MG1: crate::Column<Mg1> = crate::Column::new();
+
+/// Identifies the column [`MG1`](const@MG1).
+pub enum Mg1 {}
+
+impl crate::ColumnSpec for Mg1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mg1";
+}
 
 /// Nitrogen Abundance
 ///
 /// Unit: dex
-pub const NI1: crate::Column<Table, f32> = crate::Column::new("ni1");
+///
+/// Type: `f32`
+pub const NI1: crate::Column<Ni1> = crate::Column::new();
+
+/// Identifies the column [`NI1`](const@NI1).
+pub enum Ni1 {}
+
+impl crate::ColumnSpec for Ni1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ni1";
+}
 
 /// Oxgen Abundance
 ///
 /// Unit: dex
-pub const O1: crate::Column<Table, f32> = crate::Column::new("o1");
+///
+/// Type: `f32`
+pub const O1: crate::Column<O1> = crate::Column::new();
+
+/// Identifies the column [`O1`](const@O1).
+pub enum O1 {}
+
+impl crate::ColumnSpec for O1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "o1";
+}
 
 /// GES object name from coordinates
-pub const OBJECT: crate::Column<Table, String> = crate::Column::new("object");
+///
+/// Type: `String`
+pub const OBJECT: crate::Column<Object> = crate::Column::new();
+
+/// Identifies the column [`OBJECT`](const@OBJECT).
+pub enum Object {}
+
+impl crate::ColumnSpec for Object {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "object";
+}
 
 /// Right Ascension
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Simplified Flags
-pub const SFLAGS: crate::Column<Table, String> = crate::Column::new("sflags");
+///
+/// Type: `String`
+pub const SFLAGS: crate::Column<Sflags> = crate::Column::new();
+
+/// Identifies the column [`SFLAGS`](const@SFLAGS).
+pub enum Sflags {}
+
+impl crate::ColumnSpec for Sflags {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "sflags";
+}
 
 /// Silicon Abundance
 ///
 /// Unit: dex
-pub const SI1: crate::Column<Table, f32> = crate::Column::new("si1");
+///
+/// Type: `f32`
+pub const SI1: crate::Column<Si1> = crate::Column::new();
+
+/// Identifies the column [`SI1`](const@SI1).
+pub enum Si1 {}
+
+impl crate::ColumnSpec for Si1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "si1";
+}
 
 /// Effective Temperature
 ///
 /// Unit: K
-pub const TEFF: crate::Column<Table, f32> = crate::Column::new("teff");
+///
+/// Type: `f32`
+pub const TEFF: crate::Column<Teff> = crate::Column::new();
+
+/// Identifies the column [`TEFF`](const@TEFF).
+pub enum Teff {}
+
+impl crate::ColumnSpec for Teff {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "teff";
+}
 
 /// Titanium Abundance
 ///
 /// Unit: dex
-pub const TI1: crate::Column<Table, f32> = crate::Column::new("ti1");
+///
+/// Type: `f32`
+pub const TI1: crate::Column<Ti1> = crate::Column::new();
+
+/// Identifies the column [`TI1`](const@TI1).
+pub enum Ti1 {}
+
+impl crate::ColumnSpec for Ti1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ti1";
+}
 
 /// Radial Velocity
 ///
 /// Unit: km s-1
-pub const VRAD: crate::Column<Table, f32> = crate::Column::new("vrad");
+///
+/// Type: `f32`
+pub const VRAD: crate::Column<Vrad> = crate::Column::new();
+
+/// Identifies the column [`VRAD`](const@VRAD).
+pub enum Vrad {}
+
+impl crate::ColumnSpec for Vrad {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vrad";
+}
 
 /// Rotational broadening
 ///
 /// Unit: km s-1
-pub const VSINI: crate::Column<Table, f32> = crate::Column::new("vsini");
+///
+/// Type: `f32`
+pub const VSINI: crate::Column<Vsini> = crate::Column::new();
+
+/// Identifies the column [`VSINI`](const@VSINI).
+pub enum Vsini {}
+
+impl crate::ColumnSpec for Vsini {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vsini";
+}

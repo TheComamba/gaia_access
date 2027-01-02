@@ -17,20 +17,85 @@ pub fn query() -> crate::Query<Table> {
 /// Angular distance between a Gaia source and its nearest neighbour in the External Catalogue
 ///
 /// Unit: arcsec
-pub const ANGULAR_DISTANCE: crate::Column<Table, f64> = crate::Column::new("angular_distance");
+///
+/// Type: `f64`
+pub const ANGULAR_DISTANCE: crate::Column<AngularDistance> = crate::Column::new();
+
+/// Identifies the column [`ANGULAR_DISTANCE`](const@ANGULAR_DISTANCE).
+pub enum AngularDistance {}
+
+impl crate::ColumnSpec for AngularDistance {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "angular_distance";
+}
 
 /// The unique source identifier in the original External catalogue.
-pub const ORIGINAL_EXT_SOURCE_ID: crate::Column<Table, String> =
-    crate::Column::new("original_ext_source_id");
+///
+/// Type: `String`
+pub const ORIGINAL_EXT_SOURCE_ID: crate::Column<OriginalExtSourceId> = crate::Column::new();
+
+/// Identifies the column [`ORIGINAL_EXT_SOURCE_ID`](const@ORIGINAL_EXT_SOURCE_ID).
+pub enum OriginalExtSourceId {}
+
+impl crate::ColumnSpec for OriginalExtSourceId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "original_ext_source_id";
+}
 
 /// This flag is set to 0 if Gaia proper motions were not available and were thus not used in the XMatch. This flag is set to 1 if Gaia proper motions were available and were thus used in the XMatch (for the First Gaia release the TGASS sub-sample.
-pub const PROPER_MOTION_FLAG: crate::Column<Table, i16> = crate::Column::new("proper_motion_flag");
+///
+/// Type: `i16`
+pub const PROPER_MOTION_FLAG: crate::Column<ProperMotionFlag> = crate::Column::new();
+
+/// Identifies the column [`PROPER_MOTION_FLAG`](const@PROPER_MOTION_FLAG).
+pub enum ProperMotionFlag {}
+
+impl crate::ColumnSpec for ProperMotionFlag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "proper_motion_flag";
+}
 
 /// Score of a given neighbour. For the first Gaia release the score will be a likelihood ratio based on geometric distance and local density of the external catalogue: the higher the score, the most probable the match is.
-pub const SCORE: crate::Column<Table, f64> = crate::Column::new("score");
+///
+/// Type: `f64`
+pub const SCORE: crate::Column<Score> = crate::Column::new();
+
+/// Identifies the column [`SCORE`](const@SCORE).
+pub enum Score {}
+
+impl crate::ColumnSpec for Score {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "score";
+}
 
 /// The additional numeric unique source identifier of the External catalogue, increasing with Declination.
-pub const SDSSDR9_OID: crate::Column<Table, i64> = crate::Column::new("sdssdr9_oid");
+///
+/// Type: `i64`
+pub const SDSSDR9_OID: crate::Column<Sdssdr9Oid> = crate::Column::new();
+
+/// Identifies the column [`SDSSDR9_OID`](const@SDSSDR9_OID).
+pub enum Sdssdr9Oid {}
+
+impl crate::ColumnSpec for Sdssdr9Oid {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "sdssdr9_oid";
+}
 
 /// Unique identifier of the Gaia source, the attribute corresponds to GaiaSource.sourceId
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

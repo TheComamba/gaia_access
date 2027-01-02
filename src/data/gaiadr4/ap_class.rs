@@ -15,117 +15,466 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Class label from DSC based on the probabilities of both the Specmod and Allosmod classifiers
-pub const CLASSLABEL_DSC_JOINT: crate::Column<Table, String> =
-    crate::Column::new("classlabel_dsc_joint");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC_JOINT: crate::Column<ClasslabelDscJoint> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC_JOINT`](const@CLASSLABEL_DSC_JOINT).
+pub enum ClasslabelDscJoint {}
+
+impl crate::ColumnSpec for ClasslabelDscJoint {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc_joint";
+}
 
 /// Class assigned by OA in the neuron that represents the source
-pub const CLASSLABEL_OA: crate::Column<Table, String> = crate::Column::new("classlabel_oa");
+///
+/// Type: `String`
+pub const CLASSLABEL_OA: crate::Column<ClasslabelOa> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_OA`](const@CLASSLABEL_OA).
+pub enum ClasslabelOa {}
+
+impl crate::ColumnSpec for ClasslabelOa {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_oa";
+}
 
 /// Class assigned by UCA in the neuron that represents the source
-pub const CLASSLABEL_UCA: crate::Column<Table, String> = crate::Column::new("classlabel_uca");
+///
+/// Type: `String`
+pub const CLASSLABEL_UCA: crate::Column<ClasslabelUca> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_UCA`](const@CLASSLABEL_UCA).
+pub enum ClasslabelUca {}
+
+impl crate::ColumnSpec for ClasslabelUca {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_uca";
+}
 
 /// Probability from DSC-Allosmod of being a galaxy using photometry and astrometry
-pub const CLASSPROB_DSC_ALLOSMOD_GALAXY: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_allosmod_galaxy");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_ALLOSMOD_GALAXY: crate::Column<ClassprobDscAllosmodGalaxy> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_ALLOSMOD_GALAXY`](const@CLASSPROB_DSC_ALLOSMOD_GALAXY).
+pub enum ClassprobDscAllosmodGalaxy {}
+
+impl crate::ColumnSpec for ClassprobDscAllosmodGalaxy {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_allosmod_galaxy";
+}
 
 /// Probability from DSC-Allosmod of being a quasar using photometry and astrometry
-pub const CLASSPROB_DSC_ALLOSMOD_QUASAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_allosmod_quasar");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_ALLOSMOD_QUASAR: crate::Column<ClassprobDscAllosmodQuasar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_ALLOSMOD_QUASAR`](const@CLASSPROB_DSC_ALLOSMOD_QUASAR).
+pub enum ClassprobDscAllosmodQuasar {}
+
+impl crate::ColumnSpec for ClassprobDscAllosmodQuasar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_allosmod_quasar";
+}
 
 /// Probability from DSC-Allosmod of being a star using photometry and astrometry
-pub const CLASSPROB_DSC_ALLOSMOD_STAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_allosmod_star");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_ALLOSMOD_STAR: crate::Column<ClassprobDscAllosmodStar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_ALLOSMOD_STAR`](const@CLASSPROB_DSC_ALLOSMOD_STAR).
+pub enum ClassprobDscAllosmodStar {}
+
+impl crate::ColumnSpec for ClassprobDscAllosmodStar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_allosmod_star";
+}
 
 /// Probability from DSC-CombmodAlpha of being a galaxy using BP/RP spectra, photometry, and astrometry
-pub const CLASSPROB_DSC_COMBMODALPHA_GALAXY: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmodalpha_galaxy");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMODALPHA_GALAXY: crate::Column<ClassprobDscCombmodalphaGalaxy> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMODALPHA_GALAXY`](const@CLASSPROB_DSC_COMBMODALPHA_GALAXY).
+pub enum ClassprobDscCombmodalphaGalaxy {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodalphaGalaxy {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmodalpha_galaxy";
+}
 
 /// Probability from DSC-CombmodAlpha of being a quasar using BP/RP spectra, photometry, and astrometry
-pub const CLASSPROB_DSC_COMBMODALPHA_QUASAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmodalpha_quasar");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMODALPHA_QUASAR: crate::Column<ClassprobDscCombmodalphaQuasar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMODALPHA_QUASAR`](const@CLASSPROB_DSC_COMBMODALPHA_QUASAR).
+pub enum ClassprobDscCombmodalphaQuasar {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodalphaQuasar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmodalpha_quasar";
+}
 
 /// Probability from DSC-CombmodAlpha of being a star using BP/RP spectra, photometry, and astrometry
-pub const CLASSPROB_DSC_COMBMODALPHA_STAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmodalpha_star");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMODALPHA_STAR: crate::Column<ClassprobDscCombmodalphaStar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMODALPHA_STAR`](const@CLASSPROB_DSC_COMBMODALPHA_STAR).
+pub enum ClassprobDscCombmodalphaStar {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodalphaStar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmodalpha_star";
+}
 
 /// Probability from DSC-CombmodSupp of being a galaxy using BP/RP spectra, photometry, and astrometry
-pub const CLASSPROB_DSC_COMBMODSUPP_GALAXY: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmodsupp_galaxy");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMODSUPP_GALAXY: crate::Column<ClassprobDscCombmodsuppGalaxy> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMODSUPP_GALAXY`](const@CLASSPROB_DSC_COMBMODSUPP_GALAXY).
+pub enum ClassprobDscCombmodsuppGalaxy {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodsuppGalaxy {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmodsupp_galaxy";
+}
 
 /// Probability from DSC-CombmodSupp of being a quasar using BP/RP spectra, photometry, and astrometry
-pub const CLASSPROB_DSC_COMBMODSUPP_QUASAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmodsupp_quasar");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMODSUPP_QUASAR: crate::Column<ClassprobDscCombmodsuppQuasar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMODSUPP_QUASAR`](const@CLASSPROB_DSC_COMBMODSUPP_QUASAR).
+pub enum ClassprobDscCombmodsuppQuasar {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodsuppQuasar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmodsupp_quasar";
+}
 
 /// Probability from DSC-CombmodSupp of being a star using BP/RP spectra, photometry, and astrometry
-pub const CLASSPROB_DSC_COMBMODSUPP_STAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmodsupp_star");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMODSUPP_STAR: crate::Column<ClassprobDscCombmodsuppStar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMODSUPP_STAR`](const@CLASSPROB_DSC_COMBMODSUPP_STAR).
+pub enum ClassprobDscCombmodsuppStar {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodsuppStar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmodsupp_star";
+}
 
 /// Probability from DSC-Combmod of being a galaxy using BP/RP spectra, photometry, and astrometry
-pub const CLASSPROB_DSC_COMBMOD_GALAXY: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmod_galaxy");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMOD_GALAXY: crate::Column<ClassprobDscCombmodGalaxy> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMOD_GALAXY`](const@CLASSPROB_DSC_COMBMOD_GALAXY).
+pub enum ClassprobDscCombmodGalaxy {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodGalaxy {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmod_galaxy";
+}
 
 /// Probability from DSC-Combmod of being a quasar using BP/RP spectra, photometry, and astrometry
-pub const CLASSPROB_DSC_COMBMOD_QUASAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmod_quasar");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMOD_QUASAR: crate::Column<ClassprobDscCombmodQuasar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMOD_QUASAR`](const@CLASSPROB_DSC_COMBMOD_QUASAR).
+pub enum ClassprobDscCombmodQuasar {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodQuasar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmod_quasar";
+}
 
 /// Probability from DSC-Combmod of being a star using BP/RP spectra, photometry, and astrometry
-pub const CLASSPROB_DSC_COMBMOD_STAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmod_star");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMOD_STAR: crate::Column<ClassprobDscCombmodStar> = crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMOD_STAR`](const@CLASSPROB_DSC_COMBMOD_STAR).
+pub enum ClassprobDscCombmodStar {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodStar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmod_star";
+}
 
 /// Probability from DSC-SpecmodSupp of being a galaxy using BP/RP spectra, photometry, and astrometry
-pub const CLASSPROB_DSC_SPECMODSUPP_GALAXY: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_specmodsupp_galaxy");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_SPECMODSUPP_GALAXY: crate::Column<ClassprobDscSpecmodsuppGalaxy> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_SPECMODSUPP_GALAXY`](const@CLASSPROB_DSC_SPECMODSUPP_GALAXY).
+pub enum ClassprobDscSpecmodsuppGalaxy {}
+
+impl crate::ColumnSpec for ClassprobDscSpecmodsuppGalaxy {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_specmodsupp_galaxy";
+}
 
 /// Probability from DSC-SpecmodSupp of being a quasar using BP/RP spectra, photometry, and astrometry
-pub const CLASSPROB_DSC_SPECMODSUPP_QUASAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_specmodsupp_quasar");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_SPECMODSUPP_QUASAR: crate::Column<ClassprobDscSpecmodsuppQuasar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_SPECMODSUPP_QUASAR`](const@CLASSPROB_DSC_SPECMODSUPP_QUASAR).
+pub enum ClassprobDscSpecmodsuppQuasar {}
+
+impl crate::ColumnSpec for ClassprobDscSpecmodsuppQuasar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_specmodsupp_quasar";
+}
 
 /// Probability from DSC-SpecmodSupp of being a star using BP/RP spectra, photometry, and astrometry
-pub const CLASSPROB_DSC_SPECMODSUPP_STAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_specmodsupp_star");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_SPECMODSUPP_STAR: crate::Column<ClassprobDscSpecmodsuppStar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_SPECMODSUPP_STAR`](const@CLASSPROB_DSC_SPECMODSUPP_STAR).
+pub enum ClassprobDscSpecmodsuppStar {}
+
+impl crate::ColumnSpec for ClassprobDscSpecmodsuppStar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_specmodsupp_star";
+}
 
 /// Probability from DSC-Specmod of being a galaxy using BP/RP spectra
-pub const CLASSPROB_DSC_SPECMOD_GALAXY: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_specmod_galaxy");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_SPECMOD_GALAXY: crate::Column<ClassprobDscSpecmodGalaxy> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_SPECMOD_GALAXY`](const@CLASSPROB_DSC_SPECMOD_GALAXY).
+pub enum ClassprobDscSpecmodGalaxy {}
+
+impl crate::ColumnSpec for ClassprobDscSpecmodGalaxy {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_specmod_galaxy";
+}
 
 /// Probability from DSC-Specmod of being a quasar using BP/RP spectra
-pub const CLASSPROB_DSC_SPECMOD_QUASAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_specmod_quasar");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_SPECMOD_QUASAR: crate::Column<ClassprobDscSpecmodQuasar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_SPECMOD_QUASAR`](const@CLASSPROB_DSC_SPECMOD_QUASAR).
+pub enum ClassprobDscSpecmodQuasar {}
+
+impl crate::ColumnSpec for ClassprobDscSpecmodQuasar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_specmod_quasar";
+}
 
 /// Probability from DSC-Specmod of being a star using BP/RP spectra
-pub const CLASSPROB_DSC_SPECMOD_STAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_specmod_star");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_SPECMOD_STAR: crate::Column<ClassprobDscSpecmodStar> = crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_SPECMOD_STAR`](const@CLASSPROB_DSC_SPECMOD_STAR).
+pub enum ClassprobDscSpecmodStar {}
+
+impl crate::ColumnSpec for ClassprobDscSpecmodStar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_specmod_star";
+}
 
 /// Flags indicating the processing status and scientific quality from DSC
-pub const FLAGS_DSC: crate::Column<Table, String> = crate::Column::new("flags_dsc");
+///
+/// Type: `String`
+pub const FLAGS_DSC: crate::Column<FlagsDsc> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_DSC`](const@FLAGS_DSC).
+pub enum FlagsDsc {}
+
+impl crate::ColumnSpec for FlagsDsc {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flags_dsc";
+}
 
 /// Flags indicating the processing status and scientific quality from OA
-pub const FLAGS_OA: crate::Column<Table, String> = crate::Column::new("flags_oa");
+///
+/// Type: `String`
+pub const FLAGS_OA: crate::Column<FlagsOa> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_OA`](const@FLAGS_OA).
+pub enum FlagsOa {}
+
+impl crate::ColumnSpec for FlagsOa {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flags_oa";
+}
 
 /// Flags indicating the processing status from UCA
-pub const FLAGS_UCA: crate::Column<Table, String> = crate::Column::new("flags_uca");
+///
+/// Type: `String`
+pub const FLAGS_UCA: crate::Column<FlagsUca> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_UCA`](const@FLAGS_UCA).
+pub enum FlagsUca {}
+
+impl crate::ColumnSpec for FlagsUca {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flags_uca";
+}
 
 /// Distance between the source XP spectra and the OA neuron XP prototype that represents the source
-pub const NEURON_OA_DIST: crate::Column<Table, f32> = crate::Column::new("neuron_oa_dist");
+///
+/// Type: `f32`
+pub const NEURON_OA_DIST: crate::Column<NeuronOaDist> = crate::Column::new();
+
+/// Identifies the column [`NEURON_OA_DIST`](const@NEURON_OA_DIST).
+pub enum NeuronOaDist {}
+
+impl crate::ColumnSpec for NeuronOaDist {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "neuron_oa_dist";
+}
 
 /// Percentile rank according to the distance distribution of the OA neuron that represents the source
-pub const NEURON_OA_DIST_PERCENTILE_RANK: crate::Column<Table, i32> =
-    crate::Column::new("neuron_oa_dist_percentile_rank");
+///
+/// Type: `i32`
+pub const NEURON_OA_DIST_PERCENTILE_RANK: crate::Column<NeuronOaDistPercentileRank> =
+    crate::Column::new();
+
+/// Identifies the column [`NEURON_OA_DIST_PERCENTILE_RANK`](const@NEURON_OA_DIST_PERCENTILE_RANK).
+pub enum NeuronOaDistPercentileRank {}
+
+impl crate::ColumnSpec for NeuronOaDistPercentileRank {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "neuron_oa_dist_percentile_rank";
+}
 
 /// Identifier of the OA SOM map neuron that represents the source
-pub const NEURON_OA_ID: crate::Column<Table, i64> = crate::Column::new("neuron_oa_id");
+///
+/// Type: `i64`
+pub const NEURON_OA_ID: crate::Column<NeuronOaId> = crate::Column::new();
+
+/// Identifies the column [`NEURON_OA_ID`](const@NEURON_OA_ID).
+pub enum NeuronOaId {}
+
+impl crate::ColumnSpec for NeuronOaId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "neuron_oa_id";
+}
 
 /// Distance between the source XP spectra and the UCA neuron XP prototype that represents the source
-pub const NEURON_UCA_DIST: crate::Column<Table, f32> = crate::Column::new("neuron_uca_dist");
+///
+/// Type: `f32`
+pub const NEURON_UCA_DIST: crate::Column<NeuronUcaDist> = crate::Column::new();
+
+/// Identifies the column [`NEURON_UCA_DIST`](const@NEURON_UCA_DIST).
+pub enum NeuronUcaDist {}
+
+impl crate::ColumnSpec for NeuronUcaDist {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "neuron_uca_dist";
+}
 
 /// Identifier of the UCA SOM map neuron that represents the source
-pub const NEURON_UCA_ID: crate::Column<Table, i64> = crate::Column::new("neuron_uca_id");
+///
+/// Type: `i64`
+pub const NEURON_UCA_ID: crate::Column<NeuronUcaId> = crate::Column::new();
+
+/// Identifies the column [`NEURON_UCA_ID`](const@NEURON_UCA_ID).
+pub enum NeuronUcaId {}
+
+impl crate::ColumnSpec for NeuronUcaId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "neuron_uca_id";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Identifier of the UCA SOM map where the source belongs to
-pub const SOM_UCA_ID: crate::Column<Table, i64> = crate::Column::new("som_uca_id");
+///
+/// Type: `i64`
+pub const SOM_UCA_ID: crate::Column<SomUcaId> = crate::Column::new();
+
+/// Identifies the column [`SOM_UCA_ID`](const@SOM_UCA_ID).
+pub enum SomUcaId {}
+
+impl crate::ColumnSpec for SomUcaId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "som_uca_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

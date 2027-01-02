@@ -15,16 +15,71 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// HEALPix index
-pub const HEALPIX_ID: crate::Column<Table, i32> = crate::Column::new("healpix_id");
+///
+/// Type: `i32`
+pub const HEALPIX_ID: crate::Column<HealpixId> = crate::Column::new();
+
+/// Identifies the column [`HEALPIX_ID`](const@HEALPIX_ID).
+pub enum HealpixId {}
+
+impl crate::ColumnSpec for HealpixId {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "healpix_id";
+}
 
 /// HEALPix level
-pub const HEALPIX_LEVEL: crate::Column<Table, i16> = crate::Column::new("healpix_level");
+///
+/// Type: `i16`
+pub const HEALPIX_LEVEL: crate::Column<HealpixLevel> = crate::Column::new();
+
+/// Identifies the column [`HEALPIX_LEVEL`](const@HEALPIX_LEVEL).
+pub enum HealpixLevel {}
+
+impl crate::ColumnSpec for HealpixLevel {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "healpix_level";
+}
 
 /// Number of scans
-pub const N_SCANS: crate::Column<Table, i16> = crate::Column::new("n_scans");
+///
+/// Type: `i16`
+pub const N_SCANS: crate::Column<NScans> = crate::Column::new();
+
+/// Identifies the column [`N_SCANS`](const@N_SCANS).
+pub enum NScans {}
+
+impl crate::ColumnSpec for NScans {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "n_scans";
+}
 
 /// Crowded field region
-pub const REGION_NAME: crate::Column<Table, String> = crate::Column::new("region_name");
+///
+/// Type: `String`
+pub const REGION_NAME: crate::Column<RegionName> = crate::Column::new();
+
+/// Identifies the column [`REGION_NAME`](const@REGION_NAME).
+pub enum RegionName {}
+
+impl crate::ColumnSpec for RegionName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "region_name";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}

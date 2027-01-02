@@ -17,75 +17,247 @@ pub fn query() -> crate::Query<Table> {
 /// Apparent diameter of the target
 ///
 /// Unit: mas
-pub const AVERAGE_APPARENT_DIAM: crate::Column<Table, f32> =
-    crate::Column::new("average_apparent_diam");
+///
+/// Type: `f32`
+pub const AVERAGE_APPARENT_DIAM: crate::Column<AverageApparentDiam> = crate::Column::new();
+
+/// Identifies the column [`AVERAGE_APPARENT_DIAM`](const@AVERAGE_APPARENT_DIAM).
+pub enum AverageApparentDiam {}
+
+impl crate::ColumnSpec for AverageApparentDiam {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "average_apparent_diam";
+}
 
 /// Average distance of the target
 ///
 /// Unit: AU
-pub const AVERAGE_GAIA_DISTANCE: crate::Column<Table, f32> =
-    crate::Column::new("average_gaia_distance");
+///
+/// Type: `f32`
+pub const AVERAGE_GAIA_DISTANCE: crate::Column<AverageGaiaDistance> = crate::Column::new();
+
+/// Identifies the column [`AVERAGE_GAIA_DISTANCE`](const@AVERAGE_GAIA_DISTANCE).
+pub enum AverageGaiaDistance {}
+
+impl crate::ColumnSpec for AverageGaiaDistance {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "average_gaia_distance";
+}
 
 /// Average G magnitude of the target
 ///
 /// Unit: mag
-pub const AVERAGE_G_MAG: crate::Column<Table, f32> = crate::Column::new("average_g_mag");
+///
+/// Type: `f32`
+pub const AVERAGE_G_MAG: crate::Column<AverageGMag> = crate::Column::new();
+
+/// Identifies the column [`AVERAGE_G_MAG`](const@AVERAGE_G_MAG).
+pub enum AverageGMag {}
+
+impl crate::ColumnSpec for AverageGMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "average_g_mag";
+}
 
 /// Confidence interval for the wobble amplitude
 ///
 /// Unit: mas
-pub const CONFIDENCE_INTERVAL_AMPLITUDE: crate::Column<Table, f32> =
-    crate::Column::new("confidence_interval_amplitude");
+///
+/// Type: `f32`
+pub const CONFIDENCE_INTERVAL_AMPLITUDE: crate::Column<ConfidenceIntervalAmplitude> =
+    crate::Column::new();
+
+/// Identifies the column [`CONFIDENCE_INTERVAL_AMPLITUDE`](const@CONFIDENCE_INTERVAL_AMPLITUDE).
+pub enum ConfidenceIntervalAmplitude {}
+
+impl crate::ColumnSpec for ConfidenceIntervalAmplitude {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "confidence_interval_amplitude";
+}
 
 /// Confidence interval for the wobble period
 ///
 /// Unit: h
-pub const CONFIDENCE_INTERVAL_PERIOD: crate::Column<Table, f32> =
-    crate::Column::new("confidence_interval_period");
+///
+/// Type: `f32`
+pub const CONFIDENCE_INTERVAL_PERIOD: crate::Column<ConfidenceIntervalPeriod> =
+    crate::Column::new();
+
+/// Identifies the column [`CONFIDENCE_INTERVAL_PERIOD`](const@CONFIDENCE_INTERVAL_PERIOD).
+pub enum ConfidenceIntervalPeriod {}
+
+impl crate::ColumnSpec for ConfidenceIntervalPeriod {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "confidence_interval_period";
+}
 
 /// Source number following MPC conventions
-pub const NUMBER_MP: crate::Column<Table, i64> = crate::Column::new("number_mp");
+///
+/// Type: `i64`
+pub const NUMBER_MP: crate::Column<NumberMp> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_MP`](const@NUMBER_MP).
+pub enum NumberMp {}
+
+impl crate::ColumnSpec for NumberMp {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "number_mp";
+}
 
 /// Probability of noise-only detection
-pub const P_VALUE: crate::Column<Table, f32> = crate::Column::new("p_value");
+///
+/// Type: `f32`
+pub const P_VALUE: crate::Column<PValue> = crate::Column::new();
+
+/// Identifies the column [`P_VALUE`](const@P_VALUE).
+pub enum PValue {}
+
+impl crate::ColumnSpec for PValue {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "p_value";
+}
 
 /// Assumed radius of the minor body
 ///
 /// Unit: km
-pub const RADIUS: crate::Column<Table, f32> = crate::Column::new("radius");
+///
+/// Type: `f32`
+pub const RADIUS: crate::Column<Radius> = crate::Column::new();
+
+/// Identifies the column [`RADIUS`](const@RADIUS).
+pub enum Radius {}
+
+impl crate::ColumnSpec for Radius {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius";
+}
 
 /// Error on the assumed radius
 ///
 /// Unit: km
-pub const RADIUS_ERROR: crate::Column<Table, f32> = crate::Column::new("radius_error");
+///
+/// Type: `f32`
+pub const RADIUS_ERROR: crate::Column<RadiusError> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_ERROR`](const@RADIUS_ERROR).
+pub enum RadiusError {}
+
+impl crate::ColumnSpec for RadiusError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_error";
+}
 
 /// Source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Transit Identifier
-pub const TRANSIT_ID: crate::Column<Table, i64> = crate::Column::new("transit_id");
+///
+/// Type: `i64`
+pub const TRANSIT_ID: crate::Column<TransitId> = crate::Column::new();
+
+/// Identifies the column [`TRANSIT_ID`](const@TRANSIT_ID).
+pub enum TransitId {}
+
+impl crate::ColumnSpec for TransitId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "transit_id";
+}
 
 /// Amplitude of the astrometric signal
 ///
 /// Unit: mas
-pub const WOBBLE_AMPLITUDE: crate::Column<Table, f32> = crate::Column::new("wobble_amplitude");
+///
+/// Type: `f32`
+pub const WOBBLE_AMPLITUDE: crate::Column<WobbleAmplitude> = crate::Column::new();
+
+/// Identifies the column [`WOBBLE_AMPLITUDE`](const@WOBBLE_AMPLITUDE).
+pub enum WobbleAmplitude {}
+
+impl crate::ColumnSpec for WobbleAmplitude {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "wobble_amplitude";
+}
 
 /// Standard deviation of the wobble amplitude
 ///
 /// Unit: mas
-pub const WOBBLE_AMPLITUDE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("wobble_amplitude_error");
+///
+/// Type: `f32`
+pub const WOBBLE_AMPLITUDE_ERROR: crate::Column<WobbleAmplitudeError> = crate::Column::new();
+
+/// Identifies the column [`WOBBLE_AMPLITUDE_ERROR`](const@WOBBLE_AMPLITUDE_ERROR).
+pub enum WobbleAmplitudeError {}
+
+impl crate::ColumnSpec for WobbleAmplitudeError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "wobble_amplitude_error";
+}
 
 /// Period of the astrometric signal
 ///
 /// Unit: h
-pub const WOBBLE_PERIOD: crate::Column<Table, f32> = crate::Column::new("wobble_period");
+///
+/// Type: `f32`
+pub const WOBBLE_PERIOD: crate::Column<WobblePeriod> = crate::Column::new();
+
+/// Identifies the column [`WOBBLE_PERIOD`](const@WOBBLE_PERIOD).
+pub enum WobblePeriod {}
+
+impl crate::ColumnSpec for WobblePeriod {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "wobble_period";
+}
 
 /// Standard deviation of the wobble period
 ///
 /// Unit: h
-pub const WOBBLE_PERIOD_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("wobble_period_error");
+///
+/// Type: `f32`
+pub const WOBBLE_PERIOD_ERROR: crate::Column<WobblePeriodError> = crate::Column::new();
+
+/// Identifies the column [`WOBBLE_PERIOD_ERROR`](const@WOBBLE_PERIOD_ERROR).
+pub enum WobblePeriodError {}
+
+impl crate::ColumnSpec for WobblePeriodError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "wobble_period_error";
+}
 
 /// Signal-to-noise ratio of the detected wobble
-pub const WOBBLE_SNR: crate::Column<Table, f32> = crate::Column::new("wobble_snr");
+///
+/// Type: `f32`
+pub const WOBBLE_SNR: crate::Column<WobbleSnr> = crate::Column::new();
+
+/// Identifies the column [`WOBBLE_SNR`](const@WOBBLE_SNR).
+pub enum WobbleSnr {}
+
+impl crate::ColumnSpec for WobbleSnr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "wobble_snr";
+}

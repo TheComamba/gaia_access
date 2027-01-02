@@ -15,114 +15,409 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Total astrometric CCD observations in AL actually used
-pub const ASTROMETRIC_N_GOOD_OBS_AL: crate::Column<Table, i32> =
-    crate::Column::new("astrometric_n_good_obs_al");
+///
+/// Type: `i32`
+pub const ASTROMETRIC_N_GOOD_OBS_AL: crate::Column<AstrometricNGoodObsAl> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_N_GOOD_OBS_AL`](const@ASTROMETRIC_N_GOOD_OBS_AL).
+pub enum AstrometricNGoodObsAl {}
+
+impl crate::ColumnSpec for AstrometricNGoodObsAl {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "astrometric_n_good_obs_al";
+}
 
 /// Total astrometric CCD observations in AL considered
-pub const ASTROMETRIC_N_OBS_AL: crate::Column<Table, i32> =
-    crate::Column::new("astrometric_n_obs_al");
+///
+/// Type: `i32`
+pub const ASTROMETRIC_N_OBS_AL: crate::Column<AstrometricNObsAl> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_N_OBS_AL`](const@ASTROMETRIC_N_OBS_AL).
+pub enum AstrometricNObsAl {}
+
+impl crate::ColumnSpec for AstrometricNObsAl {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "astrometric_n_obs_al";
+}
 
 /// Boolean mask for the fields above in the corrVec matrix
-pub const BIT_INDEX: crate::Column<Table, i64> = crate::Column::new("bit_index");
+///
+/// Type: `i64`
+pub const BIT_INDEX: crate::Column<BitIndex> = crate::Column::new();
+
+/// Identifies the column [`BIT_INDEX`](const@BIT_INDEX).
+pub enum BitIndex {}
+
+impl crate::ColumnSpec for BitIndex {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "bit_index";
+}
 
 /// Vector form of the upper triangle of the correlation matrix
-pub const CORR_VEC: crate::Column<Table, Vec<f32>> = crate::Column::new("corr_vec");
+///
+/// Type: `Vec<f32>`
+pub const CORR_VEC: crate::Column<CorrVec> = crate::Column::new();
+
+/// Identifies the column [`CORR_VEC`](const@CORR_VEC).
+pub enum CorrVec {}
+
+impl crate::ColumnSpec for CorrVec {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "corr_vec";
+}
 
 /// Declination
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Standard error of declination
 ///
 /// Unit: mas
-pub const DEC_ERROR: crate::Column<Table, f32> = crate::Column::new("dec_error");
+///
+/// Type: `f32`
+pub const DEC_ERROR: crate::Column<DecError> = crate::Column::new();
+
+/// Identifies the column [`DEC_ERROR`](const@DEC_ERROR).
+pub enum DecError {}
+
+impl crate::ColumnSpec for DecError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dec_error";
+}
 
 /// Efficiency of the solution
-pub const EFFICIENCY: crate::Column<Table, f32> = crate::Column::new("efficiency");
+///
+/// Type: `f32`
+pub const EFFICIENCY: crate::Column<Efficiency> = crate::Column::new();
+
+/// Identifies the column [`EFFICIENCY`](const@EFFICIENCY).
+pub enum Efficiency {}
+
+impl crate::ColumnSpec for Efficiency {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "efficiency";
+}
 
 /// Quality flag for the achieved NSS solution
-pub const FLAGS: crate::Column<Table, i64> = crate::Column::new("flags");
+///
+/// Type: `i64`
+pub const FLAGS: crate::Column<Flags> = crate::Column::new();
+
+/// Identifies the column [`FLAGS`](const@FLAGS).
+pub enum Flags {}
+
+impl crate::ColumnSpec for Flags {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "flags";
+}
 
 /// Goodness of fit in the Hipparcos sense
-pub const GOODNESS_OF_FIT: crate::Column<Table, f32> = crate::Column::new("goodness_of_fit");
+///
+/// Type: `f32`
+pub const GOODNESS_OF_FIT: crate::Column<GoodnessOfFit> = crate::Column::new();
+
+/// Identifies the column [`GOODNESS_OF_FIT`](const@GOODNESS_OF_FIT).
+pub enum GoodnessOfFit {}
+
+impl crate::ColumnSpec for GoodnessOfFit {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "goodness_of_fit";
+}
 
 /// NSS model adopted
-pub const NSS_SOLUTION_TYPE: crate::Column<Table, String> = crate::Column::new("nss_solution_type");
+///
+/// Type: `String`
+pub const NSS_SOLUTION_TYPE: crate::Column<NssSolutionType> = crate::Column::new();
+
+/// Identifies the column [`NSS_SOLUTION_TYPE`](const@NSS_SOLUTION_TYPE).
+pub enum NssSolutionType {}
+
+impl crate::ColumnSpec for NssSolutionType {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "nss_solution_type";
+}
 
 /// Value of the objective function at the solution
-pub const OBJ_FUNC: crate::Column<Table, f32> = crate::Column::new("obj_func");
+///
+/// Type: `f32`
+pub const OBJ_FUNC: crate::Column<ObjFunc> = crate::Column::new();
+
+/// Identifies the column [`OBJ_FUNC`](const@OBJ_FUNC).
+pub enum ObjFunc {}
+
+impl crate::ColumnSpec for ObjFunc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "obj_func";
+}
 
 /// Parallax
 ///
 /// Unit: mas
-pub const PARALLAX: crate::Column<Table, f64> = crate::Column::new("parallax");
+///
+/// Type: `f64`
+pub const PARALLAX: crate::Column<Parallax> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX`](const@PARALLAX).
+pub enum Parallax {}
+
+impl crate::ColumnSpec for Parallax {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "parallax";
+}
 
 /// Standard error of parallax
 ///
 /// Unit: mas
-pub const PARALLAX_ERROR: crate::Column<Table, f32> = crate::Column::new("parallax_error");
+///
+/// Type: `f32`
+pub const PARALLAX_ERROR: crate::Column<ParallaxError> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX_ERROR`](const@PARALLAX_ERROR).
+pub enum ParallaxError {}
+
+impl crate::ColumnSpec for ParallaxError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "parallax_error";
+}
 
 /// Proper motion in declination direction
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMDEC: crate::Column<Table, f64> = crate::Column::new("pmdec");
+///
+/// Type: `f64`
+pub const PMDEC: crate::Column<Pmdec> = crate::Column::new();
+
+/// Identifies the column [`PMDEC`](const@PMDEC).
+pub enum Pmdec {}
+
+impl crate::ColumnSpec for Pmdec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmdec";
+}
 
 /// Standard error of proper motion in declination direction
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMDEC_ERROR: crate::Column<Table, f32> = crate::Column::new("pmdec_error");
+///
+/// Type: `f32`
+pub const PMDEC_ERROR: crate::Column<PmdecError> = crate::Column::new();
+
+/// Identifies the column [`PMDEC_ERROR`](const@PMDEC_ERROR).
+pub enum PmdecError {}
+
+impl crate::ColumnSpec for PmdecError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pmdec_error";
+}
 
 /// Proper motion in right ascension direction
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMRA: crate::Column<Table, f64> = crate::Column::new("pmra");
+///
+/// Type: `f64`
+pub const PMRA: crate::Column<Pmra> = crate::Column::new();
+
+/// Identifies the column [`PMRA`](const@PMRA).
+pub enum Pmra {}
+
+impl crate::ColumnSpec for Pmra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmra";
+}
 
 /// Standard error of proper motion in right ascension direction
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMRA_ERROR: crate::Column<Table, f32> = crate::Column::new("pmra_error");
+///
+/// Type: `f32`
+pub const PMRA_ERROR: crate::Column<PmraError> = crate::Column::new();
+
+/// Identifies the column [`PMRA_ERROR`](const@PMRA_ERROR).
+pub enum PmraError {}
+
+impl crate::ColumnSpec for PmraError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pmra_error";
+}
 
 /// Right ascension
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Standard error of right ascension
 ///
 /// Unit: mas
-pub const RA_ERROR: crate::Column<Table, f32> = crate::Column::new("ra_error");
+///
+/// Type: `f32`
+pub const RA_ERROR: crate::Column<RaError> = crate::Column::new();
+
+/// Identifies the column [`RA_ERROR`](const@RA_ERROR).
+pub enum RaError {}
+
+impl crate::ColumnSpec for RaError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra_error";
+}
 
 /// Reference flux in the G band
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const REF_FLUX_G: crate::Column<Table, f32> = crate::Column::new("ref_flux_g");
+///
+/// Type: `f32`
+pub const REF_FLUX_G: crate::Column<RefFluxG> = crate::Column::new();
+
+/// Identifies the column [`REF_FLUX_G`](const@REF_FLUX_G).
+pub enum RefFluxG {}
+
+impl crate::ColumnSpec for RefFluxG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ref_flux_g";
+}
 
 /// The significance of the solution (i.e. how worth keeping a model is)
-pub const SIGNIFICANCE: crate::Column<Table, f32> = crate::Column::new("significance");
+///
+/// Type: `f32`
+pub const SIGNIFICANCE: crate::Column<Significance> = crate::Column::new();
+
+/// Identifies the column [`SIGNIFICANCE`](const@SIGNIFICANCE).
+pub enum Significance {}
+
+impl crate::ColumnSpec for Significance {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "significance";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Source Identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// VIM coordinate in DEC
 ///
 /// Unit: mas
-pub const VIM_D_DEC: crate::Column<Table, f64> = crate::Column::new("vim_d_dec");
+///
+/// Type: `f64`
+pub const VIM_D_DEC: crate::Column<VimDDec> = crate::Column::new();
+
+/// Identifies the column [`VIM_D_DEC`](const@VIM_D_DEC).
+pub enum VimDDec {}
+
+impl crate::ColumnSpec for VimDDec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "vim_d_dec";
+}
 
 /// Standard error of VIM coordinate in DEC
 ///
 /// Unit: mas
-pub const VIM_D_DEC_ERROR: crate::Column<Table, f32> = crate::Column::new("vim_d_dec_error");
+///
+/// Type: `f32`
+pub const VIM_D_DEC_ERROR: crate::Column<VimDDecError> = crate::Column::new();
+
+/// Identifies the column [`VIM_D_DEC_ERROR`](const@VIM_D_DEC_ERROR).
+pub enum VimDDecError {}
+
+impl crate::ColumnSpec for VimDDecError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vim_d_dec_error";
+}
 
 /// VIM coordinate in RA
 ///
 /// Unit: mas
-pub const VIM_D_RA: crate::Column<Table, f64> = crate::Column::new("vim_d_ra");
+///
+/// Type: `f64`
+pub const VIM_D_RA: crate::Column<VimDRa> = crate::Column::new();
+
+/// Identifies the column [`VIM_D_RA`](const@VIM_D_RA).
+pub enum VimDRa {}
+
+impl crate::ColumnSpec for VimDRa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "vim_d_ra";
+}
 
 /// Standard error of VIM coordinate in RA
 ///
 /// Unit: mas
-pub const VIM_D_RA_ERROR: crate::Column<Table, f32> = crate::Column::new("vim_d_ra_error");
+///
+/// Type: `f32`
+pub const VIM_D_RA_ERROR: crate::Column<VimDRaError> = crate::Column::new();
+
+/// Identifies the column [`VIM_D_RA_ERROR`](const@VIM_D_RA_ERROR).
+pub enum VimDRaError {}
+
+impl crate::ColumnSpec for VimDRaError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vim_d_ra_error";
+}

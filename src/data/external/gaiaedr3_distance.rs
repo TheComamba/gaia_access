@@ -15,37 +15,125 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Additional information on the solution. Do not use for filtering (see table note in the reference URL).
-pub const FLAG: crate::Column<Table, String> = crate::Column::new("flag");
+///
+/// Type: `String`
+pub const FLAG: crate::Column<Flag> = crate::Column::new();
+
+/// Identifies the column [`FLAG`](const@FLAG).
+pub enum Flag {}
+
+impl crate::ColumnSpec for Flag {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flag";
+}
 
 /// The 84th percentile of the geometric distance posterior. The upper 1-sigma-like bound on the confidence interval.
 ///
 /// Unit: pc
-pub const R_HI_GEO: crate::Column<Table, f32> = crate::Column::new("r_hi_geo");
+///
+/// Type: `f32`
+pub const R_HI_GEO: crate::Column<RHiGeo> = crate::Column::new();
+
+/// Identifies the column [`R_HI_GEO`](const@R_HI_GEO).
+pub enum RHiGeo {}
+
+impl crate::ColumnSpec for RHiGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_hi_geo";
+}
 
 /// The 84th percentile of the photogeometric distance posterior. The upper 1-sigma-like bound on the confidence interval.
 ///
 /// Unit: pc
-pub const R_HI_PHOTOGEO: crate::Column<Table, f32> = crate::Column::new("r_hi_photogeo");
+///
+/// Type: `f32`
+pub const R_HI_PHOTOGEO: crate::Column<RHiPhotogeo> = crate::Column::new();
+
+/// Identifies the column [`R_HI_PHOTOGEO`](const@R_HI_PHOTOGEO).
+pub enum RHiPhotogeo {}
+
+impl crate::ColumnSpec for RHiPhotogeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_hi_photogeo";
+}
 
 /// The 16th percentile of the geometric distance posterior. The lower 1-sigma-like bound on the confidence interval.
 ///
 /// Unit: pc
-pub const R_LO_GEO: crate::Column<Table, f32> = crate::Column::new("r_lo_geo");
+///
+/// Type: `f32`
+pub const R_LO_GEO: crate::Column<RLoGeo> = crate::Column::new();
+
+/// Identifies the column [`R_LO_GEO`](const@R_LO_GEO).
+pub enum RLoGeo {}
+
+impl crate::ColumnSpec for RLoGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_lo_geo";
+}
 
 /// The 16th percentile of the photogeometric distance posterior. The lower 1-sigma-like bound on the confidence interval.
 ///
 /// Unit: pc
-pub const R_LO_PHOTOGEO: crate::Column<Table, f32> = crate::Column::new("r_lo_photogeo");
+///
+/// Type: `f32`
+pub const R_LO_PHOTOGEO: crate::Column<RLoPhotogeo> = crate::Column::new();
+
+/// Identifies the column [`R_LO_PHOTOGEO`](const@R_LO_PHOTOGEO).
+pub enum RLoPhotogeo {}
+
+impl crate::ColumnSpec for RLoPhotogeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_lo_photogeo";
+}
 
 /// The median of the geometric distance posterior. The geometric distance estimate.
 ///
 /// Unit: pc
-pub const R_MED_GEO: crate::Column<Table, f32> = crate::Column::new("r_med_geo");
+///
+/// Type: `f32`
+pub const R_MED_GEO: crate::Column<RMedGeo> = crate::Column::new();
+
+/// Identifies the column [`R_MED_GEO`](const@R_MED_GEO).
+pub enum RMedGeo {}
+
+impl crate::ColumnSpec for RMedGeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_med_geo";
+}
 
 /// The median of the photogeometric distance posterior. The photogeometric distance estimate.
 ///
 /// Unit: pc
-pub const R_MED_PHOTOGEO: crate::Column<Table, f32> = crate::Column::new("r_med_photogeo");
+///
+/// Type: `f32`
+pub const R_MED_PHOTOGEO: crate::Column<RMedPhotogeo> = crate::Column::new();
+
+/// Identifies the column [`R_MED_PHOTOGEO`](const@R_MED_PHOTOGEO).
+pub enum RMedPhotogeo {}
+
+impl crate::ColumnSpec for RMedPhotogeo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_med_photogeo";
+}
 
 /// Unique source identifier. Note that this \*cannot\* be matched against the DR1 or DR2 source_ids.
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

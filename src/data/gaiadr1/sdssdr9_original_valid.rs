@@ -15,45 +15,144 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Clean photometry flag for point sources (1=clean, 0=unclean).
-pub const CLEAN_FLAG: crate::Column<Table, i32> = crate::Column::new("clean_flag");
+///
+/// Type: `i32`
+pub const CLEAN_FLAG: crate::Column<CleanFlag> = crate::Column::new();
+
+/// Identifies the column [`CLEAN_FLAG`](const@CLEAN_FLAG).
+pub enum CleanFlag {}
+
+impl crate::ColumnSpec for CleanFlag {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "clean_flag";
+}
 
 /// J2000 Declination (from r-band, or best other band if r-band if too faint or saturated in r).
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Error in DEC.
 ///
 /// Unit: arcsec
-pub const DEC_ERROR: crate::Column<Table, f64> = crate::Column::new("dec_error");
+///
+/// Type: `f64`
+pub const DEC_ERROR: crate::Column<DecError> = crate::Column::new();
+
+/// Identifies the column [`DEC_ERROR`](const@DEC_ERROR).
+pub enum DecError {}
+
+impl crate::ColumnSpec for DecError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec_error";
+}
 
 /// For isolated stars, which are well-described by the point spread function (PSF), the optimal measure of the total flux is determined by fitting a PSF model to the object.
 ///
 /// Unit: mag
-pub const G_MAG: crate::Column<Table, f64> = crate::Column::new("g_mag");
+///
+/// Type: `f64`
+pub const G_MAG: crate::Column<GMag> = crate::Column::new();
+
+/// Identifies the column [`G_MAG`](const@G_MAG).
+pub enum GMag {}
+
+impl crate::ColumnSpec for GMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_mag";
+}
 
 /// PSF magnitude error.
 ///
 /// Unit: mag
-pub const G_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("g_mag_error");
+///
+/// Type: `f64`
+pub const G_MAG_ERROR: crate::Column<GMagError> = crate::Column::new();
+
+/// Identifies the column [`G_MAG_ERROR`](const@G_MAG_ERROR).
+pub enum GMagError {}
+
+impl crate::ColumnSpec for GMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_mag_error";
+}
 
 /// For isolated stars, which are well-described by the point spread function (PSF), the optimal measure of the total flux is determined by fitting a PSF model to the object.
 ///
 /// Unit: mag
-pub const I_MAG: crate::Column<Table, f64> = crate::Column::new("i_mag");
+///
+/// Type: `f64`
+pub const I_MAG: crate::Column<IMag> = crate::Column::new();
+
+/// Identifies the column [`I_MAG`](const@I_MAG).
+pub enum IMag {}
+
+impl crate::ColumnSpec for IMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "i_mag";
+}
 
 /// PSF magnitude error.
 ///
 /// Unit: mag
-pub const I_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("i_mag_error");
+///
+/// Type: `f64`
+pub const I_MAG_ERROR: crate::Column<IMagError> = crate::Column::new();
+
+/// Identifies the column [`I_MAG_ERROR`](const@I_MAG_ERROR).
+pub enum IMagError {}
+
+impl crate::ColumnSpec for IMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "i_mag_error";
+}
 
 /// Modified Julian Date, used to indicate the date that a given piece of SDSS data (image or spectrum) was taken.
 ///
 /// Unit: d
-pub const MJD: crate::Column<Table, f64> = crate::Column::new("mjd");
+///
+/// Type: `f64`
+pub const MJD: crate::Column<Mjd> = crate::Column::new();
+
+/// Identifies the column [`MJD`](const@MJD).
+pub enum Mjd {}
+
+impl crate::ColumnSpec for Mjd {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mjd";
+}
 
 /// Distinguishes stars (type=6) and galaxies (type=3) based on their morphology. It is quantified on the basis of the difference between the PSF and model magnitudes.
-pub const OBJC_TYPE: crate::Column<Table, i32> = crate::Column::new("objc_type");
+///
+/// Type: `i32`
+pub const OBJC_TYPE: crate::Column<ObjcType> = crate::Column::new();
+
+/// Identifies the column [`OBJC_TYPE`](const@OBJC_TYPE).
+pub enum ObjcType {}
+
+impl crate::ColumnSpec for ObjcType {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "objc_type";
+}
 
 /// A number identifying an object in the image catalog for DR9. It is a bit-encoded integer of run, rerun, camcol, field, object. The bits are assigned in objid as follows:
 ///
@@ -72,50 +171,171 @@ pub const OBJC_TYPE: crate::Column<Table, i32> = crate::Column::new("objc_type")
 /// - 16-27 field, field number within run
 ///
 /// - 0-15 id, object number within field
-pub const OBJ_ID: crate::Column<Table, String> = crate::Column::new("obj_id");
+///
+/// Type: `String`
+pub const OBJ_ID: crate::Column<ObjId> = crate::Column::new();
+
+/// Identifies the column [`OBJ_ID`](const@OBJ_ID).
+pub enum ObjId {}
+
+impl crate::ColumnSpec for ObjId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "obj_id";
+}
 
 /// J2000 Right Ascension (from r-band, or best other band if r-band if too faint or saturated in r).
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Error in RA\*cos(DEC)
 ///
 /// Unit: arcsec
-pub const RA_ERROR: crate::Column<Table, f64> = crate::Column::new("ra_error");
+///
+/// Type: `f64`
+pub const RA_ERROR: crate::Column<RaError> = crate::Column::new();
+
+/// Identifies the column [`RA_ERROR`](const@RA_ERROR).
+pub enum RaError {}
+
+impl crate::ColumnSpec for RaError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_error";
+}
 
 /// For isolated stars, which are well-described by the point spread function (PSF), the optimal measure of the total flux is determined by fitting a PSF model to the object.
 ///
 /// Unit: mag
-pub const R_MAG: crate::Column<Table, f64> = crate::Column::new("r_mag");
+///
+/// Type: `f64`
+pub const R_MAG: crate::Column<RMag> = crate::Column::new();
+
+/// Identifies the column [`R_MAG`](const@R_MAG).
+pub enum RMag {}
+
+impl crate::ColumnSpec for RMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_mag";
+}
 
 /// PSF magnitude error.
 ///
 /// Unit: mag
-pub const R_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("r_mag_error");
+///
+/// Type: `f64`
+pub const R_MAG_ERROR: crate::Column<RMagError> = crate::Column::new();
+
+/// Identifies the column [`R_MAG_ERROR`](const@R_MAG_ERROR).
+pub enum RMagError {}
+
+impl crate::ColumnSpec for RMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_mag_error";
+}
 
 /// Incremental unique numeric identifier (increasing with declination). This is the only field which was not in the original SDSS DR9 catalogue, but was added for cross-match purposes.
-pub const SDSSDR9_OID: crate::Column<Table, i64> = crate::Column::new("sdssdr9_oid");
+///
+/// Type: `i64`
+pub const SDSSDR9_OID: crate::Column<Sdssdr9Oid> = crate::Column::new();
+
+/// Identifies the column [`SDSSDR9_OID`](const@SDSSDR9_OID).
+pub enum Sdssdr9Oid {}
+
+impl crate::ColumnSpec for Sdssdr9Oid {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "sdssdr9_oid";
+}
 
 /// Each unique source in the SDSS catalog is identified by the thingId. Each source may have been observed more than once in multiple runs, and might therefore have multiple detections listed in the catalog. Only one detection is considered primary.
-pub const THING_ID: crate::Column<Table, i64> = crate::Column::new("thing_id");
+///
+/// Type: `i64`
+pub const THING_ID: crate::Column<ThingId> = crate::Column::new();
+
+/// Identifies the column [`THING_ID`](const@THING_ID).
+pub enum ThingId {}
+
+impl crate::ColumnSpec for ThingId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "thing_id";
+}
 
 /// For isolated stars, which are well-described by the point spread function (PSF), the optimal measure of the total flux is determined by fitting a PSF model to the object.
 ///
 /// Unit: mag
-pub const U_MAG: crate::Column<Table, f64> = crate::Column::new("u_mag");
+///
+/// Type: `f64`
+pub const U_MAG: crate::Column<UMag> = crate::Column::new();
+
+/// Identifies the column [`U_MAG`](const@U_MAG).
+pub enum UMag {}
+
+impl crate::ColumnSpec for UMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u_mag";
+}
 
 /// PSF magnitude error.
 ///
 /// Unit: mag
-pub const U_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("u_mag_error");
+///
+/// Type: `f64`
+pub const U_MAG_ERROR: crate::Column<UMagError> = crate::Column::new();
+
+/// Identifies the column [`U_MAG_ERROR`](const@U_MAG_ERROR).
+pub enum UMagError {}
+
+impl crate::ColumnSpec for UMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "u_mag_error";
+}
 
 /// For isolated stars, which are well-described by the point spread function (PSF), the optimal measure of the total flux is determined by fitting a PSF model to the object.
 ///
 /// Unit: mag
-pub const Z_MAG: crate::Column<Table, f64> = crate::Column::new("z_mag");
+///
+/// Type: `f64`
+pub const Z_MAG: crate::Column<ZMag> = crate::Column::new();
+
+/// Identifies the column [`Z_MAG`](const@Z_MAG).
+pub enum ZMag {}
+
+impl crate::ColumnSpec for ZMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "z_mag";
+}
 
 /// PSF magnitude error.
 ///
 /// Unit: mag
-pub const Z_MAG_ERROR: crate::Column<Table, f64> = crate::Column::new("z_mag_error");
+///
+/// Type: `f64`
+pub const Z_MAG_ERROR: crate::Column<ZMagError> = crate::Column::new();
+
+/// Identifies the column [`Z_MAG_ERROR`](const@Z_MAG_ERROR).
+pub enum ZMagError {}
+
+impl crate::ColumnSpec for ZMagError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "z_mag_error";
+}

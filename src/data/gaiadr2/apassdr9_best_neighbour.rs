@@ -17,29 +17,114 @@ pub fn query() -> crate::Query<Table> {
 /// Angular Distance between the two sources
 ///
 /// Unit: arcsec
-pub const ANGULAR_DISTANCE: crate::Column<Table, f64> = crate::Column::new("angular_distance");
+///
+/// Type: `f64`
+pub const ANGULAR_DISTANCE: crate::Column<AngularDistance> = crate::Column::new();
+
+/// Identifies the column [`ANGULAR_DISTANCE`](const@ANGULAR_DISTANCE).
+pub enum AngularDistance {}
+
+impl crate::ColumnSpec for AngularDistance {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "angular_distance";
+}
 
 /// External Catalogue source identifier
-pub const APASSDR9_OID: crate::Column<Table, i64> = crate::Column::new("apassdr9_oid");
+///
+/// Type: `i64`
+pub const APASSDR9_OID: crate::Column<Apassdr9Oid> = crate::Column::new();
+
+/// Identifies the column [`APASSDR9_OID`](const@APASSDR9_OID).
+pub enum Apassdr9Oid {}
+
+impl crate::ColumnSpec for Apassdr9Oid {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "apassdr9_oid";
+}
 
 /// Number of neighbours with same probability as best neighbour
-pub const BEST_NEIGHBOUR_MULTIPLICITY: crate::Column<Table, i16> =
-    crate::Column::new("best_neighbour_multiplicity");
+///
+/// Type: `i16`
+pub const BEST_NEIGHBOUR_MULTIPLICITY: crate::Column<BestNeighbourMultiplicity> =
+    crate::Column::new();
+
+/// Identifies the column [`BEST_NEIGHBOUR_MULTIPLICITY`](const@BEST_NEIGHBOUR_MULTIPLICITY).
+pub enum BestNeighbourMultiplicity {}
+
+impl crate::ColumnSpec for BestNeighbourMultiplicity {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "best_neighbour_multiplicity";
+}
 
 /// Number of Gaia astrometric params used
-pub const GAIA_ASTROMETRIC_PARAMS: crate::Column<Table, i16> =
-    crate::Column::new("gaia_astrometric_params");
+///
+/// Type: `i16`
+pub const GAIA_ASTROMETRIC_PARAMS: crate::Column<GaiaAstrometricParams> = crate::Column::new();
+
+/// Identifies the column [`GAIA_ASTROMETRIC_PARAMS`](const@GAIA_ASTROMETRIC_PARAMS).
+pub enum GaiaAstrometricParams {}
+
+impl crate::ColumnSpec for GaiaAstrometricParams {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "gaia_astrometric_params";
+}
 
 /// Number of mates in Gaia Catalogue
-pub const NUMBER_OF_MATES: crate::Column<Table, i16> = crate::Column::new("number_of_mates");
+///
+/// Type: `i16`
+pub const NUMBER_OF_MATES: crate::Column<NumberOfMates> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_OF_MATES`](const@NUMBER_OF_MATES).
+pub enum NumberOfMates {}
+
+impl crate::ColumnSpec for NumberOfMates {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "number_of_mates";
+}
 
 /// Number of neighbours in External Catalogue
-pub const NUMBER_OF_NEIGHBOURS: crate::Column<Table, i32> =
-    crate::Column::new("number_of_neighbours");
+///
+/// Type: `i32`
+pub const NUMBER_OF_NEIGHBOURS: crate::Column<NumberOfNeighbours> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_OF_NEIGHBOURS`](const@NUMBER_OF_NEIGHBOURS).
+pub enum NumberOfNeighbours {}
+
+impl crate::ColumnSpec for NumberOfNeighbours {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "number_of_neighbours";
+}
 
 /// Original External Catalogue source identifier
-pub const ORIGINAL_EXT_SOURCE_ID: crate::Column<Table, String> =
-    crate::Column::new("original_ext_source_id");
+///
+/// Type: `String`
+pub const ORIGINAL_EXT_SOURCE_ID: crate::Column<OriginalExtSourceId> = crate::Column::new();
+
+/// Identifies the column [`ORIGINAL_EXT_SOURCE_ID`](const@ORIGINAL_EXT_SOURCE_ID).
+pub enum OriginalExtSourceId {}
+
+impl crate::ColumnSpec for OriginalExtSourceId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "original_ext_source_id";
+}
 
 /// Unique Gaia source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

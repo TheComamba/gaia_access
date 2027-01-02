@@ -15,7 +15,29 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Identifier in the ALLWISE AGN catalogue
-pub const ALLWISE_NAME: crate::Column<Table, String> = crate::Column::new("allwise_name");
+///
+/// Type: `String`
+pub const ALLWISE_NAME: crate::Column<AllwiseName> = crate::Column::new();
+
+/// Identifies the column [`ALLWISE_NAME`](const@ALLWISE_NAME).
+pub enum AllwiseName {}
+
+impl crate::ColumnSpec for AllwiseName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "allwise_name";
+}
 
 /// Gaia source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

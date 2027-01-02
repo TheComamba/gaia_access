@@ -15,122 +15,433 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// min(BIC K0A\*H\*) - BIC model
-pub const DBIC_K0: crate::Column<Table, f32> = crate::Column::new("dbic_k0");
+///
+/// Type: `f32`
+pub const DBIC_K0: crate::Column<DbicK0> = crate::Column::new();
+
+/// Identifies the column [`DBIC_K0`](const@DBIC_K0).
+pub enum DbicK0 {}
+
+impl crate::ColumnSpec for DbicK0 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dbic_k0";
+}
 
 /// min(BIC K1A\*H\*) - BIC model
-pub const DBIC_K1: crate::Column<Table, f32> = crate::Column::new("dbic_k1");
+///
+/// Type: `f32`
+pub const DBIC_K1: crate::Column<DbicK1> = crate::Column::new();
+
+/// Identifies the column [`DBIC_K1`](const@DBIC_K1).
+pub enum DbicK1 {}
+
+impl crate::ColumnSpec for DbicK1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dbic_k1";
+}
 
 /// min(BIC K1A\*H+) - BIC model
-pub const DBIC_K1_HP: crate::Column<Table, f32> = crate::Column::new("dbic_k1_hp");
+///
+/// Type: `f32`
+pub const DBIC_K1_HP: crate::Column<DbicK1Hp> = crate::Column::new();
+
+/// Identifies the column [`DBIC_K1_HP`](const@DBIC_K1_HP).
+pub enum DbicK1Hp {}
+
+impl crate::ColumnSpec for DbicK1Hp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dbic_k1_hp";
+}
 
 /// min(BIC K2A0H+) - BIC model
-pub const DBIC_K2_HP: crate::Column<Table, f32> = crate::Column::new("dbic_k2_hp");
+///
+/// Type: `f32`
+pub const DBIC_K2_HP: crate::Column<DbicK2Hp> = crate::Column::new();
+
+/// Identifies the column [`DBIC_K2_HP`](const@DBIC_K2_HP).
+pub enum DbicK2Hp {}
+
+impl crate::ColumnSpec for DbicK2Hp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dbic_k2_hp";
+}
 
 /// Frequency difference between the highest peaks in the second periodogram
 ///
 /// Unit: d\*\*-1
-pub const DFREQ2_H3: crate::Column<Table, f64> = crate::Column::new("dfreq2_h3");
+///
+/// Type: `f64`
+pub const DFREQ2_H3: crate::Column<Dfreq2H3> = crate::Column::new();
+
+/// Identifies the column [`DFREQ2_H3`](const@DFREQ2_H3).
+pub enum Dfreq2H3 {}
+
+impl crate::ColumnSpec for Dfreq2H3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dfreq2_h3";
+}
 
 /// Frequency difference between the highest peaks in the first periodogram
 ///
 /// Unit: d\*\*-1
-pub const DFREQ_H3: crate::Column<Table, f64> = crate::Column::new("dfreq_h3");
+///
+/// Type: `f64`
+pub const DFREQ_H3: crate::Column<DfreqH3> = crate::Column::new();
+
+/// Identifies the column [`DFREQ_H3`](const@DFREQ_H3).
+pub enum DfreqH3 {}
+
+impl crate::ColumnSpec for DfreqH3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dfreq_h3";
+}
 
 /// Hill stability criterion
-pub const HILL_RATIO: crate::Column<Table, f32> = crate::Column::new("hill_ratio");
+///
+/// Type: `f32`
+pub const HILL_RATIO: crate::Column<HillRatio> = crate::Column::new();
+
+/// Identifies the column [`HILL_RATIO`](const@HILL_RATIO).
+pub enum HillRatio {}
+
+impl crate::ColumnSpec for HillRatio {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "hill_ratio";
+}
 
 /// Mass used for the inner companion to compute the Hill stability criterion
 ///
 /// Unit: solMass
-pub const MASS_INNER: crate::Column<Table, f32> = crate::Column::new("mass_inner");
+///
+/// Type: `f32`
+pub const MASS_INNER: crate::Column<MassInner> = crate::Column::new();
+
+/// Identifies the column [`MASS_INNER`](const@MASS_INNER).
+pub enum MassInner {}
+
+impl crate::ColumnSpec for MassInner {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_inner";
+}
 
 /// Origin of the mass used for the inner companion to compute the Hill stability criterion
-pub const MASS_INNER_ORIGIN: crate::Column<Table, String> = crate::Column::new("mass_inner_origin");
+///
+/// Type: `String`
+pub const MASS_INNER_ORIGIN: crate::Column<MassInnerOrigin> = crate::Column::new();
+
+/// Identifies the column [`MASS_INNER_ORIGIN`](const@MASS_INNER_ORIGIN).
+pub enum MassInnerOrigin {}
+
+impl crate::ColumnSpec for MassInnerOrigin {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "mass_inner_origin";
+}
 
 /// Mass used for the outer companion to compute the Hill stability criterion
 ///
 /// Unit: solMass
-pub const MASS_OUTER: crate::Column<Table, f32> = crate::Column::new("mass_outer");
+///
+/// Type: `f32`
+pub const MASS_OUTER: crate::Column<MassOuter> = crate::Column::new();
+
+/// Identifies the column [`MASS_OUTER`](const@MASS_OUTER).
+pub enum MassOuter {}
+
+impl crate::ColumnSpec for MassOuter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mass_outer";
+}
 
 /// Origin of the mass used for the outer companion to compute the Hill stability criterion
-pub const MASS_OUTER_ORIGIN: crate::Column<Table, String> = crate::Column::new("mass_outer_origin");
+///
+/// Type: `String`
+pub const MASS_OUTER_ORIGIN: crate::Column<MassOuterOrigin> = crate::Column::new();
+
+/// Identifies the column [`MASS_OUTER_ORIGIN`](const@MASS_OUTER_ORIGIN).
+pub enum MassOuterOrigin {}
+
+impl crate::ColumnSpec for MassOuterOrigin {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "mass_outer_origin";
+}
 
 /// Type of the selected model (K2A0)
-pub const MODEL_TYPE: crate::Column<Table, String> = crate::Column::new("model_type");
+///
+/// Type: `String`
+pub const MODEL_TYPE: crate::Column<ModelType> = crate::Column::new();
+
+/// Identifies the column [`MODEL_TYPE`](const@MODEL_TYPE).
+pub enum ModelType {}
+
+impl crate::ColumnSpec for ModelType {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "model_type";
+}
 
 /// Posterior probability for the mutual inclination between both orbits.
-pub const MUTUAL_INCLINATION_POSTERIOR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("mutual_inclination_posterior");
+///
+/// Type: `Vec<f32>`
+pub const MUTUAL_INCLINATION_POSTERIOR: crate::Column<MutualInclinationPosterior> =
+    crate::Column::new();
+
+/// Identifies the column [`MUTUAL_INCLINATION_POSTERIOR`](const@MUTUAL_INCLINATION_POSTERIOR).
+pub enum MutualInclinationPosterior {}
+
+impl crate::ColumnSpec for MutualInclinationPosterior {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "mutual_inclination_posterior";
+}
 
 /// False alarm probability (log10) of the second periodogram
-pub const PERIODOGRAM2_LOG10FAP: crate::Column<Table, f32> =
-    crate::Column::new("periodogram2_log10fap");
+///
+/// Type: `f32`
+pub const PERIODOGRAM2_LOG10FAP: crate::Column<Periodogram2Log10fap> = crate::Column::new();
+
+/// Identifies the column [`PERIODOGRAM2_LOG10FAP`](const@PERIODOGRAM2_LOG10FAP).
+pub enum Periodogram2Log10fap {}
+
+impl crate::ColumnSpec for Periodogram2Log10fap {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "periodogram2_log10fap";
+}
 
 /// Period of the highest peak in the second periodogram
 ///
 /// Unit: d
-pub const PERIODOGRAM2_PERIOD: crate::Column<Table, f32> =
-    crate::Column::new("periodogram2_period");
+///
+/// Type: `f32`
+pub const PERIODOGRAM2_PERIOD: crate::Column<Periodogram2Period> = crate::Column::new();
+
+/// Identifies the column [`PERIODOGRAM2_PERIOD`](const@PERIODOGRAM2_PERIOD).
+pub enum Periodogram2Period {}
+
+impl crate::ColumnSpec for Periodogram2Period {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "periodogram2_period";
+}
 
 /// False alarm probability (log10) of the first periodogram
-pub const PERIODOGRAM_LOG10FAP: crate::Column<Table, f32> =
-    crate::Column::new("periodogram_log10fap");
+///
+/// Type: `f32`
+pub const PERIODOGRAM_LOG10FAP: crate::Column<PeriodogramLog10fap> = crate::Column::new();
+
+/// Identifies the column [`PERIODOGRAM_LOG10FAP`](const@PERIODOGRAM_LOG10FAP).
+pub enum PeriodogramLog10fap {}
+
+impl crate::ColumnSpec for PeriodogramLog10fap {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "periodogram_log10fap";
+}
 
 /// Period of the highest peak in the first periodogram
 ///
 /// Unit: d
-pub const PERIODOGRAM_PERIOD: crate::Column<Table, f32> = crate::Column::new("periodogram_period");
+///
+/// Type: `f32`
+pub const PERIODOGRAM_PERIOD: crate::Column<PeriodogramPeriod> = crate::Column::new();
+
+/// Identifies the column [`PERIODOGRAM_PERIOD`](const@PERIODOGRAM_PERIOD).
+pub enum PeriodogramPeriod {}
+
+impl crate::ColumnSpec for PeriodogramPeriod {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "periodogram_period";
+}
 
 /// Reduced chi2 of the model, without the jitter term in the uncertainties
-pub const REDUCED_CHI2_WITHOUT_JITTER: crate::Column<Table, f32> =
-    crate::Column::new("reduced_chi2_without_jitter");
+///
+/// Type: `f32`
+pub const REDUCED_CHI2_WITHOUT_JITTER: crate::Column<ReducedChi2WithoutJitter> =
+    crate::Column::new();
+
+/// Identifies the column [`REDUCED_CHI2_WITHOUT_JITTER`](const@REDUCED_CHI2_WITHOUT_JITTER).
+pub enum ReducedChi2WithoutJitter {}
+
+impl crate::ColumnSpec for ReducedChi2WithoutJitter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "reduced_chi2_without_jitter";
+}
 
 /// Reduced chi2 of the model, including the jitter term in the uncertainties
-pub const REDUCED_CHI2_WITH_JITTER: crate::Column<Table, f32> =
-    crate::Column::new("reduced_chi2_with_jitter");
+///
+/// Type: `f32`
+pub const REDUCED_CHI2_WITH_JITTER: crate::Column<ReducedChi2WithJitter> = crate::Column::new();
+
+/// Identifies the column [`REDUCED_CHI2_WITH_JITTER`](const@REDUCED_CHI2_WITH_JITTER).
+pub enum ReducedChi2WithJitter {}
+
+impl crate::ColumnSpec for ReducedChi2WithJitter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "reduced_chi2_with_jitter";
+}
 
 /// Fitted amplitude of the scan-angle 3rd harmonics in the model
 ///
 /// Unit: mas
-pub const SCANANGLE_AMPL_H3: crate::Column<Table, f32> = crate::Column::new("scanangle_ampl_h3");
+///
+/// Type: `f32`
+pub const SCANANGLE_AMPL_H3: crate::Column<ScanangleAmplH3> = crate::Column::new();
+
+/// Identifies the column [`SCANANGLE_AMPL_H3`](const@SCANANGLE_AMPL_H3).
+pub enum ScanangleAmplH3 {}
+
+impl crate::ColumnSpec for ScanangleAmplH3 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scanangle_ampl_h3";
+}
 
 /// Uncertainty on the amplitude of the scan-angle 3rd harmonics
 ///
 /// Unit: mas
-pub const SCANANGLE_AMPL_H3_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("scanangle_ampl_h3_error");
+///
+/// Type: `f32`
+pub const SCANANGLE_AMPL_H3_ERROR: crate::Column<ScanangleAmplH3Error> = crate::Column::new();
+
+/// Identifies the column [`SCANANGLE_AMPL_H3_ERROR`](const@SCANANGLE_AMPL_H3_ERROR).
+pub enum ScanangleAmplH3Error {}
+
+impl crate::ColumnSpec for ScanangleAmplH3Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scanangle_ampl_h3_error";
+}
 
 /// Semi-major axis of the second Keplerian in the model
 ///
 /// Unit: mas
-pub const SEMI_MAJOR_AXIS2_H3: crate::Column<Table, f32> =
-    crate::Column::new("semi_major_axis2_h3");
+///
+/// Type: `f32`
+pub const SEMI_MAJOR_AXIS2_H3: crate::Column<SemiMajorAxis2H3> = crate::Column::new();
+
+/// Identifies the column [`SEMI_MAJOR_AXIS2_H3`](const@SEMI_MAJOR_AXIS2_H3).
+pub enum SemiMajorAxis2H3 {}
+
+impl crate::ColumnSpec for SemiMajorAxis2H3 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "semi_major_axis2_h3";
+}
 
 /// Uncertainty on the semi-major axis of the second Keplerian in the scan-angle 3rd harmonics model
 ///
 /// Unit: mas
-pub const SEMI_MAJOR_AXIS2_H3_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("semi_major_axis2_h3_error");
+///
+/// Type: `f32`
+pub const SEMI_MAJOR_AXIS2_H3_ERROR: crate::Column<SemiMajorAxis2H3Error> = crate::Column::new();
+
+/// Identifies the column [`SEMI_MAJOR_AXIS2_H3_ERROR`](const@SEMI_MAJOR_AXIS2_H3_ERROR).
+pub enum SemiMajorAxis2H3Error {}
+
+impl crate::ColumnSpec for SemiMajorAxis2H3Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "semi_major_axis2_h3_error";
+}
 
 /// Semi-major axis of the first Keplerian in the model
 ///
 /// Unit: mas
-pub const SEMI_MAJOR_AXIS_H3: crate::Column<Table, f32> = crate::Column::new("semi_major_axis_h3");
+///
+/// Type: `f32`
+pub const SEMI_MAJOR_AXIS_H3: crate::Column<SemiMajorAxisH3> = crate::Column::new();
+
+/// Identifies the column [`SEMI_MAJOR_AXIS_H3`](const@SEMI_MAJOR_AXIS_H3).
+pub enum SemiMajorAxisH3 {}
+
+impl crate::ColumnSpec for SemiMajorAxisH3 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "semi_major_axis_h3";
+}
 
 /// Uncertainty on the semi-major axis of the first Keplerian in the scan-angle 3rd harmonics model
 ///
 /// Unit: mas
-pub const SEMI_MAJOR_AXIS_H3_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("semi_major_axis_h3_error");
+///
+/// Type: `f32`
+pub const SEMI_MAJOR_AXIS_H3_ERROR: crate::Column<SemiMajorAxisH3Error> = crate::Column::new();
+
+/// Identifies the column [`SEMI_MAJOR_AXIS_H3_ERROR`](const@SEMI_MAJOR_AXIS_H3_ERROR).
+pub enum SemiMajorAxisH3Error {}
+
+impl crate::ColumnSpec for SemiMajorAxisH3Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "semi_major_axis_h3_error";
+}
 
 /// Origin of the solution in the archive
-pub const SOLUTION_ORIGIN: crate::Column<Table, String> = crate::Column::new("solution_origin");
+///
+/// Type: `String`
+pub const SOLUTION_ORIGIN: crate::Column<SolutionOrigin> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ORIGIN`](const@SOLUTION_ORIGIN).
+pub enum SolutionOrigin {}
+
+impl crate::ColumnSpec for SolutionOrigin {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "solution_origin";
+}
 
 /// NSS model adopted
-pub const SOLUTION_TYPE: crate::Column<Table, String> = crate::Column::new("solution_type");
+///
+/// Type: `String`
+pub const SOLUTION_TYPE: crate::Column<SolutionType> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_TYPE`](const@SOLUTION_TYPE).
+pub enum SolutionType {}
+
+impl crate::ColumnSpec for SolutionType {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "solution_type";
+}
 
 /// Source Identifier (DR4)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Whether the target belongs to the strict sample
-pub const STRICT_SAMPLE: crate::Column<Table, bool> = crate::Column::new("strict_sample");
+///
+/// Type: `bool`
+pub const STRICT_SAMPLE: crate::Column<StrictSample> = crate::Column::new();
+
+/// Identifies the column [`STRICT_SAMPLE`](const@STRICT_SAMPLE).
+pub enum StrictSample {}
+
+impl crate::ColumnSpec for StrictSample {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "strict_sample";
+}

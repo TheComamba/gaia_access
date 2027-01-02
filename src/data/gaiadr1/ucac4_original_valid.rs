@@ -53,41 +53,128 @@ pub fn query() -> crate::Query<Table> {
 /// - 6 = case 3 after successful double fit (brighter secondary picked)
 ///
 /// Caution: often a dsf= 1 or 2 image is paired with a dsf= 3. If for a star any of the several images reveals a “blended image”, that higher dsf=3 flag is carried into the output file. This can happen for a regular double star with unique components 1 and 2. A flag dsf=3 means this could be component 1 or 2 but at least on one CCD frame a blended image was detected. This blend could be with the other component, or a spurious image or artifact. The double star flags need to be interpreted with caution; anything but a zero means “likely some double star component or blended image”.
-pub const CDF: crate::Column<Table, i32> = crate::Column::new("cdf");
+///
+/// Type: `i32`
+pub const CDF: crate::Column<Cdf> = crate::Column::new();
+
+/// Identifies the column [`CDF`](const@CDF).
+pub enum Cdf {}
+
+impl crate::ColumnSpec for Cdf {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "cdf";
+}
 
 /// Declination with respect to the ICRS, at epoch J2000.0. The weighted mean catalog position was updated using the provided proper motions. NB For objects with no proper motions, the positions are at the central epoch (which actually is UCAC4 mean observation epoch). There are 4 982 212 stars with no proper motions.
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// There is not 0 mas value; data less than 1 mas have been set to 1 mas. Original data larger than 255 mas have been set to 255. In order to be able to calculate positional errors at any epoch, the central epoch, i.e. the weighted mean epoch of the data (UCAC + early epoch other catalogs) is given. At the central epoch (which varies from star to star and is also different for RA and Dec) the positional error has its smallest value; the one given in the catalog for “sigma position”. If the astrometric data for a star was substituted from an external catalog like Hipparcos, Tycho or High proper motion data, a mean error in position and proper motion depending on the catalog and magnitude of the star was adopted. For stars with no proper motions only the observed CCD position and its error is reported.
 ///
 /// Unit: mas
-pub const DEC_ERROR_MEAN_EPOCH: crate::Column<Table, f64> =
-    crate::Column::new("dec_error_mean_epoch");
+///
+/// Type: `f64`
+pub const DEC_ERROR_MEAN_EPOCH: crate::Column<DecErrorMeanEpoch> = crate::Column::new();
+
+/// Identifies the column [`DEC_ERROR_MEAN_EPOCH`](const@DEC_ERROR_MEAN_EPOCH).
+pub enum DecErrorMeanEpoch {}
+
+impl crate::ColumnSpec for DecErrorMeanEpoch {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec_error_mean_epoch";
+}
 
 /// Aperture magnitude. Systematic errors are expected to be below 0.1 mag for magm,maga photometric results obtained from the UCAC CCD pixel data. The aperture photometry is considered more robust, particularly for “odd” cases, while the model fit magnitude is expected to be more accurate for “well behaved” stars.
 ///
 /// Unit: mag
-pub const MAGA: crate::Column<Table, f64> = crate::Column::new("maga");
+///
+/// Type: `f64`
+pub const MAGA: crate::Column<Maga> = crate::Column::new();
+
+/// Identifies the column [`MAGA`](const@MAGA).
+pub enum Maga {}
+
+impl crate::ColumnSpec for Maga {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "maga";
+}
 
 /// Fit model magnitude. Systematic errors are expected to be below 0.1 mag for magm,maga photometric results obtained from the UCAC CCD pixel data. The aperture photometry is considered more robust, particularly for “odd” cases, while the model fit magnitude is expected to be more accurate for “well behaved” stars.
 ///
 /// Unit: mag
-pub const MAGM: crate::Column<Table, f64> = crate::Column::new("magm");
+///
+/// Type: `f64`
+pub const MAGM: crate::Column<Magm> = crate::Column::new();
+
+/// Identifies the column [`MAGM`](const@MAGM).
+pub enum Magm {}
+
+impl crate::ColumnSpec for Magm {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "magm";
+}
 
 /// Central Epoch for mean DEC. Probably epoch is a Julian epoch expressed as Julian Years with reference J2000.0. For stars with proper motions, the central epoch, i.e. the weighted mean epoch of the data (UCAC + early epoch other catalogs) is given. At the central epoch (which varies from star to star and is also different for RA and Dec) the positional error has its smallest value; the one given in the catalog for “sigma position”. For stars with no proper motions, the central Epoch is the UCAC4 mean observation epoch.
 ///
 /// Unit: yr
-pub const MEAN_EPOCH_DEC: crate::Column<Table, f64> = crate::Column::new("mean_epoch_dec");
+///
+/// Type: `f64`
+pub const MEAN_EPOCH_DEC: crate::Column<MeanEpochDec> = crate::Column::new();
+
+/// Identifies the column [`MEAN_EPOCH_DEC`](const@MEAN_EPOCH_DEC).
+pub enum MeanEpochDec {}
+
+impl crate::ColumnSpec for MeanEpochDec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mean_epoch_dec";
+}
 
 /// Central Epoch for mean RA. Probably epoch is a Julian epoch expressed as Julian Years with reference J2000.0. For stars with proper motions, the central epoch, i.e. the weighted mean epoch of the data (UCAC + early epoch other catalogs) is given. At the central epoch (which varies from star to star and is also different for RA and Dec) the positional error has its smallest value; the one given in the catalog for “sigma position”. For stars with no proper motions, the central Epoch is the UCAC4 mean observation epoch.
 ///
 /// Unit: yr
-pub const MEAN_EPOCH_RA: crate::Column<Table, f64> = crate::Column::new("mean_epoch_ra");
+///
+/// Type: `f64`
+pub const MEAN_EPOCH_RA: crate::Column<MeanEpochRa> = crate::Column::new();
+
+/// Identifies the column [`MEAN_EPOCH_RA`](const@MEAN_EPOCH_RA).
+pub enum MeanEpochRa {}
+
+impl crate::ColumnSpec for MeanEpochRa {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mean_epoch_ra";
+}
 
 /// Number of catalogs (epoch) used for proper motions.
-pub const N_EPOCHS: crate::Column<Table, i16> = crate::Column::new("n_epochs");
+///
+/// Type: `i16`
+pub const N_EPOCHS: crate::Column<NEpochs> = crate::Column::new();
+
+/// Identifies the column [`N_EPOCHS`](const@N_EPOCHS).
+pub enum NEpochs {}
+
+impl crate::ColumnSpec for NEpochs {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "n_epochs";
+}
 
 /// The object type flag is used to identify possible problems with a star or the source of data. The object type flag has the following meaning:
 ///
@@ -110,46 +197,155 @@ pub const N_EPOCHS: crate::Column<Table, i16> = crate::Column::new("n_epochs");
 /// - 8 = high proper motion solution in UCAC4, star not matched with PPMXL
 ///
 /// - 9 = high proper motion solution in UCAC4, discrepant PM to PPMXL
-pub const OBJT: crate::Column<Table, i32> = crate::Column::new("objt");
+///
+/// Type: `i32`
+pub const OBJT: crate::Column<Objt> = crate::Column::new();
+
+/// Identifies the column [`OBJT`](const@OBJT).
+pub enum Objt {}
+
+impl crate::ColumnSpec for Objt {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "objt";
+}
 
 /// Proper motion in Declination.
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMDE: crate::Column<Table, f64> = crate::Column::new("pmde");
+///
+/// Type: `f64`
+pub const PMDE: crate::Column<Pmde> = crate::Column::new();
+
+/// Identifies the column [`PMDE`](const@PMDE).
+pub enum Pmde {}
+
+impl crate::ColumnSpec for Pmde {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmde";
+}
 
 /// For astrometric data copied from the FK6, Hipparcos and Tycho-2 catalogs a mean error in positions was adopted depending on input catalog and the brightness of the star rather than giving the individual star’s error quoted in those catalogs.
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMDE_ERROR: crate::Column<Table, f64> = crate::Column::new("pmde_error");
+///
+/// Type: `f64`
+pub const PMDE_ERROR: crate::Column<PmdeError> = crate::Column::new();
+
+/// Identifies the column [`PMDE_ERROR`](const@PMDE_ERROR).
+pub enum PmdeError {}
+
+impl crate::ColumnSpec for PmdeError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmde_error";
+}
 
 /// Proper motion in RA\*cos(Dec).
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMRA: crate::Column<Table, f64> = crate::Column::new("pmra");
+///
+/// Type: `f64`
+pub const PMRA: crate::Column<Pmra> = crate::Column::new();
+
+/// Identifies the column [`PMRA`](const@PMRA).
+pub enum Pmra {}
+
+impl crate::ColumnSpec for Pmra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmra";
+}
 
 /// For astrometric data copied from the FK6, Hipparcos and Tycho-2 catalogs a mean error in positions was adopted depending on input catalog and the brightness of the star rather than giving the individual star’s error quoted in those catalogs.
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMRA_ERROR: crate::Column<Table, f64> = crate::Column::new("pmra_error");
+///
+/// Type: `f64`
+pub const PMRA_ERROR: crate::Column<PmraError> = crate::Column::new();
+
+/// Identifies the column [`PMRA_ERROR`](const@PMRA_ERROR).
+pub enum PmraError {}
+
+impl crate::ColumnSpec for PmraError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmra_error";
+}
 
 /// Right ascension with respect to the ICRS at epoch J2000.0. The weighted mean catalog position was updated using the provided proper motions. NB For objects with no proper motions, the positions are at the central epoch (which actually is UCAC4 mean observation epoch). There are 4 982 212 stars with no proper motions.
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// There is not 0 mas value; data less than 1 mas have been set to 1 mas. Original data larger than 255 mas have been set to 255. In order to be able to calculate positional errors at any epoch, the central epoch, i.e. the weighted mean epoch of the data (UCAC + early epoch other catalogs) is given. At the central epoch (which varies from star to star and is also different for RA and Dec) the positional error has its smallest value; the one given in the catalog for “sigma position”. If the astrometric data for a star was substituted from an external catalog like Hipparcos, Tycho or High proper motion data, a mean error in position and proper motion depending on the catalog and magnitude of the star was adopted. For stars with no proper motions only the observed CCD position and its error is reported.
 ///
 /// Unit: mas
-pub const RA_ERROR_MEAN_EPOCH: crate::Column<Table, f64> =
-    crate::Column::new("ra_error_mean_epoch");
+///
+/// Type: `f64`
+pub const RA_ERROR_MEAN_EPOCH: crate::Column<RaErrorMeanEpoch> = crate::Column::new();
+
+/// Identifies the column [`RA_ERROR_MEAN_EPOCH`](const@RA_ERROR_MEAN_EPOCH).
+pub enum RaErrorMeanEpoch {}
+
+impl crate::ColumnSpec for RaErrorMeanEpoch {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_error_mean_epoch";
+}
 
 /// For many stars a photometric error based on the scatter from individual observations of that star on different CCD frames could be obtained. A model error was also attempted to be assigned, based on the S/N ratio. The error quoted here is the larger of the two. If the error exceeds 0.9 mag, the error was set to 0.9 mag in catalog data.
 ///
 /// Unit: mag
-pub const SIGMAG: crate::Column<Table, f64> = crate::Column::new("sigmag");
+///
+/// Type: `f64`
+pub const SIGMAG: crate::Column<Sigmag> = crate::Column::new();
+
+/// Identifies the column [`SIGMAG`](const@SIGMAG).
+pub enum Sigmag {}
+
+impl crate::ColumnSpec for Sigmag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "sigmag";
+}
 
 /// Official UCAC4 star ID, in the following format: UCAC4-zzz-nnnnnn where zzz is the 3-digit zone number (from 001 to 900, each 0.2 deg wide) and nnnnnn the 6-digit running record number along the zone file.
-pub const UCAC4_IDENTIFIER: crate::Column<Table, String> = crate::Column::new("ucac4_identifier");
+///
+/// Type: `String`
+pub const UCAC4_IDENTIFIER: crate::Column<Ucac4Identifier> = crate::Column::new();
+
+/// Identifies the column [`UCAC4_IDENTIFIER`](const@UCAC4_IDENTIFIER).
+pub enum Ucac4Identifier {}
+
+impl crate::ColumnSpec for Ucac4Identifier {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "ucac4_identifier";
+}
 
 /// Incremental unique numeric identifier (increasing with declination). This field was not in the original UCAC4 catalogue, but was added for cross-match purposes.
-pub const UCAC4_OID: crate::Column<Table, i64> = crate::Column::new("ucac4_oid");
+///
+/// Type: `i64`
+pub const UCAC4_OID: crate::Column<Ucac4Oid> = crate::Column::new();
+
+/// Identifies the column [`UCAC4_OID`](const@UCAC4_OID).
+pub enum Ucac4Oid {}
+
+impl crate::ColumnSpec for Ucac4Oid {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "ucac4_oid";
+}

@@ -15,385 +15,1375 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// \[1/3\] bands: 1=NUV, 2=FUV, 3=both (band)
-pub const B: crate::Column<Table, i16> = crate::Column::new("b");
+///
+/// Type: `i16`
+pub const B: crate::Column<B> = crate::Column::new();
+
+/// Identifies the column [`B`](const@B).
+pub enum B {}
+
+impl crate::ColumnSpec for B {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "b";
+}
 
 /// Survey type (always &quot;AIS&quot; = All-sky Imaging Survey) (mpstype)
-pub const CAT: crate::Column<Table, String> = crate::Column::new("cat");
+///
+/// Type: `String`
+pub const CAT: crate::Column<Cat> = crate::Column::new();
+
+/// Identifies the column [`CAT`](const@CAT).
+pub enum Cat {}
+
+impl crate::ColumnSpec for Cat {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "cat";
+}
 
 /// \[0/1\] Astrometry check type (chkobj_type)
-pub const CHKF: crate::Column<Table, i16> = crate::Column::new("chkf");
+///
+/// Type: `i16`
+pub const CHKF: crate::Column<Chkf> = crate::Column::new();
+
+/// Identifies the column [`CHKF`](const@CHKF).
+pub enum Chkf {}
+
+impl crate::ColumnSpec for Chkf {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "chkf";
+}
 
 /// \[CV\] Whether the source comes from a coadd or visit (corv)
-pub const CV: crate::Column<Table, String> = crate::Column::new("cv");
+///
+/// Type: `String`
+pub const CV: crate::Column<Cv> = crate::Column::new();
+
+/// Identifies the column [`CV`](const@CV).
+pub enum Cv {}
+
+impl crate::ColumnSpec for Cv {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "cv";
+}
 
 /// DE of center of field (avaspdec)
 ///
 /// Unit: deg
-pub const DEFDEG: crate::Column<Table, f64> = crate::Column::new("defdeg");
+///
+/// Type: `f64`
+pub const DEFDEG: crate::Column<Defdeg> = crate::Column::new();
+
+/// Identifies the column [`DEFDEG`](const@DEFDEG).
+pub enum Defdeg {}
+
+impl crate::ColumnSpec for Defdeg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "defdeg";
+}
 
 /// Source's declination (J2000) (DEC)
 ///
 /// Unit: deg
-pub const DEJ2000: crate::Column<Table, f64> = crate::Column::new("dej2000");
+///
+/// Type: `f64`
+pub const DEJ2000: crate::Column<Dej2000> = crate::Column::new();
+
+/// Identifies the column [`DEJ2000`](const@DEJ2000).
+pub enum Dej2000 {}
+
+impl crate::ColumnSpec for Dej2000 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dej2000";
+}
 
 /// \[0.0007/0.5\] E(B-V) Galactic Reddening (from Schlegel+ 1998ApJ...500..525S maps) (E_bv)
 ///
 /// Unit: mag
-pub const E_B_V: crate::Column<Table, f32> = crate::Column::new("e_b_v");
+///
+/// Type: `f32`
+pub const E_B_V: crate::Column<EBV> = crate::Column::new();
+
+/// Identifies the column [`E_B_V`](const@E_B_V).
+pub enum EBV {}
+
+impl crate::ColumnSpec for EBV {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_b_v";
+}
 
 /// \[0.5/18719\]? FUV flux error (fuv_fluxerr)
 ///
 /// Unit: uJy
-pub const E_FFLUX: crate::Column<Table, f64> = crate::Column::new("e_fflux");
+///
+/// Type: `f64`
+pub const E_FFLUX: crate::Column<EFflux> = crate::Column::new();
+
+/// Identifies the column [`E_FFLUX`](const@E_FFLUX).
+pub enum EFflux {}
+
+impl crate::ColumnSpec for EFflux {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_fflux";
+}
 
 /// \[-90/\]? Position angle error in FUV (fuv_errtheta_j2000)
 ///
 /// Unit: deg
-pub const E_FPA: crate::Column<Table, f32> = crate::Column::new("e_fpa");
+///
+/// Type: `f32`
+pub const E_FPA: crate::Column<EFpa> = crate::Column::new();
+
+/// Identifies the column [`E_FPA`](const@E_FPA).
+pub enum EFpa {}
+
+impl crate::ColumnSpec for EFpa {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_fpa";
+}
 
 /// \[0.001/0.6\]? FUV mag error (fuv_magerr)
 ///
 /// Unit: mag
-pub const E_FUVMAG: crate::Column<Table, f32> = crate::Column::new("e_fuvmag");
+///
+/// Type: `f32`
+pub const E_FUVMAG: crate::Column<EFuvmag> = crate::Column::new();
+
+/// Identifies the column [`E_FUVMAG`](const@E_FUVMAG).
+pub enum EFuvmag {}
+
+impl crate::ColumnSpec for EFuvmag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_fuvmag";
+}
 
 /// \[0.002/4911\]? FUV mag aperture error (8 pix diameter) (fuv_magerr_aper_4)
 ///
 /// Unit: mag
-pub const E_FUV_4: crate::Column<Table, f64> = crate::Column::new("e_fuv_4");
+///
+/// Type: `f64`
+pub const E_FUV_4: crate::Column<EFuv4> = crate::Column::new();
+
+/// Identifies the column [`E_FUV_4`](const@E_FUV_4).
+pub enum EFuv4 {}
+
+impl crate::ColumnSpec for EFuv4 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_fuv_4";
+}
 
 /// \[0.001/37286\]? FUV mag aperture error (17 pix diameter) (fuv_magerr_aper_6)
 ///
 /// Unit: mag
-pub const E_FUV_6: crate::Column<Table, f64> = crate::Column::new("e_fuv_6");
+///
+/// Type: `f64`
+pub const E_FUV_6: crate::Column<EFuv6> = crate::Column::new();
+
+/// Identifies the column [`E_FUV_6`](const@E_FUV_6).
+pub enum EFuv6 {}
+
+impl crate::ColumnSpec for EFuv6 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_fuv_6";
+}
 
 /// \[0.001/0.6\]? FUV RMS error for AUTO magnitude (fuv_magerr_auto)
 ///
 /// Unit: mag
-pub const E_FUV_A: crate::Column<Table, f32> = crate::Column::new("e_fuv_a");
+///
+/// Type: `f32`
+pub const E_FUV_A: crate::Column<EFuvA> = crate::Column::new();
+
+/// Identifies the column [`E_FUV_A`](const@E_FUV_A).
+pub enum EFuvA {}
+
+impl crate::ColumnSpec for EFuvA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_fuv_a";
+}
 
 /// \[0.2/3649\] NUV flux error (nuv_fluxerr)
 ///
 /// Unit: uJy
-pub const E_NFLUX: crate::Column<Table, f64> = crate::Column::new("e_nflux");
+///
+/// Type: `f64`
+pub const E_NFLUX: crate::Column<ENflux> = crate::Column::new();
+
+/// Identifies the column [`E_NFLUX`](const@E_NFLUX).
+pub enum ENflux {}
+
+impl crate::ColumnSpec for ENflux {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_nflux";
+}
 
 /// \[-90/\] Position angle error in NUV (nuv_errtheta_j2000)
 ///
 /// Unit: deg
-pub const E_NPA: crate::Column<Table, f32> = crate::Column::new("e_npa");
+///
+/// Type: `f32`
+pub const E_NPA: crate::Column<ENpa> = crate::Column::new();
+
+/// Identifies the column [`E_NPA`](const@E_NPA).
+pub enum ENpa {}
+
+impl crate::ColumnSpec for ENpa {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_npa";
+}
 
 /// \[0.0007/0.5\] NUV mag error (nuv_magerr)
 ///
 /// Unit: mag
-pub const E_NUVMAG: crate::Column<Table, f32> = crate::Column::new("e_nuvmag");
+///
+/// Type: `f32`
+pub const E_NUVMAG: crate::Column<ENuvmag> = crate::Column::new();
+
+/// Identifies the column [`E_NUVMAG`](const@E_NUVMAG).
+pub enum ENuvmag {}
+
+impl crate::ColumnSpec for ENuvmag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_nuvmag";
+}
 
 /// \[0.001/2559\] NUV mag aperture error (8 pix diameter) (nuv_magerr_aper_4)
 ///
 /// Unit: mag
-pub const E_NUV_4: crate::Column<Table, f64> = crate::Column::new("e_nuv_4");
+///
+/// Type: `f64`
+pub const E_NUV_4: crate::Column<ENuv4> = crate::Column::new();
+
+/// Identifies the column [`E_NUV_4`](const@E_NUV_4).
+pub enum ENuv4 {}
+
+impl crate::ColumnSpec for ENuv4 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_nuv_4";
+}
 
 /// \[0.001/15473111\] NUV mag aperture error (17 pix diameter) (nuv_magerr_aper_6)
 ///
 /// Unit: mag
-pub const E_NUV_6: crate::Column<Table, f64> = crate::Column::new("e_nuv_6");
+///
+/// Type: `f64`
+pub const E_NUV_6: crate::Column<ENuv6> = crate::Column::new();
+
+/// Identifies the column [`E_NUV_6`](const@E_NUV_6).
+pub enum ENuv6 {}
+
+impl crate::ColumnSpec for ENuv6 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_nuv_6";
+}
 
 /// \[0.0007/0.5\] NUV RMS error for AUTO magnitude (nuv_magerr_auto)
 ///
 /// Unit: mag
-pub const E_NUV_A: crate::Column<Table, f32> = crate::Column::new("e_nuv_a");
+///
+/// Type: `f32`
+pub const E_NUV_A: crate::Column<ENuvA> = crate::Column::new();
+
+/// Identifies the column [`E_NUV_A`](const@E_NUV_A).
+pub enum ENuvA {}
+
+impl crate::ColumnSpec for ENuvA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_nuv_a";
+}
 
 /// \[/1.98E7\]? FUV flux radius (fuv_ncat_flux_rad_3) (4)
 ///
 /// Unit: pix
-pub const F3R: crate::Column<Table, f64> = crate::Column::new("f3r");
+///
+/// Type: `f64`
+pub const F3R: crate::Column<F3r> = crate::Column::new();
+
+/// Identifies the column [`F3R`](const@F3R).
+pub enum F3r {}
+
+impl crate::ColumnSpec for F3r {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "f3r";
+}
 
 /// \[0/416\]? FUV artifact flag (logical OR near source) (fuv_artifact)
-pub const FAFL: crate::Column<Table, i16> = crate::Column::new("fafl");
+///
+/// Type: `i16`
+pub const FAFL: crate::Column<Fafl> = crate::Column::new();
+
+/// Identifies the column [`FAFL`](const@FAFL).
+pub enum Fafl {}
+
+impl crate::ColumnSpec for Fafl {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "fafl";
+}
 
 /// \[3.5/11\]? Kron apertures in units of a or b (fuv_kron_radius)
-pub const FAR: crate::Column<Table, f64> = crate::Column::new("far");
+///
+/// Type: `f64`
+pub const FAR: crate::Column<Far> = crate::Column::new();
+
+/// Identifies the column [`FAR`](const@FAR).
+pub enum Far {}
+
+impl crate::ColumnSpec for Far {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "far";
+}
 
 /// \[0.0002/0.06\]? Profile RMS along major axis (fuv_a_world)
 ///
 /// Unit: deg
-pub const FARMS: crate::Column<Table, f64> = crate::Column::new("farms");
+///
+/// Type: `f64`
+pub const FARMS: crate::Column<Farms> = crate::Column::new();
+
+/// Identifies the column [`FARMS`](const@FARMS).
+pub enum Farms {}
+
+impl crate::ColumnSpec for Farms {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "farms";
+}
 
 /// \[0.0001/0.03\]? Profile RMS along minor axis (fuv_b_world)
 ///
 /// Unit: deg
-pub const FBRMS: crate::Column<Table, f64> = crate::Column::new("fbrms");
+///
+/// Type: `f64`
+pub const FBRMS: crate::Column<Fbrms> = crate::Column::new();
+
+/// Identifies the column [`FBRMS`](const@FBRMS).
+pub enum Fbrms {}
+
+impl crate::ColumnSpec for Fbrms {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "fbrms";
+}
 
 /// ? 1-b/a in FUV (fuv_ellipticity)
-pub const FELL: crate::Column<Table, f32> = crate::Column::new("fell");
+///
+/// Type: `f32`
+pub const FELL: crate::Column<Fell> = crate::Column::new();
+
+/// Identifies the column [`FELL`](const@FELL).
+pub enum Fell {}
+
+impl crate::ColumnSpec for Fell {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fell";
+}
 
 /// \[0.4/2.4\]? Position error of the source in the FUV image (fuv_poserr)
 ///
 /// Unit: arcsec
-pub const FERR: crate::Column<Table, f32> = crate::Column::new("ferr");
+///
+/// Type: `f32`
+pub const FERR: crate::Column<Ferr> = crate::Column::new();
+
+/// Identifies the column [`FERR`](const@FERR).
+pub enum Ferr {}
+
+impl crate::ColumnSpec for Ferr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ferr";
+}
 
 /// \[0/19\]? Extraction flags for FUV band (fuv_flags)
-pub const FEXF: crate::Column<Table, i16> = crate::Column::new("fexf");
+///
+/// Type: `i16`
+pub const FEXF: crate::Column<Fexf> = crate::Column::new();
+
+/// Identifies the column [`FEXF`](const@FEXF).
+pub enum Fexf {}
+
+impl crate::ColumnSpec for Fexf {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "fexf";
+}
 
 /// \[1/201899\]? FUV calibrated flux (fuv_flux)
 ///
 /// Unit: uJy
-pub const FFLUX: crate::Column<Table, f64> = crate::Column::new("fflux");
+///
+/// Type: `f64`
+pub const FFLUX: crate::Column<Fflux> = crate::Column::new();
+
+/// Identifies the column [`FFLUX`](const@FFLUX).
+pub enum Fflux {}
+
+impl crate::ColumnSpec for Fflux {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "fflux";
+}
 
 /// ? Source FWHM in FUV assuming a gaussian core (fuv_fwhm_image)
 ///
 /// Unit: pix
-pub const FIMA: crate::Column<Table, f64> = crate::Column::new("fima");
+///
+/// Type: `f64`
+pub const FIMA: crate::Column<Fima> = crate::Column::new();
+
+/// Identifies the column [`FIMA`](const@FIMA).
+pub enum Fima {}
+
+impl crate::ColumnSpec for Fima {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "fima";
+}
 
 /// \[/965\]? FUV FWHM IMAGE value from -fd-ncat.fits (fuv_ncat_fwhm_image) (4)
 ///
 /// Unit: pix
-pub const FNR: crate::Column<Table, f64> = crate::Column::new("fnr");
+///
+/// Type: `f64`
+pub const FNR: crate::Column<Fnr> = crate::Column::new();
+
+/// Identifies the column [`FNR`](const@FNR).
+pub enum Fnr {}
+
+impl crate::ColumnSpec for Fnr {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "fnr";
+}
 
 /// ? Position angle in FUV (fuv_theta_j2000)
 ///
 /// Unit: deg
-pub const FPA: crate::Column<Table, f32> = crate::Column::new("fpa");
+///
+/// Type: `f32`
+pub const FPA: crate::Column<Fpa> = crate::Column::new();
+
+/// Identifies the column [`FPA`](const@FPA).
+pub enum Fpa {}
+
+impl crate::ColumnSpec for Fpa {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fpa";
+}
 
 /// \[0.001/1.6\]? FUV Poisson position error (fuv_pperr)
 ///
 /// Unit: arcsec
-pub const FPERR: crate::Column<Table, f32> = crate::Column::new("fperr");
+///
+/// Type: `f32`
+pub const FPERR: crate::Column<Fperr> = crate::Column::new();
+
+/// Identifies the column [`FPERR`](const@FPERR).
+pub enum Fperr {}
+
+impl crate::ColumnSpec for Fperr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fperr";
+}
 
 /// \[-0.2/0.3\]? Source FWHM in FUV assuming a gaussian core (fuv_fwhm_world)
 ///
 /// Unit: deg
-pub const FR: crate::Column<Table, f64> = crate::Column::new("fr");
+///
+/// Type: `f64`
+pub const FR: crate::Column<Fr> = crate::Column::new();
+
+/// Identifies the column [`FR`](const@FR).
+pub enum Fr {}
+
+impl crate::ColumnSpec for Fr {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "fr";
+}
 
 /// ? Star/galaxy classifier from FUV (fuv_class_star)
-pub const FS_G: crate::Column<Table, f32> = crate::Column::new("fs_g");
+///
+/// Type: `f32`
+pub const FS_G: crate::Column<FsG> = crate::Column::new();
+
+/// Identifies the column [`FS_G`](const@FS_G).
+pub enum FsG {}
+
+impl crate::ColumnSpec for FsG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fs_g";
+}
 
 /// \[30/709\] FUV exposure time
 ///
 /// Unit: s
-pub const FUVEXP: crate::Column<Table, f32> = crate::Column::new("fuvexp");
+///
+/// Type: `f32`
+pub const FUVEXP: crate::Column<Fuvexp> = crate::Column::new();
+
+/// Identifies the column [`FUVEXP`](const@FUVEXP).
+pub enum Fuvexp {}
+
+impl crate::ColumnSpec for Fuvexp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fuvexp";
+}
 
 /// \[10.6/23.8\]? GALEX FUV calibrated magnitude in AB system (fuv_mag)
 ///
 /// Unit: mag
-pub const FUVMAG: crate::Column<Table, f32> = crate::Column::new("fuvmag");
+///
+/// Type: `f32`
+pub const FUVMAG: crate::Column<Fuvmag> = crate::Column::new();
+
+/// Identifies the column [`FUVMAG`](const@FUVMAG).
+pub enum Fuvmag {}
+
+impl crate::ColumnSpec for Fuvmag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fuvmag";
+}
 
 /// \[0/700\] FUV effective exposure (fuv_weight)
 ///
 /// Unit: s
-pub const FUVW: crate::Column<Table, f32> = crate::Column::new("fuvw");
+///
+/// Type: `f32`
+pub const FUVW: crate::Column<Fuvw> = crate::Column::new();
+
+/// Identifies the column [`FUVW`](const@FUVW).
+pub enum Fuvw {}
+
+impl crate::ColumnSpec for Fuvw {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fuvw";
+}
 
 /// \[-7.2/99\]? FUV mag aperture (8 pix diameter) (fuv_mag_aper_4)
 ///
 /// Unit: mag
-pub const FUV_4: crate::Column<Table, f32> = crate::Column::new("fuv_4");
+///
+/// Type: `f32`
+pub const FUV_4: crate::Column<Fuv4> = crate::Column::new();
+
+/// Identifies the column [`FUV_4`](const@FUV_4).
+pub enum Fuv4 {}
+
+impl crate::ColumnSpec for Fuv4 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fuv_4";
+}
 
 /// \[-7.4/99\]? FUV mag aperture (17 pix diameter) (fuv_mag_aper_6)
 ///
 /// Unit: mag
-pub const FUV_6: crate::Column<Table, f32> = crate::Column::new("fuv_6");
+///
+/// Type: `f32`
+pub const FUV_6: crate::Column<Fuv6> = crate::Column::new();
+
+/// Identifies the column [`FUV_6`](const@FUV_6).
+pub enum Fuv6 {}
+
+impl crate::ColumnSpec for Fuv6 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fuv_6";
+}
 
 /// \[-8.2/5\]? FUV Kron-like elliptical aperture magnitude (fuv_mag_auto)
 ///
 /// Unit: mag
-pub const FUV_A: crate::Column<Table, f32> = crate::Column::new("fuv_a");
+///
+/// Type: `f32`
+pub const FUV_A: crate::Column<FuvA> = crate::Column::new();
+
+/// Identifies the column [`FUV_A`](const@FUV_A).
+pub enum FuvA {}
+
+impl crate::ColumnSpec for FuvA {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fuv_a";
+}
 
 /// ? Source position in FUV image along x (fuv_x_image)
 ///
 /// Unit: pix
-pub const FXPOS: crate::Column<Table, f32> = crate::Column::new("fxpos");
+///
+/// Type: `f32`
+pub const FXPOS: crate::Column<Fxpos> = crate::Column::new();
+
+/// Identifies the column [`FXPOS`](const@FXPOS).
+pub enum Fxpos {}
+
+impl crate::ColumnSpec for Fxpos {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fxpos";
+}
 
 /// ? Source position in UV image along y (fuv_y_image)
 ///
 /// Unit: pix
-pub const FYPOS: crate::Column<Table, f32> = crate::Column::new("fypos");
+///
+/// Type: `f32`
+pub const FYPOS: crate::Column<Fypos> = crate::Column::new();
+
+/// Identifies the column [`FYPOS`](const@FYPOS).
+pub enum Fypos {}
+
+impl crate::ColumnSpec for Fypos {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fypos";
+}
 
 /// \[-1/1\] Neighbours rank (grank) (1)
-pub const G: crate::Column<Table, i16> = crate::Column::new("g");
+///
+/// Type: `i16`
+pub const G: crate::Column<G> = crate::Column::new();
+
+/// Identifies the column [`G`](const@G).
+pub enum G {}
+
+impl crate::ColumnSpec for G {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "g";
+}
 
 /// \[-1/1\] as for &quot;G&quot; (grank), but based on distance criterion (grankdist) (1)
-pub const GD: crate::Column<Table, i16> = crate::Column::new("gd");
+///
+/// Type: `i16`
+pub const GD: crate::Column<Gd> = crate::Column::new();
+
+/// Identifies the column [`GD`](const@GD).
+pub enum Gd {}
+
+impl crate::ColumnSpec for Gd {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "gd";
+}
 
 /// Galactic latitude
 ///
 /// Unit: deg
-pub const GLAT: crate::Column<Table, f64> = crate::Column::new("glat");
+///
+/// Type: `f64`
+pub const GLAT: crate::Column<Glat> = crate::Column::new();
+
+/// Identifies the column [`GLAT`](const@GLAT).
+pub enum Glat {}
+
+impl crate::ColumnSpec for Glat {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "glat";
+}
 
 /// Galactic longitude
 ///
 /// Unit: deg
-pub const GLON: crate::Column<Table, f64> = crate::Column::new("glon");
+///
+/// Type: `f64`
+pub const GLON: crate::Column<Glon> = crate::Column::new();
+
+/// Identifies the column [`GLON`](const@GLON).
+pub enum Glon {}
+
+impl crate::ColumnSpec for Glon {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "glon";
+}
 
 /// objid's of all sources (AIS) within 2.5&quot;, concatenated by &quot;+&quot; (groupgid)
-pub const GROUPID: crate::Column<Table, String> = crate::Column::new("groupid");
+///
+/// Type: `String`
+pub const GROUPID: crate::Column<Groupid> = crate::Column::new();
+
+/// Identifies the column [`GROUPID`](const@GROUPID).
+pub enum Groupid {}
+
+impl crate::ColumnSpec for Groupid {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "groupid";
+}
 
 /// objid's of all sources (AIS) within 2.5&quot;, based on distance criterion (groupgiddist)
-pub const GROUPIDD: crate::Column<Table, String> = crate::Column::new("groupidd");
+///
+/// Type: `String`
+pub const GROUPIDD: crate::Column<Groupidd> = crate::Column::new();
+
+/// Identifies the column [`GROUPIDD`](const@GROUPIDD).
+pub enum Groupidd {}
+
+impl crate::ColumnSpec for Groupidd {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "groupidd";
+}
 
 /// objid's of all sources within 2.5&quot; (groupgidtot)
-pub const GROUPTOT: crate::Column<Table, String> = crate::Column::new("grouptot");
+///
+/// Type: `String`
+pub const GROUPTOT: crate::Column<Grouptot> = crate::Column::new();
+
+/// Identifies the column [`GROUPTOT`](const@GROUPTOT).
+pub enum Grouptot {}
+
+impl crate::ColumnSpec for Grouptot {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "grouptot";
+}
 
 /// \[0.4/3.4\]? Inter-band position error (ib_poserr)
 ///
 /// Unit: arcsec
-pub const IERR: crate::Column<Table, f32> = crate::Column::new("ierr");
+///
+/// Type: `f32`
+pub const IERR: crate::Column<Ierr> = crate::Column::new();
+
+/// Identifies the column [`IERR`](const@IERR).
+pub enum Ierr {}
+
+impl crate::ColumnSpec for Ierr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ierr";
+}
 
 /// \[33/3172\] Image number (img)
-pub const IMG: crate::Column<Table, i16> = crate::Column::new("img");
+///
+/// Type: `i16`
+pub const IMG: crate::Column<Img> = crate::Column::new();
+
+/// Identifies the column [`IMG`](const@IMG).
+pub enum Img {}
+
+impl crate::ColumnSpec for Img {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "img";
+}
 
 /// \[1/12\] Number of sources within 2.5&quot;, if this is a primary (ngrank)
-pub const N: crate::Column<Table, i16> = crate::Column::new("n");
+///
+/// Type: `i16`
+pub const N: crate::Column<N> = crate::Column::new();
+
+/// Identifies the column [`N`](const@N).
+pub enum N {}
+
+impl crate::ColumnSpec for N {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "n";
+}
 
 /// \[0/913\] NUV artifact flag (logical OR near source) (nuv_artifact)
-pub const NAFL: crate::Column<Table, i16> = crate::Column::new("nafl");
+///
+/// Type: `i16`
+pub const NAFL: crate::Column<Nafl> = crate::Column::new();
+
+/// Identifies the column [`NAFL`](const@NAFL).
+pub enum Nafl {}
+
+impl crate::ColumnSpec for Nafl {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "nafl";
+}
 
 /// GALEX identifier in JHHMMSS.s+DDMMSS format; column added by CDS
-pub const NAME: crate::Column<Table, String> = crate::Column::new("name");
+///
+/// Type: `String`
+pub const NAME: crate::Column<Name> = crate::Column::new();
+
+/// Identifies the column [`NAME`](const@NAME).
+pub enum Name {}
+
+impl crate::ColumnSpec for Name {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "name";
+}
 
 /// \[3.5/13.2\] Kron apertures in units of a or b (nuv_kron_radius)
-pub const NAR: crate::Column<Table, f64> = crate::Column::new("nar");
+///
+/// Type: `f64`
+pub const NAR: crate::Column<Nar> = crate::Column::new();
+
+/// Identifies the column [`NAR`](const@NAR).
+pub enum Nar {}
+
+impl crate::ColumnSpec for Nar {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "nar";
+}
 
 /// \[0.0002/0.1\] Profile RMS along major axis (nuv_a_world)
 ///
 /// Unit: deg
-pub const NARMS: crate::Column<Table, f64> = crate::Column::new("narms");
+///
+/// Type: `f64`
+pub const NARMS: crate::Column<Narms> = crate::Column::new();
+
+/// Identifies the column [`NARMS`](const@NARMS).
+pub enum Narms {}
+
+impl crate::ColumnSpec for Narms {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "narms";
+}
 
 /// \[0.00004/0.06\] Profile RMS along minor axis (nuv_b_world)
 ///
 /// Unit: deg
-pub const NBRMS: crate::Column<Table, f64> = crate::Column::new("nbrms");
+///
+/// Type: `f64`
+pub const NBRMS: crate::Column<Nbrms> = crate::Column::new();
+
+/// Identifies the column [`NBRMS`](const@NBRMS).
+pub enum Nbrms {}
+
+impl crate::ColumnSpec for Nbrms {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "nbrms";
+}
 
 /// \[1/12\] as for &quot;N&quot; (ngrank), but based on distance criterion (ngrankdist)
-pub const ND: crate::Column<Table, i16> = crate::Column::new("nd");
+///
+/// Type: `i16`
+pub const ND: crate::Column<Nd> = crate::Column::new();
+
+/// Identifies the column [`ND`](const@ND).
+pub enum Nd {}
+
+impl crate::ColumnSpec for Nd {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "nd";
+}
 
 /// 1-b/a in NUV (nuv_ellipticity)
-pub const NELL: crate::Column<Table, f32> = crate::Column::new("nell");
+///
+/// Type: `f32`
+pub const NELL: crate::Column<Nell> = crate::Column::new();
+
+/// Identifies the column [`NELL`](const@NELL).
+pub enum Nell {}
+
+impl crate::ColumnSpec for Nell {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nell";
+}
 
 /// \[0.4/3.3\] Position error of the source in the NUV image (nuv_poserr)
 ///
 /// Unit: arcsec
-pub const NERR: crate::Column<Table, f32> = crate::Column::new("nerr");
+///
+/// Type: `f32`
+pub const NERR: crate::Column<Nerr> = crate::Column::new();
+
+/// Identifies the column [`NERR`](const@NERR).
+pub enum Nerr {}
+
+impl crate::ColumnSpec for Nerr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nerr";
+}
 
 /// \[0/51\] Extraction flags for NUV band (nuv_flags)
-pub const NEXF: crate::Column<Table, i16> = crate::Column::new("nexf");
+///
+/// Type: `i16`
+pub const NEXF: crate::Column<Nexf> = crate::Column::new();
+
+/// Identifies the column [`NEXF`](const@NEXF).
+pub enum Nexf {}
+
+impl crate::ColumnSpec for Nexf {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "nexf";
+}
 
 /// \[0.6/202886\] NUV calibrated flux (nuv_flux)
 ///
 /// Unit: uJy
-pub const NFLUX: crate::Column<Table, f64> = crate::Column::new("nflux");
+///
+/// Type: `f64`
+pub const NFLUX: crate::Column<Nflux> = crate::Column::new();
+
+/// Identifies the column [`NFLUX`](const@NFLUX).
+pub enum Nflux {}
+
+impl crate::ColumnSpec for Nflux {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "nflux";
+}
 
 /// Source FWHM in NUV assuming a gaussian core (nuv_fwhm_image)
 ///
 /// Unit: pix
-pub const NIMA: crate::Column<Table, f32> = crate::Column::new("nima");
+///
+/// Type: `f32`
+pub const NIMA: crate::Column<Nima> = crate::Column::new();
+
+/// Identifies the column [`NIMA`](const@NIMA).
+pub enum Nima {}
+
+impl crate::ColumnSpec for Nima {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nima";
+}
 
 /// Position angle in NUV (nuv_theta_j2000)
 ///
 /// Unit: deg
-pub const NPA: crate::Column<Table, f32> = crate::Column::new("npa");
+///
+/// Type: `f32`
+pub const NPA: crate::Column<Npa> = crate::Column::new();
+
+/// Identifies the column [`NPA`](const@NPA).
+pub enum Npa {}
+
+impl crate::ColumnSpec for Npa {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "npa";
+}
 
 /// \[0.001/2.8\] NUV Poisson position error (nuv_pperr)
 ///
 /// Unit: arcsec
-pub const NPERR: crate::Column<Table, f32> = crate::Column::new("nperr");
+///
+/// Type: `f32`
+pub const NPERR: crate::Column<Nperr> = crate::Column::new();
+
+/// Identifies the column [`NPERR`](const@NPERR).
+pub enum Nperr {}
+
+impl crate::ColumnSpec for Nperr {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nperr";
+}
 
 /// \[-0.1/0.5\] Source FWHM in NUV assuming a gaussian core (nuv_fwhm_world)
 ///
 /// Unit: deg
-pub const NR: crate::Column<Table, f64> = crate::Column::new("nr");
+///
+/// Type: `f64`
+pub const NR: crate::Column<Nr> = crate::Column::new();
+
+/// Identifies the column [`NR`](const@NR).
+pub enum Nr {}
+
+impl crate::ColumnSpec for Nr {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "nr";
+}
 
 /// Star/galaxy classifier from NUV (nuv_class_star)
-pub const NS_G: crate::Column<Table, f32> = crate::Column::new("ns_g");
+///
+/// Type: `f32`
+pub const NS_G: crate::Column<NsG> = crate::Column::new();
+
+/// Identifies the column [`NS_G`](const@NS_G).
+pub enum NsG {}
+
+impl crate::ColumnSpec for NsG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ns_g";
+}
 
 /// \[30/1134\] NUV exposure time
 ///
 /// Unit: s
-pub const NUVEXP: crate::Column<Table, f32> = crate::Column::new("nuvexp");
+///
+/// Type: `f32`
+pub const NUVEXP: crate::Column<Nuvexp> = crate::Column::new();
+
+/// Identifies the column [`NUVEXP`](const@NUVEXP).
+pub enum Nuvexp {}
+
+impl crate::ColumnSpec for Nuvexp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nuvexp";
+}
 
 /// \[9.6/24.5\] GALEX NUV calibrated magnitude in AB system (nuv_mag)
 ///
 /// Unit: mag
-pub const NUVMAG: crate::Column<Table, f32> = crate::Column::new("nuvmag");
+///
+/// Type: `f32`
+pub const NUVMAG: crate::Column<Nuvmag> = crate::Column::new();
+
+/// Identifies the column [`NUVMAG`](const@NUVMAG).
+pub enum Nuvmag {}
+
+impl crate::ColumnSpec for Nuvmag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nuvmag";
+}
 
 /// \[0/964\] NUV effective exposure (flat-field response value) at the source position (nuv_weight)
 ///
 /// Unit: s
-pub const NUVW: crate::Column<Table, f32> = crate::Column::new("nuvw");
+///
+/// Type: `f32`
+pub const NUVW: crate::Column<Nuvw> = crate::Column::new();
+
+/// Identifies the column [`NUVW`](const@NUVW).
+pub enum Nuvw {}
+
+impl crate::ColumnSpec for Nuvw {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nuvw";
+}
 
 /// \[-7.5/99\] NUV mag aperture (8 pix diameter) (nuv_mag_aper_4)
 ///
 /// Unit: mag
-pub const NUV_4: crate::Column<Table, f32> = crate::Column::new("nuv_4");
+///
+/// Type: `f32`
+pub const NUV_4: crate::Column<Nuv4> = crate::Column::new();
+
+/// Identifies the column [`NUV_4`](const@NUV_4).
+pub enum Nuv4 {}
+
+impl crate::ColumnSpec for Nuv4 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nuv_4";
+}
 
 /// \[-8.3/99\] NUV mag aperture (17 pix diameter) (nuv_mag_aper_6)
 ///
 /// Unit: mag
-pub const NUV_6: crate::Column<Table, f32> = crate::Column::new("nuv_6");
+///
+/// Type: `f32`
+pub const NUV_6: crate::Column<Nuv6> = crate::Column::new();
+
+/// Identifies the column [`NUV_6`](const@NUV_6).
+pub enum Nuv6 {}
+
+impl crate::ColumnSpec for Nuv6 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nuv_6";
+}
 
 /// \[-10.5/4.4\] NUV Kron-like elliptical aperture magnitude (nuv_mag_auto)
 ///
 /// Unit: mag
-pub const NUV_A: crate::Column<Table, f64> = crate::Column::new("nuv_a");
+///
+/// Type: `f64`
+pub const NUV_A: crate::Column<NuvA> = crate::Column::new();
+
+/// Identifies the column [`NUV_A`](const@NUV_A).
+pub enum NuvA {}
+
+impl crate::ColumnSpec for NuvA {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "nuv_a";
+}
 
 /// Source position in NUV image along x (nuv_x_image)
 ///
 /// Unit: pix
-pub const NXPOS: crate::Column<Table, f32> = crate::Column::new("nxpos");
+///
+/// Type: `f32`
+pub const NXPOS: crate::Column<Nxpos> = crate::Column::new();
+
+/// Identifies the column [`NXPOS`](const@NXPOS).
+pub enum Nxpos {}
+
+impl crate::ColumnSpec for Nxpos {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nxpos";
+}
 
 /// Source position in NUV image along y (nuv_y_image)
 ///
 /// Unit: pix
-pub const NYPOS: crate::Column<Table, f32> = crate::Column::new("nypos");
+///
+/// Type: `f32`
+pub const NYPOS: crate::Column<Nypos> = crate::Column::new();
+
+/// Identifies the column [`NYPOS`](const@NYPOS).
+pub enum Nypos {}
+
+impl crate::ColumnSpec for Nypos {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "nypos";
+}
 
 /// GALEX identifier for the source (objid)
-pub const OBJID: crate::Column<Table, i64> = crate::Column::new("objid");
+///
+/// Type: `i64`
+pub const OBJID: crate::Column<Objid> = crate::Column::new();
+
+/// Identifies the column [`OBJID`](const@OBJID).
+pub enum Objid {}
+
+impl crate::ColumnSpec for Objid {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "objid";
+}
 
 /// \[1\] Observation type (1=multi) (type)
-pub const OBS: crate::Column<Table, i16> = crate::Column::new("obs");
+///
+/// Type: `i16`
+pub const OBS: crate::Column<Obs> = crate::Column::new();
+
+/// Identifies the column [`OBS`](const@OBS).
+pub enum Obs {}
+
+impl crate::ColumnSpec for Obs {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "obs";
+}
 
 /// Extended object? (if not: &quot;N&quot;) (inlargeobj) (2)
-pub const ONAME: crate::Column<Table, String> = crate::Column::new("oname");
+///
+/// Type: `String`
+pub const ONAME: crate::Column<Oname> = crate::Column::new();
+
+/// Identifies the column [`ONAME`](const@ONAME).
+pub enum Oname {}
+
+impl crate::ColumnSpec for Oname {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "oname";
+}
 
 /// Pointer to photoExtract Table (id of original observation on which the measurement was taken) (photoextractid)
-pub const PHID: crate::Column<Table, i64> = crate::Column::new("phid");
+///
+/// Type: `i64`
+pub const PHID: crate::Column<Phid> = crate::Column::new();
+
+/// Identifies the column [`PHID`](const@PHID).
+pub enum Phid {}
+
+impl crate::ColumnSpec for Phid {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "phid";
+}
 
 /// objid of the primary (only of use for the &quot;plus&quot; catalog) (primgid)
-pub const PRIMID: crate::Column<Table, i64> = crate::Column::new("primid");
+///
+/// Type: `i64`
+pub const PRIMID: crate::Column<Primid> = crate::Column::new();
+
+/// Identifies the column [`PRIMID`](const@PRIMID).
+pub enum Primid {}
+
+impl crate::ColumnSpec for Primid {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "primid";
+}
 
 /// objid of the closest primary, based on distance criterion (primgiddist)
-pub const PRIMIDD: crate::Column<Table, i64> = crate::Column::new("primidd");
+///
+/// Type: `i64`
+pub const PRIMIDD: crate::Column<Primidd> = crate::Column::new();
+
+/// Identifies the column [`PRIMIDD`](const@PRIMIDD).
+pub enum Primidd {}
+
+impl crate::ColumnSpec for Primidd {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "primidd";
+}
 
 /// ? Probability of the FUVxNUV match (prob)
-pub const PROB: crate::Column<Table, f64> = crate::Column::new("prob");
+///
+/// Type: `f64`
+pub const PROB: crate::Column<Prob> = crate::Column::new();
+
+/// Identifies the column [`PROB`](const@PROB).
+pub enum Prob {}
+
+impl crate::ColumnSpec for Prob {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "prob";
+}
 
 /// RA of center of field (avaspra)
 ///
 /// Unit: deg
-pub const RAFDEG: crate::Column<Table, f64> = crate::Column::new("rafdeg");
+///
+/// Type: `f64`
+pub const RAFDEG: crate::Column<Rafdeg> = crate::Column::new();
+
+/// Identifies the column [`RAFDEG`](const@RAFDEG).
+pub enum Rafdeg {}
+
+impl crate::ColumnSpec for Rafdeg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "rafdeg";
+}
 
 /// Source's right ascension (J2000) (RA)
 ///
 /// Unit: deg
-pub const RAJ2000: crate::Column<Table, f64> = crate::Column::new("raj2000");
+///
+/// Type: `f64`
+pub const RAJ2000: crate::Column<Raj2000> = crate::Column::new();
+
+/// Identifies the column [`RAJ2000`](const@RAJ2000).
+pub enum Raj2000 {}
+
+impl crate::ColumnSpec for Raj2000 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "raj2000";
+}
 
 /// \[/0.6\] Distance of source from center of the field (fov_radius)
 ///
 /// Unit: deg
-pub const R_FOV: crate::Column<Table, f64> = crate::Column::new("r_fov");
+///
+/// Type: `f64`
+pub const R_FOV: crate::Column<RFov> = crate::Column::new();
+
+/// Identifies the column [`R_FOV`](const@R_FOV).
+pub enum RFov {}
+
+impl crate::ColumnSpec for RFov {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_fov";
+}
 
 /// \[0/7.1\]? Separation between FUV and NUV position of the source in the same observation (sep)
 ///
 /// Unit: arcsec
-pub const SEP: crate::Column<Table, f32> = crate::Column::new("sep");
+///
+/// Type: `f32`
+pub const SEP: crate::Column<Sep> = crate::Column::new();
+
+/// Identifies the column [`SEP`](const@SEP).
+pub enum Sep {}
+
+impl crate::ColumnSpec for Sep {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sep";
+}
 
 /// \[/38740\]? Size of the extended object (largeobjsize) (3)
 ///
 /// Unit: pix
-pub const SIZE: crate::Column<Table, f64> = crate::Column::new("\"size\"");
+///
+/// Type: `f64`
+pub const SIZE: crate::Column<Size> = crate::Column::new();
+
+/// Identifies the column [`SIZE`](const@SIZE).
+pub enum Size {}
+
+impl crate::ColumnSpec for Size {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "\"size\"";
+}
 
 /// \[0/1\] 1 if a spectrum exists (istherespectrum)
-pub const SP_: crate::Column<Table, i16> = crate::Column::new("sp_");
+///
+/// Type: `i16`
+pub const SP_: crate::Column<Sp> = crate::Column::new();
+
+/// Identifies the column [`SP_`](const@SP_).
+pub enum Sp {}
+
+impl crate::ColumnSpec for Sp {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "sp_";
+}
 
 /// \[1/99\] Number of subvisit if exposure was divided (subvisit)
-pub const SV: crate::Column<Table, i16> = crate::Column::new("sv");
+///
+/// Type: `i16`
+pub const SV: crate::Column<Sv> = crate::Column::new();
+
+/// Identifies the column [`SV`](const@SV).
+pub enum Sv {}
+
+impl crate::ColumnSpec for Sv {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "sv";
+}
 
 /// \[50000/50491\] Tile number (tilenum)
-pub const TILE: crate::Column<Table, i32> = crate::Column::new("tile");
+///
+/// Type: `i32`
+pub const TILE: crate::Column<Tile> = crate::Column::new();
+
+/// Identifies the column [`TILE`](const@TILE).
+pub enum Tile {}
+
+impl crate::ColumnSpec for Tile {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "tile";
+}

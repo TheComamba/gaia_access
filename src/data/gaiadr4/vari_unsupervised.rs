@@ -15,34 +15,129 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Latent space mean coordinates
-pub const LATENT_COORDINATES: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("latent_coordinates");
+///
+/// Type: `Vec<f32>`
+pub const LATENT_COORDINATES: crate::Column<LatentCoordinates> = crate::Column::new();
+
+/// Identifies the column [`LATENT_COORDINATES`](const@LATENT_COORDINATES).
+pub enum LatentCoordinates {}
+
+impl crate::ColumnSpec for LatentCoordinates {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "latent_coordinates";
+}
 
 /// Latent space coordinates standard deviations
-pub const LATENT_COORDINATES_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("latent_coordinates_error");
+///
+/// Type: `Vec<f32>`
+pub const LATENT_COORDINATES_ERROR: crate::Column<LatentCoordinatesError> = crate::Column::new();
+
+/// Identifies the column [`LATENT_COORDINATES_ERROR`](const@LATENT_COORDINATES_ERROR).
+pub enum LatentCoordinatesError {}
+
+impl crate::ColumnSpec for LatentCoordinatesError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "latent_coordinates_error";
+}
 
 /// Name of the model used to compute the latent space coordinates
-pub const MODEL_NAME: crate::Column<Table, String> = crate::Column::new("model_name");
+///
+/// Type: `String`
+pub const MODEL_NAME: crate::Column<ModelName> = crate::Column::new();
+
+/// Identifies the column [`MODEL_NAME`](const@MODEL_NAME).
+pub enum ModelName {}
+
+impl crate::ColumnSpec for ModelName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "model_name";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Visualization space mean coordinate 1
-pub const VISUALIZATION_COORDINATE1: crate::Column<Table, f32> =
-    crate::Column::new("visualization_coordinate1");
+///
+/// Type: `f32`
+pub const VISUALIZATION_COORDINATE1: crate::Column<VisualizationCoordinate1> = crate::Column::new();
+
+/// Identifies the column [`VISUALIZATION_COORDINATE1`](const@VISUALIZATION_COORDINATE1).
+pub enum VisualizationCoordinate1 {}
+
+impl crate::ColumnSpec for VisualizationCoordinate1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "visualization_coordinate1";
+}
 
 /// Visualization space coordinate 1 standard deviation
-pub const VISUALIZATION_COORDINATE1_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("visualization_coordinate1_error");
+///
+/// Type: `f32`
+pub const VISUALIZATION_COORDINATE1_ERROR: crate::Column<VisualizationCoordinate1Error> =
+    crate::Column::new();
+
+/// Identifies the column [`VISUALIZATION_COORDINATE1_ERROR`](const@VISUALIZATION_COORDINATE1_ERROR).
+pub enum VisualizationCoordinate1Error {}
+
+impl crate::ColumnSpec for VisualizationCoordinate1Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "visualization_coordinate1_error";
+}
 
 /// Visualization space mean coordinate 2
-pub const VISUALIZATION_COORDINATE2: crate::Column<Table, f32> =
-    crate::Column::new("visualization_coordinate2");
+///
+/// Type: `f32`
+pub const VISUALIZATION_COORDINATE2: crate::Column<VisualizationCoordinate2> = crate::Column::new();
+
+/// Identifies the column [`VISUALIZATION_COORDINATE2`](const@VISUALIZATION_COORDINATE2).
+pub enum VisualizationCoordinate2 {}
+
+impl crate::ColumnSpec for VisualizationCoordinate2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "visualization_coordinate2";
+}
 
 /// Visualization space coordinate 2 standard deviation
-pub const VISUALIZATION_COORDINATE2_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("visualization_coordinate2_error");
+///
+/// Type: `f32`
+pub const VISUALIZATION_COORDINATE2_ERROR: crate::Column<VisualizationCoordinate2Error> =
+    crate::Column::new();
+
+/// Identifies the column [`VISUALIZATION_COORDINATE2_ERROR`](const@VISUALIZATION_COORDINATE2_ERROR).
+pub enum VisualizationCoordinate2Error {}
+
+impl crate::ColumnSpec for VisualizationCoordinate2Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "visualization_coordinate2_error";
+}

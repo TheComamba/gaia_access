@@ -15,11 +15,43 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Name of the external catalogue
-pub const CATALOGUE_NAME: crate::Column<Table, String> = crate::Column::new("catalogue_name");
+///
+/// Type: `String`
+pub const CATALOGUE_NAME: crate::Column<CatalogueName> = crate::Column::new();
+
+/// Identifies the column [`CATALOGUE_NAME`](const@CATALOGUE_NAME).
+pub enum CatalogueName {}
+
+impl crate::ColumnSpec for CatalogueName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "catalogue_name";
+}
 
 /// Gaia source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Identifier in the external catalogue
-pub const SOURCE_NAME_IN_CATALOGUE: crate::Column<Table, String> =
-    crate::Column::new("source_name_in_catalogue");
+///
+/// Type: `String`
+pub const SOURCE_NAME_IN_CATALOGUE: crate::Column<SourceNameInCatalogue> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_NAME_IN_CATALOGUE`](const@SOURCE_NAME_IN_CATALOGUE).
+pub enum SourceNameInCatalogue {}
+
+impl crate::ColumnSpec for SourceNameInCatalogue {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "source_name_in_catalogue";
+}

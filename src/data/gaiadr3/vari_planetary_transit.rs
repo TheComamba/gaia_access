@@ -15,31 +15,107 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Number of in-transit observations
-pub const NUM_IN_TRANSIT: crate::Column<Table, i16> = crate::Column::new("num_in_transit");
+///
+/// Type: `i16`
+pub const NUM_IN_TRANSIT: crate::Column<NumInTransit> = crate::Column::new();
+
+/// Identifies the column [`NUM_IN_TRANSIT`](const@NUM_IN_TRANSIT).
+pub enum NumInTransit {}
+
+impl crate::ColumnSpec for NumInTransit {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_in_transit";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Transit depth
 ///
 /// Unit: mmag
-pub const TRANSIT_DEPTH: crate::Column<Table, f32> = crate::Column::new("transit_depth");
+///
+/// Type: `f32`
+pub const TRANSIT_DEPTH: crate::Column<TransitDepth> = crate::Column::new();
+
+/// Identifies the column [`TRANSIT_DEPTH`](const@TRANSIT_DEPTH).
+pub enum TransitDepth {}
+
+impl crate::ColumnSpec for TransitDepth {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "transit_depth";
+}
 
 /// Transit duration
 ///
 /// Unit: d
-pub const TRANSIT_DURATION: crate::Column<Table, f32> = crate::Column::new("transit_duration");
+///
+/// Type: `f32`
+pub const TRANSIT_DURATION: crate::Column<TransitDuration> = crate::Column::new();
+
+/// Identifies the column [`TRANSIT_DURATION`](const@TRANSIT_DURATION).
+pub enum TransitDuration {}
+
+impl crate::ColumnSpec for TransitDuration {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "transit_duration";
+}
 
 /// Most probable transit period
 ///
 /// Unit: d
-pub const TRANSIT_PERIOD: crate::Column<Table, f64> = crate::Column::new("transit_period");
+///
+/// Type: `f64`
+pub const TRANSIT_PERIOD: crate::Column<TransitPeriod> = crate::Column::new();
+
+/// Identifies the column [`TRANSIT_PERIOD`](const@TRANSIT_PERIOD).
+pub enum TransitPeriod {}
+
+impl crate::ColumnSpec for TransitPeriod {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "transit_period";
+}
 
 /// Mid-transit reference time
 ///
 /// Unit: d
-pub const TRANSIT_REFERENCE_TIME: crate::Column<Table, f64> =
-    crate::Column::new("transit_reference_time");
+///
+/// Type: `f64`
+pub const TRANSIT_REFERENCE_TIME: crate::Column<TransitReferenceTime> = crate::Column::new();
+
+/// Identifies the column [`TRANSIT_REFERENCE_TIME`](const@TRANSIT_REFERENCE_TIME).
+pub enum TransitReferenceTime {}
+
+impl crate::ColumnSpec for TransitReferenceTime {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "transit_reference_time";
+}

@@ -15,26 +15,101 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Ratio between the combined astrometric errors
-pub const ASTROMETRIC_ERROR_RATIO: crate::Column<Table, f32> =
-    crate::Column::new("astrometric_error_ratio");
+///
+/// Type: `f32`
+pub const ASTROMETRIC_ERROR_RATIO: crate::Column<AstrometricErrorRatio> = crate::Column::new();
+
+/// Identifies the column [`ASTROMETRIC_ERROR_RATIO`](const@ASTROMETRIC_ERROR_RATIO).
+pub enum AstrometricErrorRatio {}
+
+impl crate::ColumnSpec for AstrometricErrorRatio {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "astrometric_error_ratio";
+}
 
 /// Are both source identifiers in Gaia source?
-pub const BOTH_IN_GAIA_SOURCE: crate::Column<Table, bool> =
-    crate::Column::new("both_in_gaia_source");
+///
+/// Type: `bool`
+pub const BOTH_IN_GAIA_SOURCE: crate::Column<BothInGaiaSource> = crate::Column::new();
+
+/// Identifies the column [`BOTH_IN_GAIA_SOURCE`](const@BOTH_IN_GAIA_SOURCE).
+pub enum BothInGaiaSource {}
+
+impl crate::ColumnSpec for BothInGaiaSource {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "both_in_gaia_source";
+}
 
 /// Unique source identifier for crowded field analysis
-pub const CF_SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("cf_source_id");
+///
+/// Type: `i64`
+pub const CF_SOURCE_ID: crate::Column<CfSourceId> = crate::Column::new();
+
+/// Identifies the column [`CF_SOURCE_ID`](const@CF_SOURCE_ID).
+pub enum CfSourceId {}
+
+impl crate::ColumnSpec for CfSourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "cf_source_id";
+}
 
 /// Rule applied to the astrometric solution selection for this source
-pub const RULE: crate::Column<Table, String> = crate::Column::new("rule");
+///
+/// Type: `String`
+pub const RULE: crate::Column<Rule> = crate::Column::new();
+
+/// Identifies the column [`RULE`](const@RULE).
+pub enum Rule {}
+
+impl crate::ColumnSpec for Rule {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "rule";
+}
 
 /// Unique source identifier for Gaia Source Environment (SEA)
-pub const SEA_SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("sea_source_id");
+///
+/// Type: `i64`
+pub const SEA_SOURCE_ID: crate::Column<SeaSourceId> = crate::Column::new();
+
+/// Identifies the column [`SEA_SOURCE_ID`](const@SEA_SOURCE_ID).
+pub enum SeaSourceId {}
+
+impl crate::ColumnSpec for SeaSourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "sea_source_id";
+}
 
 /// Distance between sources
 ///
 /// Unit: mas
-pub const SEPARATION: crate::Column<Table, f32> = crate::Column::new("separation");
+///
+/// Type: `f32`
+pub const SEPARATION: crate::Column<Separation> = crate::Column::new();
+
+/// Identifies the column [`SEPARATION`](const@SEPARATION).
+pub enum Separation {}
+
+impl crate::ColumnSpec for Separation {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "separation";
+}
 
 /// Match winner
-pub const WINNER: crate::Column<Table, String> = crate::Column::new("winner");
+///
+/// Type: `String`
+pub const WINNER: crate::Column<Winner> = crate::Column::new();
+
+/// Identifies the column [`WINNER`](const@WINNER).
+pub enum Winner {}
+
+impl crate::ColumnSpec for Winner {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "winner";
+}

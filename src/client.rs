@@ -1,9 +1,10 @@
-use std::{io::Read, time::Duration};
+use std::{io::Read, thread::sleep, time::Duration};
 
 use ureq::http::header::LOCATION;
 
 use crate::{
-    Batches, Column, Error, HttpError, Integer, Query, Selection, Table, UntypedRows,
+    Batches, Column, ColumnSpec, Error, HttpError, Integer, Query, Row, Selection, Table,
+    UntypedRows,
     explanation::{explanation, summary},
     response::Response,
 };
@@ -28,16 +29,8 @@ pub(crate) const ROW_LIMIT: usize = 50_000;
 /// [`Query::fetch`] does the same with default settings.
 ///
 /// ```no_run
-/// # mod gaia_source {
-/// #     use gaia_access::Column;
-/// #     pub struct Table;
-/// #     impl gaia_access::Table for Table {
-/// #         const NAME: &'static str = "gaiadr3.gaia_source";
-/// #     }
-/// #     pub fn query() -> gaia_access::Query<Table> { gaia_access::Query::new() }
-/// #     pub const DESIGNATION: Column<Table, String> = Column::new("designation");
-/// #     pub const TEFF_GSPPHOT: Column<Table, f32> = Column::new("teff_gspphot");
-/// # }
+/// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+/// # fn main() -> Result<(), gaia_access::Error> {
 /// use std::time::Duration;
 ///
 /// use gaia_access::Client;
@@ -47,10 +40,11 @@ pub(crate) const ROW_LIMIT: usize = 50_000;
 /// let query = gs::query()
 ///     .select((gs::DESIGNATION.required(), gs::TEFF_GSPPHOT))
 ///     .top(3);
-/// for (name, temperature) in client.fetch(&query)? {
-///     println!("{name}: {temperature:?}");
+/// for star in client.fetch(&query)? {
+///     println!("{}: {:?}", star.get(gs::DESIGNATION), star.get(gs::TEFF_GSPPHOT));
 /// }
-/// # Ok::<(), gaia_access::Error>(())
+/// # Ok(())
+/// # }
 /// ```
 ///
 /// Requests use the proxy that the environment variables `ALL_PROXY`, `HTTPS_PROXY` and `HTTP_PROXY` name, unless
@@ -61,6 +55,9 @@ pub struct Client {
     endpoint: String,
     timeout: Duration,
     max_response_size: usize,
+    /// How often to repeat a request that the archive turned away.
+    retries: u32,
+    retry_delay: Duration,
 }
 
 impl Client {
@@ -70,13 +67,15 @@ impl Client {
             endpoint: ENDPOINT.to_string(),
             timeout: TIMEOUT,
             max_response_size: MAX_RESPONSE_SIZE,
+            retries: 0,
+            retry_delay: Duration::ZERO,
         }
     }
 
     /// The URL that queries are sent to, `https://gea.esac.esa.int/tap-server/tap/sync` by default.
     ///
     /// It has to behave like the archive. In particular, [`Error::Truncated`] relies on a limit of 50,000 rows: if
-    /// another server stops at fewer rows, this is not noticed.
+    /// another server stops at fewer rows, only [`fetch_batched`](Client::fetch_batched) notices it.
     pub fn endpoint(mut self, url: impl Into<String>) -> Self {
         self.endpoint = url.into();
         self
@@ -102,21 +101,51 @@ impl Client {
         self
     }
 
+    /// Repeats a request up to `retries` times while the archive is too busy to accept it, and waits for `delay` before
+    /// each repetition. By default, nothing is repeated.
+    ///
+    /// The archive is often overloaded for minutes, and then answers with HTTP status 503. Repeating the request after
+    /// about 20 seconds usually works:
+    ///
+    /// ```
+    /// use std::time::Duration;
+    ///
+    /// use gaia_access::Client;
+    ///
+    /// let client = Client::new().retry(10, Duration::from_secs(20));
+    /// ```
+    ///
+    /// Only the statuses 503 and 429 ("Too Many Requests") are repeated. All other errors are returned at once, and so
+    /// is the last of these when no repetition is left.
+    ///
+    /// The number applies to each request, so every batch of [`fetch_batched`](Client::fetch_batched) can be repeated
+    /// this often. The [timeout](Client::timeout) applies to each repetition and does not include the delay.
+    pub fn retry(mut self, retries: u32, delay: Duration) -> Self {
+        self.retries = retries;
+        self.retry_delay = delay;
+        self
+    }
+
     /// Sends the query and returns all rows of the result.
     ///
-    /// The archive returns at most 50,000 rows and does not report that it left some out. A result with that many rows
-    /// is therefore an [`Error::Truncated`], unless the query asks for at most 50,000 with [`top`](Query::top). This
-    /// includes the rare result that has exactly 50,000 rows and is complete. Use
-    /// [`fetch_batched`](Client::fetch_batched) for larger results.
+    /// The archive returns at most 50,000 rows and does not report that it left some out. If a result has that many
+    /// rows, a second request [counts](Client::count) them, unless the query asks for at most 50,000 with
+    /// [`top`](Query::top). If there are more, the result is an [`Error::Truncated`]. If counting fails, its error is
+    /// returned. Use [`fetch_batched`](Client::fetch_batched) for larger results.
     pub fn fetch<T: Table, S: Selection<T>>(
         &self,
         query: &Query<T, S>,
-    ) -> Result<Vec<S::Row>, Error> {
+    ) -> Result<Vec<Row<S>>, Error> {
         let response = self.send(&query.to_adql()?)?;
-        if !query.top.is_some_and(|rows| rows <= ROW_LIMIT) {
-            check_complete(&response)?;
+        let received = response.row_count();
+        if received >= ROW_LIMIT
+            && query.top.is_none_or(|rows| rows > ROW_LIMIT)
+            && self.count(query)? > received as u64
+        {
+            return Err(Error::Truncated { limit: ROW_LIMIT });
         }
-        response.into_rows(&query.selection)
+        let rows = response.into_values(&query.selection)?;
+        Ok(rows.into_iter().map(Row::new).collect())
     }
 
     /// Downloads results of any size, in batches of up to 50,000 rows. [`Batches::batch_size`] makes them smaller.
@@ -124,18 +153,12 @@ impl Client {
     /// The iterator sends a request for each batch, so memory use stays bounded, and the download can be stopped at
     /// any time. It can also go on after an error, see [`Batches`].
     ///
+    /// At the end, one more request [counts](Client::count) the rows of the query, unless [`top`](Query::top) was
+    /// reached. If the archive left out any, the last item is an [`Error::Incomplete`].
+    ///
     /// ```no_run
-    /// # mod gaia_source {
-    /// #     use gaia_access::Column;
-    /// #     pub struct Table;
-    /// #     impl gaia_access::Table for Table {
-    /// #         const NAME: &'static str = "gaiadr3.gaia_source";
-    /// #     }
-    /// #     pub fn query() -> gaia_access::Query<Table> { gaia_access::Query::new() }
-    /// #     pub const SOURCE_ID: Column<Table, i64> = Column::new("source_id");
-    /// #     pub const RA: Column<Table, f64> = Column::new("ra");
-    /// #     pub const PHOT_G_MEAN_MAG: Column<Table, f32> = Column::new("phot_g_mean_mag");
-    /// # }
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() -> Result<(), gaia_access::Error> {
     /// use gaia_access::Client;
     /// use gaia_source as gs;
     ///
@@ -144,11 +167,12 @@ impl Client {
     ///     .select((gs::SOURCE_ID.required(), gs::RA.required()))
     ///     .filter(gs::PHOT_G_MEAN_MAG.lt(11.0));
     /// for batch in client.fetch_batched(&query, gs::SOURCE_ID) {
-    ///     for (source_id, ra) in batch? {
-    ///         println!("{source_id}: {ra}");
+    ///     for star in batch? {
+    ///         println!("{}: {}", star.get(gs::SOURCE_ID), star.get(gs::RA));
     ///     }
     /// }
-    /// # Ok::<(), gaia_access::Error>(())
+    /// # Ok(())
+    /// # }
     /// ```
     ///
     /// # The key
@@ -163,36 +187,70 @@ impl Client {
     /// Only columns of [integers](Integer) can be the key:
     ///
     /// ```compile_fail,E0277
-    /// # use gaia_access::{Client, Column, Query};
-    /// # struct GaiaSource;
-    /// # impl gaia_access::Table for GaiaSource {
-    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
-    /// # }
-    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() {
+    /// # use gaia_source as gs;
+    /// # use gaia_access::Client;
     ///
-    /// let query = Query::<GaiaSource>::new().select(RA);
-    /// Client::new().fetch_batched(&query, RA);
+    /// let query = gs::query().select(gs::RA);
+    /// Client::new().fetch_batched(&query, gs::RA);
+    /// # }
     /// ```
-    pub fn fetch_batched<T: Table, S: Selection<T> + Clone, V: Integer>(
+    pub fn fetch_batched<T: Table, S: Selection<T>, K>(
         &self,
         query: &Query<T, S>,
-        key: Column<T, V>,
-    ) -> Batches<T, S> {
+        key: Column<K>,
+    ) -> Batches<T, S>
+    where
+        K: ColumnSpec<Table = T, Value: Integer>,
+    {
         Batches::new(self.clone(), query.clone(), key.name())
     }
 
+    /// Asks the archive how many rows the query has, without downloading them.
+    ///
+    /// This is the number of rows that [`fetch_batched`](Client::fetch_batched) returns, so it is at most the query's
+    /// [`top`](Query::top). It is not limited to 50,000. The query does not need a selection.
+    ///
+    /// ```no_run
+    /// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+    /// # fn main() -> Result<(), gaia_access::Error> {
+    /// use gaia_access::Client;
+    /// use gaia_source as gs;
+    ///
+    /// let query = gs::query().filter(gs::PHOT_G_MEAN_MAG.lt(11.0));
+    /// println!("{} bright stars", Client::new().count(&query)?);
+    /// # Ok(())
+    /// # }
+    /// ```
+    pub fn count<T: Table, S>(&self, query: &Query<T, S>) -> Result<u64, Error> {
+        let counting = query.counting();
+        let rows = self
+            .send(&counting.to_adql()?)?
+            .into_values(&counting.selection)?;
+        let [count] = rows.as_slice() else {
+            return Err(Error::InvalidResponse(format!(
+                "expected a single number of rows, found {}",
+                rows.len()
+            )));
+        };
+        let count = u64::try_from(*count)
+            .map_err(|_| Error::InvalidResponse(format!("{count} is not a number of rows")))?;
+        Ok(query.top.map_or(count, |top| count.min(top as u64)))
+    }
+
     /// Sends a query written in ADQL. This is for everything that [`Query`] cannot express, such as joins, sky regions
-    /// and aggregates.
+    /// and aggregates. To count rows, there is [`count`](Client::count).
     ///
     /// ```no_run
     /// use gaia_access::{Client, UntypedValue};
     ///
     /// let result = Client::new().fetch_adql(
-    ///     "SELECT COUNT(*) AS stars FROM gaiadr3.gaia_source WHERE phot_g_mean_mag < 5",
+    ///     "SELECT MAX(parallax) AS largest FROM gaiadr3.gaia_source WHERE phot_g_mean_mag < 5",
     /// )?;
-    /// assert_eq!(result.columns, ["stars"]);
-    /// if let UntypedValue::Integer(stars) = result.rows[0][0] {
-    ///     println!("{stars} bright stars");
+    /// assert_eq!(result.columns, ["largest"]);
+    /// if let UntypedValue::Float(parallax) = result.rows[0][0] {
+    ///     println!("The closest bright star has a parallax of {parallax} mas");
     /// }
     /// # Ok::<(), gaia_access::Error>(())
     /// ```
@@ -203,12 +261,24 @@ impl Client {
     /// [`fetch_batched`](Client::fetch_batched) for larger results.
     pub fn fetch_adql(&self, adql: &str) -> Result<UntypedRows, Error> {
         let response = self.send(adql)?;
-        check_complete(&response)?;
+        if response.row_count() >= ROW_LIMIT {
+            return Err(Error::Truncated { limit: ROW_LIMIT });
+        }
         response.into_untyped_rows()
     }
 
-    /// Sends a single request. The result can be truncated.
+    /// Sends a request, and repeats it as set by [`retry`](Client::retry). The result can be truncated.
     pub(crate) fn send(&self, adql: &str) -> Result<Response, Error> {
+        for _ in 0..self.retries {
+            match self.send_once(adql) {
+                Err(error) if error.is_busy() => sleep(self.retry_delay),
+                result => return result,
+            }
+        }
+        self.send_once(adql)
+    }
+
+    fn send_once(&self, adql: &str) -> Result<Response, Error> {
         let http_error = |error| Error::Http(HttpError::new(error, self.timeout));
         let config = ureq::post(&self.endpoint).config();
         // The unit tests only use a local server, which a proxy cannot reach.
@@ -286,15 +356,6 @@ impl Default for Client {
     }
 }
 
-/// Fails if the archive may have left out rows.
-fn check_complete(response: &Response) -> Result<(), Error> {
-    if response.row_count() < ROW_LIMIT {
-        Ok(())
-    } else {
-        Err(Error::Truncated { limit: ROW_LIMIT })
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use std::time::Instant;
@@ -343,7 +404,7 @@ body { background-color: white; color: black; }
 "#;
 
     /// Sends a query for a single column to a server that gives this answer.
-    fn fetch_from(answer: Answer) -> Result<Vec<Option<i64>>, Error> {
+    fn fetch_from(answer: Answer) -> Result<Vec<Row<Column<Long>>>, Error> {
         let server = Server::start([answer]);
         server.client().fetch(&query().select(LONG))
     }
@@ -392,10 +453,9 @@ body { background-color: white; color: black; }
         let rows = server
             .client()
             .fetch(&query().select((LONG.required(), TEXT)));
-        assert_eq!(
-            rows.unwrap(),
-            [(54084976970554113, Some("é".to_string())), (1, None)]
-        );
+        let rows = rows.unwrap();
+        assert_eq!(values(&rows, LONG), [54084976970554113, 1]);
+        assert_eq!(values(&rows, TEXT), [Some("é"), None]);
     }
 
     #[test]
@@ -451,10 +511,64 @@ body { background-color: white; color: black; }
         ]);
         let client = server.client();
         let query = query().select(LONG.required());
-        assert_eq!(client.fetch(&query).unwrap(), [1]);
+        assert_eq!(values(&client.fetch(&query).unwrap(), LONG), [1]);
         assert!(client.fetch(&query).is_err());
-        assert_eq!(client.fetch(&query).unwrap(), [2]);
+        assert_eq!(values(&client.fetch(&query).unwrap(), LONG), [2]);
         assert_eq!(server.requests().len(), 3);
+    }
+
+    #[test]
+    fn requests_are_repeated_while_the_archive_is_busy() {
+        let server = Server::start([
+            Answer::new(503, OVERLOADED),
+            Answer::new(429, ""),
+            Answer::longs([1]),
+            // The next request can be repeated as often again.
+            Answer::new(503, OVERLOADED),
+            Answer::new(503, OVERLOADED),
+            Answer::longs([2]),
+        ]);
+        let client = server.client().retry(2, Duration::from_millis(50));
+        let start = Instant::now();
+        let query = query().select(LONG.required());
+        assert_eq!(values(&client.fetch(&query).unwrap(), LONG), [1]);
+        assert!(start.elapsed() >= Duration::from_millis(100));
+        let rows = client.fetch_adql("SELECT long FROM test.table").unwrap();
+        assert_eq!(rows.rows, [[UntypedValue::Integer(2)]]);
+
+        let requests = server.requests();
+        assert_eq!(requests.len(), 6);
+        assert!(
+            requests
+                .iter()
+                .all(|request| request.adql() == "SELECT long FROM test.table")
+        );
+    }
+
+    #[test]
+    fn the_number_of_repetitions_is_limited() {
+        for retries in [0, 2] {
+            let server = Server::start([503; 4].map(|status| Answer::new(status, OVERLOADED)));
+            let client = server.client().retry(retries, Duration::ZERO);
+            let result = client.fetch(&query().select(LONG));
+            assert!(matches!(result, Err(Error::Service { status: 503, .. })));
+            assert_eq!(server.requests().len(), retries as usize + 1);
+        }
+    }
+
+    #[test]
+    fn other_errors_are_not_repeated() {
+        for answer in [
+            Answer::new(400, REJECTED),
+            Answer::new(500, ""),
+            Answer::new(200, "busy"),
+            Answer::nothing(),
+        ] {
+            let server = Server::start([answer, Answer::longs([1])]);
+            let client = server.client().retry(5, Duration::ZERO);
+            assert!(client.fetch(&query().select(LONG)).is_err());
+            assert_eq!(server.requests().len(), 1);
+        }
     }
 
     #[test]
@@ -544,9 +658,14 @@ body { background-color: white; color: black; }
     }
 
     #[test]
-    fn a_result_that_reaches_the_row_limit_is_truncated() {
-        let fetch = |rows: i64, top: Option<usize>| {
-            let server = Server::start([Answer::longs(0..rows)]);
+    fn a_result_that_reaches_the_row_limit_is_counted() {
+        // Without a count, a request for it would fail.
+        let fetch = |rows: i64, count: Option<i64>, top: Option<usize>| {
+            let answers = [
+                Some(Answer::longs(0..rows)),
+                count.map(|count| Answer::longs([count])),
+            ];
+            let server = Server::start(answers.into_iter().flatten());
             let query = query().select(LONG.required());
             let query = match top {
                 Some(top) => query.top(top),
@@ -555,20 +674,80 @@ body { background-color: white; color: black; }
             server.client().fetch(&query)
         };
         for top in [None, Some(50_001)] {
-            let result = fetch(50_000, top);
+            let result = fetch(50_000, Some(50_001), top);
             assert!(matches!(result, Err(Error::Truncated { limit: 50_000 })));
-            assert_eq!(fetch(49_999, top).unwrap().len(), 49_999);
+            let rows = fetch(50_000, Some(50_000), top).unwrap();
+            assert!(values(&rows, LONG).into_iter().eq(0..50_000));
+            // It is unknown whether the result is complete.
+            assert!(matches!(fetch(50_000, None, top), Err(Error::Http(_))));
+            assert_eq!(fetch(49_999, None, top).unwrap().len(), 49_999);
         }
-        let rows = fetch(50_000, Some(50_000)).unwrap();
-        assert!(rows.into_iter().eq(0..50_000));
+        let rows = fetch(50_000, None, Some(50_000)).unwrap();
+        assert_eq!(rows.len(), 50_000);
     }
 
     #[test]
     fn a_truncated_result_is_reported_before_its_values_are_read() {
-        let result = Server::start([Answer::longs(0..50_000)])
+        let result = Server::start([Answer::longs(0..50_000), Answer::longs([50_001])])
             .client()
             .fetch(&query().select(TEXT));
         assert!(matches!(result, Err(Error::Truncated { .. })));
+    }
+
+    #[test]
+    fn counting_keeps_the_conditions_and_replaces_the_rest() {
+        let server = Server::start([174_390, 174_390].map(|count| Answer::longs([count])));
+        let client = server.client();
+        let query = query()
+            .filter(INT.eq(1).or(TEXT.is_null()))
+            .filter(LONG.gt(2));
+        assert_eq!(client.count(&query).unwrap(), 174_390);
+        assert_eq!(client.count(&query.select((LONG, TEXT))).unwrap(), 174_390);
+        for request in server.requests() {
+            assert_eq!(
+                request.adql(),
+                "SELECT COUNT(*) FROM test.table WHERE ((int = 1) OR (text IS NULL)) AND (long > 2)"
+            );
+        }
+    }
+
+    #[test]
+    fn a_count_is_limited_by_top() {
+        for (top, expected) in [(0, 0), (4, 4), (5, 5), (6, 5)] {
+            let server = Server::start([Answer::longs([5])]);
+            let count = server.client().count(&query().top(top));
+            assert_eq!(count.unwrap(), expected);
+            // The archive would apply TOP to the single row with the count.
+            let adql = "SELECT COUNT(*) FROM test.table";
+            assert_eq!(server.requests()[0].adql(), adql);
+        }
+    }
+
+    #[test]
+    fn impossible_counts_are_errors() {
+        for (answer, expected) in [
+            (
+                Answer::longs([]),
+                "expected a single number of rows, found 0",
+            ),
+            (
+                Answer::longs([1, 2]),
+                "expected a single number of rows, found 2",
+            ),
+            (Answer::longs([-1]), "-1 is not a number of rows"),
+            (
+                Answer::table(1, "[null]"),
+                "column COUNT(*): the value is null",
+            ),
+        ] {
+            let error = Server::start([answer])
+                .client()
+                .count(&query())
+                .unwrap_err();
+            assert!(error.to_string().contains(expected), "{error}");
+        }
+        let invalid = query().filter(DOUBLE.lt(f64::NAN)).count();
+        assert!(matches!(invalid, Err(Error::InvalidQuery(_))));
     }
 
     #[test]
@@ -628,7 +807,7 @@ body { background-color: white; color: black; }
         assert!(json.len() > 12_000_000);
         let server = Server::start([Answer::new(200, json)]);
         let rows = server.client().fetch(&query().select(TEXT.required()));
-        assert!(rows.unwrap() == [text]);
+        assert!(values(&rows.unwrap(), TEXT) == [text]);
     }
 
     #[test]
@@ -639,7 +818,7 @@ body { background-color: white; color: black; }
             let client = server.client().max_response_size(limit);
             client.fetch(&query().select(LONG))
         };
-        assert_eq!(fetch(json.len()).unwrap(), [Some(1)]);
+        assert_eq!(values(&fetch(json.len()).unwrap(), LONG), [Some(1)]);
         assert_http_error(fetch(json.len() - 1), "maximum response size of 32 bytes");
     }
 
@@ -648,7 +827,10 @@ body { background-color: white; color: black; }
         // This is how the archive sends everything.
         let chunks = "15\r\n{\"metadata\": [{}], \"d\r\nc\r\nata\": [[1]]}\r\n0\r\n\r\n";
         let answer = |body: &str| Answer::with_header(200, "Transfer-Encoding: chunked", body);
-        assert_eq!(fetch_from(answer(chunks)).unwrap(), [Some(1)]);
+        assert_eq!(
+            values(&fetch_from(answer(chunks)).unwrap(), LONG),
+            [Some(1)]
+        );
         let incomplete = fetch_from(answer(&chunks[..chunks.len() - 5]));
         assert!(matches!(incomplete, Err(Error::Http(_))), "{incomplete:?}");
     }
@@ -679,7 +861,10 @@ body { background-color: white; color: black; }
     fn the_timeout_can_be_infinite() {
         let server = Server::start([Answer::longs([1])]);
         let client = server.client().timeout(Duration::MAX);
-        assert_eq!(client.fetch(&query().select(LONG)).unwrap(), [Some(1)]);
+        assert_eq!(
+            values(&client.fetch(&query().select(LONG)).unwrap(), LONG),
+            [Some(1)]
+        );
     }
 
     #[test]

@@ -17,39 +17,159 @@ pub fn query() -> crate::Query<Table> {
 /// Rough declination of window centre
 ///
 /// Unit: deg
-pub const DEC_LOW_PRECISION: crate::Column<Table, f32> = crate::Column::new("dec_low_precision");
+///
+/// Type: `f32`
+pub const DEC_LOW_PRECISION: crate::Column<DecLowPrecision> = crate::Column::new();
+
+/// Identifies the column [`DEC_LOW_PRECISION`](const@DEC_LOW_PRECISION).
+pub enum DecLowPrecision {}
+
+impl crate::ColumnSpec for DecLowPrecision {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dec_low_precision";
+}
 
 /// Sampling class
-pub const G_RVS_CLASS: crate::Column<Table, i16> = crate::Column::new("g_rvs_class");
+///
+/// Type: `i16`
+pub const G_RVS_CLASS: crate::Column<GRvsClass> = crate::Column::new();
+
+/// Identifies the column [`G_RVS_CLASS`](const@G_RVS_CLASS).
+pub enum GRvsClass {}
+
+impl crate::ColumnSpec for GRvsClass {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "g_rvs_class";
+}
 
 /// Rough right ascension of window centre
 ///
 /// Unit: deg
-pub const RA_LOW_PRECISION: crate::Column<Table, f32> = crate::Column::new("ra_low_precision");
+///
+/// Type: `f32`
+pub const RA_LOW_PRECISION: crate::Column<RaLowPrecision> = crate::Column::new();
+
+/// Identifies the column [`RA_LOW_PRECISION`](const@RA_LOW_PRECISION).
+pub enum RaLowPrecision {}
+
+impl crate::ColumnSpec for RaLowPrecision {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ra_low_precision";
+}
 
 /// Residual (high-resolution) reference time
 ///
 /// Unit: 50ns
-pub const RES_REF_TIME: crate::Column<Table, i16> = crate::Column::new("res_ref_time");
+///
+/// Type: `i16`
+pub const RES_REF_TIME: crate::Column<ResRefTime> = crate::Column::new();
+
+/// Identifies the column [`RES_REF_TIME`](const@RES_REF_TIME).
+pub enum ResRefTime {}
+
+impl crate::ColumnSpec for ResRefTime {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "res_ref_time";
+}
 
 /// Satellite rotation phase, i.e. sun azimuth
-pub const ROTATION_PHASE: crate::Column<Table, i16> = crate::Column::new("rotation_phase");
+///
+/// Type: `i16`
+pub const ROTATION_PHASE: crate::Column<RotationPhase> = crate::Column::new();
+
+/// Identifies the column [`ROTATION_PHASE`](const@ROTATION_PHASE).
+pub enum RotationPhase {}
+
+impl crate::ColumnSpec for RotationPhase {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rotation_phase";
+}
 
 /// Special onboard RVS magnitude estimate
-pub const RVS_MAG: crate::Column<Table, i16> = crate::Column::new("rvs_mag");
+///
+/// Type: `i16`
+pub const RVS_MAG: crate::Column<RvsMag> = crate::Column::new();
+
+/// Identifies the column [`RVS_MAG`](const@RVS_MAG).
+pub enum RvsMag {}
+
+impl crate::ColumnSpec for RvsMag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rvs_mag";
+}
 
 /// RVS offset
-pub const RVS_OFFSET: crate::Column<Table, i16> = crate::Column::new("rvs_offset");
+///
+/// Type: `i16`
+pub const RVS_OFFSET: crate::Column<RvsOffset> = crate::Column::new();
+
+/// Identifies the column [`RVS_OFFSET`](const@RVS_OFFSET).
+pub enum RvsOffset {}
+
+impl crate::ColumnSpec for RvsOffset {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rvs_offset";
+}
 
 /// Priority of the observation used by the VPU
-pub const RVS_PRIORITY: crate::Column<Table, i16> = crate::Column::new("rvs_priority");
+///
+/// Type: `i16`
+pub const RVS_PRIORITY: crate::Column<RvsPriority> = crate::Column::new();
+
+/// Identifies the column [`RVS_PRIORITY`](const@RVS_PRIORITY).
+pub enum RvsPriority {}
+
+impl crate::ColumnSpec for RvsPriority {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "rvs_priority";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Transit Identifier
-pub const TRANSIT_ID: crate::Column<Table, i64> = crate::Column::new("transit_id");
+///
+/// Type: `i64`
+pub const TRANSIT_ID: crate::Column<TransitId> = crate::Column::new();
+
+/// Identifies the column [`TRANSIT_ID`](const@TRANSIT_ID).
+pub enum TransitId {}
+
+impl crate::ColumnSpec for TransitId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "transit_id";
+}
 
 /// Flag indicating virtual objects
-pub const VIRTUAL_OBJECT_FLAG: crate::Column<Table, i16> =
-    crate::Column::new("virtual_object_flag");
+///
+/// Type: `i16`
+pub const VIRTUAL_OBJECT_FLAG: crate::Column<VirtualObjectFlag> = crate::Column::new();
+
+/// Identifies the column [`VIRTUAL_OBJECT_FLAG`](const@VIRTUAL_OBJECT_FLAG).
+pub enum VirtualObjectFlag {}
+
+impl crate::ColumnSpec for VirtualObjectFlag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "virtual_object_flag";
+}

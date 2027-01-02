@@ -15,67 +15,253 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Combination of NSS solutions used
-pub const COMBINATION_METHOD: crate::Column<Table, String> =
-    crate::Column::new("combination_method");
+///
+/// Type: `String`
+pub const COMBINATION_METHOD: crate::Column<CombinationMethod> = crate::Column::new();
+
+/// Identifies the column [`COMBINATION_METHOD`](const@COMBINATION_METHOD).
+pub enum CombinationMethod {}
+
+impl crate::ColumnSpec for CombinationMethod {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "combination_method";
+}
 
 /// correlations
-pub const CORRELATIONS: crate::Column<Table, Vec<f32>> = crate::Column::new("correlations");
+///
+/// Type: `Vec<f32>`
+pub const CORRELATIONS: crate::Column<Correlations> = crate::Column::new();
+
+/// Identifies the column [`CORRELATIONS`](const@CORRELATIONS).
+pub enum Correlations {}
+
+impl crate::ColumnSpec for Correlations {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "correlations";
+}
 
 /// Exoplanet candidate mass range probability
-pub const EXOPLANET_CANDIDATE_HRD_PROBA: crate::Column<Table, f32> =
-    crate::Column::new("exoplanet_candidate_hrd_proba");
+///
+/// Type: `f32`
+pub const EXOPLANET_CANDIDATE_HRD_PROBA: crate::Column<ExoplanetCandidateHrdProba> =
+    crate::Column::new();
+
+/// Identifies the column [`EXOPLANET_CANDIDATE_HRD_PROBA`](const@EXOPLANET_CANDIDATE_HRD_PROBA).
+pub enum ExoplanetCandidateHrdProba {}
+
+impl crate::ColumnSpec for ExoplanetCandidateHrdProba {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "exoplanet_candidate_hrd_proba";
+}
 
 /// Flag
-pub const FLAG: crate::Column<Table, String> = crate::Column::new("flag");
+///
+/// Type: `String`
+pub const FLAG: crate::Column<Flag> = crate::Column::new();
+
+/// Identifies the column [`FLAG`](const@FLAG).
+pub enum Flag {}
+
+impl crate::ColumnSpec for Flag {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flag";
+}
 
 /// Flux ratio of the secondary to the primary in the G-band
-pub const FLUXRATIO: crate::Column<Table, f32> = crate::Column::new("fluxratio");
+///
+/// Type: `f32`
+pub const FLUXRATIO: crate::Column<Fluxratio> = crate::Column::new();
+
+/// Identifies the column [`FLUXRATIO`](const@FLUXRATIO).
+pub enum Fluxratio {}
+
+impl crate::ColumnSpec for Fluxratio {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fluxratio";
+}
 
 /// Lower value of the flux ratio
-pub const FLUXRATIO_LOWER: crate::Column<Table, f32> = crate::Column::new("fluxratio_lower");
+///
+/// Type: `f32`
+pub const FLUXRATIO_LOWER: crate::Column<FluxratioLower> = crate::Column::new();
+
+/// Identifies the column [`FLUXRATIO_LOWER`](const@FLUXRATIO_LOWER).
+pub enum FluxratioLower {}
+
+impl crate::ColumnSpec for FluxratioLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fluxratio_lower";
+}
 
 /// Upper value of the flux ratio
-pub const FLUXRATIO_UPPER: crate::Column<Table, f32> = crate::Column::new("fluxratio_upper");
+///
+/// Type: `f32`
+pub const FLUXRATIO_UPPER: crate::Column<FluxratioUpper> = crate::Column::new();
+
+/// Identifies the column [`FLUXRATIO_UPPER`](const@FLUXRATIO_UPPER).
+pub enum FluxratioUpper {}
+
+impl crate::ColumnSpec for FluxratioUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fluxratio_upper";
+}
 
 /// Brown dwarf candidate mass limit probability
-pub const LOWMASS_CANDIDATE_HRD_PROBA: crate::Column<Table, f32> =
-    crate::Column::new("lowmass_candidate_hrd_proba");
+///
+/// Type: `f32`
+pub const LOWMASS_CANDIDATE_HRD_PROBA: crate::Column<LowmassCandidateHrdProba> =
+    crate::Column::new();
+
+/// Identifies the column [`LOWMASS_CANDIDATE_HRD_PROBA`](const@LOWMASS_CANDIDATE_HRD_PROBA).
+pub enum LowmassCandidateHrdProba {}
+
+impl crate::ColumnSpec for LowmassCandidateHrdProba {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lowmass_candidate_hrd_proba";
+}
 
 /// Primary mass
 ///
 /// Unit: solMass
-pub const M1: crate::Column<Table, f32> = crate::Column::new("m1");
+///
+/// Type: `f32`
+pub const M1: crate::Column<M1> = crate::Column::new();
+
+/// Identifies the column [`M1`](const@M1).
+pub enum M1 {}
+
+impl crate::ColumnSpec for M1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "m1";
+}
 
 /// Lower confidence level (16th percentile) of the primary mass
 ///
 /// Unit: solMass
-pub const M1_LOWER: crate::Column<Table, f32> = crate::Column::new("m1_lower");
+///
+/// Type: `f32`
+pub const M1_LOWER: crate::Column<M1Lower> = crate::Column::new();
+
+/// Identifies the column [`M1_LOWER`](const@M1_LOWER).
+pub enum M1Lower {}
+
+impl crate::ColumnSpec for M1Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "m1_lower";
+}
 
 /// Reference for the primary mass
-pub const M1_REF: crate::Column<Table, String> = crate::Column::new("m1_ref");
+///
+/// Type: `String`
+pub const M1_REF: crate::Column<M1Ref> = crate::Column::new();
+
+/// Identifies the column [`M1_REF`](const@M1_REF).
+pub enum M1Ref {}
+
+impl crate::ColumnSpec for M1Ref {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "m1_ref";
+}
 
 /// Upper confidence level (84th percentile) of the primary mass
 ///
 /// Unit: solMass
-pub const M1_UPPER: crate::Column<Table, f32> = crate::Column::new("m1_upper");
+///
+/// Type: `f32`
+pub const M1_UPPER: crate::Column<M1Upper> = crate::Column::new();
+
+/// Identifies the column [`M1_UPPER`](const@M1_UPPER).
+pub enum M1Upper {}
+
+impl crate::ColumnSpec for M1Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "m1_upper";
+}
 
 /// Secondary mass
 ///
 /// Unit: solMass
-pub const M2: crate::Column<Table, f32> = crate::Column::new("m2");
+///
+/// Type: `f32`
+pub const M2: crate::Column<M2> = crate::Column::new();
+
+/// Identifies the column [`M2`](const@M2).
+pub enum M2 {}
+
+impl crate::ColumnSpec for M2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "m2";
+}
 
 /// Lower confidence level (16th percentile) of the secondary mass
 ///
 /// Unit: solMass
-pub const M2_LOWER: crate::Column<Table, f32> = crate::Column::new("m2_lower");
+///
+/// Type: `f32`
+pub const M2_LOWER: crate::Column<M2Lower> = crate::Column::new();
+
+/// Identifies the column [`M2_LOWER`](const@M2_LOWER).
+pub enum M2Lower {}
+
+impl crate::ColumnSpec for M2Lower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "m2_lower";
+}
 
 /// Upper confidence level (84th percentile) of the secondary mass
 ///
 /// Unit: solMass
-pub const M2_UPPER: crate::Column<Table, f32> = crate::Column::new("m2_upper");
+///
+/// Type: `f32`
+pub const M2_UPPER: crate::Column<M2Upper> = crate::Column::new();
+
+/// Identifies the column [`M2_UPPER`](const@M2_UPPER).
+pub enum M2Upper {}
+
+impl crate::ColumnSpec for M2Upper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "m2_upper";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

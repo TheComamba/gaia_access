@@ -15,389 +15,1489 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Unique identifier (cntr) of closest AllWISE source
-pub const ALLWISE_CNTR: crate::Column<Table, i64> = crate::Column::new("allwise_cntr");
+///
+/// Type: `i64`
+pub const ALLWISE_CNTR: crate::Column<AllwiseCntr> = crate::Column::new();
+
+/// Identifies the column [`ALLWISE_CNTR`](const@ALLWISE_CNTR).
+pub enum AllwiseCntr {}
+
+impl crate::ColumnSpec for AllwiseCntr {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "allwise_cntr";
+}
 
 /// Distance on sky to closest AllWISE source
 ///
 /// Unit: arcsec
-pub const ALLWISE_DIST: crate::Column<Table, f32> = crate::Column::new("allwise_dist");
+///
+/// Type: `f32`
+pub const ALLWISE_DIST: crate::Column<AllwiseDist> = crate::Column::new();
+
+/// Identifies the column [`ALLWISE_DIST`](const@ALLWISE_DIST).
+pub enum AllwiseDist {}
+
+impl crate::ColumnSpec for AllwiseDist {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "allwise_dist";
+}
 
 /// Maximum stellarity index from photometry table (between 0=no star and 1=star)
-pub const CLASS_STAR: crate::Column<Table, f32> = crate::Column::new("class_star");
+///
+/// Type: `f32`
+pub const CLASS_STAR: crate::Column<ClassStar> = crate::Column::new();
+
+/// Identifies the column [`CLASS_STAR`](const@CLASS_STAR).
+pub enum ClassStar {}
+
+impl crate::ColumnSpec for ClassStar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "class_star";
+}
 
 /// Mean ICRS Declination of the object
 ///
 /// Unit: deg
-pub const DEJ2000: crate::Column<Table, f64> = crate::Column::new("dej2000");
+///
+/// Type: `f64`
+pub const DEJ2000: crate::Column<Dej2000> = crate::Column::new();
+
+/// Identifies the column [`DEJ2000`](const@DEJ2000).
+pub enum Dej2000 {}
+
+impl crate::ColumnSpec for Dej2000 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dej2000";
+}
 
 /// Number of DR2 sources within 15 arcsec (including this source)
-pub const DENSITY: crate::Column<Table, f32> = crate::Column::new("density");
+///
+/// Type: `f32`
+pub const DENSITY: crate::Column<Density> = crate::Column::new();
+
+/// Identifies the column [`DENSITY`](const@DENSITY).
+pub enum Density {}
+
+impl crate::ColumnSpec for Density {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "density";
+}
 
 /// Distance to closest SkyMapper Data Release 1 source
 ///
 /// Unit: arcsec
-pub const DR1_DIST: crate::Column<Table, f32> = crate::Column::new("dr1_dist");
+///
+/// Type: `f32`
+pub const DR1_DIST: crate::Column<Dr1Dist> = crate::Column::new();
+
+/// Identifies the column [`DR1_DIST`](const@DR1_DIST).
+pub enum Dr1Dist {}
+
+impl crate::ColumnSpec for Dr1Dist {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dr1_dist";
+}
 
 /// object_id of closest SkyMapper Data Release 1 source
-pub const DR1_ID: crate::Column<Table, i64> = crate::Column::new("dr1_id");
+///
+/// Type: `i64`
+pub const DR1_ID: crate::Column<Dr1Id> = crate::Column::new();
+
+/// Identifies the column [`DR1_ID`](const@DR1_ID).
+pub enum Dr1Id {}
+
+impl crate::ColumnSpec for Dr1Id {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "dr1_id";
+}
 
 /// E(B-V) from Schlegel+1998 extinction maps at the ICRS coordinates
 ///
 /// Unit: mag
-pub const EBMV_SFD: crate::Column<Table, f32> = crate::Column::new("ebmv_sfd");
+///
+/// Type: `f32`
+pub const EBMV_SFD: crate::Column<EbmvSfd> = crate::Column::new();
+
+/// Identifies the column [`EBMV_SFD`](const@EBMV_SFD).
+pub enum EbmvSfd {}
+
+impl crate::ColumnSpec for EbmvSfd {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ebmv_sfd";
+}
 
 /// RMS variation around the mean Declination, in milliarcseconds
 ///
 /// Unit: mas
-pub const E_DEJ2000: crate::Column<Table, i32> = crate::Column::new("e_dej2000");
+///
+/// Type: `i32`
+pub const E_DEJ2000: crate::Column<EDej2000> = crate::Column::new();
+
+/// Identifies the column [`E_DEJ2000`](const@E_DEJ2000).
+pub enum EDej2000 {}
+
+impl crate::ColumnSpec for EDej2000 {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "e_dej2000";
+}
 
 /// Error in g-band Petrosian magnitude
 ///
 /// Unit: mag
-pub const E_G_PETRO: crate::Column<Table, f32> = crate::Column::new("e_g_petro");
+///
+/// Type: `f32`
+pub const E_G_PETRO: crate::Column<EGPetro> = crate::Column::new();
+
+/// Identifies the column [`E_G_PETRO`](const@E_G_PETRO).
+pub enum EGPetro {}
+
+impl crate::ColumnSpec for EGPetro {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_g_petro";
+}
 
 /// Error in g-band PSF magnitude
 ///
 /// Unit: mag
-pub const E_G_PSF: crate::Column<Table, f32> = crate::Column::new("e_g_psf");
+///
+/// Type: `f32`
+pub const E_G_PSF: crate::Column<EGPsf> = crate::Column::new();
+
+/// Identifies the column [`E_G_PSF`](const@E_G_PSF).
+pub enum EGPsf {}
+
+impl crate::ColumnSpec for EGPsf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_g_psf";
+}
 
 /// Error in i-band Petrosian magnitude
 ///
 /// Unit: mag
-pub const E_I_PETRO: crate::Column<Table, f32> = crate::Column::new("e_i_petro");
+///
+/// Type: `f32`
+pub const E_I_PETRO: crate::Column<EIPetro> = crate::Column::new();
+
+/// Identifies the column [`E_I_PETRO`](const@E_I_PETRO).
+pub enum EIPetro {}
+
+impl crate::ColumnSpec for EIPetro {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_i_petro";
+}
 
 /// Error in i-band PSF magnitude
 ///
 /// Unit: mag
-pub const E_I_PSF: crate::Column<Table, f32> = crate::Column::new("e_i_psf");
+///
+/// Type: `f32`
+pub const E_I_PSF: crate::Column<EIPsf> = crate::Column::new();
+
+/// Identifies the column [`E_I_PSF`](const@E_I_PSF).
+pub enum EIPsf {}
+
+impl crate::ColumnSpec for EIPsf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_i_psf";
+}
 
 /// RMS variation around the mean Right Ascension, in milliarcseconds
 ///
 /// Unit: mas
-pub const E_RAJ2000: crate::Column<Table, i32> = crate::Column::new("e_raj2000");
+///
+/// Type: `i32`
+pub const E_RAJ2000: crate::Column<ERaj2000> = crate::Column::new();
+
+/// Identifies the column [`E_RAJ2000`](const@E_RAJ2000).
+pub enum ERaj2000 {}
+
+impl crate::ColumnSpec for ERaj2000 {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "e_raj2000";
+}
 
 /// Error in r-band Petrosian magnitude
 ///
 /// Unit: mag
-pub const E_R_PETRO: crate::Column<Table, f32> = crate::Column::new("e_r_petro");
+///
+/// Type: `f32`
+pub const E_R_PETRO: crate::Column<ERPetro> = crate::Column::new();
+
+/// Identifies the column [`E_R_PETRO`](const@E_R_PETRO).
+pub enum ERPetro {}
+
+impl crate::ColumnSpec for ERPetro {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_r_petro";
+}
 
 /// Error in r-band PSF magnitude
 ///
 /// Unit: mag
-pub const E_R_PSF: crate::Column<Table, f32> = crate::Column::new("e_r_psf");
+///
+/// Type: `f32`
+pub const E_R_PSF: crate::Column<ERPsf> = crate::Column::new();
+
+/// Identifies the column [`E_R_PSF`](const@E_R_PSF).
+pub enum ERPsf {}
+
+impl crate::ColumnSpec for ERPsf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_r_psf";
+}
 
 /// Error in u-band Petrosian magnitude
 ///
 /// Unit: mag
-pub const E_U_PETRO: crate::Column<Table, f32> = crate::Column::new("e_u_petro");
+///
+/// Type: `f32`
+pub const E_U_PETRO: crate::Column<EUPetro> = crate::Column::new();
+
+/// Identifies the column [`E_U_PETRO`](const@E_U_PETRO).
+pub enum EUPetro {}
+
+impl crate::ColumnSpec for EUPetro {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_u_petro";
+}
 
 /// Error in u-band PSF magnitude
 ///
 /// Unit: mag
-pub const E_U_PSF: crate::Column<Table, f32> = crate::Column::new("e_u_psf");
+///
+/// Type: `f32`
+pub const E_U_PSF: crate::Column<EUPsf> = crate::Column::new();
+
+/// Identifies the column [`E_U_PSF`](const@E_U_PSF).
+pub enum EUPsf {}
+
+impl crate::ColumnSpec for EUPsf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_u_psf";
+}
 
 /// Error in v-band Petrosian magnitude
 ///
 /// Unit: mag
-pub const E_V_PETRO: crate::Column<Table, f32> = crate::Column::new("e_v_petro");
+///
+/// Type: `f32`
+pub const E_V_PETRO: crate::Column<EVPetro> = crate::Column::new();
+
+/// Identifies the column [`E_V_PETRO`](const@E_V_PETRO).
+pub enum EVPetro {}
+
+impl crate::ColumnSpec for EVPetro {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_v_petro";
+}
 
 /// Error in v-band PSF magnitude
 ///
 /// Unit: mag
-pub const E_V_PSF: crate::Column<Table, f32> = crate::Column::new("e_v_psf");
+///
+/// Type: `f32`
+pub const E_V_PSF: crate::Column<EVPsf> = crate::Column::new();
+
+/// Identifies the column [`E_V_PSF`](const@E_V_PSF).
+pub enum EVPsf {}
+
+impl crate::ColumnSpec for EVPsf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_v_psf";
+}
 
 /// Error in z-band Petrosian magnitude
 ///
 /// Unit: mag
-pub const E_Z_PETRO: crate::Column<Table, f32> = crate::Column::new("e_z_petro");
+///
+/// Type: `f32`
+pub const E_Z_PETRO: crate::Column<EZPetro> = crate::Column::new();
+
+/// Identifies the column [`E_Z_PETRO`](const@E_Z_PETRO).
+pub enum EZPetro {}
+
+impl crate::ColumnSpec for EZPetro {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_z_petro";
+}
 
 /// Error in z-band PSF magnitude
 ///
 /// Unit: mag
-pub const E_Z_PSF: crate::Column<Table, f32> = crate::Column::new("e_z_psf");
+///
+/// Type: `f32`
+pub const E_Z_PSF: crate::Column<EZPsf> = crate::Column::new();
+
+/// Identifies the column [`E_Z_PSF`](const@E_Z_PSF).
+pub enum EZPsf {}
+
+impl crate::ColumnSpec for EZPsf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_z_psf";
+}
 
 /// Bitwise OR of Source Extractor flags across all observations
-pub const FLAGS: crate::Column<Table, i16> = crate::Column::new("flags");
+///
+/// Type: `i16`
+pub const FLAGS: crate::Column<Flags> = crate::Column::new();
+
+/// Identifies the column [`FLAGS`](const@FLAGS).
+pub enum Flags {}
+
+impl crate::ColumnSpec for Flags {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "flags";
+}
 
 /// Bitmask indicating whether photometry is likely biased by neighbours at \>1%; bits 0-5 correspond to filters z-u
-pub const FLAGS_PSF: crate::Column<Table, i32> = crate::Column::new("flags_psf");
+///
+/// Type: `i32`
+pub const FLAGS_PSF: crate::Column<FlagsPsf> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_PSF`](const@FLAGS_PSF).
+pub enum FlagsPsf {}
+
+impl crate::ColumnSpec for FlagsPsf {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "flags_psf";
+}
 
 /// Distance on sky to closest Gaia DR2 source
 ///
 /// Unit: arcsec
-pub const GAIA_DR2_DIST1: crate::Column<Table, f32> = crate::Column::new("gaia_dr2_dist1");
+///
+/// Type: `f32`
+pub const GAIA_DR2_DIST1: crate::Column<GaiaDr2Dist1> = crate::Column::new();
+
+/// Identifies the column [`GAIA_DR2_DIST1`](const@GAIA_DR2_DIST1).
+pub enum GaiaDr2Dist1 {}
+
+impl crate::ColumnSpec for GaiaDr2Dist1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gaia_dr2_dist1";
+}
 
 /// Distance on sky to second closest Gaia DR2 source
 ///
 /// Unit: arcsec
-pub const GAIA_DR2_DIST2: crate::Column<Table, f32> = crate::Column::new("gaia_dr2_dist2");
+///
+/// Type: `f32`
+pub const GAIA_DR2_DIST2: crate::Column<GaiaDr2Dist2> = crate::Column::new();
+
+/// Identifies the column [`GAIA_DR2_DIST2`](const@GAIA_DR2_DIST2).
+pub enum GaiaDr2Dist2 {}
+
+impl crate::ColumnSpec for GaiaDr2Dist2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gaia_dr2_dist2";
+}
 
 /// Unique identifier (source_id) of closest Gaia DR2 source
-pub const GAIA_DR2_ID1: crate::Column<Table, i64> = crate::Column::new("gaia_dr2_id1");
+///
+/// Type: `i64`
+pub const GAIA_DR2_ID1: crate::Column<GaiaDr2Id1> = crate::Column::new();
+
+/// Identifies the column [`GAIA_DR2_ID1`](const@GAIA_DR2_ID1).
+pub enum GaiaDr2Id1 {}
+
+impl crate::ColumnSpec for GaiaDr2Id1 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "gaia_dr2_id1";
+}
 
 /// Unique identifier (source_id) of second closest Gaia DR2 source
-pub const GAIA_DR2_ID2: crate::Column<Table, i64> = crate::Column::new("gaia_dr2_id2");
+///
+/// Type: `i64`
+pub const GAIA_DR2_ID2: crate::Column<GaiaDr2Id2> = crate::Column::new();
+
+/// Identifies the column [`GAIA_DR2_ID2`](const@GAIA_DR2_ID2).
+pub enum GaiaDr2Id2 {}
+
+impl crate::ColumnSpec for GaiaDr2Id2 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "gaia_dr2_id2";
+}
 
 /// Distance on sky to closest GALEX GUVcat AIS source
 ///
 /// Unit: arcsec
-pub const GALEX_GUV_DIST: crate::Column<Table, f32> = crate::Column::new("galex_guv_dist");
+///
+/// Type: `f32`
+pub const GALEX_GUV_DIST: crate::Column<GalexGuvDist> = crate::Column::new();
+
+/// Identifies the column [`GALEX_GUV_DIST`](const@GALEX_GUV_DIST).
+pub enum GalexGuvDist {}
+
+impl crate::ColumnSpec for GalexGuvDist {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "galex_guv_dist";
+}
 
 /// Unique identifier (objid) of closest GALEX GUVcat AIS source (Bianchi et al. 2017)
-pub const GALEX_GUV_ID: crate::Column<Table, i64> = crate::Column::new("galex_guv_id");
+///
+/// Type: `i64`
+pub const GALEX_GUV_ID: crate::Column<GalexGuvId> = crate::Column::new();
+
+/// Identifies the column [`GALEX_GUV_ID`](const@GALEX_GUV_ID).
+pub enum GalexGuvId {}
+
+impl crate::ColumnSpec for GalexGuvId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "galex_guv_id";
+}
 
 /// Galactic latitude derived from ICRS coordinates. Not to be used as primary astrometric reference.
 ///
 /// Unit: deg
-pub const GLAT: crate::Column<Table, f32> = crate::Column::new("glat");
+///
+/// Type: `f32`
+pub const GLAT: crate::Column<Glat> = crate::Column::new();
+
+/// Identifies the column [`GLAT`](const@GLAT).
+pub enum Glat {}
+
+impl crate::ColumnSpec for Glat {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "glat";
+}
 
 /// Galactic longitude derived from ICRS coordinates. Not to be used as primary astrometric reference.
 ///
 /// Unit: deg
-pub const GLON: crate::Column<Table, f32> = crate::Column::new("glon");
+///
+/// Type: `f32`
+pub const GLON: crate::Column<Glon> = crate::Column::new();
+
+/// Identifies the column [`GLON`](const@GLON).
+pub enum Glon {}
+
+impl crate::ColumnSpec for Glon {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "glon";
+}
 
 /// Bitwise OR of Source Extractor flags from g-band measurements in photometry table
-pub const G_FLAGS: crate::Column<Table, i16> = crate::Column::new("g_flags");
+///
+/// Type: `i16`
+pub const G_FLAGS: crate::Column<GFlags> = crate::Column::new();
+
+/// Identifies the column [`G_FLAGS`](const@G_FLAGS).
+pub enum GFlags {}
+
+impl crate::ColumnSpec for GFlags {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "g_flags";
+}
 
 /// Number of g-band child sources combined into this object_id
-pub const G_NCH: crate::Column<Table, i16> = crate::Column::new("g_nch");
+///
+/// Type: `i16`
+pub const G_NCH: crate::Column<GNch> = crate::Column::new();
+
+/// Identifies the column [`G_NCH`](const@G_NCH).
+pub enum GNch {}
+
+impl crate::ColumnSpec for GNch {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "g_nch";
+}
 
 /// Number of g-band observations with magnitudes clipped from the final PSF magnitude estimate
-pub const G_NCLIP: crate::Column<Table, i16> = crate::Column::new("g_nclip");
+///
+/// Type: `i16`
+pub const G_NCLIP: crate::Column<GNclip> = crate::Column::new();
+
+/// Identifies the column [`G_NCLIP`](const@G_NCLIP).
+pub enum GNclip {}
+
+impl crate::ColumnSpec for GNclip {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "g_nclip";
+}
 
 /// Number of g-band observations used
-pub const G_NGOOD: crate::Column<Table, i16> = crate::Column::new("g_ngood");
+///
+/// Type: `i16`
+pub const G_NGOOD: crate::Column<GNgood> = crate::Column::new();
+
+/// Identifies the column [`G_NGOOD`](const@G_NGOOD).
+pub enum GNgood {}
+
+impl crate::ColumnSpec for GNgood {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "g_ngood";
+}
 
 /// Number of flagged pixels from bad, saturated, and crosstalk pixel masks from g-band measurements in photometry table
-pub const G_NIMAFLAGS: crate::Column<Table, i32> = crate::Column::new("g_nimaflags");
+///
+/// Type: `i32`
+pub const G_NIMAFLAGS: crate::Column<GNimaflags> = crate::Column::new();
+
+/// Identifies the column [`G_NIMAFLAGS`](const@G_NIMAFLAGS).
+pub enum GNimaflags {}
+
+impl crate::ColumnSpec for GNimaflags {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "g_nimaflags";
+}
 
 /// Mean g-band Petrosian magnitude
 ///
 /// Unit: mag
-pub const G_PETRO: crate::Column<Table, f32> = crate::Column::new("g_petro");
+///
+/// Type: `f32`
+pub const G_PETRO: crate::Column<GPetro> = crate::Column::new();
+
+/// Identifies the column [`G_PETRO`](const@G_PETRO).
+pub enum GPetro {}
+
+impl crate::ColumnSpec for GPetro {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_petro";
+}
 
 /// Mean g-band PSF magnitude
 ///
 /// Unit: mag
-pub const G_PSF: crate::Column<Table, f32> = crate::Column::new("g_psf");
+///
+/// Type: `f32`
+pub const G_PSF: crate::Column<GPsf> = crate::Column::new();
+
+/// Identifies the column [`G_PSF`](const@G_PSF).
+pub enum GPsf {}
+
+impl crate::ColumnSpec for GPsf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_psf";
+}
 
 /// Reduced chi-squared for a constant-magnitude model of the g-band PSF magnitude, including clipped sources
-pub const G_RCHI2VAR: crate::Column<Table, f32> = crate::Column::new("g_rchi2var");
+///
+/// Type: `f32`
+pub const G_RCHI2VAR: crate::Column<GRchi2var> = crate::Column::new();
+
+/// Identifies the column [`G_RCHI2VAR`](const@G_RCHI2VAR).
+pub enum GRchi2var {}
+
+impl crate::ColumnSpec for GRchi2var {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_rchi2var";
+}
 
 /// Bitwise OR of Source Extractor flags from i-band measurements in photometry table
-pub const I_FLAGS: crate::Column<Table, i16> = crate::Column::new("i_flags");
+///
+/// Type: `i16`
+pub const I_FLAGS: crate::Column<IFlags> = crate::Column::new();
+
+/// Identifies the column [`I_FLAGS`](const@I_FLAGS).
+pub enum IFlags {}
+
+impl crate::ColumnSpec for IFlags {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "i_flags";
+}
 
 /// Number of i-band child sources combined into this object_id
-pub const I_NCH: crate::Column<Table, i16> = crate::Column::new("i_nch");
+///
+/// Type: `i16`
+pub const I_NCH: crate::Column<INch> = crate::Column::new();
+
+/// Identifies the column [`I_NCH`](const@I_NCH).
+pub enum INch {}
+
+impl crate::ColumnSpec for INch {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "i_nch";
+}
 
 /// Number of i-band observations with magnitudes clipped from the final PSF magnitude estimate
-pub const I_NCLIP: crate::Column<Table, i16> = crate::Column::new("i_nclip");
+///
+/// Type: `i16`
+pub const I_NCLIP: crate::Column<INclip> = crate::Column::new();
+
+/// Identifies the column [`I_NCLIP`](const@I_NCLIP).
+pub enum INclip {}
+
+impl crate::ColumnSpec for INclip {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "i_nclip";
+}
 
 /// Number of i-band observations used
-pub const I_NGOOD: crate::Column<Table, i16> = crate::Column::new("i_ngood");
+///
+/// Type: `i16`
+pub const I_NGOOD: crate::Column<INgood> = crate::Column::new();
+
+/// Identifies the column [`I_NGOOD`](const@I_NGOOD).
+pub enum INgood {}
+
+impl crate::ColumnSpec for INgood {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "i_ngood";
+}
 
 /// Number of flagged pixels from bad, saturated, and crosstalk pixel masks from i-band measurements in photometry table
-pub const I_NIMAFLAGS: crate::Column<Table, i32> = crate::Column::new("i_nimaflags");
+///
+/// Type: `i32`
+pub const I_NIMAFLAGS: crate::Column<INimaflags> = crate::Column::new();
+
+/// Identifies the column [`I_NIMAFLAGS`](const@I_NIMAFLAGS).
+pub enum INimaflags {}
+
+impl crate::ColumnSpec for INimaflags {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "i_nimaflags";
+}
 
 /// Mean i-band Petrosian magnitude
 ///
 /// Unit: mag
-pub const I_PETRO: crate::Column<Table, f32> = crate::Column::new("i_petro");
+///
+/// Type: `f32`
+pub const I_PETRO: crate::Column<IPetro> = crate::Column::new();
+
+/// Identifies the column [`I_PETRO`](const@I_PETRO).
+pub enum IPetro {}
+
+impl crate::ColumnSpec for IPetro {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "i_petro";
+}
 
 /// Mean i-band PSF magnitude
 ///
 /// Unit: mag
-pub const I_PSF: crate::Column<Table, f32> = crate::Column::new("i_psf");
+///
+/// Type: `f32`
+pub const I_PSF: crate::Column<IPsf> = crate::Column::new();
+
+/// Identifies the column [`I_PSF`](const@I_PSF).
+pub enum IPsf {}
+
+impl crate::ColumnSpec for IPsf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "i_psf";
+}
 
 /// Reduced chi-squared for a constant-magnitude model of the i-band PSF magnitude, including clipped sources
-pub const I_RCHI2VAR: crate::Column<Table, f32> = crate::Column::new("i_rchi2var");
+///
+/// Type: `f32`
+pub const I_RCHI2VAR: crate::Column<IRchi2var> = crate::Column::new();
+
+/// Identifies the column [`I_RCHI2VAR`](const@I_RCHI2VAR).
+pub enum IRchi2var {}
+
+impl crate::ColumnSpec for IRchi2var {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "i_rchi2var";
+}
 
 /// Mean MJD epoch of the observations
 ///
 /// Unit: d
-pub const MEAN_EPOCH: crate::Column<Table, f64> = crate::Column::new("mean_epoch");
+///
+/// Type: `f64`
+pub const MEAN_EPOCH: crate::Column<MeanEpoch> = crate::Column::new();
+
+/// Identifies the column [`MEAN_EPOCH`](const@MEAN_EPOCH).
+pub enum MeanEpoch {}
+
+impl crate::ColumnSpec for MeanEpoch {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mean_epoch";
+}
 
 /// Maximum number of child sources combined into this global object_id in any filter
-pub const NCH_MAX: crate::Column<Table, i16> = crate::Column::new("nch_max");
+///
+/// Type: `i16`
+pub const NCH_MAX: crate::Column<NchMax> = crate::Column::new();
+
+/// Identifies the column [`NCH_MAX`](const@NCH_MAX).
+pub enum NchMax {}
+
+impl crate::ColumnSpec for NchMax {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "nch_max";
+}
 
 /// Number of observations used across all filters
-pub const NGOOD: crate::Column<Table, i16> = crate::Column::new("ngood");
+///
+/// Type: `i16`
+pub const NGOOD: crate::Column<Ngood> = crate::Column::new();
+
+/// Identifies the column [`NGOOD`](const@NGOOD).
+pub enum Ngood {}
+
+impl crate::ColumnSpec for Ngood {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "ngood";
+}
 
 /// Minimum number of observations used in any filter (excluding filters with 0 observations)
-pub const NGOOD_MIN: crate::Column<Table, i16> = crate::Column::new("ngood_min");
+///
+/// Type: `i16`
+pub const NGOOD_MIN: crate::Column<NgoodMin> = crate::Column::new();
+
+/// Identifies the column [`NGOOD_MIN`](const@NGOOD_MIN).
+pub enum NgoodMin {}
+
+impl crate::ColumnSpec for NgoodMin {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "ngood_min";
+}
 
 /// Total number of flagged pixels from bad, saturated, and crosstalk pixel masks across all observations
-pub const NIMAFLAGS: crate::Column<Table, i32> = crate::Column::new("nimaflags");
+///
+/// Type: `i32`
+pub const NIMAFLAGS: crate::Column<Nimaflags> = crate::Column::new();
+
+/// Identifies the column [`NIMAFLAGS`](const@NIMAFLAGS).
+pub enum Nimaflags {}
+
+impl crate::ColumnSpec for Nimaflags {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "nimaflags";
+}
 
 /// Global unique object ID in the master table.
-pub const OBJECT_ID: crate::Column<Table, i64> = crate::Column::new("object_id");
+///
+/// Type: `i64`
+pub const OBJECT_ID: crate::Column<ObjectId> = crate::Column::new();
+
+/// Identifies the column [`OBJECT_ID`](const@OBJECT_ID).
+pub enum ObjectId {}
+
+impl crate::ColumnSpec for ObjectId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "object_id";
+}
 
 /// Distance to next-closest DR2 source within 15 arcsec (or 15 if no such sources)
 ///
 /// Unit: arcsec
-pub const PROX: crate::Column<Table, f32> = crate::Column::new("prox");
+///
+/// Type: `f32`
+pub const PROX: crate::Column<Prox> = crate::Column::new();
+
+/// Identifies the column [`PROX`](const@PROX).
+pub enum Prox {}
+
+impl crate::ColumnSpec for Prox {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "prox";
+}
 
 /// object_id of next-closest DR2 source
-pub const PROX_ID: crate::Column<Table, i64> = crate::Column::new("prox_id");
+///
+/// Type: `i64`
+pub const PROX_ID: crate::Column<ProxId> = crate::Column::new();
+
+/// Identifies the column [`PROX_ID`](const@PROX_ID).
+pub enum ProxId {}
+
+impl crate::ColumnSpec for ProxId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "prox_id";
+}
 
 /// Distance on sky to closest Pan-STARRS1 DR1 source
 ///
 /// Unit: arcsec
-pub const PS1_DR1_DIST: crate::Column<Table, f32> = crate::Column::new("ps1_dr1_dist");
+///
+/// Type: `f32`
+pub const PS1_DR1_DIST: crate::Column<Ps1Dr1Dist> = crate::Column::new();
+
+/// Identifies the column [`PS1_DR1_DIST`](const@PS1_DR1_DIST).
+pub enum Ps1Dr1Dist {}
+
+impl crate::ColumnSpec for Ps1Dr1Dist {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ps1_dr1_dist";
+}
 
 /// Unique identifier (objid) of closest Pan-STARRS1 DR1 source
-pub const PS1_DR1_ID: crate::Column<Table, i64> = crate::Column::new("ps1_dr1_id");
+///
+/// Type: `i64`
+pub const PS1_DR1_ID: crate::Column<Ps1Dr1Id> = crate::Column::new();
+
+/// Identifies the column [`PS1_DR1_ID`](const@PS1_DR1_ID).
+pub enum Ps1Dr1Id {}
+
+impl crate::ColumnSpec for Ps1Dr1Id {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "ps1_dr1_id";
+}
 
 /// Mean r-band Petrosian radius
 ///
 /// Unit: pix
-pub const RADIUS_PETRO: crate::Column<Table, f32> = crate::Column::new("radius_petro");
+///
+/// Type: `f32`
+pub const RADIUS_PETRO: crate::Column<RadiusPetro> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_PETRO`](const@RADIUS_PETRO).
+pub enum RadiusPetro {}
+
+impl crate::ColumnSpec for RadiusPetro {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "radius_petro";
+}
 
 /// Mean ICRS Right Ascension of the object
 ///
 /// Unit: deg
-pub const RAJ2000: crate::Column<Table, f64> = crate::Column::new("raj2000");
+///
+/// Type: `f64`
+pub const RAJ2000: crate::Column<Raj2000> = crate::Column::new();
+
+/// Identifies the column [`RAJ2000`](const@RAJ2000).
+pub enum Raj2000 {}
+
+impl crate::ColumnSpec for Raj2000 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "raj2000";
+}
 
 /// Distance on sky to closest ATLAS Refcat2 source
 ///
 /// Unit: arcsec
-pub const REFCAT2_DIST: crate::Column<Table, f32> = crate::Column::new("refcat2_dist");
+///
+/// Type: `f32`
+pub const REFCAT2_DIST: crate::Column<Refcat2Dist> = crate::Column::new();
+
+/// Identifies the column [`REFCAT2_DIST`](const@REFCAT2_DIST).
+pub enum Refcat2Dist {}
+
+impl crate::ColumnSpec for Refcat2Dist {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "refcat2_dist";
+}
 
 /// Unique identifier (objid) of closest ATLAS Refcat2 source (only useful for this copy of Refcat2)
-pub const REFCAT2_ID: crate::Column<Table, i64> = crate::Column::new("refcat2_id");
+///
+/// Type: `i64`
+pub const REFCAT2_ID: crate::Column<Refcat2Id> = crate::Column::new();
+
+/// Identifies the column [`REFCAT2_ID`](const@REFCAT2_ID).
+pub enum Refcat2Id {}
+
+impl crate::ColumnSpec for Refcat2Id {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "refcat2_id";
+}
 
 /// RMS variation around the mean epoch
 ///
 /// Unit: d
-pub const RMS_EPOCH: crate::Column<Table, f32> = crate::Column::new("rms_epoch");
+///
+/// Type: `f32`
+pub const RMS_EPOCH: crate::Column<RmsEpoch> = crate::Column::new();
+
+/// Identifies the column [`RMS_EPOCH`](const@RMS_EPOCH).
+pub enum RmsEpoch {}
+
+impl crate::ColumnSpec for RmsEpoch {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rms_epoch";
+}
 
 /// Bitwise OR of Source Extractor flags from r-band measurements in photometry table
-pub const R_FLAGS: crate::Column<Table, i16> = crate::Column::new("r_flags");
+///
+/// Type: `i16`
+pub const R_FLAGS: crate::Column<RFlags> = crate::Column::new();
+
+/// Identifies the column [`R_FLAGS`](const@R_FLAGS).
+pub enum RFlags {}
+
+impl crate::ColumnSpec for RFlags {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "r_flags";
+}
 
 /// Number of r-band child sources combined into this object_id
-pub const R_NCH: crate::Column<Table, i16> = crate::Column::new("r_nch");
+///
+/// Type: `i16`
+pub const R_NCH: crate::Column<RNch> = crate::Column::new();
+
+/// Identifies the column [`R_NCH`](const@R_NCH).
+pub enum RNch {}
+
+impl crate::ColumnSpec for RNch {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "r_nch";
+}
 
 /// Number of r-band observations with magnitudes clipped from the final PSF magnitude estimate
-pub const R_NCLIP: crate::Column<Table, i16> = crate::Column::new("r_nclip");
+///
+/// Type: `i16`
+pub const R_NCLIP: crate::Column<RNclip> = crate::Column::new();
+
+/// Identifies the column [`R_NCLIP`](const@R_NCLIP).
+pub enum RNclip {}
+
+impl crate::ColumnSpec for RNclip {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "r_nclip";
+}
 
 /// Number of r-band observations used
-pub const R_NGOOD: crate::Column<Table, i16> = crate::Column::new("r_ngood");
+///
+/// Type: `i16`
+pub const R_NGOOD: crate::Column<RNgood> = crate::Column::new();
+
+/// Identifies the column [`R_NGOOD`](const@R_NGOOD).
+pub enum RNgood {}
+
+impl crate::ColumnSpec for RNgood {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "r_ngood";
+}
 
 /// Number of flagged pixels from bad, saturated, and crosstalk pixel masks from r-band measurements in photometry table
-pub const R_NIMAFLAGS: crate::Column<Table, i32> = crate::Column::new("r_nimaflags");
+///
+/// Type: `i32`
+pub const R_NIMAFLAGS: crate::Column<RNimaflags> = crate::Column::new();
+
+/// Identifies the column [`R_NIMAFLAGS`](const@R_NIMAFLAGS).
+pub enum RNimaflags {}
+
+impl crate::ColumnSpec for RNimaflags {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "r_nimaflags";
+}
 
 /// Mean r-band Petrosian magnitude
 ///
 /// Unit: mag
-pub const R_PETRO: crate::Column<Table, f32> = crate::Column::new("r_petro");
+///
+/// Type: `f32`
+pub const R_PETRO: crate::Column<RPetro> = crate::Column::new();
+
+/// Identifies the column [`R_PETRO`](const@R_PETRO).
+pub enum RPetro {}
+
+impl crate::ColumnSpec for RPetro {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_petro";
+}
 
 /// Mean r-band PSF magnitude
 ///
 /// Unit: mag
-pub const R_PSF: crate::Column<Table, f32> = crate::Column::new("r_psf");
+///
+/// Type: `f32`
+pub const R_PSF: crate::Column<RPsf> = crate::Column::new();
+
+/// Identifies the column [`R_PSF`](const@R_PSF).
+pub enum RPsf {}
+
+impl crate::ColumnSpec for RPsf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_psf";
+}
 
 /// Reduced chi-squared for a constant-magnitude model of the r-band PSF magnitude, including clipped sources
-pub const R_RCHI2VAR: crate::Column<Table, f32> = crate::Column::new("r_rchi2var");
+///
+/// Type: `f32`
+pub const R_RCHI2VAR: crate::Column<RRchi2var> = crate::Column::new();
+
+/// Identifies the column [`R_RCHI2VAR`](const@R_RCHI2VAR).
+pub enum RRchi2var {}
+
+impl crate::ColumnSpec for RRchi2var {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_rchi2var";
+}
 
 /// SkyMapper Southern Survey designation of the form SMSS Jhhmmss.ss+/-ddmmss.s, derived from mean ICRS coordinates
-pub const SMSS_J: crate::Column<Table, String> = crate::Column::new("smss_j");
+///
+/// Type: `String`
+pub const SMSS_J: crate::Column<SmssJ> = crate::Column::new();
+
+/// Identifies the column [`SMSS_J`](const@SMSS_J).
+pub enum SmssJ {}
+
+impl crate::ColumnSpec for SmssJ {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "smss_j";
+}
 
 /// Distance on sky to closest 2MASS PSC source
 ///
 /// Unit: arcsec
-pub const TWOMASS_DIST: crate::Column<Table, f32> = crate::Column::new("twomass_dist");
+///
+/// Type: `f32`
+pub const TWOMASS_DIST: crate::Column<TwomassDist> = crate::Column::new();
+
+/// Identifies the column [`TWOMASS_DIST`](const@TWOMASS_DIST).
+pub enum TwomassDist {}
+
+impl crate::ColumnSpec for TwomassDist {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "twomass_dist";
+}
 
 /// Unique identifier (pts_key) of closest 2MASS PSC source
-pub const TWOMASS_KEY: crate::Column<Table, i64> = crate::Column::new("twomass_key");
+///
+/// Type: `i64`
+pub const TWOMASS_KEY: crate::Column<TwomassKey> = crate::Column::new();
+
+/// Identifies the column [`TWOMASS_KEY`](const@TWOMASS_KEY).
+pub enum TwomassKey {}
+
+impl crate::ColumnSpec for TwomassKey {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "twomass_key";
+}
 
 /// Distance on sky to closest UCAC4 source
 ///
 /// Unit: arcsec
-pub const UCAC4_DIST: crate::Column<Table, f32> = crate::Column::new("ucac4_dist");
+///
+/// Type: `f32`
+pub const UCAC4_DIST: crate::Column<Ucac4Dist> = crate::Column::new();
+
+/// Identifies the column [`UCAC4_DIST`](const@UCAC4_DIST).
+pub enum Ucac4Dist {}
+
+impl crate::ColumnSpec for Ucac4Dist {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ucac4_dist";
+}
 
 /// Unique identifier (mpos) of closest UCAC4 source
-pub const UCAC4_MPOS: crate::Column<Table, i64> = crate::Column::new("ucac4_mpos");
+///
+/// Type: `i64`
+pub const UCAC4_MPOS: crate::Column<Ucac4Mpos> = crate::Column::new();
+
+/// Identifies the column [`UCAC4_MPOS`](const@UCAC4_MPOS).
+pub enum Ucac4Mpos {}
+
+impl crate::ColumnSpec for Ucac4Mpos {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "ucac4_mpos";
+}
 
 /// Bitwise OR of Source Extractor flags from u-band measurements in photometry table
-pub const U_FLAGS: crate::Column<Table, i16> = crate::Column::new("u_flags");
+///
+/// Type: `i16`
+pub const U_FLAGS: crate::Column<UFlags> = crate::Column::new();
+
+/// Identifies the column [`U_FLAGS`](const@U_FLAGS).
+pub enum UFlags {}
+
+impl crate::ColumnSpec for UFlags {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "u_flags";
+}
 
 /// Number of u-band child sources combined into this object_id
-pub const U_NCH: crate::Column<Table, i16> = crate::Column::new("u_nch");
+///
+/// Type: `i16`
+pub const U_NCH: crate::Column<UNch> = crate::Column::new();
+
+/// Identifies the column [`U_NCH`](const@U_NCH).
+pub enum UNch {}
+
+impl crate::ColumnSpec for UNch {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "u_nch";
+}
 
 /// Number of u-band observations with magnitudes clipped from the final PSF magnitude estimate
-pub const U_NCLIP: crate::Column<Table, i16> = crate::Column::new("u_nclip");
+///
+/// Type: `i16`
+pub const U_NCLIP: crate::Column<UNclip> = crate::Column::new();
+
+/// Identifies the column [`U_NCLIP`](const@U_NCLIP).
+pub enum UNclip {}
+
+impl crate::ColumnSpec for UNclip {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "u_nclip";
+}
 
 /// Number of u-band observations used
-pub const U_NGOOD: crate::Column<Table, i16> = crate::Column::new("u_ngood");
+///
+/// Type: `i16`
+pub const U_NGOOD: crate::Column<UNgood> = crate::Column::new();
+
+/// Identifies the column [`U_NGOOD`](const@U_NGOOD).
+pub enum UNgood {}
+
+impl crate::ColumnSpec for UNgood {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "u_ngood";
+}
 
 /// Number of flagged pixels from bad, saturated, and crosstalk pixel masks from u-band measurements in photometry table
-pub const U_NIMAFLAGS: crate::Column<Table, i32> = crate::Column::new("u_nimaflags");
+///
+/// Type: `i32`
+pub const U_NIMAFLAGS: crate::Column<UNimaflags> = crate::Column::new();
+
+/// Identifies the column [`U_NIMAFLAGS`](const@U_NIMAFLAGS).
+pub enum UNimaflags {}
+
+impl crate::ColumnSpec for UNimaflags {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "u_nimaflags";
+}
 
 /// Mean u-band Petrosian magnitude
 ///
 /// Unit: mag
-pub const U_PETRO: crate::Column<Table, f32> = crate::Column::new("u_petro");
+///
+/// Type: `f32`
+pub const U_PETRO: crate::Column<UPetro> = crate::Column::new();
+
+/// Identifies the column [`U_PETRO`](const@U_PETRO).
+pub enum UPetro {}
+
+impl crate::ColumnSpec for UPetro {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "u_petro";
+}
 
 /// Mean u-band PSF magnitude
 ///
 /// Unit: mag
-pub const U_PSF: crate::Column<Table, f32> = crate::Column::new("u_psf");
+///
+/// Type: `f32`
+pub const U_PSF: crate::Column<UPsf> = crate::Column::new();
+
+/// Identifies the column [`U_PSF`](const@U_PSF).
+pub enum UPsf {}
+
+impl crate::ColumnSpec for UPsf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "u_psf";
+}
 
 /// Reduced chi-squared for a constant-magnitude model of the u-band PSF magnitude, including clipped sources
-pub const U_RCHI2VAR: crate::Column<Table, f32> = crate::Column::new("u_rchi2var");
+///
+/// Type: `f32`
+pub const U_RCHI2VAR: crate::Column<URchi2var> = crate::Column::new();
+
+/// Identifies the column [`U_RCHI2VAR`](const@U_RCHI2VAR).
+pub enum URchi2var {}
+
+impl crate::ColumnSpec for URchi2var {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "u_rchi2var";
+}
 
 /// Bitwise OR of Source Extractor flags from v-band measurements in photometry table
-pub const V_FLAGS: crate::Column<Table, i16> = crate::Column::new("v_flags");
+///
+/// Type: `i16`
+pub const V_FLAGS: crate::Column<VFlags> = crate::Column::new();
+
+/// Identifies the column [`V_FLAGS`](const@V_FLAGS).
+pub enum VFlags {}
+
+impl crate::ColumnSpec for VFlags {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "v_flags";
+}
 
 /// Number of v-band child sources combined into this object_id
-pub const V_NCH: crate::Column<Table, i16> = crate::Column::new("v_nch");
+///
+/// Type: `i16`
+pub const V_NCH: crate::Column<VNch> = crate::Column::new();
+
+/// Identifies the column [`V_NCH`](const@V_NCH).
+pub enum VNch {}
+
+impl crate::ColumnSpec for VNch {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "v_nch";
+}
 
 /// Number of v-band observations with magnitudes clipped from the final PSF magnitude estimate
-pub const V_NCLIP: crate::Column<Table, i16> = crate::Column::new("v_nclip");
+///
+/// Type: `i16`
+pub const V_NCLIP: crate::Column<VNclip> = crate::Column::new();
+
+/// Identifies the column [`V_NCLIP`](const@V_NCLIP).
+pub enum VNclip {}
+
+impl crate::ColumnSpec for VNclip {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "v_nclip";
+}
 
 /// Number of v-band observations used
-pub const V_NGOOD: crate::Column<Table, i16> = crate::Column::new("v_ngood");
+///
+/// Type: `i16`
+pub const V_NGOOD: crate::Column<VNgood> = crate::Column::new();
+
+/// Identifies the column [`V_NGOOD`](const@V_NGOOD).
+pub enum VNgood {}
+
+impl crate::ColumnSpec for VNgood {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "v_ngood";
+}
 
 /// Number of flagged pixels from bad, saturated, and crosstalk pixel masks from v-band measurements in photometry table
-pub const V_NIMAFLAGS: crate::Column<Table, i32> = crate::Column::new("v_nimaflags");
+///
+/// Type: `i32`
+pub const V_NIMAFLAGS: crate::Column<VNimaflags> = crate::Column::new();
+
+/// Identifies the column [`V_NIMAFLAGS`](const@V_NIMAFLAGS).
+pub enum VNimaflags {}
+
+impl crate::ColumnSpec for VNimaflags {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "v_nimaflags";
+}
 
 /// Mean v-band Petrosian magnitude
 ///
 /// Unit: mag
-pub const V_PETRO: crate::Column<Table, f32> = crate::Column::new("v_petro");
+///
+/// Type: `f32`
+pub const V_PETRO: crate::Column<VPetro> = crate::Column::new();
+
+/// Identifies the column [`V_PETRO`](const@V_PETRO).
+pub enum VPetro {}
+
+impl crate::ColumnSpec for VPetro {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "v_petro";
+}
 
 /// Mean v-band PSF magnitude
 ///
 /// Unit: mag
-pub const V_PSF: crate::Column<Table, f32> = crate::Column::new("v_psf");
+///
+/// Type: `f32`
+pub const V_PSF: crate::Column<VPsf> = crate::Column::new();
+
+/// Identifies the column [`V_PSF`](const@V_PSF).
+pub enum VPsf {}
+
+impl crate::ColumnSpec for VPsf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "v_psf";
+}
 
 /// Reduced chi-squared for a constant-magnitude model of the v-band PSF magnitude, including clipped sources
-pub const V_RCHI2VAR: crate::Column<Table, f32> = crate::Column::new("v_rchi2var");
+///
+/// Type: `f32`
+pub const V_RCHI2VAR: crate::Column<VRchi2var> = crate::Column::new();
+
+/// Identifies the column [`V_RCHI2VAR`](const@V_RCHI2VAR).
+pub enum VRchi2var {}
+
+impl crate::ColumnSpec for VRchi2var {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "v_rchi2var";
+}
 
 /// Bitwise OR of Source Extractor flags from z-band measurements in photometry table
-pub const Z_FLAGS: crate::Column<Table, i16> = crate::Column::new("z_flags");
+///
+/// Type: `i16`
+pub const Z_FLAGS: crate::Column<ZFlags> = crate::Column::new();
+
+/// Identifies the column [`Z_FLAGS`](const@Z_FLAGS).
+pub enum ZFlags {}
+
+impl crate::ColumnSpec for ZFlags {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "z_flags";
+}
 
 /// Number of z-band child sources combined into this object_id
-pub const Z_NCH: crate::Column<Table, i16> = crate::Column::new("z_nch");
+///
+/// Type: `i16`
+pub const Z_NCH: crate::Column<ZNch> = crate::Column::new();
+
+/// Identifies the column [`Z_NCH`](const@Z_NCH).
+pub enum ZNch {}
+
+impl crate::ColumnSpec for ZNch {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "z_nch";
+}
 
 /// Number of z-band observations with magnitudes clipped from the final PSF magnitude estimate
-pub const Z_NCLIP: crate::Column<Table, i16> = crate::Column::new("z_nclip");
+///
+/// Type: `i16`
+pub const Z_NCLIP: crate::Column<ZNclip> = crate::Column::new();
+
+/// Identifies the column [`Z_NCLIP`](const@Z_NCLIP).
+pub enum ZNclip {}
+
+impl crate::ColumnSpec for ZNclip {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "z_nclip";
+}
 
 /// Number of z-band observations used
-pub const Z_NGOOD: crate::Column<Table, i16> = crate::Column::new("z_ngood");
+///
+/// Type: `i16`
+pub const Z_NGOOD: crate::Column<ZNgood> = crate::Column::new();
+
+/// Identifies the column [`Z_NGOOD`](const@Z_NGOOD).
+pub enum ZNgood {}
+
+impl crate::ColumnSpec for ZNgood {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "z_ngood";
+}
 
 /// Number of flagged pixels from bad, saturated, and crosstalk pixel masks from z-band measurements in photometry table
-pub const Z_NIMAFLAGS: crate::Column<Table, i32> = crate::Column::new("z_nimaflags");
+///
+/// Type: `i32`
+pub const Z_NIMAFLAGS: crate::Column<ZNimaflags> = crate::Column::new();
+
+/// Identifies the column [`Z_NIMAFLAGS`](const@Z_NIMAFLAGS).
+pub enum ZNimaflags {}
+
+impl crate::ColumnSpec for ZNimaflags {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "z_nimaflags";
+}
 
 /// Mean z-band Petrosian magnitude
 ///
 /// Unit: mag
-pub const Z_PETRO: crate::Column<Table, f32> = crate::Column::new("z_petro");
+///
+/// Type: `f32`
+pub const Z_PETRO: crate::Column<ZPetro> = crate::Column::new();
+
+/// Identifies the column [`Z_PETRO`](const@Z_PETRO).
+pub enum ZPetro {}
+
+impl crate::ColumnSpec for ZPetro {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_petro";
+}
 
 /// Mean z-band PSF magnitude
 ///
 /// Unit: mag
-pub const Z_PSF: crate::Column<Table, f32> = crate::Column::new("z_psf");
+///
+/// Type: `f32`
+pub const Z_PSF: crate::Column<ZPsf> = crate::Column::new();
+
+/// Identifies the column [`Z_PSF`](const@Z_PSF).
+pub enum ZPsf {}
+
+impl crate::ColumnSpec for ZPsf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_psf";
+}
 
 /// Reduced chi-squared for a constant-magnitude model of the z-band PSF magnitude, including clipped sources
-pub const Z_RCHI2VAR: crate::Column<Table, f32> = crate::Column::new("z_rchi2var");
+///
+/// Type: `f32`
+pub const Z_RCHI2VAR: crate::Column<ZRchi2var> = crate::Column::new();
+
+/// Identifies the column [`Z_RCHI2VAR`](const@Z_RCHI2VAR).
+pub enum ZRchi2var {}
+
+impl crate::ColumnSpec for ZRchi2var {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_rchi2var";
+}

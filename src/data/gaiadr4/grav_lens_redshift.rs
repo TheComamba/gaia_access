@@ -15,77 +15,301 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Value of the cross-correlation function used to derive the redshift from QSOC, relative to its maximum value
-pub const CCFRATIO_QSOC: crate::Column<Table, f32> = crate::Column::new("ccfratio_qsoc");
+///
+/// Type: `f32`
+pub const CCFRATIO_QSOC: crate::Column<CcfratioQsoc> = crate::Column::new();
+
+/// Identifies the column [`CCFRATIO_QSOC`](const@CCFRATIO_QSOC).
+pub enum CcfratioQsoc {}
+
+impl crate::ColumnSpec for CcfratioQsoc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ccfratio_qsoc";
+}
 
 /// Processing flags from QSOC
-pub const FLAGS_QSOC: crate::Column<Table, i64> = crate::Column::new("flags_qsoc");
+///
+/// Type: `i64`
+pub const FLAGS_QSOC: crate::Column<FlagsQsoc> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_QSOC`](const@FLAGS_QSOC).
+pub enum FlagsQsoc {}
+
+impl crate::ColumnSpec for FlagsQsoc {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "flags_qsoc";
+}
 
 /// The absolute G magnitude of the quasar
 ///
 /// Unit: mag
-pub const GMAG_QSOC: crate::Column<Table, f32> = crate::Column::new("gmag_qsoc");
+///
+/// Type: `f32`
+pub const GMAG_QSOC: crate::Column<GmagQsoc> = crate::Column::new();
+
+/// Identifies the column [`GMAG_QSOC`](const@GMAG_QSOC).
+pub enum GmagQsoc {}
+
+impl crate::ColumnSpec for GmagQsoc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gmag_qsoc";
+}
 
 /// The absolute G magnitude of the quasar lower confidence level
 ///
 /// Unit: mag
-pub const GMAG_QSOC_LOWER: crate::Column<Table, f32> = crate::Column::new("gmag_qsoc_lower");
+///
+/// Type: `f32`
+pub const GMAG_QSOC_LOWER: crate::Column<GmagQsocLower> = crate::Column::new();
+
+/// Identifies the column [`GMAG_QSOC_LOWER`](const@GMAG_QSOC_LOWER).
+pub enum GmagQsocLower {}
+
+impl crate::ColumnSpec for GmagQsocLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gmag_qsoc_lower";
+}
 
 /// The absolute G magnitude of the quasar upper confidence level
 ///
 /// Unit: mag
-pub const GMAG_QSOC_UPPER: crate::Column<Table, f32> = crate::Column::new("gmag_qsoc_upper");
+///
+/// Type: `f32`
+pub const GMAG_QSOC_UPPER: crate::Column<GmagQsocUpper> = crate::Column::new();
+
+/// Identifies the column [`GMAG_QSOC_UPPER`](const@GMAG_QSOC_UPPER).
+pub enum GmagQsocUpper {}
+
+impl crate::ColumnSpec for GmagQsocUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gmag_qsoc_upper";
+}
 
 /// Alternative redshift from QSOC
-pub const REDSHIFTALT_QSOC: crate::Column<Table, f32> = crate::Column::new("redshiftalt_qsoc");
+///
+/// Type: `f32`
+pub const REDSHIFTALT_QSOC: crate::Column<RedshiftaltQsoc> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFTALT_QSOC`](const@REDSHIFTALT_QSOC).
+pub enum RedshiftaltQsoc {}
+
+impl crate::ColumnSpec for RedshiftaltQsoc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshiftalt_qsoc";
+}
 
 /// Log-probability of redshiftaltQsoc
-pub const REDSHIFTALT_QSOC_LOGPROB: crate::Column<Table, f64> =
-    crate::Column::new("redshiftalt_qsoc_logprob");
+///
+/// Type: `f64`
+pub const REDSHIFTALT_QSOC_LOGPROB: crate::Column<RedshiftaltQsocLogprob> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFTALT_QSOC_LOGPROB`](const@REDSHIFTALT_QSOC_LOGPROB).
+pub enum RedshiftaltQsocLogprob {}
+
+impl crate::ColumnSpec for RedshiftaltQsocLogprob {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "redshiftalt_qsoc_logprob";
+}
 
 /// Alternative redshift lower confidence level from QSOC
-pub const REDSHIFTALT_QSOC_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("redshiftalt_qsoc_lower");
+///
+/// Type: `f32`
+pub const REDSHIFTALT_QSOC_LOWER: crate::Column<RedshiftaltQsocLower> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFTALT_QSOC_LOWER`](const@REDSHIFTALT_QSOC_LOWER).
+pub enum RedshiftaltQsocLower {}
+
+impl crate::ColumnSpec for RedshiftaltQsocLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshiftalt_qsoc_lower";
+}
 
 /// The probability that the alternative redshift stands within its confidence intervals
-pub const REDSHIFTALT_QSOC_PROB: crate::Column<Table, f64> =
-    crate::Column::new("redshiftalt_qsoc_prob");
+///
+/// Type: `f64`
+pub const REDSHIFTALT_QSOC_PROB: crate::Column<RedshiftaltQsocProb> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFTALT_QSOC_PROB`](const@REDSHIFTALT_QSOC_PROB).
+pub enum RedshiftaltQsocProb {}
+
+impl crate::ColumnSpec for RedshiftaltQsocProb {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "redshiftalt_qsoc_prob";
+}
 
 /// Alternative redshift upper confidence level from QSOC
-pub const REDSHIFTALT_QSOC_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("redshiftalt_qsoc_upper");
+///
+/// Type: `f32`
+pub const REDSHIFTALT_QSOC_UPPER: crate::Column<RedshiftaltQsocUpper> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFTALT_QSOC_UPPER`](const@REDSHIFTALT_QSOC_UPPER).
+pub enum RedshiftaltQsocUpper {}
+
+impl crate::ColumnSpec for RedshiftaltQsocUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshiftalt_qsoc_upper";
+}
 
 /// Redshift from QSOC
-pub const REDSHIFT_QSOC: crate::Column<Table, f32> = crate::Column::new("redshift_qsoc");
+///
+/// Type: `f32`
+pub const REDSHIFT_QSOC: crate::Column<RedshiftQsoc> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_QSOC`](const@REDSHIFT_QSOC).
+pub enum RedshiftQsoc {}
+
+impl crate::ColumnSpec for RedshiftQsoc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshift_qsoc";
+}
 
 /// Log-probability of redshiftQsoc
-pub const REDSHIFT_QSOC_LOGPROB: crate::Column<Table, f64> =
-    crate::Column::new("redshift_qsoc_logprob");
+///
+/// Type: `f64`
+pub const REDSHIFT_QSOC_LOGPROB: crate::Column<RedshiftQsocLogprob> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_QSOC_LOGPROB`](const@REDSHIFT_QSOC_LOGPROB).
+pub enum RedshiftQsocLogprob {}
+
+impl crate::ColumnSpec for RedshiftQsocLogprob {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "redshift_qsoc_logprob";
+}
 
 /// Redshift lower confidence level from QSOC
-pub const REDSHIFT_QSOC_LOWER: crate::Column<Table, f32> =
-    crate::Column::new("redshift_qsoc_lower");
+///
+/// Type: `f32`
+pub const REDSHIFT_QSOC_LOWER: crate::Column<RedshiftQsocLower> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_QSOC_LOWER`](const@REDSHIFT_QSOC_LOWER).
+pub enum RedshiftQsocLower {}
+
+impl crate::ColumnSpec for RedshiftQsocLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshift_qsoc_lower";
+}
 
 /// The probability that the redshift stands within its confidence intervals
-pub const REDSHIFT_QSOC_PROB: crate::Column<Table, f64> = crate::Column::new("redshift_qsoc_prob");
+///
+/// Type: `f64`
+pub const REDSHIFT_QSOC_PROB: crate::Column<RedshiftQsocProb> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_QSOC_PROB`](const@REDSHIFT_QSOC_PROB).
+pub enum RedshiftQsocProb {}
+
+impl crate::ColumnSpec for RedshiftQsocProb {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "redshift_qsoc_prob";
+}
 
 /// Redshift upper confidence level from QSOC
-pub const REDSHIFT_QSOC_UPPER: crate::Column<Table, f32> =
-    crate::Column::new("redshift_qsoc_upper");
+///
+/// Type: `f32`
+pub const REDSHIFT_QSOC_UPPER: crate::Column<RedshiftQsocUpper> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_QSOC_UPPER`](const@REDSHIFT_QSOC_UPPER).
+pub enum RedshiftQsocUpper {}
+
+impl crate::ColumnSpec for RedshiftQsocUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshift_qsoc_upper";
+}
 
 /// Redshift from UGC
-pub const REDSHIFT_UGC: crate::Column<Table, f32> = crate::Column::new("redshift_ugc");
+///
+/// Type: `f32`
+pub const REDSHIFT_UGC: crate::Column<RedshiftUgc> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_UGC`](const@REDSHIFT_UGC).
+pub enum RedshiftUgc {}
+
+impl crate::ColumnSpec for RedshiftUgc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshift_ugc";
+}
 
 /// Redshift lower confidence level from UGC
-pub const REDSHIFT_UGC_LOWER: crate::Column<Table, f32> = crate::Column::new("redshift_ugc_lower");
+///
+/// Type: `f32`
+pub const REDSHIFT_UGC_LOWER: crate::Column<RedshiftUgcLower> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_UGC_LOWER`](const@REDSHIFT_UGC_LOWER).
+pub enum RedshiftUgcLower {}
+
+impl crate::ColumnSpec for RedshiftUgcLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshift_ugc_lower";
+}
 
 /// Redshift upper confidence level from UGC
-pub const REDSHIFT_UGC_UPPER: crate::Column<Table, f32> = crate::Column::new("redshift_ugc_upper");
+///
+/// Type: `f32`
+pub const REDSHIFT_UGC_UPPER: crate::Column<RedshiftUgcUpper> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_UGC_UPPER`](const@REDSHIFT_UGC_UPPER).
+pub enum RedshiftUgcUpper {}
+
+impl crate::ColumnSpec for RedshiftUgcUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshift_ugc_upper";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier (unique within a particular Data Release)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Redshift zscore from QSOC
-pub const ZSCORE_QSOC: crate::Column<Table, f32> = crate::Column::new("zscore_qsoc");
+///
+/// Type: `f32`
+pub const ZSCORE_QSOC: crate::Column<ZscoreQsoc> = crate::Column::new();
+
+/// Identifies the column [`ZSCORE_QSOC`](const@ZSCORE_QSOC).
+pub enum ZscoreQsoc {}
+
+impl crate::ColumnSpec for ZscoreQsoc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zscore_qsoc";
+}

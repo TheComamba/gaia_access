@@ -17,177 +17,599 @@ pub fn query() -> crate::Query<Table> {
 /// Primary eclipse: depth
 ///
 /// Unit: mag
-pub const DERIVED_PRIMARY_ECL_DEPTH: crate::Column<Table, f32> =
-    crate::Column::new("derived_primary_ecl_depth");
+///
+/// Type: `f32`
+pub const DERIVED_PRIMARY_ECL_DEPTH: crate::Column<DerivedPrimaryEclDepth> = crate::Column::new();
+
+/// Identifies the column [`DERIVED_PRIMARY_ECL_DEPTH`](const@DERIVED_PRIMARY_ECL_DEPTH).
+pub enum DerivedPrimaryEclDepth {}
+
+impl crate::ColumnSpec for DerivedPrimaryEclDepth {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "derived_primary_ecl_depth";
+}
 
 /// Primary eclipse: uncertainty of \\texttt{derivedPrimaryEclDepth}
 ///
 /// Unit: mag
-pub const DERIVED_PRIMARY_ECL_DEPTH_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("derived_primary_ecl_depth_error");
+///
+/// Type: `f32`
+pub const DERIVED_PRIMARY_ECL_DEPTH_ERROR: crate::Column<DerivedPrimaryEclDepthError> =
+    crate::Column::new();
+
+/// Identifies the column [`DERIVED_PRIMARY_ECL_DEPTH_ERROR`](const@DERIVED_PRIMARY_ECL_DEPTH_ERROR).
+pub enum DerivedPrimaryEclDepthError {}
+
+impl crate::ColumnSpec for DerivedPrimaryEclDepthError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "derived_primary_ecl_depth_error";
+}
 
 /// Primary eclipse: duration \[phase fraction\]
-pub const DERIVED_PRIMARY_ECL_DURATION: crate::Column<Table, f32> =
-    crate::Column::new("derived_primary_ecl_duration");
+///
+/// Type: `f32`
+pub const DERIVED_PRIMARY_ECL_DURATION: crate::Column<DerivedPrimaryEclDuration> =
+    crate::Column::new();
+
+/// Identifies the column [`DERIVED_PRIMARY_ECL_DURATION`](const@DERIVED_PRIMARY_ECL_DURATION).
+pub enum DerivedPrimaryEclDuration {}
+
+impl crate::ColumnSpec for DerivedPrimaryEclDuration {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "derived_primary_ecl_duration";
+}
 
 /// Primary eclipse: uncertainty of \\texttt{derivedPrimaryEclDuration}
-pub const DERIVED_PRIMARY_ECL_DURATION_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("derived_primary_ecl_duration_error");
+///
+/// Type: `f32`
+pub const DERIVED_PRIMARY_ECL_DURATION_ERROR: crate::Column<DerivedPrimaryEclDurationError> =
+    crate::Column::new();
+
+/// Identifies the column [`DERIVED_PRIMARY_ECL_DURATION_ERROR`](const@DERIVED_PRIMARY_ECL_DURATION_ERROR).
+pub enum DerivedPrimaryEclDurationError {}
+
+impl crate::ColumnSpec for DerivedPrimaryEclDurationError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "derived_primary_ecl_duration_error";
+}
 
 /// Primary eclipse: phase at geometrically deepest point
-pub const DERIVED_PRIMARY_ECL_PHASE: crate::Column<Table, f32> =
-    crate::Column::new("derived_primary_ecl_phase");
+///
+/// Type: `f32`
+pub const DERIVED_PRIMARY_ECL_PHASE: crate::Column<DerivedPrimaryEclPhase> = crate::Column::new();
+
+/// Identifies the column [`DERIVED_PRIMARY_ECL_PHASE`](const@DERIVED_PRIMARY_ECL_PHASE).
+pub enum DerivedPrimaryEclPhase {}
+
+impl crate::ColumnSpec for DerivedPrimaryEclPhase {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "derived_primary_ecl_phase";
+}
 
 /// Primary eclipse: uncertainty of \\texttt{derivedPrimaryEclPhase}
-pub const DERIVED_PRIMARY_ECL_PHASE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("derived_primary_ecl_phase_error");
+///
+/// Type: `f32`
+pub const DERIVED_PRIMARY_ECL_PHASE_ERROR: crate::Column<DerivedPrimaryEclPhaseError> =
+    crate::Column::new();
+
+/// Identifies the column [`DERIVED_PRIMARY_ECL_PHASE_ERROR`](const@DERIVED_PRIMARY_ECL_PHASE_ERROR).
+pub enum DerivedPrimaryEclPhaseError {}
+
+impl crate::ColumnSpec for DerivedPrimaryEclPhaseError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "derived_primary_ecl_phase_error";
+}
 
 /// Secondary eclipse: depth
 ///
 /// Unit: mag
-pub const DERIVED_SECONDARY_ECL_DEPTH: crate::Column<Table, f32> =
-    crate::Column::new("derived_secondary_ecl_depth");
+///
+/// Type: `f32`
+pub const DERIVED_SECONDARY_ECL_DEPTH: crate::Column<DerivedSecondaryEclDepth> =
+    crate::Column::new();
+
+/// Identifies the column [`DERIVED_SECONDARY_ECL_DEPTH`](const@DERIVED_SECONDARY_ECL_DEPTH).
+pub enum DerivedSecondaryEclDepth {}
+
+impl crate::ColumnSpec for DerivedSecondaryEclDepth {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "derived_secondary_ecl_depth";
+}
 
 /// Secondary eclipse: uncertainty of \\texttt{derivedSecondaryEclDepth}
 ///
 /// Unit: mag
-pub const DERIVED_SECONDARY_ECL_DEPTH_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("derived_secondary_ecl_depth_error");
+///
+/// Type: `f32`
+pub const DERIVED_SECONDARY_ECL_DEPTH_ERROR: crate::Column<DerivedSecondaryEclDepthError> =
+    crate::Column::new();
+
+/// Identifies the column [`DERIVED_SECONDARY_ECL_DEPTH_ERROR`](const@DERIVED_SECONDARY_ECL_DEPTH_ERROR).
+pub enum DerivedSecondaryEclDepthError {}
+
+impl crate::ColumnSpec for DerivedSecondaryEclDepthError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "derived_secondary_ecl_depth_error";
+}
 
 /// Secondary eclipse: duration \[phase fraction\]
-pub const DERIVED_SECONDARY_ECL_DURATION: crate::Column<Table, f32> =
-    crate::Column::new("derived_secondary_ecl_duration");
+///
+/// Type: `f32`
+pub const DERIVED_SECONDARY_ECL_DURATION: crate::Column<DerivedSecondaryEclDuration> =
+    crate::Column::new();
+
+/// Identifies the column [`DERIVED_SECONDARY_ECL_DURATION`](const@DERIVED_SECONDARY_ECL_DURATION).
+pub enum DerivedSecondaryEclDuration {}
+
+impl crate::ColumnSpec for DerivedSecondaryEclDuration {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "derived_secondary_ecl_duration";
+}
 
 /// Secondary eclipse: uncertainty of \\texttt{derivedSecondaryEclDuration}
-pub const DERIVED_SECONDARY_ECL_DURATION_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("derived_secondary_ecl_duration_error");
+///
+/// Type: `f32`
+pub const DERIVED_SECONDARY_ECL_DURATION_ERROR: crate::Column<DerivedSecondaryEclDurationError> =
+    crate::Column::new();
+
+/// Identifies the column [`DERIVED_SECONDARY_ECL_DURATION_ERROR`](const@DERIVED_SECONDARY_ECL_DURATION_ERROR).
+pub enum DerivedSecondaryEclDurationError {}
+
+impl crate::ColumnSpec for DerivedSecondaryEclDurationError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "derived_secondary_ecl_duration_error";
+}
 
 /// Secondary eclipse: phase at geometrically second deepest point
-pub const DERIVED_SECONDARY_ECL_PHASE: crate::Column<Table, f32> =
-    crate::Column::new("derived_secondary_ecl_phase");
+///
+/// Type: `f32`
+pub const DERIVED_SECONDARY_ECL_PHASE: crate::Column<DerivedSecondaryEclPhase> =
+    crate::Column::new();
+
+/// Identifies the column [`DERIVED_SECONDARY_ECL_PHASE`](const@DERIVED_SECONDARY_ECL_PHASE).
+pub enum DerivedSecondaryEclPhase {}
+
+impl crate::ColumnSpec for DerivedSecondaryEclPhase {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "derived_secondary_ecl_phase";
+}
 
 /// Secondary eclipse: uncertainty of \\texttt{derivedSecondaryEclPhase}
-pub const DERIVED_SECONDARY_ECL_PHASE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("derived_secondary_ecl_phase_error");
+///
+/// Type: `f32`
+pub const DERIVED_SECONDARY_ECL_PHASE_ERROR: crate::Column<DerivedSecondaryEclPhaseError> =
+    crate::Column::new();
+
+/// Identifies the column [`DERIVED_SECONDARY_ECL_PHASE_ERROR`](const@DERIVED_SECONDARY_ECL_PHASE_ERROR).
+pub enum DerivedSecondaryEclPhaseError {}
+
+impl crate::ColumnSpec for DerivedSecondaryEclPhaseError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "derived_secondary_ecl_phase_error";
+}
 
 /// Frequency of geometric model of the eclipsing binary light curve
 ///
 /// Unit: d\*\*-1
-pub const FREQUENCY: crate::Column<Table, f64> = crate::Column::new("frequency");
+///
+/// Type: `f64`
+pub const FREQUENCY: crate::Column<Frequency> = crate::Column::new();
+
+/// Identifies the column [`FREQUENCY`](const@FREQUENCY).
+pub enum Frequency {}
+
+impl crate::ColumnSpec for Frequency {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "frequency";
+}
 
 /// Uncertainty of \\texttt{frequency}
 ///
 /// Unit: d\*\*-1
-pub const FREQUENCY_ERROR: crate::Column<Table, f32> = crate::Column::new("frequency_error");
+///
+/// Type: `f32`
+pub const FREQUENCY_ERROR: crate::Column<FrequencyError> = crate::Column::new();
+
+/// Identifies the column [`FREQUENCY_ERROR`](const@FREQUENCY_ERROR).
+pub enum FrequencyError {}
+
+impl crate::ColumnSpec for FrequencyError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "frequency_error";
+}
 
 /// Amplitude of the cosine component with half the period of the geometric model
 ///
 /// Unit: mag
-pub const GEOM_MODEL_COSINE_HALF_PERIOD_AMPLITUDE: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_cosine_half_period_amplitude");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_COSINE_HALF_PERIOD_AMPLITUDE: crate::Column<
+    GeomModelCosineHalfPeriodAmplitude,
+> = crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_COSINE_HALF_PERIOD_AMPLITUDE`](const@GEOM_MODEL_COSINE_HALF_PERIOD_AMPLITUDE).
+pub enum GeomModelCosineHalfPeriodAmplitude {}
+
+impl crate::ColumnSpec for GeomModelCosineHalfPeriodAmplitude {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_cosine_half_period_amplitude";
+}
 
 /// Uncertainty of \\texttt{geomModelCosineHalfPeriodAmplitude}
 ///
 /// Unit: mag
-pub const GEOM_MODEL_COSINE_HALF_PERIOD_AMPLITUDE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_cosine_half_period_amplitude_error");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_COSINE_HALF_PERIOD_AMPLITUDE_ERROR: crate::Column<
+    GeomModelCosineHalfPeriodAmplitudeError,
+> = crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_COSINE_HALF_PERIOD_AMPLITUDE_ERROR`](const@GEOM_MODEL_COSINE_HALF_PERIOD_AMPLITUDE_ERROR).
+pub enum GeomModelCosineHalfPeriodAmplitudeError {}
+
+impl crate::ColumnSpec for GeomModelCosineHalfPeriodAmplitudeError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_cosine_half_period_amplitude_error";
+}
 
 /// Reference phase of the cosine component with half the period of the geometric model
-pub const GEOM_MODEL_COSINE_HALF_PERIOD_PHASE: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_cosine_half_period_phase");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_COSINE_HALF_PERIOD_PHASE: crate::Column<GeomModelCosineHalfPeriodPhase> =
+    crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_COSINE_HALF_PERIOD_PHASE`](const@GEOM_MODEL_COSINE_HALF_PERIOD_PHASE).
+pub enum GeomModelCosineHalfPeriodPhase {}
+
+impl crate::ColumnSpec for GeomModelCosineHalfPeriodPhase {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_cosine_half_period_phase";
+}
 
 /// Uncertainty of \\texttt{geomModelCosineHalfPeriodPhase}
-pub const GEOM_MODEL_COSINE_HALF_PERIOD_PHASE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_cosine_half_period_phase_error");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_COSINE_HALF_PERIOD_PHASE_ERROR: crate::Column<
+    GeomModelCosineHalfPeriodPhaseError,
+> = crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_COSINE_HALF_PERIOD_PHASE_ERROR`](const@GEOM_MODEL_COSINE_HALF_PERIOD_PHASE_ERROR).
+pub enum GeomModelCosineHalfPeriodPhaseError {}
+
+impl crate::ColumnSpec for GeomModelCosineHalfPeriodPhaseError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_cosine_half_period_phase_error";
+}
 
 /// Magnitude depth of Gaussian 1 component
 ///
 /// Unit: mag
-pub const GEOM_MODEL_GAUSSIAN1_DEPTH: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_gaussian1_depth");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_GAUSSIAN1_DEPTH: crate::Column<GeomModelGaussian1Depth> = crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_GAUSSIAN1_DEPTH`](const@GEOM_MODEL_GAUSSIAN1_DEPTH).
+pub enum GeomModelGaussian1Depth {}
+
+impl crate::ColumnSpec for GeomModelGaussian1Depth {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_gaussian1_depth";
+}
 
 /// Uncertainty of \\texttt{geomModelGaussian1Depth}
 ///
 /// Unit: mag
-pub const GEOM_MODEL_GAUSSIAN1_DEPTH_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_gaussian1_depth_error");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_GAUSSIAN1_DEPTH_ERROR: crate::Column<GeomModelGaussian1DepthError> =
+    crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_GAUSSIAN1_DEPTH_ERROR`](const@GEOM_MODEL_GAUSSIAN1_DEPTH_ERROR).
+pub enum GeomModelGaussian1DepthError {}
+
+impl crate::ColumnSpec for GeomModelGaussian1DepthError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_gaussian1_depth_error";
+}
 
 /// Phase of the Gaussian 1 component
-pub const GEOM_MODEL_GAUSSIAN1_PHASE: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_gaussian1_phase");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_GAUSSIAN1_PHASE: crate::Column<GeomModelGaussian1Phase> = crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_GAUSSIAN1_PHASE`](const@GEOM_MODEL_GAUSSIAN1_PHASE).
+pub enum GeomModelGaussian1Phase {}
+
+impl crate::ColumnSpec for GeomModelGaussian1Phase {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_gaussian1_phase";
+}
 
 /// Uncertainty of \\texttt{geomModelGaussian1Phase}
-pub const GEOM_MODEL_GAUSSIAN1_PHASE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_gaussian1_phase_error");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_GAUSSIAN1_PHASE_ERROR: crate::Column<GeomModelGaussian1PhaseError> =
+    crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_GAUSSIAN1_PHASE_ERROR`](const@GEOM_MODEL_GAUSSIAN1_PHASE_ERROR).
+pub enum GeomModelGaussian1PhaseError {}
+
+impl crate::ColumnSpec for GeomModelGaussian1PhaseError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_gaussian1_phase_error";
+}
 
 /// Standard deviation \[phase\] of Gaussian 1 component
-pub const GEOM_MODEL_GAUSSIAN1_SIGMA: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_gaussian1_sigma");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_GAUSSIAN1_SIGMA: crate::Column<GeomModelGaussian1Sigma> = crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_GAUSSIAN1_SIGMA`](const@GEOM_MODEL_GAUSSIAN1_SIGMA).
+pub enum GeomModelGaussian1Sigma {}
+
+impl crate::ColumnSpec for GeomModelGaussian1Sigma {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_gaussian1_sigma";
+}
 
 /// Uncertainty of \\texttt{geomModelGaussian1Sigma}
-pub const GEOM_MODEL_GAUSSIAN1_SIGMA_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_gaussian1_sigma_error");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_GAUSSIAN1_SIGMA_ERROR: crate::Column<GeomModelGaussian1SigmaError> =
+    crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_GAUSSIAN1_SIGMA_ERROR`](const@GEOM_MODEL_GAUSSIAN1_SIGMA_ERROR).
+pub enum GeomModelGaussian1SigmaError {}
+
+impl crate::ColumnSpec for GeomModelGaussian1SigmaError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_gaussian1_sigma_error";
+}
 
 /// Magnitude depth of Gaussian2 component
 ///
 /// Unit: mag
-pub const GEOM_MODEL_GAUSSIAN2_DEPTH: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_gaussian2_depth");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_GAUSSIAN2_DEPTH: crate::Column<GeomModelGaussian2Depth> = crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_GAUSSIAN2_DEPTH`](const@GEOM_MODEL_GAUSSIAN2_DEPTH).
+pub enum GeomModelGaussian2Depth {}
+
+impl crate::ColumnSpec for GeomModelGaussian2Depth {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_gaussian2_depth";
+}
 
 /// Uncertainty of \\texttt{geomModelGaussian2Depth}
 ///
 /// Unit: mag
-pub const GEOM_MODEL_GAUSSIAN2_DEPTH_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_gaussian2_depth_error");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_GAUSSIAN2_DEPTH_ERROR: crate::Column<GeomModelGaussian2DepthError> =
+    crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_GAUSSIAN2_DEPTH_ERROR`](const@GEOM_MODEL_GAUSSIAN2_DEPTH_ERROR).
+pub enum GeomModelGaussian2DepthError {}
+
+impl crate::ColumnSpec for GeomModelGaussian2DepthError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_gaussian2_depth_error";
+}
 
 /// Phase of Gaussian 2 component
-pub const GEOM_MODEL_GAUSSIAN2_PHASE: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_gaussian2_phase");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_GAUSSIAN2_PHASE: crate::Column<GeomModelGaussian2Phase> = crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_GAUSSIAN2_PHASE`](const@GEOM_MODEL_GAUSSIAN2_PHASE).
+pub enum GeomModelGaussian2Phase {}
+
+impl crate::ColumnSpec for GeomModelGaussian2Phase {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_gaussian2_phase";
+}
 
 /// Uncertainty of \\texttt{geomModelGaussian2Phase}
-pub const GEOM_MODEL_GAUSSIAN2_PHASE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_gaussian2_phase_error");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_GAUSSIAN2_PHASE_ERROR: crate::Column<GeomModelGaussian2PhaseError> =
+    crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_GAUSSIAN2_PHASE_ERROR`](const@GEOM_MODEL_GAUSSIAN2_PHASE_ERROR).
+pub enum GeomModelGaussian2PhaseError {}
+
+impl crate::ColumnSpec for GeomModelGaussian2PhaseError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_gaussian2_phase_error";
+}
 
 /// Standard deviation \[phase\] of Gaussian 2 component
-pub const GEOM_MODEL_GAUSSIAN2_SIGMA: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_gaussian2_sigma");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_GAUSSIAN2_SIGMA: crate::Column<GeomModelGaussian2Sigma> = crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_GAUSSIAN2_SIGMA`](const@GEOM_MODEL_GAUSSIAN2_SIGMA).
+pub enum GeomModelGaussian2Sigma {}
+
+impl crate::ColumnSpec for GeomModelGaussian2Sigma {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_gaussian2_sigma";
+}
 
 /// Uncertainty of \\texttt{geomModelGaussian2Sigma}
-pub const GEOM_MODEL_GAUSSIAN2_SIGMA_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_gaussian2_sigma_error");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_GAUSSIAN2_SIGMA_ERROR: crate::Column<GeomModelGaussian2SigmaError> =
+    crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_GAUSSIAN2_SIGMA_ERROR`](const@GEOM_MODEL_GAUSSIAN2_SIGMA_ERROR).
+pub enum GeomModelGaussian2SigmaError {}
+
+impl crate::ColumnSpec for GeomModelGaussian2SigmaError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_gaussian2_sigma_error";
+}
 
 /// Magnitude reference level of geometric model
 ///
 /// Unit: mag
-pub const GEOM_MODEL_REFERENCE_LEVEL: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_reference_level");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_REFERENCE_LEVEL: crate::Column<GeomModelReferenceLevel> = crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_REFERENCE_LEVEL`](const@GEOM_MODEL_REFERENCE_LEVEL).
+pub enum GeomModelReferenceLevel {}
+
+impl crate::ColumnSpec for GeomModelReferenceLevel {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_reference_level";
+}
 
 /// Uncertainty of \\texttt{geomModelReferenceLevel}
 ///
 /// Unit: mag
-pub const GEOM_MODEL_REFERENCE_LEVEL_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("geom_model_reference_level_error");
+///
+/// Type: `f32`
+pub const GEOM_MODEL_REFERENCE_LEVEL_ERROR: crate::Column<GeomModelReferenceLevelError> =
+    crate::Column::new();
+
+/// Identifies the column [`GEOM_MODEL_REFERENCE_LEVEL_ERROR`](const@GEOM_MODEL_REFERENCE_LEVEL_ERROR).
+pub enum GeomModelReferenceLevelError {}
+
+impl crate::ColumnSpec for GeomModelReferenceLevelError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "geom_model_reference_level_error";
+}
 
 /// Number between 0 (worst) and 1 (best)
-pub const GLOBAL_RANKING: crate::Column<Table, f32> = crate::Column::new("global_ranking");
+///
+/// Type: `f32`
+pub const GLOBAL_RANKING: crate::Column<GlobalRanking> = crate::Column::new();
+
+/// Identifies the column [`GLOBAL_RANKING`](const@GLOBAL_RANKING).
+pub enum GlobalRanking {}
+
+impl crate::ColumnSpec for GlobalRanking {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "global_ranking";
+}
 
 /// Type of geometrical model of the light curve
-pub const MODEL_TYPE: crate::Column<Table, String> = crate::Column::new("model_type");
+///
+/// Type: `String`
+pub const MODEL_TYPE: crate::Column<ModelType> = crate::Column::new();
+
+/// Identifies the column [`MODEL_TYPE`](const@MODEL_TYPE).
+pub enum ModelType {}
+
+impl crate::ColumnSpec for ModelType {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "model_type";
+}
 
 /// Number of free parameters of the geometric model
-pub const NUM_MODEL_PARAMETERS: crate::Column<Table, i16> =
-    crate::Column::new("num_model_parameters");
+///
+/// Type: `i16`
+pub const NUM_MODEL_PARAMETERS: crate::Column<NumModelParameters> = crate::Column::new();
+
+/// Identifies the column [`NUM_MODEL_PARAMETERS`](const@NUM_MODEL_PARAMETERS).
+pub enum NumModelParameters {}
+
+impl crate::ColumnSpec for NumModelParameters {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_model_parameters";
+}
 
 /// Reduced Chi2 of the geometrical model fit
-pub const REDUCED_CHI2: crate::Column<Table, f32> = crate::Column::new("reduced_chi2");
+///
+/// Type: `f32`
+pub const REDUCED_CHI2: crate::Column<ReducedChi2> = crate::Column::new();
+
+/// Identifies the column [`REDUCED_CHI2`](const@REDUCED_CHI2).
+pub enum ReducedChi2 {}
+
+impl crate::ColumnSpec for ReducedChi2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "reduced_chi2";
+}
 
 /// Reference time used for the geometric model fit
 ///
 /// Unit: d
-pub const REFERENCE_TIME: crate::Column<Table, f64> = crate::Column::new("reference_time");
+///
+/// Type: `f64`
+pub const REFERENCE_TIME: crate::Column<ReferenceTime> = crate::Column::new();
+
+/// Identifies the column [`REFERENCE_TIME`](const@REFERENCE_TIME).
+pub enum ReferenceTime {}
+
+impl crate::ColumnSpec for ReferenceTime {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "reference_time";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

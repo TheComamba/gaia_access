@@ -15,26 +15,114 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// A bit map of the catalogue where this source was found
-pub const FOUND_IN_CATALOGUE: crate::Column<Table, i64> = crate::Column::new("found_in_catalogue");
+///
+/// Type: `i64`
+pub const FOUND_IN_CATALOGUE: crate::Column<FoundInCatalogue> = crate::Column::new();
+
+/// Identifies the column [`FOUND_IN_CATALOGUE`](const@FOUND_IN_CATALOGUE).
+pub enum FoundInCatalogue {}
+
+impl crate::ColumnSpec for FoundInCatalogue {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "found_in_catalogue";
+}
 
 /// Whether the source was part of Gaia-CRF3
-pub const IN_CRF3: crate::Column<Table, bool> = crate::Column::new("in_crf3");
+///
+/// Type: `bool`
+pub const IN_CRF3: crate::Column<InCrf3> = crate::Column::new();
+
+/// Identifies the column [`IN_CRF3`](const@IN_CRF3).
+pub enum InCrf3 {}
+
+impl crate::ColumnSpec for InCrf3 {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_crf3";
+}
 
 /// Indicates whether the source is accepted for Gaia CRF4
-pub const IN_CRF4: crate::Column<Table, bool> = crate::Column::new("in_crf4");
+///
+/// Type: `bool`
+pub const IN_CRF4: crate::Column<InCrf4> = crate::Column::new();
+
+/// Identifies the column [`IN_CRF4`](const@IN_CRF4).
+pub enum InCrf4 {}
+
+impl crate::ColumnSpec for InCrf4 {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_crf4";
+}
 
 /// Whether the source was part of the astrometric selection of Gaia DR3
-pub const IN_DR3_ASTROMETRIC_SELECTION: crate::Column<Table, bool> =
-    crate::Column::new("in_dr3_astrometric_selection");
+///
+/// Type: `bool`
+pub const IN_DR3_ASTROMETRIC_SELECTION: crate::Column<InDr3AstrometricSelection> =
+    crate::Column::new();
+
+/// Identifies the column [`IN_DR3_ASTROMETRIC_SELECTION`](const@IN_DR3_ASTROMETRIC_SELECTION).
+pub enum InDr3AstrometricSelection {}
+
+impl crate::ColumnSpec for InDr3AstrometricSelection {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_dr3_astrometric_selection";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Category of the source
-pub const SOURCE_CATEGORY: crate::Column<Table, i16> = crate::Column::new("source_category");
+///
+/// Type: `i16`
+pub const SOURCE_CATEGORY: crate::Column<SourceCategory> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_CATEGORY`](const@SOURCE_CATEGORY).
+pub enum SourceCategory {}
+
+impl crate::ColumnSpec for SourceCategory {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "source_category";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// The DR3 source identifier of the source if known
-pub const SOURCE_ID_DR3: crate::Column<Table, i64> = crate::Column::new("source_id_dr3");
+///
+/// Type: `i64`
+pub const SOURCE_ID_DR3: crate::Column<SourceIdDr3> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID_DR3`](const@SOURCE_ID_DR3).
+pub enum SourceIdDr3 {}
+
+impl crate::ColumnSpec for SourceIdDr3 {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id_dr3";
+}

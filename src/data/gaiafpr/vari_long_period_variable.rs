@@ -17,44 +17,165 @@ pub fn query() -> crate::Query<Table> {
 /// Variability amplitude based on the best-fit model to the G FoV time series
 ///
 /// Unit: mag
-pub const AMPLITUDE: crate::Column<Table, f32> = crate::Column::new("amplitude");
+///
+/// Type: `f32`
+pub const AMPLITUDE: crate::Column<Amplitude> = crate::Column::new();
+
+/// Identifies the column [`AMPLITUDE`](const@AMPLITUDE).
+pub enum Amplitude {}
+
+impl crate::ColumnSpec for Amplitude {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "amplitude";
+}
 
 /// Variability amplitude based on the best-fit model to the radial velocity time series
 ///
 /// Unit: km.s\*\*-1
-pub const AMPLITUDE_RV: crate::Column<Table, f32> = crate::Column::new("amplitude_rv");
+///
+/// Type: `f32`
+pub const AMPLITUDE_RV: crate::Column<AmplitudeRv> = crate::Column::new();
+
+/// Identifies the column [`AMPLITUDE_RV`](const@AMPLITUDE_RV).
+pub enum AmplitudeRv {}
+
+impl crate::ColumnSpec for AmplitudeRv {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "amplitude_rv";
+}
 
 /// Flag identifying a top-quality subsample
-pub const FLAG_RV: crate::Column<Table, bool> = crate::Column::new("flag_rv");
+///
+/// Type: `bool`
+pub const FLAG_RV: crate::Column<FlagRv> = crate::Column::new();
+
+/// Identifies the column [`FLAG_RV`](const@FLAG_RV).
+pub enum FlagRv {}
+
+impl crate::ColumnSpec for FlagRv {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "flag_rv";
+}
 
 /// Frequency from G FoV time series
 ///
 /// Unit: d\*\*-1
-pub const FREQUENCY: crate::Column<Table, f64> = crate::Column::new("frequency");
+///
+/// Type: `f64`
+pub const FREQUENCY: crate::Column<Frequency> = crate::Column::new();
+
+/// Identifies the column [`FREQUENCY`](const@FREQUENCY).
+pub enum Frequency {}
+
+impl crate::ColumnSpec for Frequency {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "frequency";
+}
 
 /// Uncertainty on the frequency from G FoV time series
 ///
 /// Unit: d\*\*-1
-pub const FREQUENCY_ERROR: crate::Column<Table, f32> = crate::Column::new("frequency_error");
+///
+/// Type: `f32`
+pub const FREQUENCY_ERROR: crate::Column<FrequencyError> = crate::Column::new();
+
+/// Identifies the column [`FREQUENCY_ERROR`](const@FREQUENCY_ERROR).
+pub enum FrequencyError {}
+
+impl crate::ColumnSpec for FrequencyError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "frequency_error";
+}
 
 /// Frequency from radial velocity time series
 ///
 /// Unit: d\*\*-1
-pub const FREQUENCY_RV: crate::Column<Table, f64> = crate::Column::new("frequency_rv");
+///
+/// Type: `f64`
+pub const FREQUENCY_RV: crate::Column<FrequencyRv> = crate::Column::new();
+
+/// Identifies the column [`FREQUENCY_RV`](const@FREQUENCY_RV).
+pub enum FrequencyRv {}
+
+impl crate::ColumnSpec for FrequencyRv {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "frequency_rv";
+}
 
 /// Uncertainty on the frequency from radial velocity time series
 ///
 /// Unit: d\*\*-1
-pub const FREQUENCY_RV_ERROR: crate::Column<Table, f32> = crate::Column::new("frequency_rv_error");
+///
+/// Type: `f32`
+pub const FREQUENCY_RV_ERROR: crate::Column<FrequencyRvError> = crate::Column::new();
+
+/// Identifies the column [`FREQUENCY_RV_ERROR`](const@FREQUENCY_RV_ERROR).
+pub enum FrequencyRvError {}
+
+impl crate::ColumnSpec for FrequencyRvError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "frequency_rv_error";
+}
 
 /// Flag to mark C-stars
-pub const IS_CSTAR: crate::Column<Table, bool> = crate::Column::new("is_cstar");
+///
+/// Type: `bool`
+pub const IS_CSTAR: crate::Column<IsCstar> = crate::Column::new();
+
+/// Identifies the column [`IS_CSTAR`](const@IS_CSTAR).
+pub enum IsCstar {}
+
+impl crate::ColumnSpec for IsCstar {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "is_cstar";
+}
 
 /// Median of the pseudo-wavelength separations between the two highest peaks in RP spectra
-pub const MEDIAN_DELTA_WL_RP: crate::Column<Table, f32> = crate::Column::new("median_delta_wl_rp");
+///
+/// Type: `f32`
+pub const MEDIAN_DELTA_WL_RP: crate::Column<MedianDeltaWlRp> = crate::Column::new();
+
+/// Identifies the column [`MEDIAN_DELTA_WL_RP`](const@MEDIAN_DELTA_WL_RP).
+pub enum MedianDeltaWlRp {}
+
+impl crate::ColumnSpec for MedianDeltaWlRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_delta_wl_rp";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

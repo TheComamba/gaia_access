@@ -17,65 +17,229 @@ pub fn query() -> crate::Query<Table> {
 /// Orbital arc length spanned by the observations
 ///
 /// Unit: d
-pub const ARC_LENGTH: crate::Column<Table, f64> = crate::Column::new("arc_length");
+///
+/// Type: `f64`
+pub const ARC_LENGTH: crate::Column<ArcLength> = crate::Column::new();
+
+/// Identifies the column [`ARC_LENGTH`](const@ARC_LENGTH).
+pub enum ArcLength {}
+
+impl crate::ColumnSpec for ArcLength {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "arc_length";
+}
 
 /// Argument of perihelion
 ///
 /// Unit: rad
-pub const ARG_PERIHELION: crate::Column<Table, f64> = crate::Column::new("arg_perihelion");
+///
+/// Type: `f64`
+pub const ARG_PERIHELION: crate::Column<ArgPerihelion> = crate::Column::new();
+
+/// Identifies the column [`ARG_PERIHELION`](const@ARG_PERIHELION).
+pub enum ArgPerihelion {}
+
+impl crate::ColumnSpec for ArgPerihelion {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "arg_perihelion";
+}
 
 /// Solar system object name
-pub const DENOMINATION: crate::Column<Table, String> = crate::Column::new("denomination");
+///
+/// Type: `String`
+pub const DENOMINATION: crate::Column<Denomination> = crate::Column::new();
+
+/// Identifies the column [`DENOMINATION`](const@DENOMINATION).
+pub enum Denomination {}
+
+impl crate::ColumnSpec for Denomination {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "denomination";
+}
 
 /// Eccentricity
-pub const ECCENTRICITY: crate::Column<Table, f64> = crate::Column::new("eccentricity");
+///
+/// Type: `f64`
+pub const ECCENTRICITY: crate::Column<Eccentricity> = crate::Column::new();
+
+/// Identifies the column [`ECCENTRICITY`](const@ECCENTRICITY).
+pub enum Eccentricity {}
+
+impl crate::ColumnSpec for Eccentricity {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "eccentricity";
+}
 
 /// Heliocentric State Vector at reference Epoch
 ///
 /// Unit: 'au, au.d\*\*-1'
-pub const H_STATE_VECTOR: crate::Column<Table, Vec<f64>> = crate::Column::new("h_state_vector");
+///
+/// Type: `Vec<f64>`
+pub const H_STATE_VECTOR: crate::Column<HStateVector> = crate::Column::new();
+
+/// Identifies the column [`H_STATE_VECTOR`](const@H_STATE_VECTOR).
+pub enum HStateVector {}
+
+impl crate::ColumnSpec for HStateVector {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "h_state_vector";
+}
 
 /// Covariance matrix of the State Vector
-pub const H_STATE_VECTOR_VAR_COVAR_MATRIX: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("h_state_vector_var_covar_matrix");
+///
+/// Type: `Vec<f64>`
+pub const H_STATE_VECTOR_VAR_COVAR_MATRIX: crate::Column<HStateVectorVarCovarMatrix> =
+    crate::Column::new();
+
+/// Identifies the column [`H_STATE_VECTOR_VAR_COVAR_MATRIX`](const@H_STATE_VECTOR_VAR_COVAR_MATRIX).
+pub enum HStateVectorVarCovarMatrix {}
+
+impl crate::ColumnSpec for HStateVectorVarCovarMatrix {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "h_state_vector_var_covar_matrix";
+}
 
 /// Inclination
 ///
 /// Unit: rad
-pub const INCLINATION: crate::Column<Table, f64> = crate::Column::new("inclination");
+///
+/// Type: `f64`
+pub const INCLINATION: crate::Column<Inclination> = crate::Column::new();
+
+/// Identifies the column [`INCLINATION`](const@INCLINATION).
+pub enum Inclination {}
+
+impl crate::ColumnSpec for Inclination {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "inclination";
+}
 
 /// Longitude of ascending node
 ///
 /// Unit: rad
-pub const LONG_ASC_NODE: crate::Column<Table, f64> = crate::Column::new("long_asc_node");
+///
+/// Type: `f64`
+pub const LONG_ASC_NODE: crate::Column<LongAscNode> = crate::Column::new();
+
+/// Identifies the column [`LONG_ASC_NODE`](const@LONG_ASC_NODE).
+pub enum LongAscNode {}
+
+impl crate::ColumnSpec for LongAscNode {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "long_asc_node";
+}
 
 /// Mean anomaly
 ///
 /// Unit: rad
-pub const MEAN_ANOMALY: crate::Column<Table, f64> = crate::Column::new("mean_anomaly");
+///
+/// Type: `f64`
+pub const MEAN_ANOMALY: crate::Column<MeanAnomaly> = crate::Column::new();
+
+/// Identifies the column [`MEAN_ANOMALY`](const@MEAN_ANOMALY).
+pub enum MeanAnomaly {}
+
+impl crate::ColumnSpec for MeanAnomaly {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mean_anomaly";
+}
 
 /// SSO Number
-pub const NUMBER_MP: crate::Column<Table, i32> = crate::Column::new("number_mp");
+///
+/// Type: `i32`
+pub const NUMBER_MP: crate::Column<NumberMp> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_MP`](const@NUMBER_MP).
+pub enum NumberMp {}
+
+impl crate::ColumnSpec for NumberMp {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "number_mp";
+}
 
 /// Number of observations
-pub const NUM_OBSERVATIONS: crate::Column<Table, i32> = crate::Column::new("num_observations");
+///
+/// Type: `i32`
+pub const NUM_OBSERVATIONS: crate::Column<NumObservations> = crate::Column::new();
+
+/// Identifies the column [`NUM_OBSERVATIONS`](const@NUM_OBSERVATIONS).
+pub enum NumObservations {}
+
+impl crate::ColumnSpec for NumObservations {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "num_observations";
+}
 
 /// var-covar matrix on elliptical elements at reference Epoch
-pub const ORBITAL_ELEMENTS_VAR_COVAR_MATRIX: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("orbital_elements_var_covar_matrix");
+///
+/// Type: `Vec<f64>`
+pub const ORBITAL_ELEMENTS_VAR_COVAR_MATRIX: crate::Column<OrbitalElementsVarCovarMatrix> =
+    crate::Column::new();
+
+/// Identifies the column [`ORBITAL_ELEMENTS_VAR_COVAR_MATRIX`](const@ORBITAL_ELEMENTS_VAR_COVAR_MATRIX).
+pub enum OrbitalElementsVarCovarMatrix {}
+
+impl crate::ColumnSpec for OrbitalElementsVarCovarMatrix {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "orbital_elements_var_covar_matrix";
+}
 
 /// Reference epoch for osculating orbit
 ///
 /// Unit: d
-pub const OSC_EPOCH: crate::Column<Table, f64> = crate::Column::new("osc_epoch");
+///
+/// Type: `f64`
+pub const OSC_EPOCH: crate::Column<OscEpoch> = crate::Column::new();
+
+/// Identifies the column [`OSC_EPOCH`](const@OSC_EPOCH).
+pub enum OscEpoch {}
+
+impl crate::ColumnSpec for OscEpoch {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "osc_epoch";
+}
 
 /// Semimajor axis
 ///
 /// Unit: AU
-pub const SEMI_MAJOR_AXIS: crate::Column<Table, f64> = crate::Column::new("semi_major_axis");
+///
+/// Type: `f64`
+pub const SEMI_MAJOR_AXIS: crate::Column<SemiMajorAxis> = crate::Column::new();
+
+/// Identifies the column [`SEMI_MAJOR_AXIS`](const@SEMI_MAJOR_AXIS).
+pub enum SemiMajorAxis {}
+
+impl crate::ColumnSpec for SemiMajorAxis {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "semi_major_axis";
+}
 
 /// Standard deviation on Semimajor axis
 ///
 /// Unit: AU
-pub const STD_DEV_SEMI_MAJOR_AXIS: crate::Column<Table, f64> =
-    crate::Column::new("std_dev_semi_major_axis");
+///
+/// Type: `f64`
+pub const STD_DEV_SEMI_MAJOR_AXIS: crate::Column<StdDevSemiMajorAxis> = crate::Column::new();
+
+/// Identifies the column [`STD_DEV_SEMI_MAJOR_AXIS`](const@STD_DEV_SEMI_MAJOR_AXIS).
+pub enum StdDevSemiMajorAxis {}
+
+impl crate::ColumnSpec for StdDevSemiMajorAxis {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "std_dev_semi_major_axis";
+}

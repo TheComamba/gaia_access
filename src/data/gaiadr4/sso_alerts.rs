@@ -15,10 +15,43 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Alert Identifier
-pub const ALERT_ID: crate::Column<Table, String> = crate::Column::new("alert_id");
+///
+/// Type: `String`
+pub const ALERT_ID: crate::Column<AlertId> = crate::Column::new();
+
+/// Identifies the column [`ALERT_ID`](const@ALERT_ID).
+pub enum AlertId {}
+
+impl crate::ColumnSpec for AlertId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "alert_id";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Transit Identifier
-pub const TRANSIT_ID: crate::Column<Table, i64> = crate::Column::new("transit_id");
+///
+/// Type: `i64`
+pub const TRANSIT_ID: crate::Column<TransitId> = crate::Column::new();
+
+/// Identifies the column [`TRANSIT_ID`](const@TRANSIT_ID).
+pub enum TransitId {}
+
+impl crate::ColumnSpec for TransitId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "transit_id";
+}

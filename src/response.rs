@@ -16,7 +16,7 @@ use serde::{
     de::{MapAccess, SeqAccess, Visitor},
 };
 
-use crate::{Error, Selection, Table, UntypedRows, UntypedValue};
+use crate::{Error, UntypedRows, UntypedValue, selection::sealed::Selection};
 
 /// The answer to a successful query.
 #[derive(Debug, Deserialize)]
@@ -44,11 +44,8 @@ impl Response {
         self.data.len()
     }
 
-    /// Converts the data into the rows that the selection describes.
-    pub(crate) fn into_rows<T: Table, S: Selection<T>>(
-        self,
-        selection: &S,
-    ) -> Result<Vec<S::Row>, Error> {
+    /// Converts the data into the values that the selection describes, one entry per row.
+    pub(crate) fn into_values<S: Selection>(self, selection: &S) -> Result<Vec<S::Values>, Error> {
         let mut columns = Vec::new();
         selection.columns(&mut columns);
         check_width("the table", self.metadata.len(), columns.len())?;
@@ -243,7 +240,7 @@ mod tests {
     use crate::test_table::*;
 
     /// Decodes a response with a single row.
-    fn decode<S: Selection<TestTable>>(selection: S, row: &str) -> Result<S::Row, Error> {
+    fn decode<S: Selection>(selection: S, row: &str) -> Result<S::Values, Error> {
         let mut columns = Vec::new();
         selection.columns(&mut columns);
         // Copied from a response of the archive, except for the name.
@@ -256,14 +253,14 @@ mod tests {
             r#"{{"metadata": [{}], "data": [{row}]}}"#,
             metadata.join(", ")
         );
-        let mut rows = Response::parse(&json)?.into_rows(&selection)?;
+        let mut rows = Response::parse(&json)?.into_values(&selection)?;
         assert_eq!(rows.len(), 1);
         Ok(rows.remove(0))
     }
 
     /// Asserts that decoding fails with an error that names the column and contains the message.
     #[track_caller]
-    fn assert_decode_error<S: Selection<TestTable>>(
+    fn assert_decode_error<S: Selection>(
         selection: S,
         row: &str,
         expected_column: &str,
@@ -437,7 +434,7 @@ mod tests {
             r#"{"metadata": [{"name": "long"}], "data": [[]]}"#,
             r#"{"metadata": [], "data": []}"#,
         ] {
-            let rows = Response::parse(json).and_then(|response| response.into_rows(&LONG));
+            let rows = Response::parse(json).and_then(|response| response.into_values(&LONG));
             assert!(matches!(rows, Err(Error::InvalidResponse(_))), "{json}");
         }
     }
@@ -445,7 +442,7 @@ mod tests {
     #[test]
     fn an_empty_result_has_no_rows() {
         let json = r#"{"metadata": [{"name": "long"}], "data": []}"#;
-        let rows = Response::parse(json).unwrap().into_rows(&LONG).unwrap();
+        let rows = Response::parse(json).unwrap().into_values(&LONG).unwrap();
         assert!(rows.is_empty());
     }
 
@@ -454,7 +451,7 @@ mod tests {
         let json = r#"{"metadata": [{}, {}], "data": [[2, "b"], [1, null], [3, "a"]]}"#;
         let rows = Response::parse(json).unwrap();
         assert_eq!(
-            rows.into_rows(&(INT.required(), TEXT)).unwrap(),
+            rows.into_values(&(INT.required(), TEXT)).unwrap(),
             [
                 (2, Some("b".to_string())),
                 (1, None),
@@ -467,7 +464,7 @@ mod tests {
     fn one_bad_row_fails_the_whole_result() {
         let rows = |data: &str| {
             let json = format!(r#"{{"metadata": [{{}}], "data": {data}}}"#);
-            Response::parse(&json)?.into_rows(&INT)
+            Response::parse(&json)?.into_values(&INT)
         };
         assert!(matches!(rows("[[1], [true]]"), Err(Error::Decode { .. })));
         match rows("[[1], [2, 3]]") {
@@ -481,7 +478,10 @@ mod tests {
     #[test]
     fn the_table_must_have_the_selected_columns() {
         let json = r#"{"metadata": [{}, {}], "data": []}"#;
-        let error = Response::parse(json).unwrap().into_rows(&INT).unwrap_err();
+        let error = Response::parse(json)
+            .unwrap()
+            .into_values(&INT)
+            .unwrap_err();
         assert_eq!(
             error.to_string(),
             "cannot read the archive's answer: the table has 2 columns instead of 1"

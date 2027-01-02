@@ -17,20 +17,76 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Considered for the reference frame orientation
-pub const CONSIDERED_FOR_REFERENCE_FRAME_ORIENTATION: crate::Column<Table, bool> =
-    crate::Column::new("considered_for_reference_frame_orientation");
+///
+/// Type: `bool`
+pub const CONSIDERED_FOR_REFERENCE_FRAME_ORIENTATION: crate::Column<
+    ConsideredForReferenceFrameOrientation,
+> = crate::Column::new();
+
+/// Identifies the column [`CONSIDERED_FOR_REFERENCE_FRAME_ORIENTATION`](const@CONSIDERED_FOR_REFERENCE_FRAME_ORIENTATION).
+pub enum ConsideredForReferenceFrameOrientation {}
+
+impl crate::ColumnSpec for ConsideredForReferenceFrameOrientation {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "considered_for_reference_frame_orientation";
+}
 
 /// Considered for the reference frame spin
-pub const CONSIDERED_FOR_REFERENCE_FRAME_SPIN: crate::Column<Table, bool> =
-    crate::Column::new("considered_for_reference_frame_spin");
+///
+/// Type: `bool`
+pub const CONSIDERED_FOR_REFERENCE_FRAME_SPIN: crate::Column<ConsideredForReferenceFrameSpin> =
+    crate::Column::new();
+
+/// Identifies the column [`CONSIDERED_FOR_REFERENCE_FRAME_SPIN`](const@CONSIDERED_FOR_REFERENCE_FRAME_SPIN).
+pub enum ConsideredForReferenceFrameSpin {}
+
+impl crate::ColumnSpec for ConsideredForReferenceFrameSpin {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "considered_for_reference_frame_spin";
+}
 
 /// Gaia source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Used for the reference frame orientation
-pub const USED_FOR_REFERENCE_FRAME_ORIENTATION: crate::Column<Table, bool> =
-    crate::Column::new("used_for_reference_frame_orientation");
+///
+/// Type: `bool`
+pub const USED_FOR_REFERENCE_FRAME_ORIENTATION: crate::Column<UsedForReferenceFrameOrientation> =
+    crate::Column::new();
+
+/// Identifies the column [`USED_FOR_REFERENCE_FRAME_ORIENTATION`](const@USED_FOR_REFERENCE_FRAME_ORIENTATION).
+pub enum UsedForReferenceFrameOrientation {}
+
+impl crate::ColumnSpec for UsedForReferenceFrameOrientation {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "used_for_reference_frame_orientation";
+}
 
 /// Used for the reference frame spin
-pub const USED_FOR_REFERENCE_FRAME_SPIN: crate::Column<Table, bool> =
-    crate::Column::new("used_for_reference_frame_spin");
+///
+/// Type: `bool`
+pub const USED_FOR_REFERENCE_FRAME_SPIN: crate::Column<UsedForReferenceFrameSpin> =
+    crate::Column::new();
+
+/// Identifies the column [`USED_FOR_REFERENCE_FRAME_SPIN`](const@USED_FOR_REFERENCE_FRAME_SPIN).
+pub enum UsedForReferenceFrameSpin {}
+
+impl crate::ColumnSpec for UsedForReferenceFrameSpin {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "used_for_reference_frame_spin";
+}

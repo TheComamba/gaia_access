@@ -15,262 +15,896 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Angular coverage of AF transits used for the morphological analysis
-pub const ANGULAR_COVERAGE_AF: crate::Column<Table, f32> =
-    crate::Column::new("angular_coverage_af");
+///
+/// Type: `f32`
+pub const ANGULAR_COVERAGE_AF: crate::Column<AngularCoverageAf> = crate::Column::new();
+
+/// Identifies the column [`ANGULAR_COVERAGE_AF`](const@ANGULAR_COVERAGE_AF).
+pub enum AngularCoverageAf {}
+
+impl crate::ColumnSpec for AngularCoverageAf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "angular_coverage_af";
+}
 
 /// Angular coverage of SM transits used for the morphological analysis
-pub const ANGULAR_COVERAGE_SM: crate::Column<Table, f32> =
-    crate::Column::new("angular_coverage_sm");
+///
+/// Type: `f32`
+pub const ANGULAR_COVERAGE_SM: crate::Column<AngularCoverageSm> = crate::Column::new();
+
+/// Identifies the column [`ANGULAR_COVERAGE_SM`](const@ANGULAR_COVERAGE_SM).
+pub enum AngularCoverageSm {}
+
+impl crate::ColumnSpec for AngularCoverageSm {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "angular_coverage_sm";
+}
 
 /// Class assigned by DSC based on the probability from its Combmod classifier
-pub const CLASSLABEL_DSC: crate::Column<Table, String> = crate::Column::new("classlabel_dsc");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC: crate::Column<ClasslabelDsc> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC`](const@CLASSLABEL_DSC).
+pub enum ClasslabelDsc {}
+
+impl crate::ColumnSpec for ClasslabelDsc {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc";
+}
 
 /// Class assigned by DSC based on the probability from its Allosmod classifier
-pub const CLASSLABEL_DSC_ALLOS: crate::Column<Table, String> =
-    crate::Column::new("classlabel_dsc_allos");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC_ALLOS: crate::Column<ClasslabelDscAllos> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC_ALLOS`](const@CLASSLABEL_DSC_ALLOS).
+pub enum ClasslabelDscAllos {}
+
+impl crate::ColumnSpec for ClasslabelDscAllos {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc_allos";
+}
 
 /// Class assigned by DSC based on the probability from its CombmodAlpha classifier
-pub const CLASSLABEL_DSC_ALPHA: crate::Column<Table, String> =
-    crate::Column::new("classlabel_dsc_alpha");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC_ALPHA: crate::Column<ClasslabelDscAlpha> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC_ALPHA`](const@CLASSLABEL_DSC_ALPHA).
+pub enum ClasslabelDscAlpha {}
+
+impl crate::ColumnSpec for ClasslabelDscAlpha {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc_alpha";
+}
 
 /// Class assigned by DSC based on the probability from its Specmod and Allosmod classifiers
-pub const CLASSLABEL_DSC_JOINT: crate::Column<Table, String> =
-    crate::Column::new("classlabel_dsc_joint");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC_JOINT: crate::Column<ClasslabelDscJoint> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC_JOINT`](const@CLASSLABEL_DSC_JOINT).
+pub enum ClasslabelDscJoint {}
+
+impl crate::ColumnSpec for ClasslabelDscJoint {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc_joint";
+}
 
 /// Class assigned by DSC based on the probability from its Specmod classifier
-pub const CLASSLABEL_DSC_SPEC: crate::Column<Table, String> =
-    crate::Column::new("classlabel_dsc_spec");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC_SPEC: crate::Column<ClasslabelDscSpec> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC_SPEC`](const@CLASSLABEL_DSC_SPEC).
+pub enum ClasslabelDscSpec {}
+
+impl crate::ColumnSpec for ClasslabelDscSpec {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc_spec";
+}
 
 /// Class assigned by DSC based on the probability from its SpecmodSupp classifier
-pub const CLASSLABEL_DSC_SPEC_SUPP: crate::Column<Table, String> =
-    crate::Column::new("classlabel_dsc_spec_supp");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC_SPEC_SUPP: crate::Column<ClasslabelDscSpecSupp> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC_SPEC_SUPP`](const@CLASSLABEL_DSC_SPEC_SUPP).
+pub enum ClasslabelDscSpecSupp {}
+
+impl crate::ColumnSpec for ClasslabelDscSpecSupp {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc_spec_supp";
+}
 
 /// Class assigned by DSC based on the probability from its CombmodSupp classifier
-pub const CLASSLABEL_DSC_SUPP: crate::Column<Table, String> =
-    crate::Column::new("classlabel_dsc_supp");
+///
+/// Type: `String`
+pub const CLASSLABEL_DSC_SUPP: crate::Column<ClasslabelDscSupp> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_DSC_SUPP`](const@CLASSLABEL_DSC_SUPP).
+pub enum ClasslabelDscSupp {}
+
+impl crate::ColumnSpec for ClasslabelDscSupp {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_dsc_supp";
+}
 
 /// Class assigned by OA in the neuron that represents the source
-pub const CLASSLABEL_OA: crate::Column<Table, String> = crate::Column::new("classlabel_oa");
+///
+/// Type: `String`
+pub const CLASSLABEL_OA: crate::Column<ClasslabelOa> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_OA`](const@CLASSLABEL_OA).
+pub enum ClasslabelOa {}
+
+impl crate::ColumnSpec for ClasslabelOa {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_oa";
+}
 
 /// Class assigned by UCA in the neuron that represents the source
-pub const CLASSLABEL_UCA: crate::Column<Table, String> = crate::Column::new("classlabel_uca");
+///
+/// Type: `String`
+pub const CLASSLABEL_UCA: crate::Column<ClasslabelUca> = crate::Column::new();
+
+/// Identifies the column [`CLASSLABEL_UCA`](const@CLASSLABEL_UCA).
+pub enum ClasslabelUca {}
+
+impl crate::ColumnSpec for ClasslabelUca {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classlabel_uca";
+}
 
 /// Probability from DSC-Combmod of being a galaxy (data used: BP/RP spectrum, photometry, astrometry)
-pub const CLASSPROB_DSC_COMBMOD_GALAXY: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmod_galaxy");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMOD_GALAXY: crate::Column<ClassprobDscCombmodGalaxy> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMOD_GALAXY`](const@CLASSPROB_DSC_COMBMOD_GALAXY).
+pub enum ClassprobDscCombmodGalaxy {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodGalaxy {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmod_galaxy";
+}
 
 /// Probability from DSC-Combmod of being a quasar (data used: BP/RP spectrum, photometry, astrometry)
-pub const CLASSPROB_DSC_COMBMOD_QUASAR: crate::Column<Table, f32> =
-    crate::Column::new("classprob_dsc_combmod_quasar");
+///
+/// Type: `f32`
+pub const CLASSPROB_DSC_COMBMOD_QUASAR: crate::Column<ClassprobDscCombmodQuasar> =
+    crate::Column::new();
+
+/// Identifies the column [`CLASSPROB_DSC_COMBMOD_QUASAR`](const@CLASSPROB_DSC_COMBMOD_QUASAR).
+pub enum ClassprobDscCombmodQuasar {}
+
+impl crate::ColumnSpec for ClassprobDscCombmodQuasar {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "classprob_dsc_combmod_quasar";
+}
 
 /// Fitted ellipticity of source for the combined (bulge+disc) Profile
-pub const ELLIPTICITY_COMBINED: crate::Column<Table, f64> =
-    crate::Column::new("ellipticity_combined");
+///
+/// Type: `f64`
+pub const ELLIPTICITY_COMBINED: crate::Column<EllipticityCombined> = crate::Column::new();
+
+/// Identifies the column [`ELLIPTICITY_COMBINED`](const@ELLIPTICITY_COMBINED).
+pub enum EllipticityCombined {}
+
+impl crate::ColumnSpec for EllipticityCombined {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ellipticity_combined";
+}
 
 /// Error on the fitted ellipticity of the source for the combined (bulge+disc) Profile
-pub const ELLIPTICITY_COMBINED_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("ellipticity_combined_error");
+///
+/// Type: `f64`
+pub const ELLIPTICITY_COMBINED_ERROR: crate::Column<EllipticityCombinedError> =
+    crate::Column::new();
+
+/// Identifies the column [`ELLIPTICITY_COMBINED_ERROR`](const@ELLIPTICITY_COMBINED_ERROR).
+pub enum EllipticityCombinedError {}
+
+impl crate::ColumnSpec for EllipticityCombinedError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ellipticity_combined_error";
+}
 
 /// Fitted ellipticity of source for the de Vaucouleurs Profile
-pub const ELLIPTICITY_DE_VAUCOULEURS: crate::Column<Table, f64> =
-    crate::Column::new("ellipticity_de_vaucouleurs");
+///
+/// Type: `f64`
+pub const ELLIPTICITY_DE_VAUCOULEURS: crate::Column<EllipticityDeVaucouleurs> =
+    crate::Column::new();
+
+/// Identifies the column [`ELLIPTICITY_DE_VAUCOULEURS`](const@ELLIPTICITY_DE_VAUCOULEURS).
+pub enum EllipticityDeVaucouleurs {}
+
+impl crate::ColumnSpec for EllipticityDeVaucouleurs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ellipticity_de_vaucouleurs";
+}
 
 /// Error on the fitted ellipticity of the source for the de Vaucouleurs Profile
-pub const ELLIPTICITY_DE_VAUCOULEURS_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("ellipticity_de_vaucouleurs_error");
+///
+/// Type: `f64`
+pub const ELLIPTICITY_DE_VAUCOULEURS_ERROR: crate::Column<EllipticityDeVaucouleursError> =
+    crate::Column::new();
+
+/// Identifies the column [`ELLIPTICITY_DE_VAUCOULEURS_ERROR`](const@ELLIPTICITY_DE_VAUCOULEURS_ERROR).
+pub enum EllipticityDeVaucouleursError {}
+
+impl crate::ColumnSpec for EllipticityDeVaucouleursError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ellipticity_de_vaucouleurs_error";
+}
 
 /// Fitted ellipticity of source for the Sérsic Profile
-pub const ELLIPTICITY_SERSIC: crate::Column<Table, f64> = crate::Column::new("ellipticity_sersic");
+///
+/// Type: `f64`
+pub const ELLIPTICITY_SERSIC: crate::Column<EllipticitySersic> = crate::Column::new();
+
+/// Identifies the column [`ELLIPTICITY_SERSIC`](const@ELLIPTICITY_SERSIC).
+pub enum EllipticitySersic {}
+
+impl crate::ColumnSpec for EllipticitySersic {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ellipticity_sersic";
+}
 
 /// Error on the fitted ellipticity of the source for the Sérsic Profile
-pub const ELLIPTICITY_SERSIC_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("ellipticity_sersic_error");
+///
+/// Type: `f64`
+pub const ELLIPTICITY_SERSIC_ERROR: crate::Column<EllipticitySersicError> = crate::Column::new();
+
+/// Identifies the column [`ELLIPTICITY_SERSIC_ERROR`](const@ELLIPTICITY_SERSIC_ERROR).
+pub enum EllipticitySersicError {}
+
+impl crate::ColumnSpec for EllipticitySersicError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ellipticity_sersic_error";
+}
 
 /// Flag indicative of processing or scientific quality for the morphological parameters fitting for the combined (bulge+disc) Profile
-pub const FLAGS_COMBINED: crate::Column<Table, i16> = crate::Column::new("flags_combined");
+///
+/// Type: `i16`
+pub const FLAGS_COMBINED: crate::Column<FlagsCombined> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_COMBINED`](const@FLAGS_COMBINED).
+pub enum FlagsCombined {}
+
+impl crate::ColumnSpec for FlagsCombined {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "flags_combined";
+}
 
 /// Flag indicative of processing or scientific quality for the morphological parameters fitting for the de Vaucouleurs Profile
-pub const FLAGS_DE_VAUCOULEURS: crate::Column<Table, i16> =
-    crate::Column::new("flags_de_vaucouleurs");
+///
+/// Type: `i16`
+pub const FLAGS_DE_VAUCOULEURS: crate::Column<FlagsDeVaucouleurs> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_DE_VAUCOULEURS`](const@FLAGS_DE_VAUCOULEURS).
+pub enum FlagsDeVaucouleurs {}
+
+impl crate::ColumnSpec for FlagsDeVaucouleurs {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "flags_de_vaucouleurs";
+}
 
 /// Flag reporting the DSC processing status per source
-pub const FLAGS_DSC: crate::Column<Table, String> = crate::Column::new("flags_dsc");
+///
+/// Type: `String`
+pub const FLAGS_DSC: crate::Column<FlagsDsc> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_DSC`](const@FLAGS_DSC).
+pub enum FlagsDsc {}
+
+impl crate::ColumnSpec for FlagsDsc {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "flags_dsc";
+}
 
 /// Flag indicative of processing or scientific quality for the morphological parameters fitting for the Sérsic Profile
-pub const FLAGS_SERSIC: crate::Column<Table, i16> = crate::Column::new("flags_sersic");
+///
+/// Type: `i16`
+pub const FLAGS_SERSIC: crate::Column<FlagsSersic> = crate::Column::new();
+
+/// Identifies the column [`FLAGS_SERSIC`](const@FLAGS_SERSIC).
+pub enum FlagsSersic {}
+
+impl crate::ColumnSpec for FlagsSersic {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "flags_sersic";
+}
 
 /// Fitted intensity of the bulge for the combined (bulge+disc) Profile
 ///
 /// Unit: 'electron'.s\*\*-1.pixel\*\*-1
-pub const INTENSITY_BULGE_COMBINED: crate::Column<Table, f64> =
-    crate::Column::new("intensity_bulge_combined");
+///
+/// Type: `f64`
+pub const INTENSITY_BULGE_COMBINED: crate::Column<IntensityBulgeCombined> = crate::Column::new();
+
+/// Identifies the column [`INTENSITY_BULGE_COMBINED`](const@INTENSITY_BULGE_COMBINED).
+pub enum IntensityBulgeCombined {}
+
+impl crate::ColumnSpec for IntensityBulgeCombined {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "intensity_bulge_combined";
+}
 
 /// Error on the fitted intensity of the bulge for the combined (bulge+disc) Profile
 ///
 /// Unit: 'electron'.s\*\*-1.pixel\*\*-1
-pub const INTENSITY_BULGE_COMBINED_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("intensity_bulge_combined_error");
+///
+/// Type: `f64`
+pub const INTENSITY_BULGE_COMBINED_ERROR: crate::Column<IntensityBulgeCombinedError> =
+    crate::Column::new();
+
+/// Identifies the column [`INTENSITY_BULGE_COMBINED_ERROR`](const@INTENSITY_BULGE_COMBINED_ERROR).
+pub enum IntensityBulgeCombinedError {}
+
+impl crate::ColumnSpec for IntensityBulgeCombinedError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "intensity_bulge_combined_error";
+}
 
 /// Fitted intensity of the source for the de Vaucouleurs Profile
 ///
 /// Unit: 'electron'.s\*\*-1.pixel\*\*-1
-pub const INTENSITY_DE_VAUCOULEURS: crate::Column<Table, f64> =
-    crate::Column::new("intensity_de_vaucouleurs");
+///
+/// Type: `f64`
+pub const INTENSITY_DE_VAUCOULEURS: crate::Column<IntensityDeVaucouleurs> = crate::Column::new();
+
+/// Identifies the column [`INTENSITY_DE_VAUCOULEURS`](const@INTENSITY_DE_VAUCOULEURS).
+pub enum IntensityDeVaucouleurs {}
+
+impl crate::ColumnSpec for IntensityDeVaucouleurs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "intensity_de_vaucouleurs";
+}
 
 /// Error on the fitted intensity of the bulge for the de Vaucouleurs Profile
 ///
 /// Unit: 'electron'.s\*\*-1.pixel\*\*-1
-pub const INTENSITY_DE_VAUCOULEURS_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("intensity_de_vaucouleurs_error");
+///
+/// Type: `f64`
+pub const INTENSITY_DE_VAUCOULEURS_ERROR: crate::Column<IntensityDeVaucouleursError> =
+    crate::Column::new();
+
+/// Identifies the column [`INTENSITY_DE_VAUCOULEURS_ERROR`](const@INTENSITY_DE_VAUCOULEURS_ERROR).
+pub enum IntensityDeVaucouleursError {}
+
+impl crate::ColumnSpec for IntensityDeVaucouleursError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "intensity_de_vaucouleurs_error";
+}
 
 /// Fitted intensity of the disc for the combined (bulge+disc) Profile
 ///
 /// Unit: 'electron'.s\*\*-1.pixel\*\*-1
-pub const INTENSITY_DISC_COMBINED: crate::Column<Table, f64> =
-    crate::Column::new("intensity_disc_combined");
+///
+/// Type: `f64`
+pub const INTENSITY_DISC_COMBINED: crate::Column<IntensityDiscCombined> = crate::Column::new();
+
+/// Identifies the column [`INTENSITY_DISC_COMBINED`](const@INTENSITY_DISC_COMBINED).
+pub enum IntensityDiscCombined {}
+
+impl crate::ColumnSpec for IntensityDiscCombined {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "intensity_disc_combined";
+}
 
 /// Error on the fitted intensity of the disc for the combined (bulge+disc) Profile
 ///
 /// Unit: 'electron'.s\*\*-1.pixel\*\*-1
-pub const INTENSITY_DISC_COMBINED_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("intensity_disc_combined_error");
+///
+/// Type: `f64`
+pub const INTENSITY_DISC_COMBINED_ERROR: crate::Column<IntensityDiscCombinedError> =
+    crate::Column::new();
+
+/// Identifies the column [`INTENSITY_DISC_COMBINED_ERROR`](const@INTENSITY_DISC_COMBINED_ERROR).
+pub enum IntensityDiscCombinedError {}
+
+impl crate::ColumnSpec for IntensityDiscCombinedError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "intensity_disc_combined_error";
+}
 
 /// Fitted intensity of the source for the Sérsic Profile
 ///
 /// Unit: 'electron'.s\*\*-1.pixel\*\*-1
-pub const INTENSITY_SERSIC: crate::Column<Table, f64> = crate::Column::new("intensity_sersic");
+///
+/// Type: `f64`
+pub const INTENSITY_SERSIC: crate::Column<IntensitySersic> = crate::Column::new();
+
+/// Identifies the column [`INTENSITY_SERSIC`](const@INTENSITY_SERSIC).
+pub enum IntensitySersic {}
+
+impl crate::ColumnSpec for IntensitySersic {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "intensity_sersic";
+}
 
 /// Error on the fitted intensity of the source at effective radius radiusSersic
 ///
 /// Unit: 'electron'.s\*\*-1.pixel\*\*-1
-pub const INTENSITY_SERSIC_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("intensity_sersic_error");
+///
+/// Type: `f64`
+pub const INTENSITY_SERSIC_ERROR: crate::Column<IntensitySersicError> = crate::Column::new();
+
+/// Identifies the column [`INTENSITY_SERSIC_ERROR`](const@INTENSITY_SERSIC_ERROR).
+pub enum IntensitySersicError {}
+
+impl crate::ColumnSpec for IntensitySersicError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "intensity_sersic_error";
+}
 
 /// L2 norm for the combined (bulge+disc) Profile
-pub const L2_COMBINED: crate::Column<Table, f64> = crate::Column::new("l2_combined");
+///
+/// Type: `f64`
+pub const L2_COMBINED: crate::Column<L2Combined> = crate::Column::new();
+
+/// Identifies the column [`L2_COMBINED`](const@L2_COMBINED).
+pub enum L2Combined {}
+
+impl crate::ColumnSpec for L2Combined {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "l2_combined";
+}
 
 /// L2 norm for the de Vaucouleurs Profile
-pub const L2_DE_VAUCOULEURS: crate::Column<Table, f64> = crate::Column::new("l2_de_vaucouleurs");
+///
+/// Type: `f64`
+pub const L2_DE_VAUCOULEURS: crate::Column<L2DeVaucouleurs> = crate::Column::new();
+
+/// Identifies the column [`L2_DE_VAUCOULEURS`](const@L2_DE_VAUCOULEURS).
+pub enum L2DeVaucouleurs {}
+
+impl crate::ColumnSpec for L2DeVaucouleurs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "l2_de_vaucouleurs";
+}
 
 /// L2 norm for the Sérsic Profile
-pub const L2_SERSIC: crate::Column<Table, f64> = crate::Column::new("l2_sersic");
+///
+/// Type: `f64`
+pub const L2_SERSIC: crate::Column<L2Sersic> = crate::Column::new();
+
+/// Identifies the column [`L2_SERSIC`](const@L2_SERSIC).
+pub enum L2Sersic {}
+
+impl crate::ColumnSpec for L2Sersic {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "l2_sersic";
+}
 
 /// Fitted Sérsic Index for Sérsic Profile
-pub const N_SERSIC: crate::Column<Table, f32> = crate::Column::new("n_sersic");
+///
+/// Type: `f32`
+pub const N_SERSIC: crate::Column<NSersic> = crate::Column::new();
+
+/// Identifies the column [`N_SERSIC`](const@N_SERSIC).
+pub enum NSersic {}
+
+impl crate::ColumnSpec for NSersic {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "n_sersic";
+}
 
 /// Error on the fitted Sérsic Index for Sérsic Profile
-pub const N_SERSIC_ERROR: crate::Column<Table, f32> = crate::Column::new("n_sersic_error");
+///
+/// Type: `f32`
+pub const N_SERSIC_ERROR: crate::Column<NSersicError> = crate::Column::new();
+
+/// Identifies the column [`N_SERSIC_ERROR`](const@N_SERSIC_ERROR).
+pub enum NSersicError {}
+
+impl crate::ColumnSpec for NSersicError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "n_sersic_error";
+}
 
 /// Number of AF transits used for the morphological analysis
-pub const N_TRANSITS_AF: crate::Column<Table, i32> = crate::Column::new("n_transits_af");
+///
+/// Type: `i32`
+pub const N_TRANSITS_AF: crate::Column<NTransitsAf> = crate::Column::new();
+
+/// Identifies the column [`N_TRANSITS_AF`](const@N_TRANSITS_AF).
+pub enum NTransitsAf {}
+
+impl crate::ColumnSpec for NTransitsAf {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "n_transits_af";
+}
 
 /// Number of SM transits used for the morphological analysis
-pub const N_TRANSITS_SM: crate::Column<Table, i32> = crate::Column::new("n_transits_sm");
+///
+/// Type: `i32`
+pub const N_TRANSITS_SM: crate::Column<NTransitsSm> = crate::Column::new();
+
+/// Identifies the column [`N_TRANSITS_SM`](const@N_TRANSITS_SM).
+pub enum NTransitsSm {}
+
+impl crate::ColumnSpec for NTransitsSm {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "n_transits_sm";
+}
 
 /// Fitted position angle of the source for the combined (bulge+disc) Profile
 ///
 /// Unit: deg
-pub const POSANGLE_COMBINED: crate::Column<Table, f64> = crate::Column::new("posangle_combined");
+///
+/// Type: `f64`
+pub const POSANGLE_COMBINED: crate::Column<PosangleCombined> = crate::Column::new();
+
+/// Identifies the column [`POSANGLE_COMBINED`](const@POSANGLE_COMBINED).
+pub enum PosangleCombined {}
+
+impl crate::ColumnSpec for PosangleCombined {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "posangle_combined";
+}
 
 /// Error on the fitted position angle of the source for the combined (bulge+disc) Profile
 ///
 /// Unit: deg
-pub const POSANGLE_COMBINED_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("posangle_combined_error");
+///
+/// Type: `f64`
+pub const POSANGLE_COMBINED_ERROR: crate::Column<PosangleCombinedError> = crate::Column::new();
+
+/// Identifies the column [`POSANGLE_COMBINED_ERROR`](const@POSANGLE_COMBINED_ERROR).
+pub enum PosangleCombinedError {}
+
+impl crate::ColumnSpec for PosangleCombinedError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "posangle_combined_error";
+}
 
 /// Fitted position angle of the source for the de Vaucouleurs Profile
 ///
 /// Unit: deg
-pub const POSANGLE_DE_VAUCOULEURS: crate::Column<Table, f64> =
-    crate::Column::new("posangle_de_vaucouleurs");
+///
+/// Type: `f64`
+pub const POSANGLE_DE_VAUCOULEURS: crate::Column<PosangleDeVaucouleurs> = crate::Column::new();
+
+/// Identifies the column [`POSANGLE_DE_VAUCOULEURS`](const@POSANGLE_DE_VAUCOULEURS).
+pub enum PosangleDeVaucouleurs {}
+
+impl crate::ColumnSpec for PosangleDeVaucouleurs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "posangle_de_vaucouleurs";
+}
 
 /// Error on the fitted position angle of the source for the de Vaucouleurs Profile
 ///
 /// Unit: deg
-pub const POSANGLE_DE_VAUCOULEURS_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("posangle_de_vaucouleurs_error");
+///
+/// Type: `f64`
+pub const POSANGLE_DE_VAUCOULEURS_ERROR: crate::Column<PosangleDeVaucouleursError> =
+    crate::Column::new();
+
+/// Identifies the column [`POSANGLE_DE_VAUCOULEURS_ERROR`](const@POSANGLE_DE_VAUCOULEURS_ERROR).
+pub enum PosangleDeVaucouleursError {}
+
+impl crate::ColumnSpec for PosangleDeVaucouleursError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "posangle_de_vaucouleurs_error";
+}
 
 /// Fitted position angle of the source for the Sérsic Profile
 ///
 /// Unit: deg
-pub const POSANGLE_SERSIC: crate::Column<Table, f64> = crate::Column::new("posangle_sersic");
+///
+/// Type: `f64`
+pub const POSANGLE_SERSIC: crate::Column<PosangleSersic> = crate::Column::new();
+
+/// Identifies the column [`POSANGLE_SERSIC`](const@POSANGLE_SERSIC).
+pub enum PosangleSersic {}
+
+impl crate::ColumnSpec for PosangleSersic {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "posangle_sersic";
+}
 
 /// Error on the fitted position angle of the source for the Sérsic Profile
 ///
 /// Unit: deg
-pub const POSANGLE_SERSIC_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("posangle_sersic_error");
+///
+/// Type: `f64`
+pub const POSANGLE_SERSIC_ERROR: crate::Column<PosangleSersicError> = crate::Column::new();
+
+/// Identifies the column [`POSANGLE_SERSIC_ERROR`](const@POSANGLE_SERSIC_ERROR).
+pub enum PosangleSersicError {}
+
+impl crate::ColumnSpec for PosangleSersicError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "posangle_sersic_error";
+}
 
 /// Fitted effective radius of the bulge for combined (bulge+disc) Profile
 ///
 /// Unit: mas
-pub const RADIUS_BULGE_COMBINED: crate::Column<Table, f64> =
-    crate::Column::new("radius_bulge_combined");
+///
+/// Type: `f64`
+pub const RADIUS_BULGE_COMBINED: crate::Column<RadiusBulgeCombined> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_BULGE_COMBINED`](const@RADIUS_BULGE_COMBINED).
+pub enum RadiusBulgeCombined {}
+
+impl crate::ColumnSpec for RadiusBulgeCombined {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "radius_bulge_combined";
+}
 
 /// Error on the fitted effective radius of the bulge for the combined (bulge+disc) Profile
 ///
 /// Unit: mas
-pub const RADIUS_BULGE_COMBINED_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("radius_bulge_combined_error");
+///
+/// Type: `f64`
+pub const RADIUS_BULGE_COMBINED_ERROR: crate::Column<RadiusBulgeCombinedError> =
+    crate::Column::new();
+
+/// Identifies the column [`RADIUS_BULGE_COMBINED_ERROR`](const@RADIUS_BULGE_COMBINED_ERROR).
+pub enum RadiusBulgeCombinedError {}
+
+impl crate::ColumnSpec for RadiusBulgeCombinedError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "radius_bulge_combined_error";
+}
 
 /// Fitted effective radius of the source for de Vaucouleurs Profile
 ///
 /// Unit: mas
-pub const RADIUS_DE_VAUCOULEURS: crate::Column<Table, f64> =
-    crate::Column::new("radius_de_vaucouleurs");
+///
+/// Type: `f64`
+pub const RADIUS_DE_VAUCOULEURS: crate::Column<RadiusDeVaucouleurs> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_DE_VAUCOULEURS`](const@RADIUS_DE_VAUCOULEURS).
+pub enum RadiusDeVaucouleurs {}
+
+impl crate::ColumnSpec for RadiusDeVaucouleurs {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "radius_de_vaucouleurs";
+}
 
 /// Error on the fitted effective radius of the source for the de Vaucouleurs Profile
 ///
 /// Unit: mas
-pub const RADIUS_DE_VAUCOULEURS_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("radius_de_vaucouleurs_error");
+///
+/// Type: `f64`
+pub const RADIUS_DE_VAUCOULEURS_ERROR: crate::Column<RadiusDeVaucouleursError> =
+    crate::Column::new();
+
+/// Identifies the column [`RADIUS_DE_VAUCOULEURS_ERROR`](const@RADIUS_DE_VAUCOULEURS_ERROR).
+pub enum RadiusDeVaucouleursError {}
+
+impl crate::ColumnSpec for RadiusDeVaucouleursError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "radius_de_vaucouleurs_error";
+}
 
 /// Fitted effective radius of the disc for combined (bulge+disc) Profile
 ///
 /// Unit: mas
-pub const RADIUS_DISC_COMBINED: crate::Column<Table, f64> =
-    crate::Column::new("radius_disc_combined");
+///
+/// Type: `f64`
+pub const RADIUS_DISC_COMBINED: crate::Column<RadiusDiscCombined> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_DISC_COMBINED`](const@RADIUS_DISC_COMBINED).
+pub enum RadiusDiscCombined {}
+
+impl crate::ColumnSpec for RadiusDiscCombined {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "radius_disc_combined";
+}
 
 /// Error on the fitted effective radius of the disc for the combined (bulge+disc) Profile
 ///
 /// Unit: mas
-pub const RADIUS_DISC_COMBINED_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("radius_disc_combined_error");
+///
+/// Type: `f64`
+pub const RADIUS_DISC_COMBINED_ERROR: crate::Column<RadiusDiscCombinedError> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_DISC_COMBINED_ERROR`](const@RADIUS_DISC_COMBINED_ERROR).
+pub enum RadiusDiscCombinedError {}
+
+impl crate::ColumnSpec for RadiusDiscCombinedError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "radius_disc_combined_error";
+}
 
 /// Fitted effective radius of the source for the Sérsic Profile
 ///
 /// Unit: mas
-pub const RADIUS_SERSIC: crate::Column<Table, f64> = crate::Column::new("radius_sersic");
+///
+/// Type: `f64`
+pub const RADIUS_SERSIC: crate::Column<RadiusSersic> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_SERSIC`](const@RADIUS_SERSIC).
+pub enum RadiusSersic {}
+
+impl crate::ColumnSpec for RadiusSersic {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "radius_sersic";
+}
 
 /// Error on the fitted effective radius of the source for the Sérsic Profile
 ///
 /// Unit: mas
-pub const RADIUS_SERSIC_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("radius_sersic_error");
+///
+/// Type: `f64`
+pub const RADIUS_SERSIC_ERROR: crate::Column<RadiusSersicError> = crate::Column::new();
+
+/// Identifies the column [`RADIUS_SERSIC_ERROR`](const@RADIUS_SERSIC_ERROR).
+pub enum RadiusSersicError {}
+
+impl crate::ColumnSpec for RadiusSersicError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "radius_sersic_error";
+}
 
 /// Redshift from UGC
-pub const REDSHIFT_UGC: crate::Column<Table, f32> = crate::Column::new("redshift_ugc");
+///
+/// Type: `f32`
+pub const REDSHIFT_UGC: crate::Column<RedshiftUgc> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_UGC`](const@REDSHIFT_UGC).
+pub enum RedshiftUgc {}
+
+impl crate::ColumnSpec for RedshiftUgc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshift_ugc";
+}
 
 /// Redshift prediction lower limit from UGC
-pub const REDSHIFT_UGC_LOWER: crate::Column<Table, f32> = crate::Column::new("redshift_ugc_lower");
+///
+/// Type: `f32`
+pub const REDSHIFT_UGC_LOWER: crate::Column<RedshiftUgcLower> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_UGC_LOWER`](const@REDSHIFT_UGC_LOWER).
+pub enum RedshiftUgcLower {}
+
+impl crate::ColumnSpec for RedshiftUgcLower {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshift_ugc_lower";
+}
 
 /// Redshift prediction upper limit from UGC
-pub const REDSHIFT_UGC_UPPER: crate::Column<Table, f32> = crate::Column::new("redshift_ugc_upper");
+///
+/// Type: `f32`
+pub const REDSHIFT_UGC_UPPER: crate::Column<RedshiftUgcUpper> = crate::Column::new();
+
+/// Identifies the column [`REDSHIFT_UGC_UPPER`](const@REDSHIFT_UGC_UPPER).
+pub enum RedshiftUgcUpper {}
+
+impl crate::ColumnSpec for RedshiftUgcUpper {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "redshift_ugc_upper";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier (unique within a particular Data Release)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Bit indicative of whether the input data from a given module met the source list eligibility criteria for the source of interest
-pub const SOURCE_SELECTION_FLAGS: crate::Column<Table, i32> =
-    crate::Column::new("source_selection_flags");
+///
+/// Type: `i32`
+pub const SOURCE_SELECTION_FLAGS: crate::Column<SourceSelectionFlags> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_SELECTION_FLAGS`](const@SOURCE_SELECTION_FLAGS).
+pub enum SourceSelectionFlags {}
+
+impl crate::ColumnSpec for SourceSelectionFlags {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "source_selection_flags";
+}
 
 /// Name of photometric variability best class as listed in Gaia source
-pub const VARI_BEST_CLASS_NAME: crate::Column<Table, String> =
-    crate::Column::new("vari_best_class_name");
+///
+/// Type: `String`
+pub const VARI_BEST_CLASS_NAME: crate::Column<VariBestClassName> = crate::Column::new();
+
+/// Identifies the column [`VARI_BEST_CLASS_NAME`](const@VARI_BEST_CLASS_NAME).
+pub enum VariBestClassName {}
+
+impl crate::ColumnSpec for VariBestClassName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "vari_best_class_name";
+}
 
 /// Probability from the variability classification result corresponding to the variability best class, when available
-pub const VARI_BEST_CLASS_PROB: crate::Column<Table, f32> =
-    crate::Column::new("vari_best_class_prob");
+///
+/// Type: `f32`
+pub const VARI_BEST_CLASS_PROB: crate::Column<VariBestClassProb> = crate::Column::new();
+
+/// Identifies the column [`VARI_BEST_CLASS_PROB`](const@VARI_BEST_CLASS_PROB).
+pub enum VariBestClassProb {}
+
+impl crate::ColumnSpec for VariBestClassProb {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vari_best_class_prob";
+}

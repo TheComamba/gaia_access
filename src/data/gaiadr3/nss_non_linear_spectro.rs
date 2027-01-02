@@ -15,67 +15,238 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Boolean mask for the fields above in the corrVec matrix
-pub const BIT_INDEX: crate::Column<Table, i64> = crate::Column::new("bit_index");
+///
+/// Type: `i64`
+pub const BIT_INDEX: crate::Column<BitIndex> = crate::Column::new();
+
+/// Identifies the column [`BIT_INDEX`](const@BIT_INDEX).
+pub enum BitIndex {}
+
+impl crate::ColumnSpec for BitIndex {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "bit_index";
+}
 
 /// Vector form of the upper triangle of the correlation matrix
-pub const CORR_VEC: crate::Column<Table, Vec<f32>> = crate::Column::new("corr_vec");
+///
+/// Type: `Vec<f32>`
+pub const CORR_VEC: crate::Column<CorrVec> = crate::Column::new();
+
+/// Identifies the column [`CORR_VEC`](const@CORR_VEC).
+pub enum CorrVec {}
+
+impl crate::ColumnSpec for CorrVec {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "corr_vec";
+}
 
 /// First order derivative of the velocity
 ///
 /// Unit: km.s\*\*-1.d\*\*-1
-pub const FIRST_DERIV_VELOCITY: crate::Column<Table, f64> =
-    crate::Column::new("first_deriv_velocity");
+///
+/// Type: `f64`
+pub const FIRST_DERIV_VELOCITY: crate::Column<FirstDerivVelocity> = crate::Column::new();
+
+/// Identifies the column [`FIRST_DERIV_VELOCITY`](const@FIRST_DERIV_VELOCITY).
+pub enum FirstDerivVelocity {}
+
+impl crate::ColumnSpec for FirstDerivVelocity {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "first_deriv_velocity";
+}
 
 /// Standard error of First order derivative of the velocity
 ///
 /// Unit: km.s\*\*-1.d\*\*-1
-pub const FIRST_DERIV_VELOCITY_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("first_deriv_velocity_error");
+///
+/// Type: `f32`
+pub const FIRST_DERIV_VELOCITY_ERROR: crate::Column<FirstDerivVelocityError> = crate::Column::new();
+
+/// Identifies the column [`FIRST_DERIV_VELOCITY_ERROR`](const@FIRST_DERIV_VELOCITY_ERROR).
+pub enum FirstDerivVelocityError {}
+
+impl crate::ColumnSpec for FirstDerivVelocityError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "first_deriv_velocity_error";
+}
 
 /// Quality flag for the achieved NSS solution
-pub const FLAGS: crate::Column<Table, i64> = crate::Column::new("flags");
+///
+/// Type: `i64`
+pub const FLAGS: crate::Column<Flags> = crate::Column::new();
+
+/// Identifies the column [`FLAGS`](const@FLAGS).
+pub enum Flags {}
+
+impl crate::ColumnSpec for Flags {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "flags";
+}
 
 /// Goodness of fit in the Hipparcos sense
-pub const GOODNESS_OF_FIT: crate::Column<Table, f32> = crate::Column::new("goodness_of_fit");
+///
+/// Type: `f32`
+pub const GOODNESS_OF_FIT: crate::Column<GoodnessOfFit> = crate::Column::new();
+
+/// Identifies the column [`GOODNESS_OF_FIT`](const@GOODNESS_OF_FIT).
+pub enum GoodnessOfFit {}
+
+impl crate::ColumnSpec for GoodnessOfFit {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "goodness_of_fit";
+}
 
 /// Mean velocity
 ///
 /// Unit: km.s\*\*-1
-pub const MEAN_VELOCITY: crate::Column<Table, f64> = crate::Column::new("mean_velocity");
+///
+/// Type: `f64`
+pub const MEAN_VELOCITY: crate::Column<MeanVelocity> = crate::Column::new();
+
+/// Identifies the column [`MEAN_VELOCITY`](const@MEAN_VELOCITY).
+pub enum MeanVelocity {}
+
+impl crate::ColumnSpec for MeanVelocity {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mean_velocity";
+}
 
 /// Standard error of Mean velocity
 ///
 /// Unit: km.s\*\*-1
-pub const MEAN_VELOCITY_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("mean_velocity_error");
+///
+/// Type: `f32`
+pub const MEAN_VELOCITY_ERROR: crate::Column<MeanVelocityError> = crate::Column::new();
+
+/// Identifies the column [`MEAN_VELOCITY_ERROR`](const@MEAN_VELOCITY_ERROR).
+pub enum MeanVelocityError {}
+
+impl crate::ColumnSpec for MeanVelocityError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mean_velocity_error";
+}
 
 /// NSS model adopted
-pub const NSS_SOLUTION_TYPE: crate::Column<Table, String> = crate::Column::new("nss_solution_type");
+///
+/// Type: `String`
+pub const NSS_SOLUTION_TYPE: crate::Column<NssSolutionType> = crate::Column::new();
+
+/// Identifies the column [`NSS_SOLUTION_TYPE`](const@NSS_SOLUTION_TYPE).
+pub enum NssSolutionType {}
+
+impl crate::ColumnSpec for NssSolutionType {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "nss_solution_type";
+}
 
 /// Value of the objective function at the solution
-pub const OBJ_FUNC: crate::Column<Table, f32> = crate::Column::new("obj_func");
+///
+/// Type: `f32`
+pub const OBJ_FUNC: crate::Column<ObjFunc> = crate::Column::new();
+
+/// Identifies the column [`OBJ_FUNC`](const@OBJ_FUNC).
+pub enum ObjFunc {}
+
+impl crate::ColumnSpec for ObjFunc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "obj_func";
+}
 
 /// Total number of radial velocities actually used for the primary
-pub const RV_N_GOOD_OBS_PRIMARY: crate::Column<Table, i32> =
-    crate::Column::new("rv_n_good_obs_primary");
+///
+/// Type: `i32`
+pub const RV_N_GOOD_OBS_PRIMARY: crate::Column<RvNGoodObsPrimary> = crate::Column::new();
+
+/// Identifies the column [`RV_N_GOOD_OBS_PRIMARY`](const@RV_N_GOOD_OBS_PRIMARY).
+pub enum RvNGoodObsPrimary {}
+
+impl crate::ColumnSpec for RvNGoodObsPrimary {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "rv_n_good_obs_primary";
+}
 
 /// Total number of radial velocities considered for the primary
-pub const RV_N_OBS_PRIMARY: crate::Column<Table, i32> = crate::Column::new("rv_n_obs_primary");
+///
+/// Type: `i32`
+pub const RV_N_OBS_PRIMARY: crate::Column<RvNObsPrimary> = crate::Column::new();
+
+/// Identifies the column [`RV_N_OBS_PRIMARY`](const@RV_N_OBS_PRIMARY).
+pub enum RvNObsPrimary {}
+
+impl crate::ColumnSpec for RvNObsPrimary {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "rv_n_obs_primary";
+}
 
 /// Second order derivative of the velocity
 ///
 /// Unit: km.s\*\*-1.d\*\*-2
-pub const SECOND_DERIV_VELOCITY: crate::Column<Table, f64> =
-    crate::Column::new("second_deriv_velocity");
+///
+/// Type: `f64`
+pub const SECOND_DERIV_VELOCITY: crate::Column<SecondDerivVelocity> = crate::Column::new();
+
+/// Identifies the column [`SECOND_DERIV_VELOCITY`](const@SECOND_DERIV_VELOCITY).
+pub enum SecondDerivVelocity {}
+
+impl crate::ColumnSpec for SecondDerivVelocity {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "second_deriv_velocity";
+}
 
 /// Standard error of Second order derivative of the velocity
 ///
 /// Unit: km.s\*\*-1.d\*\*-2
-pub const SECOND_DERIV_VELOCITY_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("second_deriv_velocity_error");
+///
+/// Type: `f32`
+pub const SECOND_DERIV_VELOCITY_ERROR: crate::Column<SecondDerivVelocityError> =
+    crate::Column::new();
+
+/// Identifies the column [`SECOND_DERIV_VELOCITY_ERROR`](const@SECOND_DERIV_VELOCITY_ERROR).
+pub enum SecondDerivVelocityError {}
+
+impl crate::ColumnSpec for SecondDerivVelocityError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "second_deriv_velocity_error";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Source Identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

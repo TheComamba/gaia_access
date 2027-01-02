@@ -17,53 +17,179 @@ pub fn query() -> crate::Query<Table> {
 /// Distance to the nearest neighbour in gaia_source at least as bright as this source.
 ///
 /// Unit: arcsec
-pub const DIST_NEAREST_NEIGHBOR_AT_LEAST_0_BRIGHTER: crate::Column<Table, f32> =
-    crate::Column::new("dist_nearest_neighbor_at_least_0_brighter");
+///
+/// Type: `f32`
+pub const DIST_NEAREST_NEIGHBOR_AT_LEAST_0_BRIGHTER: crate::Column<
+    DistNearestNeighborAtLeast0Brighter,
+> = crate::Column::new();
+
+/// Identifies the column [`DIST_NEAREST_NEIGHBOR_AT_LEAST_0_BRIGHTER`](const@DIST_NEAREST_NEIGHBOR_AT_LEAST_0_BRIGHTER).
+pub enum DistNearestNeighborAtLeast0Brighter {}
+
+impl crate::ColumnSpec for DistNearestNeighborAtLeast0Brighter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dist_nearest_neighbor_at_least_0_brighter";
+}
 
 /// Distance to the nearest neighbour in gaia_source at least 10 m brighter than this source.
 ///
 /// Unit: arcsec
-pub const DIST_NEAREST_NEIGHBOR_AT_LEAST_10_BRIGHTER: crate::Column<Table, f32> =
-    crate::Column::new("dist_nearest_neighbor_at_least_10_brighter");
+///
+/// Type: `f32`
+pub const DIST_NEAREST_NEIGHBOR_AT_LEAST_10_BRIGHTER: crate::Column<
+    DistNearestNeighborAtLeast10Brighter,
+> = crate::Column::new();
+
+/// Identifies the column [`DIST_NEAREST_NEIGHBOR_AT_LEAST_10_BRIGHTER`](const@DIST_NEAREST_NEIGHBOR_AT_LEAST_10_BRIGHTER).
+pub enum DistNearestNeighborAtLeast10Brighter {}
+
+impl crate::ColumnSpec for DistNearestNeighborAtLeast10Brighter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dist_nearest_neighbor_at_least_10_brighter";
+}
 
 /// Distance to the nearest neighbour in gaia_source at least 2 m brighter than this source.
 ///
 /// Unit: arcsec
-pub const DIST_NEAREST_NEIGHBOR_AT_LEAST_2_BRIGHTER: crate::Column<Table, f32> =
-    crate::Column::new("dist_nearest_neighbor_at_least_2_brighter");
+///
+/// Type: `f32`
+pub const DIST_NEAREST_NEIGHBOR_AT_LEAST_2_BRIGHTER: crate::Column<
+    DistNearestNeighborAtLeast2Brighter,
+> = crate::Column::new();
+
+/// Identifies the column [`DIST_NEAREST_NEIGHBOR_AT_LEAST_2_BRIGHTER`](const@DIST_NEAREST_NEIGHBOR_AT_LEAST_2_BRIGHTER).
+pub enum DistNearestNeighborAtLeast2Brighter {}
+
+impl crate::ColumnSpec for DistNearestNeighborAtLeast2Brighter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dist_nearest_neighbor_at_least_2_brighter";
+}
 
 /// Distance to the nearest neighbour in gaia_source at least 4 m brighter than this source.
 ///
 /// Unit: arcsec
-pub const DIST_NEAREST_NEIGHBOR_AT_LEAST_4_BRIGHTER: crate::Column<Table, f32> =
-    crate::Column::new("dist_nearest_neighbor_at_least_4_brighter");
+///
+/// Type: `f32`
+pub const DIST_NEAREST_NEIGHBOR_AT_LEAST_4_BRIGHTER: crate::Column<
+    DistNearestNeighborAtLeast4Brighter,
+> = crate::Column::new();
+
+/// Identifies the column [`DIST_NEAREST_NEIGHBOR_AT_LEAST_4_BRIGHTER`](const@DIST_NEAREST_NEIGHBOR_AT_LEAST_4_BRIGHTER).
+pub enum DistNearestNeighborAtLeast4Brighter {}
+
+impl crate::ColumnSpec for DistNearestNeighborAtLeast4Brighter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dist_nearest_neighbor_at_least_4_brighter";
+}
 
 /// Distance to the nearest neighbour in gaia_source at least 6 m brighter than this source.
 ///
 /// Unit: arcsec
-pub const DIST_NEAREST_NEIGHBOR_AT_LEAST_6_BRIGHTER: crate::Column<Table, f32> =
-    crate::Column::new("dist_nearest_neighbor_at_least_6_brighter");
+///
+/// Type: `f32`
+pub const DIST_NEAREST_NEIGHBOR_AT_LEAST_6_BRIGHTER: crate::Column<
+    DistNearestNeighborAtLeast6Brighter,
+> = crate::Column::new();
+
+/// Identifies the column [`DIST_NEAREST_NEIGHBOR_AT_LEAST_6_BRIGHTER`](const@DIST_NEAREST_NEIGHBOR_AT_LEAST_6_BRIGHTER).
+pub enum DistNearestNeighborAtLeast6Brighter {}
+
+impl crate::ColumnSpec for DistNearestNeighborAtLeast6Brighter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dist_nearest_neighbor_at_least_6_brighter";
+}
 
 /// Distance to the nearest neighbour in gaia_source at least 2 m fainter than this source.
 ///
 /// Unit: arcsec
-pub const DIST_NEAREST_NEIGHBOR_AT_LEAST_M2_BRIGHTER: crate::Column<Table, f32> =
-    crate::Column::new("dist_nearest_neighbor_at_least_m2_brighter");
+///
+/// Type: `f32`
+pub const DIST_NEAREST_NEIGHBOR_AT_LEAST_M2_BRIGHTER: crate::Column<
+    DistNearestNeighborAtLeastM2Brighter,
+> = crate::Column::new();
+
+/// Identifies the column [`DIST_NEAREST_NEIGHBOR_AT_LEAST_M2_BRIGHTER`](const@DIST_NEAREST_NEIGHBOR_AT_LEAST_M2_BRIGHTER).
+pub enum DistNearestNeighborAtLeastM2Brighter {}
+
+impl crate::ColumnSpec for DistNearestNeighborAtLeastM2Brighter {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dist_nearest_neighbor_at_least_m2_brighter";
+}
 
 /// A probablity that eDR3 has a good astrometric solution for this source, with values between 0 (meaning likely spurious solution) and 1 (meaning likely good solution). This comes from a first version of the estimator that was reviewed based on an astro-ph paper.
-pub const FIDELITY_V1: crate::Column<Table, f32> = crate::Column::new("fidelity_v1");
+///
+/// Type: `f32`
+pub const FIDELITY_V1: crate::Column<FidelityV1> = crate::Column::new();
+
+/// Identifies the column [`FIDELITY_V1`](const@FIDELITY_V1).
+pub enum FidelityV1 {}
+
+impl crate::ColumnSpec for FidelityV1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fidelity_v1";
+}
 
 /// A probability that eDR3 has a good astrometric solution for this source, with values between 0 (meaning likely spurious solution) and 1 (meaning likely good solution). This is the published probability estimate.
-pub const FIDELITY_V2: crate::Column<Table, f32> = crate::Column::new("fidelity_v2");
+///
+/// Type: `f32`
+pub const FIDELITY_V2: crate::Column<FidelityV2> = crate::Column::new();
+
+/// Identifies the column [`FIDELITY_V2`](const@FIDELITY_V2).
+pub enum FidelityV2 {}
+
+impl crate::ColumnSpec for FidelityV2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "fidelity_v2";
+}
 
 /// This is a heuristic measure for contamination by bright stars in the neighbourhood. It is computed as ΔG-θ, where θ is the distance to another Gaia eDR3 object in arcsec (reported in theta_arcsec_worst_source), and ΔG is the magnitude difference in mag. This column gives the maximum of the values for all eDR3 sources within 30 arcsecs of the object.
-pub const NORM_DG: crate::Column<Table, f32> = crate::Column::new("norm_dg");
+///
+/// Type: `f32`
+pub const NORM_DG: crate::Column<NormDg> = crate::Column::new();
+
+/// Identifies the column [`NORM_DG`](const@NORM_DG).
+pub enum NormDg {}
+
+impl crate::ColumnSpec for NormDg {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "norm_dg";
+}
 
 /// Gaia eDR3 unique source identifier. Note that this \*cannot\* be matched against the DR1 or DR2 source_ids.
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Distance to the eDR3 source within 30 arcsec of the object for which ΔG-θ is maximal. See norm_dg for details.
 ///
 /// Unit: arcsec
-pub const THETA_ARCSEC_WORST_SOURCE: crate::Column<Table, f32> =
-    crate::Column::new("theta_arcsec_worst_source");
+///
+/// Type: `f32`
+pub const THETA_ARCSEC_WORST_SOURCE: crate::Column<ThetaArcsecWorstSource> = crate::Column::new();
+
+/// Identifies the column [`THETA_ARCSEC_WORST_SOURCE`](const@THETA_ARCSEC_WORST_SOURCE).
+pub enum ThetaArcsecWorstSource {}
+
+impl crate::ColumnSpec for ThetaArcsecWorstSource {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "theta_arcsec_worst_source";
+}

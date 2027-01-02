@@ -17,106 +17,381 @@ pub fn query() -> crate::Query<Table> {
 /// \[5.4/27.3\]? Johnson B-band magnitude
 ///
 /// Unit: mag
-pub const BMAG: crate::Column<Table, f32> = crate::Column::new("bmag");
+///
+/// Type: `f32`
+pub const BMAG: crate::Column<Bmag> = crate::Column::new();
+
+/// Identifies the column [`BMAG`](const@BMAG).
+pub enum Bmag {}
+
+impl crate::ColumnSpec for Bmag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bmag";
+}
 
 /// \[-7.5/13\]? B-V color index
 ///
 /// Unit: mag
-pub const B_V: crate::Column<Table, f32> = crate::Column::new("b_v");
+///
+/// Type: `f32`
+pub const B_V: crate::Column<BV> = crate::Column::new();
+
+/// Identifies the column [`B_V`](const@B_V).
+pub enum BV {}
+
+impl crate::ColumnSpec for BV {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "b_v";
+}
 
 /// Declination in decimal degrees (J2000)
 ///
 /// Unit: deg
-pub const DEJ2000: crate::Column<Table, f64> = crate::Column::new("dej2000");
+///
+/// Type: `f64`
+pub const DEJ2000: crate::Column<Dej2000> = crate::Column::new();
+
+/// Identifies the column [`DEJ2000`](const@DEJ2000).
+pub enum Dej2000 {}
+
+impl crate::ColumnSpec for Dej2000 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dej2000";
+}
 
 /// \[0/10\]? Bmag uncertainty
 ///
 /// Unit: mag
-pub const E_BMAG: crate::Column<Table, f32> = crate::Column::new("e_bmag");
+///
+/// Type: `f32`
+pub const E_BMAG: crate::Column<EBmag> = crate::Column::new();
+
+/// Identifies the column [`E_BMAG`](const@E_BMAG).
+pub enum EBmag {}
+
+impl crate::ColumnSpec for EBmag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_bmag";
+}
 
 /// \[0/10.1\]? B-V uncertainty
 ///
 /// Unit: mag
-pub const E_B_V: crate::Column<Table, f32> = crate::Column::new("e_b_v");
+///
+/// Type: `f32`
+pub const E_B_V: crate::Column<EBV> = crate::Column::new();
+
+/// Identifies the column [`E_B_V`](const@E_B_V).
+pub enum EBV {}
+
+impl crate::ColumnSpec for EBV {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_b_v";
+}
 
 /// \[0/2.4\] DEC uncertainty
 ///
 /// Unit: arcsec
-pub const E_DEC: crate::Column<Table, f32> = crate::Column::new("e_dec");
+///
+/// Type: `f32`
+pub const E_DEC: crate::Column<EDec> = crate::Column::new();
+
+/// Identifies the column [`E_DEC`](const@E_DEC).
+pub enum EDec {}
+
+impl crate::ColumnSpec for EDec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_dec";
+}
 
 /// \[0/9.7\]? g'mag uncertainty
 ///
 /// Unit: mag
-pub const E_G_MAG: crate::Column<Table, f32> = crate::Column::new("e_g_mag");
+///
+/// Type: `f32`
+pub const E_G_MAG: crate::Column<EGMag> = crate::Column::new();
+
+/// Identifies the column [`E_G_MAG`](const@E_G_MAG).
+pub enum EGMag {}
+
+impl crate::ColumnSpec for EGMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_g_mag";
+}
 
 /// \[0/9.6\]? i'mag uncertainty
 ///
 /// Unit: mag
-pub const E_I_MAG: crate::Column<Table, f32> = crate::Column::new("e_i_mag");
+///
+/// Type: `f32`
+pub const E_I_MAG: crate::Column<EIMag> = crate::Column::new();
+
+/// Identifies the column [`E_I_MAG`](const@E_I_MAG).
+pub enum EIMag {}
+
+impl crate::ColumnSpec for EIMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_i_mag";
+}
 
 /// \[0/2.4\] RA uncertainty
 ///
 /// Unit: arcsec
-pub const E_RA: crate::Column<Table, f32> = crate::Column::new("e_ra");
+///
+/// Type: `f32`
+pub const E_RA: crate::Column<ERa> = crate::Column::new();
+
+/// Identifies the column [`E_RA`](const@E_RA).
+pub enum ERa {}
+
+impl crate::ColumnSpec for ERa {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_ra";
+}
 
 /// \[0/6.5\]? r'mag uncertainty
 ///
 /// Unit: mag
-pub const E_R_MAG: crate::Column<Table, f32> = crate::Column::new("e_r_mag");
+///
+/// Type: `f32`
+pub const E_R_MAG: crate::Column<ERMag> = crate::Column::new();
+
+/// Identifies the column [`E_R_MAG`](const@E_R_MAG).
+pub enum ERMag {}
+
+impl crate::ColumnSpec for ERMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_r_mag";
+}
 
 /// \[0/7\]? Vmag uncertainty
 ///
 /// Unit: mag
-pub const E_VMAG: crate::Column<Table, f32> = crate::Column::new("e_vmag");
+///
+/// Type: `f32`
+pub const E_VMAG: crate::Column<EVmag> = crate::Column::new();
+
+/// Identifies the column [`E_VMAG`](const@E_VMAG).
+pub enum EVmag {}
+
+impl crate::ColumnSpec for EVmag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_vmag";
+}
 
 /// \[20110001/9999988888\] Field name
-pub const FIELD: crate::Column<Table, i64> = crate::Column::new("field");
+///
+/// Type: `i64`
+pub const FIELD: crate::Column<Field> = crate::Column::new();
+
+/// Identifies the column [`FIELD`](const@FIELD).
+pub enum Field {}
+
+impl crate::ColumnSpec for Field {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "field";
+}
 
 /// \[5.9/24.2\]? g'-band AB magnitude, Sloan filter
 ///
 /// Unit: mag
-pub const G_MAG: crate::Column<Table, f32> = crate::Column::new("g_mag");
+///
+/// Type: `f32`
+pub const G_MAG: crate::Column<GMag> = crate::Column::new();
+
+/// Identifies the column [`G_MAG`](const@G_MAG).
+pub enum GMag {}
+
+impl crate::ColumnSpec for GMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_mag";
+}
 
 /// \[4.2/29.1\]? i'-band AB magnitude, Sloan filter
 ///
 /// Unit: mag
-pub const I_MAG: crate::Column<Table, f32> = crate::Column::new("i_mag");
+///
+/// Type: `f32`
+pub const I_MAG: crate::Column<IMag> = crate::Column::new();
+
+/// Identifies the column [`I_MAG`](const@I_MAG).
+pub enum IMag {}
+
+impl crate::ColumnSpec for IMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "i_mag";
+}
 
 /// \[2/3476\] Number of images for this field, usually nobs\*5
-pub const MOBS: crate::Column<Table, i16> = crate::Column::new("mobs");
+///
+/// Type: `i16`
+pub const MOBS: crate::Column<Mobs> = crate::Column::new();
+
+/// Identifies the column [`MOBS`](const@MOBS).
+pub enum Mobs {}
+
+impl crate::ColumnSpec for Mobs {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "mobs";
+}
 
 /// \[2/387\] Number of observed nights
-pub const NOBS: crate::Column<Table, i16> = crate::Column::new("nobs");
+///
+/// Type: `i16`
+pub const NOBS: crate::Column<Nobs> = crate::Column::new();
+
+/// Identifies the column [`NOBS`](const@NOBS).
+pub enum Nobs {}
+
+impl crate::ColumnSpec for Nobs {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "nobs";
+}
 
 /// Right ascension in decimal degrees (J2000)
 ///
 /// Unit: deg
-pub const RAJ2000: crate::Column<Table, f64> = crate::Column::new("raj2000");
+///
+/// Type: `f64`
+pub const RAJ2000: crate::Column<Raj2000> = crate::Column::new();
+
+/// Identifies the column [`RAJ2000`](const@RAJ2000).
+pub enum Raj2000 {}
+
+impl crate::ColumnSpec for Raj2000 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "raj2000";
+}
 
 /// Record number assigned by the VizieR team. Should Not be used for identification. However, the lack of a unique ID in APASS has made the VizieR recno the de-facto source identifier. For instance, it is used as such in the Gaia DR2 cross-match tables.
-pub const RECNO: crate::Column<Table, i64> = crate::Column::new("recno");
+///
+/// Type: `i64`
+pub const RECNO: crate::Column<Recno> = crate::Column::new();
+
+/// Identifies the column [`RECNO`](const@RECNO).
+pub enum Recno {}
+
+impl crate::ColumnSpec for Recno {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "recno";
+}
 
 /// \[5.1/23.9\]? r'-band AB magnitude, Sloan filter
 ///
 /// Unit: mag
-pub const R_MAG: crate::Column<Table, f32> = crate::Column::new("r_mag");
+///
+/// Type: `f32`
+pub const R_MAG: crate::Column<RMag> = crate::Column::new();
+
+/// Identifies the column [`R_MAG`](const@R_MAG).
+pub enum RMag {}
+
+impl crate::ColumnSpec for RMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r_mag";
+}
 
 /// \[0/1\]? Uncertainty flag on e_Bmag (1)
-pub const U_E_BMAG: crate::Column<Table, i16> = crate::Column::new("u_e_bmag");
+///
+/// Type: `i16`
+pub const U_E_BMAG: crate::Column<UEBmag> = crate::Column::new();
+
+/// Identifies the column [`U_E_BMAG`](const@U_E_BMAG).
+pub enum UEBmag {}
+
+impl crate::ColumnSpec for UEBmag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "u_e_bmag";
+}
 
 /// \[0/1\]? Uncertainty flag on e_g'mag (1)
-pub const U_E_G_MAG: crate::Column<Table, i16> = crate::Column::new("u_e_g_mag");
+///
+/// Type: `i16`
+pub const U_E_G_MAG: crate::Column<UEGMag> = crate::Column::new();
+
+/// Identifies the column [`U_E_G_MAG`](const@U_E_G_MAG).
+pub enum UEGMag {}
+
+impl crate::ColumnSpec for UEGMag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "u_e_g_mag";
+}
 
 /// \[0/1\]? Uncertainty flag on e_i'mag (1)
-pub const U_E_I_MAG: crate::Column<Table, i16> = crate::Column::new("u_e_i_mag");
+///
+/// Type: `i16`
+pub const U_E_I_MAG: crate::Column<UEIMag> = crate::Column::new();
+
+/// Identifies the column [`U_E_I_MAG`](const@U_E_I_MAG).
+pub enum UEIMag {}
+
+impl crate::ColumnSpec for UEIMag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "u_e_i_mag";
+}
 
 /// \[0/1\]? Uncertainty flag on e_r'mag (1)
-pub const U_E_R_MAG: crate::Column<Table, i16> = crate::Column::new("u_e_r_mag");
+///
+/// Type: `i16`
+pub const U_E_R_MAG: crate::Column<UERMag> = crate::Column::new();
+
+/// Identifies the column [`U_E_R_MAG`](const@U_E_R_MAG).
+pub enum UERMag {}
+
+impl crate::ColumnSpec for UERMag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "u_e_r_mag";
+}
 
 /// \[0/1\]? Uncertainty flag on e_Vmag (1)
-pub const U_E_VMAG: crate::Column<Table, i16> = crate::Column::new("u_e_vmag");
+///
+/// Type: `i16`
+pub const U_E_VMAG: crate::Column<UEVmag> = crate::Column::new();
+
+/// Identifies the column [`U_E_VMAG`](const@U_E_VMAG).
+pub enum UEVmag {}
+
+impl crate::ColumnSpec for UEVmag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "u_e_vmag";
+}
 
 /// \[5.5/27.4\]? Johnson V-band magnitude
 ///
 /// Unit: mag
-pub const VMAG: crate::Column<Table, f32> = crate::Column::new("vmag");
+///
+/// Type: `f32`
+pub const VMAG: crate::Column<Vmag> = crate::Column::new();
+
+/// Identifies the column [`VMAG`](const@VMAG).
+pub enum Vmag {}
+
+impl crate::ColumnSpec for Vmag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vmag";
+}

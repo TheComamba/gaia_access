@@ -17,109 +17,361 @@ pub fn query() -> crate::Query<Table> {
 /// Galactic latitude
 ///
 /// Unit: deg
-pub const B: crate::Column<Table, f64> = crate::Column::new("b");
+///
+/// Type: `f64`
+pub const B: crate::Column<B> = crate::Column::new();
+
+/// Identifies the column [`B`](const@B).
+pub enum B {}
+
+impl crate::ColumnSpec for B {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "b";
+}
 
 /// Apparent CatWISE 2020 W1 magnitude
 ///
 /// Unit: mag
-pub const CATWISE_W1: crate::Column<Table, f64> = crate::Column::new("catwise_w1");
+///
+/// Type: `f64`
+pub const CATWISE_W1: crate::Column<CatwiseW1> = crate::Column::new();
+
+/// Identifies the column [`CATWISE_W1`](const@CATWISE_W1).
+pub enum CatwiseW1 {}
+
+impl crate::ColumnSpec for CatwiseW1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "catwise_w1";
+}
 
 /// Apparent CatWISE 2020 W2 magnitude
 ///
 /// Unit: mag
-pub const CATWISE_W2: crate::Column<Table, f64> = crate::Column::new("catwise_w2");
+///
+/// Type: `f64`
+pub const CATWISE_W2: crate::Column<CatwiseW2> = crate::Column::new();
+
+/// Identifies the column [`CATWISE_W2`](const@CATWISE_W2).
+pub enum CatwiseW2 {}
+
+impl crate::ColumnSpec for CatwiseW2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "catwise_w2";
+}
 
 /// Declination (ICRS with epoch J2016.0)
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Flag for membership in training sample
-pub const IN_TRAINING_SAMPLE: crate::Column<Table, bool> = crate::Column::new("in_training_sample");
+///
+/// Type: `bool`
+pub const IN_TRAINING_SAMPLE: crate::Column<InTrainingSample> = crate::Column::new();
+
+/// Identifies the column [`IN_TRAINING_SAMPLE`](const@IN_TRAINING_SAMPLE).
+pub enum InTrainingSample {}
+
+impl crate::ColumnSpec for InTrainingSample {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_training_sample";
+}
 
 /// Galactic longitude
 ///
 /// Unit: deg
-pub const L: crate::Column<Table, f64> = crate::Column::new("l");
+///
+/// Type: `f64`
+pub const L: crate::Column<L> = crate::Column::new();
+
+/// Identifies the column [`L`](const@L).
+pub enum L {}
+
+impl crate::ColumnSpec for L {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "l";
+}
 
 /// XGBoost estimate of log(g)
 ///
 /// Unit: log(cm.s\*\*-2)
-pub const LOGG_XGBOOST: crate::Column<Table, f64> = crate::Column::new("logg_xgboost");
+///
+/// Type: `f64`
+pub const LOGG_XGBOOST: crate::Column<LoggXgboost> = crate::Column::new();
+
+/// Identifies the column [`LOGG_XGBOOST`](const@LOGG_XGBOOST).
+pub enum LoggXgboost {}
+
+impl crate::ColumnSpec for LoggXgboost {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "logg_xgboost";
+}
 
 /// XGBoost estimate of \[M/H\]
 ///
 /// Unit: 'dex'
-pub const MH_XGBOOST: crate::Column<Table, f64> = crate::Column::new("mh_xgboost");
+///
+/// Type: `f64`
+pub const MH_XGBOOST: crate::Column<MhXgboost> = crate::Column::new();
+
+/// Identifies the column [`MH_XGBOOST`](const@MH_XGBOOST).
+pub enum MhXgboost {}
+
+impl crate::ColumnSpec for MhXgboost {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mh_xgboost";
+}
 
 /// Parallax with zero-point correction from Lindegren et al. (2021; <https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...4L/abstract>)
 ///
 /// Unit: mas
-pub const PARALLAX_CORRECTED: crate::Column<Table, f64> = crate::Column::new("parallax_corrected");
+///
+/// Type: `f64`
+pub const PARALLAX_CORRECTED: crate::Column<ParallaxCorrected> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX_CORRECTED`](const@PARALLAX_CORRECTED).
+pub enum ParallaxCorrected {}
+
+impl crate::ColumnSpec for ParallaxCorrected {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "parallax_corrected";
+}
 
 /// Standard error of parallax
 ///
 /// Unit: mas
-pub const PARALLAX_ERROR: crate::Column<Table, f64> = crate::Column::new("parallax_error");
+///
+/// Type: `f64`
+pub const PARALLAX_ERROR: crate::Column<ParallaxError> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX_ERROR`](const@PARALLAX_ERROR).
+pub enum ParallaxError {}
+
+impl crate::ColumnSpec for ParallaxError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "parallax_error";
+}
 
 /// Integrated BP mean magnitude
 ///
 /// Unit: mag
-pub const PHOT_BP_MEAN_MAG: crate::Column<Table, f64> = crate::Column::new("phot_bp_mean_mag");
+///
+/// Type: `f64`
+pub const PHOT_BP_MEAN_MAG: crate::Column<PhotBpMeanMag> = crate::Column::new();
+
+/// Identifies the column [`PHOT_BP_MEAN_MAG`](const@PHOT_BP_MEAN_MAG).
+pub enum PhotBpMeanMag {}
+
+impl crate::ColumnSpec for PhotBpMeanMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "phot_bp_mean_mag";
+}
 
 /// G-band mean magnitude
 ///
 /// Unit: mag
-pub const PHOT_G_MEAN_MAG: crate::Column<Table, f64> = crate::Column::new("phot_g_mean_mag");
+///
+/// Type: `f64`
+pub const PHOT_G_MEAN_MAG: crate::Column<PhotGMeanMag> = crate::Column::new();
+
+/// Identifies the column [`PHOT_G_MEAN_MAG`](const@PHOT_G_MEAN_MAG).
+pub enum PhotGMeanMag {}
+
+impl crate::ColumnSpec for PhotGMeanMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "phot_g_mean_mag";
+}
 
 /// Integrated RP mean magnitude
 ///
 /// Unit: mag
-pub const PHOT_RP_MEAN_MAG: crate::Column<Table, f64> = crate::Column::new("phot_rp_mean_mag");
+///
+/// Type: `f64`
+pub const PHOT_RP_MEAN_MAG: crate::Column<PhotRpMeanMag> = crate::Column::new();
+
+/// Identifies the column [`PHOT_RP_MEAN_MAG`](const@PHOT_RP_MEAN_MAG).
+pub enum PhotRpMeanMag {}
+
+impl crate::ColumnSpec for PhotRpMeanMag {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "phot_rp_mean_mag";
+}
 
 /// Proper motion in declination direction
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMDEC: crate::Column<Table, f64> = crate::Column::new("pmdec");
+///
+/// Type: `f64`
+pub const PMDEC: crate::Column<Pmdec> = crate::Column::new();
+
+/// Identifies the column [`PMDEC`](const@PMDEC).
+pub enum Pmdec {}
+
+impl crate::ColumnSpec for Pmdec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmdec";
+}
 
 /// Standard error of proper motion in declination direction
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMDEC_ERROR: crate::Column<Table, f64> = crate::Column::new("pmdec_error");
+///
+/// Type: `f64`
+pub const PMDEC_ERROR: crate::Column<PmdecError> = crate::Column::new();
+
+/// Identifies the column [`PMDEC_ERROR`](const@PMDEC_ERROR).
+pub enum PmdecError {}
+
+impl crate::ColumnSpec for PmdecError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmdec_error";
+}
 
 /// Proper motion in right ascension direction
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMRA: crate::Column<Table, f64> = crate::Column::new("pmra");
+///
+/// Type: `f64`
+pub const PMRA: crate::Column<Pmra> = crate::Column::new();
+
+/// Identifies the column [`PMRA`](const@PMRA).
+pub enum Pmra {}
+
+impl crate::ColumnSpec for Pmra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmra";
+}
 
 /// Standard error of proper motion in right ascension direction
 ///
 /// Unit: mas.yr\*\*-1
-pub const PMRA_ERROR: crate::Column<Table, f64> = crate::Column::new("pmra_error");
+///
+/// Type: `f64`
+pub const PMRA_ERROR: crate::Column<PmraError> = crate::Column::new();
+
+/// Identifies the column [`PMRA_ERROR`](const@PMRA_ERROR).
+pub enum PmraError {}
+
+impl crate::ColumnSpec for PmraError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "pmra_error";
+}
 
 /// Right ascension (ICRS with epoch J2016.0)
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Radial velocity
 ///
 /// Unit: km.s\*\*-1
-pub const RADIAL_VELOCITY: crate::Column<Table, f64> = crate::Column::new("radial_velocity");
+///
+/// Type: `f64`
+pub const RADIAL_VELOCITY: crate::Column<RadialVelocity> = crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY`](const@RADIAL_VELOCITY).
+pub enum RadialVelocity {}
+
+impl crate::ColumnSpec for RadialVelocity {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "radial_velocity";
+}
 
 /// Radial velocity error
 ///
 /// Unit: km.s\*\*-1
-pub const RADIAL_VELOCITY_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("radial_velocity_error");
+///
+/// Type: `f64`
+pub const RADIAL_VELOCITY_ERROR: crate::Column<RadialVelocityError> = crate::Column::new();
+
+/// Identifies the column [`RADIAL_VELOCITY_ERROR`](const@RADIAL_VELOCITY_ERROR).
+pub enum RadialVelocityError {}
+
+impl crate::ColumnSpec for RadialVelocityError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "radial_velocity_error";
+}
 
 /// Renormalised unit weight error
-pub const RUWE: crate::Column<Table, f64> = crate::Column::new("ruwe");
+///
+/// Type: `f64`
+pub const RUWE: crate::Column<Ruwe> = crate::Column::new();
+
+/// Identifies the column [`RUWE`](const@RUWE).
+pub enum Ruwe {}
+
+impl crate::ColumnSpec for Ruwe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ruwe";
+}
 
 /// Gaia DR3 source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// XGBoost estimate of Teff
 ///
 /// Unit: K
-pub const TEFF_XGBOOST: crate::Column<Table, f64> = crate::Column::new("teff_xgboost");
+///
+/// Type: `f64`
+pub const TEFF_XGBOOST: crate::Column<TeffXgboost> = crate::Column::new();
+
+/// Identifies the column [`TEFF_XGBOOST`](const@TEFF_XGBOOST).
+pub enum TeffXgboost {}
+
+impl crate::ColumnSpec for TeffXgboost {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "teff_xgboost";
+}

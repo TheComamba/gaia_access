@@ -15,69 +15,243 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// CCD Row
-pub const CCD_ROW: crate::Column<Table, i16> = crate::Column::new("ccd_row");
+///
+/// Type: `i16`
+pub const CCD_ROW: crate::Column<CcdRow> = crate::Column::new();
+
+/// Identifies the column [`CCD_ROW`](const@CCD_ROW).
+pub enum CcdRow {}
+
+impl crate::ColumnSpec for CcdRow {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "ccd_row";
+}
 
 /// Field of view
-pub const FOV: crate::Column<Table, i16> = crate::Column::new("fov");
+///
+/// Type: `i16`
+pub const FOV: crate::Column<Fov> = crate::Column::new();
+
+/// Identifies the column [`FOV`](const@FOV).
+pub enum Fov {}
+
+impl crate::ColumnSpec for Fov {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "fov";
+}
 
 /// CCD Gain
 ///
 /// Unit: adu.'electron'\*\*-1
-pub const GAIN: crate::Column<Table, f32> = crate::Column::new("gain");
+///
+/// Type: `f32`
+pub const GAIN: crate::Column<Gain> = crate::Column::new();
+
+/// Identifies the column [`GAIN`](const@GAIN).
+pub enum Gain {}
+
+impl crate::ColumnSpec for Gain {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "gain";
+}
 
 /// Declination of image polygon corners
 ///
 /// Unit: deg
-pub const IMAGE_BOUNDARIES_DEC: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("image_boundaries_dec");
+///
+/// Type: `Vec<f32>`
+pub const IMAGE_BOUNDARIES_DEC: crate::Column<ImageBoundariesDec> = crate::Column::new();
+
+/// Identifies the column [`IMAGE_BOUNDARIES_DEC`](const@IMAGE_BOUNDARIES_DEC).
+pub enum ImageBoundariesDec {}
+
+impl crate::ColumnSpec for ImageBoundariesDec {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "image_boundaries_dec";
+}
 
 /// Right ascension of image polygon corners
 ///
 /// Unit: deg
-pub const IMAGE_BOUNDARIES_RA: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("image_boundaries_ra");
+///
+/// Type: `Vec<f32>`
+pub const IMAGE_BOUNDARIES_RA: crate::Column<ImageBoundariesRa> = crate::Column::new();
+
+/// Identifies the column [`IMAGE_BOUNDARIES_RA`](const@IMAGE_BOUNDARIES_RA).
+pub enum ImageBoundariesRa {}
+
+impl crate::ColumnSpec for ImageBoundariesRa {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "image_boundaries_ra";
+}
 
 /// Declination of image centre
 ///
 /// Unit: deg
-pub const IMAGE_CENTRE_DEC: crate::Column<Table, f32> = crate::Column::new("image_centre_dec");
+///
+/// Type: `f32`
+pub const IMAGE_CENTRE_DEC: crate::Column<ImageCentreDec> = crate::Column::new();
+
+/// Identifies the column [`IMAGE_CENTRE_DEC`](const@IMAGE_CENTRE_DEC).
+pub enum ImageCentreDec {}
+
+impl crate::ColumnSpec for ImageCentreDec {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "image_centre_dec";
+}
 
 /// Right ascension of image centre
 ///
 /// Unit: deg
-pub const IMAGE_CENTRE_RA: crate::Column<Table, f32> = crate::Column::new("image_centre_ra");
+///
+/// Type: `f32`
+pub const IMAGE_CENTRE_RA: crate::Column<ImageCentreRa> = crate::Column::new();
+
+/// Identifies the column [`IMAGE_CENTRE_RA`](const@IMAGE_CENTRE_RA).
+pub enum ImageCentreRa {}
+
+impl crate::ColumnSpec for ImageCentreRa {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "image_centre_ra";
+}
 
 /// Time of image acquisition end
 ///
 /// Unit: d
-pub const IMAGE_END_TIME: crate::Column<Table, f64> = crate::Column::new("image_end_time");
+///
+/// Type: `f64`
+pub const IMAGE_END_TIME: crate::Column<ImageEndTime> = crate::Column::new();
+
+/// Identifies the column [`IMAGE_END_TIME`](const@IMAGE_END_TIME).
+pub enum ImageEndTime {}
+
+impl crate::ColumnSpec for ImageEndTime {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "image_end_time";
+}
 
 /// Unique crowded field image identifier
-pub const IMAGE_ID: crate::Column<Table, i64> = crate::Column::new("image_id");
+///
+/// Type: `i64`
+pub const IMAGE_ID: crate::Column<ImageId> = crate::Column::new();
+
+/// Identifies the column [`IMAGE_ID`](const@IMAGE_ID).
+pub enum ImageId {}
+
+impl crate::ColumnSpec for ImageId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "image_id";
+}
 
 /// Length of image in samples
-pub const IMAGE_LENGTH: crate::Column<Table, i32> = crate::Column::new("image_length");
+///
+/// Type: `i32`
+pub const IMAGE_LENGTH: crate::Column<ImageLength> = crate::Column::new();
+
+/// Identifies the column [`IMAGE_LENGTH`](const@IMAGE_LENGTH).
+pub enum ImageLength {}
+
+impl crate::ColumnSpec for ImageLength {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "image_length";
+}
 
 /// Time of image acquisition start
 ///
 /// Unit: d
-pub const IMAGE_START_TIME: crate::Column<Table, f64> = crate::Column::new("image_start_time");
+///
+/// Type: `f64`
+pub const IMAGE_START_TIME: crate::Column<ImageStartTime> = crate::Column::new();
+
+/// Identifies the column [`IMAGE_START_TIME`](const@IMAGE_START_TIME).
+pub enum ImageStartTime {}
+
+impl crate::ColumnSpec for ImageStartTime {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "image_start_time";
+}
 
 /// Width of image in samples
-pub const IMAGE_WIDTH: crate::Column<Table, i32> = crate::Column::new("image_width");
+///
+/// Type: `i32`
+pub const IMAGE_WIDTH: crate::Column<ImageWidth> = crate::Column::new();
+
+/// Identifies the column [`IMAGE_WIDTH`](const@IMAGE_WIDTH).
+pub enum ImageWidth {}
+
+impl crate::ColumnSpec for ImageWidth {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "image_width";
+}
 
 /// Crowded field region
-pub const REGION_NAME: crate::Column<Table, String> = crate::Column::new("region_name");
+///
+/// Type: `String`
+pub const REGION_NAME: crate::Column<RegionName> = crate::Column::new();
+
+/// Identifies the column [`REGION_NAME`](const@REGION_NAME).
+pub enum RegionName {}
+
+impl crate::ColumnSpec for RegionName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "region_name";
+}
 
 /// Mean scan angle over the image
 ///
 /// Unit: deg
-pub const SCAN_ANGLE: crate::Column<Table, f32> = crate::Column::new("scan_angle");
+///
+/// Type: `f32`
+pub const SCAN_ANGLE: crate::Column<ScanAngle> = crate::Column::new();
+
+/// Identifies the column [`SCAN_ANGLE`](const@SCAN_ANGLE).
+pub enum ScanAngle {}
+
+impl crate::ColumnSpec for ScanAngle {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "scan_angle";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Total detection noise
 ///
 /// Unit: 'electron'
-pub const TDN: crate::Column<Table, f32> = crate::Column::new("tdn");
+///
+/// Type: `f32`
+pub const TDN: crate::Column<Tdn> = crate::Column::new();
+
+/// Identifies the column [`TDN`](const@TDN).
+pub enum Tdn {}
+
+impl crate::ColumnSpec for Tdn {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "tdn";
+}

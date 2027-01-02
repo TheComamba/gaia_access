@@ -17,289 +17,1023 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Abbe value for BP observations
-pub const ABBE_MAG_BP: crate::Column<Table, f32> = crate::Column::new("abbe_mag_bp");
+///
+/// Type: `f32`
+pub const ABBE_MAG_BP: crate::Column<AbbeMagBp> = crate::Column::new();
+
+/// Identifies the column [`ABBE_MAG_BP`](const@ABBE_MAG_BP).
+pub enum AbbeMagBp {}
+
+impl crate::ColumnSpec for AbbeMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abbe_mag_bp";
+}
 
 /// Abbe value for G FoV transits
-pub const ABBE_MAG_G_FOV: crate::Column<Table, f32> = crate::Column::new("abbe_mag_g_fov");
+///
+/// Type: `f32`
+pub const ABBE_MAG_G_FOV: crate::Column<AbbeMagGFov> = crate::Column::new();
+
+/// Identifies the column [`ABBE_MAG_G_FOV`](const@ABBE_MAG_G_FOV).
+pub enum AbbeMagGFov {}
+
+impl crate::ColumnSpec for AbbeMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abbe_mag_g_fov";
+}
 
 /// Abbe value for RP observations
-pub const ABBE_MAG_RP: crate::Column<Table, f32> = crate::Column::new("abbe_mag_rp");
+///
+/// Type: `f32`
+pub const ABBE_MAG_RP: crate::Column<AbbeMagRp> = crate::Column::new();
+
+/// Identifies the column [`ABBE_MAG_RP`](const@ABBE_MAG_RP).
+pub enum AbbeMagRp {}
+
+impl crate::ColumnSpec for AbbeMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "abbe_mag_rp";
+}
 
 /// Source is present in \\texttt{VariAgn}
-pub const IN_VARI_AGN: crate::Column<Table, bool> = crate::Column::new("in_vari_agn");
+///
+/// Type: `bool`
+pub const IN_VARI_AGN: crate::Column<InVariAgn> = crate::Column::new();
+
+/// Identifies the column [`IN_VARI_AGN`](const@IN_VARI_AGN).
+pub enum InVariAgn {}
+
+impl crate::ColumnSpec for InVariAgn {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_vari_agn";
+}
 
 /// Source is present in \\texttt{VariCepheid}
-pub const IN_VARI_CEPHEID: crate::Column<Table, bool> = crate::Column::new("in_vari_cepheid");
+///
+/// Type: `bool`
+pub const IN_VARI_CEPHEID: crate::Column<InVariCepheid> = crate::Column::new();
+
+/// Identifies the column [`IN_VARI_CEPHEID`](const@IN_VARI_CEPHEID).
+pub enum InVariCepheid {}
+
+impl crate::ColumnSpec for InVariCepheid {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_vari_cepheid";
+}
 
 /// Source is present in \\texttt{VariClassifierResult}
-pub const IN_VARI_CLASSIFICATION_RESULT: crate::Column<Table, bool> =
-    crate::Column::new("in_vari_classification_result");
+///
+/// Type: `bool`
+pub const IN_VARI_CLASSIFICATION_RESULT: crate::Column<InVariClassificationResult> =
+    crate::Column::new();
+
+/// Identifies the column [`IN_VARI_CLASSIFICATION_RESULT`](const@IN_VARI_CLASSIFICATION_RESULT).
+pub enum InVariClassificationResult {}
+
+impl crate::ColumnSpec for InVariClassificationResult {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_vari_classification_result";
+}
 
 /// Source is present in \\texttt{VariCompactCompanion}
-pub const IN_VARI_COMPACT_COMPANION: crate::Column<Table, bool> =
-    crate::Column::new("in_vari_compact_companion");
+///
+/// Type: `bool`
+pub const IN_VARI_COMPACT_COMPANION: crate::Column<InVariCompactCompanion> = crate::Column::new();
+
+/// Identifies the column [`IN_VARI_COMPACT_COMPANION`](const@IN_VARI_COMPACT_COMPANION).
+pub enum InVariCompactCompanion {}
+
+impl crate::ColumnSpec for InVariCompactCompanion {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_vari_compact_companion";
+}
 
 /// Source is present in \\texttt{VariEclipsingBinary}
-pub const IN_VARI_ECLIPSING_BINARY: crate::Column<Table, bool> =
-    crate::Column::new("in_vari_eclipsing_binary");
+///
+/// Type: `bool`
+pub const IN_VARI_ECLIPSING_BINARY: crate::Column<InVariEclipsingBinary> = crate::Column::new();
+
+/// Identifies the column [`IN_VARI_ECLIPSING_BINARY`](const@IN_VARI_ECLIPSING_BINARY).
+pub enum InVariEclipsingBinary {}
+
+impl crate::ColumnSpec for InVariEclipsingBinary {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_vari_eclipsing_binary";
+}
 
 /// Source is present in \\texttt{VariLongPeriodVariable}
-pub const IN_VARI_LONG_PERIOD_VARIABLE: crate::Column<Table, bool> =
-    crate::Column::new("in_vari_long_period_variable");
+///
+/// Type: `bool`
+pub const IN_VARI_LONG_PERIOD_VARIABLE: crate::Column<InVariLongPeriodVariable> =
+    crate::Column::new();
+
+/// Identifies the column [`IN_VARI_LONG_PERIOD_VARIABLE`](const@IN_VARI_LONG_PERIOD_VARIABLE).
+pub enum InVariLongPeriodVariable {}
+
+impl crate::ColumnSpec for InVariLongPeriodVariable {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_vari_long_period_variable";
+}
 
 /// Source is present in \\texttt{VariMicrolensing}
-pub const IN_VARI_MICROLENSING: crate::Column<Table, bool> =
-    crate::Column::new("in_vari_microlensing");
+///
+/// Type: `bool`
+pub const IN_VARI_MICROLENSING: crate::Column<InVariMicrolensing> = crate::Column::new();
+
+/// Identifies the column [`IN_VARI_MICROLENSING`](const@IN_VARI_MICROLENSING).
+pub enum InVariMicrolensing {}
+
+impl crate::ColumnSpec for InVariMicrolensing {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_vari_microlensing";
+}
 
 /// Source is present in \\texttt{VariMsOscillator}
-pub const IN_VARI_MS_OSCILLATOR: crate::Column<Table, bool> =
-    crate::Column::new("in_vari_ms_oscillator");
+///
+/// Type: `bool`
+pub const IN_VARI_MS_OSCILLATOR: crate::Column<InVariMsOscillator> = crate::Column::new();
+
+/// Identifies the column [`IN_VARI_MS_OSCILLATOR`](const@IN_VARI_MS_OSCILLATOR).
+pub enum InVariMsOscillator {}
+
+impl crate::ColumnSpec for InVariMsOscillator {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_vari_ms_oscillator";
+}
 
 /// Source is present in \\texttt{VariPlanetaryTransit}
-pub const IN_VARI_PLANETARY_TRANSIT: crate::Column<Table, bool> =
-    crate::Column::new("in_vari_planetary_transit");
+///
+/// Type: `bool`
+pub const IN_VARI_PLANETARY_TRANSIT: crate::Column<InVariPlanetaryTransit> = crate::Column::new();
+
+/// Identifies the column [`IN_VARI_PLANETARY_TRANSIT`](const@IN_VARI_PLANETARY_TRANSIT).
+pub enum InVariPlanetaryTransit {}
+
+impl crate::ColumnSpec for InVariPlanetaryTransit {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_vari_planetary_transit";
+}
 
 /// Source is present in \\texttt{VariRotationModulation}
-pub const IN_VARI_ROTATION_MODULATION: crate::Column<Table, bool> =
-    crate::Column::new("in_vari_rotation_modulation");
+///
+/// Type: `bool`
+pub const IN_VARI_ROTATION_MODULATION: crate::Column<InVariRotationModulation> =
+    crate::Column::new();
+
+/// Identifies the column [`IN_VARI_ROTATION_MODULATION`](const@IN_VARI_ROTATION_MODULATION).
+pub enum InVariRotationModulation {}
+
+impl crate::ColumnSpec for InVariRotationModulation {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_vari_rotation_modulation";
+}
 
 /// Source is present in \\texttt{VariRrlyrae}
-pub const IN_VARI_RRLYRAE: crate::Column<Table, bool> = crate::Column::new("in_vari_rrlyrae");
+///
+/// Type: `bool`
+pub const IN_VARI_RRLYRAE: crate::Column<InVariRrlyrae> = crate::Column::new();
+
+/// Identifies the column [`IN_VARI_RRLYRAE`](const@IN_VARI_RRLYRAE).
+pub enum InVariRrlyrae {}
+
+impl crate::ColumnSpec for InVariRrlyrae {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_vari_rrlyrae";
+}
 
 /// Source is present in \\texttt{VariShortTimescale}
-pub const IN_VARI_SHORT_TIMESCALE: crate::Column<Table, bool> =
-    crate::Column::new("in_vari_short_timescale");
+///
+/// Type: `bool`
+pub const IN_VARI_SHORT_TIMESCALE: crate::Column<InVariShortTimescale> = crate::Column::new();
+
+/// Identifies the column [`IN_VARI_SHORT_TIMESCALE`](const@IN_VARI_SHORT_TIMESCALE).
+pub enum InVariShortTimescale {}
+
+impl crate::ColumnSpec for InVariShortTimescale {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "in_vari_short_timescale";
+}
 
 /// Interquartile BP magnitude range
 ///
 /// Unit: mag
-pub const IQR_MAG_BP: crate::Column<Table, f32> = crate::Column::new("iqr_mag_bp");
+///
+/// Type: `f32`
+pub const IQR_MAG_BP: crate::Column<IqrMagBp> = crate::Column::new();
+
+/// Identifies the column [`IQR_MAG_BP`](const@IQR_MAG_BP).
+pub enum IqrMagBp {}
+
+impl crate::ColumnSpec for IqrMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "iqr_mag_bp";
+}
 
 /// Interquartile range for G FoV transits
 ///
 /// Unit: mag
-pub const IQR_MAG_G_FOV: crate::Column<Table, f32> = crate::Column::new("iqr_mag_g_fov");
+///
+/// Type: `f32`
+pub const IQR_MAG_G_FOV: crate::Column<IqrMagGFov> = crate::Column::new();
+
+/// Identifies the column [`IQR_MAG_G_FOV`](const@IQR_MAG_G_FOV).
+pub enum IqrMagGFov {}
+
+impl crate::ColumnSpec for IqrMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "iqr_mag_g_fov";
+}
 
 /// Interquartile RP magnitude range
 ///
 /// Unit: mag
-pub const IQR_MAG_RP: crate::Column<Table, f32> = crate::Column::new("iqr_mag_rp");
+///
+/// Type: `f32`
+pub const IQR_MAG_RP: crate::Column<IqrMagRp> = crate::Column::new();
+
+/// Identifies the column [`IQR_MAG_RP`](const@IQR_MAG_RP).
+pub enum IqrMagRp {}
+
+impl crate::ColumnSpec for IqrMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "iqr_mag_rp";
+}
 
 /// Standardized unweighted BP magnitude kurtosis
-pub const KURTOSIS_MAG_BP: crate::Column<Table, f32> = crate::Column::new("kurtosis_mag_bp");
+///
+/// Type: `f32`
+pub const KURTOSIS_MAG_BP: crate::Column<KurtosisMagBp> = crate::Column::new();
+
+/// Identifies the column [`KURTOSIS_MAG_BP`](const@KURTOSIS_MAG_BP).
+pub enum KurtosisMagBp {}
+
+impl crate::ColumnSpec for KurtosisMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "kurtosis_mag_bp";
+}
 
 /// Standardized unweighted G FoV magnitude kurtosis
-pub const KURTOSIS_MAG_G_FOV: crate::Column<Table, f32> = crate::Column::new("kurtosis_mag_g_fov");
+///
+/// Type: `f32`
+pub const KURTOSIS_MAG_G_FOV: crate::Column<KurtosisMagGFov> = crate::Column::new();
+
+/// Identifies the column [`KURTOSIS_MAG_G_FOV`](const@KURTOSIS_MAG_G_FOV).
+pub enum KurtosisMagGFov {}
+
+impl crate::ColumnSpec for KurtosisMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "kurtosis_mag_g_fov";
+}
 
 /// Standardized unweighted RP magnitude kurtosis
-pub const KURTOSIS_MAG_RP: crate::Column<Table, f32> = crate::Column::new("kurtosis_mag_rp");
+///
+/// Type: `f32`
+pub const KURTOSIS_MAG_RP: crate::Column<KurtosisMagRp> = crate::Column::new();
+
+/// Identifies the column [`KURTOSIS_MAG_RP`](const@KURTOSIS_MAG_RP).
+pub enum KurtosisMagRp {}
+
+impl crate::ColumnSpec for KurtosisMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "kurtosis_mag_rp";
+}
 
 /// Median Absolute Deviation (MAD) for BP observations
 ///
 /// Unit: mag
-pub const MAD_MAG_BP: crate::Column<Table, f32> = crate::Column::new("mad_mag_bp");
+///
+/// Type: `f32`
+pub const MAD_MAG_BP: crate::Column<MadMagBp> = crate::Column::new();
+
+/// Identifies the column [`MAD_MAG_BP`](const@MAD_MAG_BP).
+pub enum MadMagBp {}
+
+impl crate::ColumnSpec for MadMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mad_mag_bp";
+}
 
 /// Median Absolute Deviation (MAD) for G FoV transits
 ///
 /// Unit: mag
-pub const MAD_MAG_G_FOV: crate::Column<Table, f32> = crate::Column::new("mad_mag_g_fov");
+///
+/// Type: `f32`
+pub const MAD_MAG_G_FOV: crate::Column<MadMagGFov> = crate::Column::new();
+
+/// Identifies the column [`MAD_MAG_G_FOV`](const@MAD_MAG_G_FOV).
+pub enum MadMagGFov {}
+
+impl crate::ColumnSpec for MadMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mad_mag_g_fov";
+}
 
 /// Median Absolute Deviation (MAD) for RP observations
 ///
 /// Unit: mag
-pub const MAD_MAG_RP: crate::Column<Table, f32> = crate::Column::new("mad_mag_rp");
+///
+/// Type: `f32`
+pub const MAD_MAG_RP: crate::Column<MadMagRp> = crate::Column::new();
+
+/// Identifies the column [`MAD_MAG_RP`](const@MAD_MAG_RP).
+pub enum MadMagRp {}
+
+impl crate::ColumnSpec for MadMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mad_mag_rp";
+}
 
 /// Maximum BP magnitude
 ///
 /// Unit: mag
-pub const MAX_MAG_BP: crate::Column<Table, f32> = crate::Column::new("max_mag_bp");
+///
+/// Type: `f32`
+pub const MAX_MAG_BP: crate::Column<MaxMagBp> = crate::Column::new();
+
+/// Identifies the column [`MAX_MAG_BP`](const@MAX_MAG_BP).
+pub enum MaxMagBp {}
+
+impl crate::ColumnSpec for MaxMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "max_mag_bp";
+}
 
 /// Maximum G FoV magnitude
 ///
 /// Unit: mag
-pub const MAX_MAG_G_FOV: crate::Column<Table, f32> = crate::Column::new("max_mag_g_fov");
+///
+/// Type: `f32`
+pub const MAX_MAG_G_FOV: crate::Column<MaxMagGFov> = crate::Column::new();
+
+/// Identifies the column [`MAX_MAG_G_FOV`](const@MAX_MAG_G_FOV).
+pub enum MaxMagGFov {}
+
+impl crate::ColumnSpec for MaxMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "max_mag_g_fov";
+}
 
 /// Maximum RP magnitude
 ///
 /// Unit: mag
-pub const MAX_MAG_RP: crate::Column<Table, f32> = crate::Column::new("max_mag_rp");
+///
+/// Type: `f32`
+pub const MAX_MAG_RP: crate::Column<MaxMagRp> = crate::Column::new();
+
+/// Identifies the column [`MAX_MAG_RP`](const@MAX_MAG_RP).
+pub enum MaxMagRp {}
+
+impl crate::ColumnSpec for MaxMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "max_mag_rp";
+}
 
 /// Mean BP magnitude
 ///
 /// Unit: mag
-pub const MEAN_MAG_BP: crate::Column<Table, f32> = crate::Column::new("mean_mag_bp");
+///
+/// Type: `f32`
+pub const MEAN_MAG_BP: crate::Column<MeanMagBp> = crate::Column::new();
+
+/// Identifies the column [`MEAN_MAG_BP`](const@MEAN_MAG_BP).
+pub enum MeanMagBp {}
+
+impl crate::ColumnSpec for MeanMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mean_mag_bp";
+}
 
 /// Mean G FoV magnitude
 ///
 /// Unit: mag
-pub const MEAN_MAG_G_FOV: crate::Column<Table, f32> = crate::Column::new("mean_mag_g_fov");
+///
+/// Type: `f32`
+pub const MEAN_MAG_G_FOV: crate::Column<MeanMagGFov> = crate::Column::new();
+
+/// Identifies the column [`MEAN_MAG_G_FOV`](const@MEAN_MAG_G_FOV).
+pub enum MeanMagGFov {}
+
+impl crate::ColumnSpec for MeanMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mean_mag_g_fov";
+}
 
 /// Mean RP magnitude
 ///
 /// Unit: mag
-pub const MEAN_MAG_RP: crate::Column<Table, f32> = crate::Column::new("mean_mag_rp");
+///
+/// Type: `f32`
+pub const MEAN_MAG_RP: crate::Column<MeanMagRp> = crate::Column::new();
+
+/// Identifies the column [`MEAN_MAG_RP`](const@MEAN_MAG_RP).
+pub enum MeanMagRp {}
+
+impl crate::ColumnSpec for MeanMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mean_mag_rp";
+}
 
 /// Mean observation time for BP observations
 ///
 /// Unit: d
-pub const MEAN_OBS_TIME_BP: crate::Column<Table, f64> = crate::Column::new("mean_obs_time_bp");
+///
+/// Type: `f64`
+pub const MEAN_OBS_TIME_BP: crate::Column<MeanObsTimeBp> = crate::Column::new();
+
+/// Identifies the column [`MEAN_OBS_TIME_BP`](const@MEAN_OBS_TIME_BP).
+pub enum MeanObsTimeBp {}
+
+impl crate::ColumnSpec for MeanObsTimeBp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mean_obs_time_bp";
+}
 
 /// Mean observation time for G FoV transits
 ///
 /// Unit: d
-pub const MEAN_OBS_TIME_G_FOV: crate::Column<Table, f64> =
-    crate::Column::new("mean_obs_time_g_fov");
+///
+/// Type: `f64`
+pub const MEAN_OBS_TIME_G_FOV: crate::Column<MeanObsTimeGFov> = crate::Column::new();
+
+/// Identifies the column [`MEAN_OBS_TIME_G_FOV`](const@MEAN_OBS_TIME_G_FOV).
+pub enum MeanObsTimeGFov {}
+
+impl crate::ColumnSpec for MeanObsTimeGFov {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mean_obs_time_g_fov";
+}
 
 /// Mean observation time for RP observations
 ///
 /// Unit: d
-pub const MEAN_OBS_TIME_RP: crate::Column<Table, f64> = crate::Column::new("mean_obs_time_rp");
+///
+/// Type: `f64`
+pub const MEAN_OBS_TIME_RP: crate::Column<MeanObsTimeRp> = crate::Column::new();
+
+/// Identifies the column [`MEAN_OBS_TIME_RP`](const@MEAN_OBS_TIME_RP).
+pub enum MeanObsTimeRp {}
+
+impl crate::ColumnSpec for MeanObsTimeRp {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mean_obs_time_rp";
+}
 
 /// Median BP magnitude
 ///
 /// Unit: mag
-pub const MEDIAN_MAG_BP: crate::Column<Table, f32> = crate::Column::new("median_mag_bp");
+///
+/// Type: `f32`
+pub const MEDIAN_MAG_BP: crate::Column<MedianMagBp> = crate::Column::new();
+
+/// Identifies the column [`MEDIAN_MAG_BP`](const@MEDIAN_MAG_BP).
+pub enum MedianMagBp {}
+
+impl crate::ColumnSpec for MedianMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_mag_bp";
+}
 
 /// Median G FoV magnitude
 ///
 /// Unit: mag
-pub const MEDIAN_MAG_G_FOV: crate::Column<Table, f32> = crate::Column::new("median_mag_g_fov");
+///
+/// Type: `f32`
+pub const MEDIAN_MAG_G_FOV: crate::Column<MedianMagGFov> = crate::Column::new();
+
+/// Identifies the column [`MEDIAN_MAG_G_FOV`](const@MEDIAN_MAG_G_FOV).
+pub enum MedianMagGFov {}
+
+impl crate::ColumnSpec for MedianMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_mag_g_fov";
+}
 
 /// Median RP magnitude
 ///
 /// Unit: mag
-pub const MEDIAN_MAG_RP: crate::Column<Table, f32> = crate::Column::new("median_mag_rp");
+///
+/// Type: `f32`
+pub const MEDIAN_MAG_RP: crate::Column<MedianMagRp> = crate::Column::new();
+
+/// Identifies the column [`MEDIAN_MAG_RP`](const@MEDIAN_MAG_RP).
+pub enum MedianMagRp {}
+
+impl crate::ColumnSpec for MedianMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_mag_rp";
+}
 
 /// Minimum BP magnitude
 ///
 /// Unit: mag
-pub const MIN_MAG_BP: crate::Column<Table, f32> = crate::Column::new("min_mag_bp");
+///
+/// Type: `f32`
+pub const MIN_MAG_BP: crate::Column<MinMagBp> = crate::Column::new();
+
+/// Identifies the column [`MIN_MAG_BP`](const@MIN_MAG_BP).
+pub enum MinMagBp {}
+
+impl crate::ColumnSpec for MinMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "min_mag_bp";
+}
 
 /// Minimum G FoV magnitude
 ///
 /// Unit: mag
-pub const MIN_MAG_G_FOV: crate::Column<Table, f32> = crate::Column::new("min_mag_g_fov");
+///
+/// Type: `f32`
+pub const MIN_MAG_G_FOV: crate::Column<MinMagGFov> = crate::Column::new();
+
+/// Identifies the column [`MIN_MAG_G_FOV`](const@MIN_MAG_G_FOV).
+pub enum MinMagGFov {}
+
+impl crate::ColumnSpec for MinMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "min_mag_g_fov";
+}
 
 /// Minimum RP magnitude
 ///
 /// Unit: mag
-pub const MIN_MAG_RP: crate::Column<Table, f32> = crate::Column::new("min_mag_rp");
+///
+/// Type: `f32`
+pub const MIN_MAG_RP: crate::Column<MinMagRp> = crate::Column::new();
+
+/// Identifies the column [`MIN_MAG_RP`](const@MIN_MAG_RP).
+pub enum MinMagRp {}
+
+impl crate::ColumnSpec for MinMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "min_mag_rp";
+}
 
 /// Total number of BP observations selected for variability analysis
-pub const NUM_SELECTED_BP: crate::Column<Table, i16> = crate::Column::new("num_selected_bp");
+///
+/// Type: `i16`
+pub const NUM_SELECTED_BP: crate::Column<NumSelectedBp> = crate::Column::new();
+
+/// Identifies the column [`NUM_SELECTED_BP`](const@NUM_SELECTED_BP).
+pub enum NumSelectedBp {}
+
+impl crate::ColumnSpec for NumSelectedBp {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_selected_bp";
+}
 
 /// Total number of G FOV transits selected for variability analysis
-pub const NUM_SELECTED_G_FOV: crate::Column<Table, i16> = crate::Column::new("num_selected_g_fov");
+///
+/// Type: `i16`
+pub const NUM_SELECTED_G_FOV: crate::Column<NumSelectedGFov> = crate::Column::new();
+
+/// Identifies the column [`NUM_SELECTED_G_FOV`](const@NUM_SELECTED_G_FOV).
+pub enum NumSelectedGFov {}
+
+impl crate::ColumnSpec for NumSelectedGFov {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_selected_g_fov";
+}
 
 /// Total number of RP observations selected for variability analysis
-pub const NUM_SELECTED_RP: crate::Column<Table, i16> = crate::Column::new("num_selected_rp");
+///
+/// Type: `i16`
+pub const NUM_SELECTED_RP: crate::Column<NumSelectedRp> = crate::Column::new();
+
+/// Identifies the column [`NUM_SELECTED_RP`](const@NUM_SELECTED_RP).
+pub enum NumSelectedRp {}
+
+impl crate::ColumnSpec for NumSelectedRp {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_selected_rp";
+}
 
 /// Greatest absolute deviation from the BP median normalized by the error
-pub const OUTLIER_MEDIAN_BP: crate::Column<Table, f32> = crate::Column::new("outlier_median_bp");
+///
+/// Type: `f32`
+pub const OUTLIER_MEDIAN_BP: crate::Column<OutlierMedianBp> = crate::Column::new();
+
+/// Identifies the column [`OUTLIER_MEDIAN_BP`](const@OUTLIER_MEDIAN_BP).
+pub enum OutlierMedianBp {}
+
+impl crate::ColumnSpec for OutlierMedianBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "outlier_median_bp";
+}
 
 /// Greatest absolute deviation from the G FoV median normalized by the error
-pub const OUTLIER_MEDIAN_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("outlier_median_g_fov");
+///
+/// Type: `f32`
+pub const OUTLIER_MEDIAN_G_FOV: crate::Column<OutlierMedianGFov> = crate::Column::new();
+
+/// Identifies the column [`OUTLIER_MEDIAN_G_FOV`](const@OUTLIER_MEDIAN_G_FOV).
+pub enum OutlierMedianGFov {}
+
+impl crate::ColumnSpec for OutlierMedianGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "outlier_median_g_fov";
+}
 
 /// Greatest absolute deviation from the RP median normalized by the error
-pub const OUTLIER_MEDIAN_RP: crate::Column<Table, f32> = crate::Column::new("outlier_median_rp");
+///
+/// Type: `f32`
+pub const OUTLIER_MEDIAN_RP: crate::Column<OutlierMedianRp> = crate::Column::new();
+
+/// Identifies the column [`OUTLIER_MEDIAN_RP`](const@OUTLIER_MEDIAN_RP).
+pub enum OutlierMedianRp {}
+
+impl crate::ColumnSpec for OutlierMedianRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "outlier_median_rp";
+}
 
 /// Difference between the highest and lowest BP magnitudes
 ///
 /// Unit: mag
-pub const RANGE_MAG_BP: crate::Column<Table, f32> = crate::Column::new("range_mag_bp");
+///
+/// Type: `f32`
+pub const RANGE_MAG_BP: crate::Column<RangeMagBp> = crate::Column::new();
+
+/// Identifies the column [`RANGE_MAG_BP`](const@RANGE_MAG_BP).
+pub enum RangeMagBp {}
+
+impl crate::ColumnSpec for RangeMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "range_mag_bp";
+}
 
 /// Difference between the highest and lowest G FoV magnitudes
 ///
 /// Unit: mag
-pub const RANGE_MAG_G_FOV: crate::Column<Table, f32> = crate::Column::new("range_mag_g_fov");
+///
+/// Type: `f32`
+pub const RANGE_MAG_G_FOV: crate::Column<RangeMagGFov> = crate::Column::new();
+
+/// Identifies the column [`RANGE_MAG_G_FOV`](const@RANGE_MAG_G_FOV).
+pub enum RangeMagGFov {}
+
+impl crate::ColumnSpec for RangeMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "range_mag_g_fov";
+}
 
 /// Difference between the highest and lowest RP magnitudes
 ///
 /// Unit: mag
-pub const RANGE_MAG_RP: crate::Column<Table, f32> = crate::Column::new("range_mag_rp");
+///
+/// Type: `f32`
+pub const RANGE_MAG_RP: crate::Column<RangeMagRp> = crate::Column::new();
+
+/// Identifies the column [`RANGE_MAG_RP`](const@RANGE_MAG_RP).
+pub enum RangeMagRp {}
+
+impl crate::ColumnSpec for RangeMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "range_mag_rp";
+}
 
 /// Standardized unweighted BP magnitude skewness
-pub const SKEWNESS_MAG_BP: crate::Column<Table, f32> = crate::Column::new("skewness_mag_bp");
+///
+/// Type: `f32`
+pub const SKEWNESS_MAG_BP: crate::Column<SkewnessMagBp> = crate::Column::new();
+
+/// Identifies the column [`SKEWNESS_MAG_BP`](const@SKEWNESS_MAG_BP).
+pub enum SkewnessMagBp {}
+
+impl crate::ColumnSpec for SkewnessMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "skewness_mag_bp";
+}
 
 /// Standardized unweighted G FoV magnitude skewness
-pub const SKEWNESS_MAG_G_FOV: crate::Column<Table, f32> = crate::Column::new("skewness_mag_g_fov");
+///
+/// Type: `f32`
+pub const SKEWNESS_MAG_G_FOV: crate::Column<SkewnessMagGFov> = crate::Column::new();
+
+/// Identifies the column [`SKEWNESS_MAG_G_FOV`](const@SKEWNESS_MAG_G_FOV).
+pub enum SkewnessMagGFov {}
+
+impl crate::ColumnSpec for SkewnessMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "skewness_mag_g_fov";
+}
 
 /// Standardized unweighted RP magnitude skewness
-pub const SKEWNESS_MAG_RP: crate::Column<Table, f32> = crate::Column::new("skewness_mag_rp");
+///
+/// Type: `f32`
+pub const SKEWNESS_MAG_RP: crate::Column<SkewnessMagRp> = crate::Column::new();
+
+/// Identifies the column [`SKEWNESS_MAG_RP`](const@SKEWNESS_MAG_RP).
+pub enum SkewnessMagRp {}
+
+impl crate::ColumnSpec for SkewnessMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "skewness_mag_rp";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Square root of the unweighted BP magnitude variance
 ///
 /// Unit: mag
-pub const STD_DEV_MAG_BP: crate::Column<Table, f32> = crate::Column::new("std_dev_mag_bp");
+///
+/// Type: `f32`
+pub const STD_DEV_MAG_BP: crate::Column<StdDevMagBp> = crate::Column::new();
+
+/// Identifies the column [`STD_DEV_MAG_BP`](const@STD_DEV_MAG_BP).
+pub enum StdDevMagBp {}
+
+impl crate::ColumnSpec for StdDevMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "std_dev_mag_bp";
+}
 
 /// Square root of the unweighted G FoV magnitude variance
 ///
 /// Unit: mag
-pub const STD_DEV_MAG_G_FOV: crate::Column<Table, f32> = crate::Column::new("std_dev_mag_g_fov");
+///
+/// Type: `f32`
+pub const STD_DEV_MAG_G_FOV: crate::Column<StdDevMagGFov> = crate::Column::new();
+
+/// Identifies the column [`STD_DEV_MAG_G_FOV`](const@STD_DEV_MAG_G_FOV).
+pub enum StdDevMagGFov {}
+
+impl crate::ColumnSpec for StdDevMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "std_dev_mag_g_fov";
+}
 
 /// Square root of the unweighted RP magnitude variance
 ///
 /// Unit: mag
-pub const STD_DEV_MAG_RP: crate::Column<Table, f32> = crate::Column::new("std_dev_mag_rp");
+///
+/// Type: `f32`
+pub const STD_DEV_MAG_RP: crate::Column<StdDevMagRp> = crate::Column::new();
+
+/// Identifies the column [`STD_DEV_MAG_RP`](const@STD_DEV_MAG_RP).
+pub enum StdDevMagRp {}
+
+impl crate::ColumnSpec for StdDevMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "std_dev_mag_rp";
+}
 
 /// Signal-to-Noise BP estimate
-pub const STD_DEV_OVER_RMS_ERR_MAG_BP: crate::Column<Table, f32> =
-    crate::Column::new("std_dev_over_rms_err_mag_bp");
+///
+/// Type: `f32`
+pub const STD_DEV_OVER_RMS_ERR_MAG_BP: crate::Column<StdDevOverRmsErrMagBp> = crate::Column::new();
+
+/// Identifies the column [`STD_DEV_OVER_RMS_ERR_MAG_BP`](const@STD_DEV_OVER_RMS_ERR_MAG_BP).
+pub enum StdDevOverRmsErrMagBp {}
+
+impl crate::ColumnSpec for StdDevOverRmsErrMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "std_dev_over_rms_err_mag_bp";
+}
 
 /// Signal-to-Noise G FoV estimate
-pub const STD_DEV_OVER_RMS_ERR_MAG_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("std_dev_over_rms_err_mag_g_fov");
+///
+/// Type: `f32`
+pub const STD_DEV_OVER_RMS_ERR_MAG_G_FOV: crate::Column<StdDevOverRmsErrMagGFov> =
+    crate::Column::new();
+
+/// Identifies the column [`STD_DEV_OVER_RMS_ERR_MAG_G_FOV`](const@STD_DEV_OVER_RMS_ERR_MAG_G_FOV).
+pub enum StdDevOverRmsErrMagGFov {}
+
+impl crate::ColumnSpec for StdDevOverRmsErrMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "std_dev_over_rms_err_mag_g_fov";
+}
 
 /// Signal-to-Noise RP estimate
-pub const STD_DEV_OVER_RMS_ERR_MAG_RP: crate::Column<Table, f32> =
-    crate::Column::new("std_dev_over_rms_err_mag_rp");
+///
+/// Type: `f32`
+pub const STD_DEV_OVER_RMS_ERR_MAG_RP: crate::Column<StdDevOverRmsErrMagRp> = crate::Column::new();
+
+/// Identifies the column [`STD_DEV_OVER_RMS_ERR_MAG_RP`](const@STD_DEV_OVER_RMS_ERR_MAG_RP).
+pub enum StdDevOverRmsErrMagRp {}
+
+impl crate::ColumnSpec for StdDevOverRmsErrMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "std_dev_over_rms_err_mag_rp";
+}
 
 /// Stetson BP variability index
-pub const STETSON_MAG_BP: crate::Column<Table, f32> = crate::Column::new("stetson_mag_bp");
+///
+/// Type: `f32`
+pub const STETSON_MAG_BP: crate::Column<StetsonMagBp> = crate::Column::new();
+
+/// Identifies the column [`STETSON_MAG_BP`](const@STETSON_MAG_BP).
+pub enum StetsonMagBp {}
+
+impl crate::ColumnSpec for StetsonMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "stetson_mag_bp";
+}
 
 /// Stetson G FoV variability index
-pub const STETSON_MAG_G_FOV: crate::Column<Table, f32> = crate::Column::new("stetson_mag_g_fov");
+///
+/// Type: `f32`
+pub const STETSON_MAG_G_FOV: crate::Column<StetsonMagGFov> = crate::Column::new();
+
+/// Identifies the column [`STETSON_MAG_G_FOV`](const@STETSON_MAG_G_FOV).
+pub enum StetsonMagGFov {}
+
+impl crate::ColumnSpec for StetsonMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "stetson_mag_g_fov";
+}
 
 /// Stetson RP variability index
-pub const STETSON_MAG_RP: crate::Column<Table, f32> = crate::Column::new("stetson_mag_rp");
+///
+/// Type: `f32`
+pub const STETSON_MAG_RP: crate::Column<StetsonMagRp> = crate::Column::new();
+
+/// Identifies the column [`STETSON_MAG_RP`](const@STETSON_MAG_RP).
+pub enum StetsonMagRp {}
+
+impl crate::ColumnSpec for StetsonMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "stetson_mag_rp";
+}
 
 /// Time duration of the BP time series
 ///
 /// Unit: d
-pub const TIME_DURATION_BP: crate::Column<Table, f32> = crate::Column::new("time_duration_bp");
+///
+/// Type: `f32`
+pub const TIME_DURATION_BP: crate::Column<TimeDurationBp> = crate::Column::new();
+
+/// Identifies the column [`TIME_DURATION_BP`](const@TIME_DURATION_BP).
+pub enum TimeDurationBp {}
+
+impl crate::ColumnSpec for TimeDurationBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "time_duration_bp";
+}
 
 /// Time duration of the time series for G FoV transits
 ///
 /// Unit: d
-pub const TIME_DURATION_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("time_duration_g_fov");
+///
+/// Type: `f32`
+pub const TIME_DURATION_G_FOV: crate::Column<TimeDurationGFov> = crate::Column::new();
+
+/// Identifies the column [`TIME_DURATION_G_FOV`](const@TIME_DURATION_G_FOV).
+pub enum TimeDurationGFov {}
+
+impl crate::ColumnSpec for TimeDurationGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "time_duration_g_fov";
+}
 
 /// Time duration of the RP time series
 ///
 /// Unit: d
-pub const TIME_DURATION_RP: crate::Column<Table, f32> = crate::Column::new("time_duration_rp");
+///
+/// Type: `f32`
+pub const TIME_DURATION_RP: crate::Column<TimeDurationRp> = crate::Column::new();
+
+/// Identifies the column [`TIME_DURATION_RP`](const@TIME_DURATION_RP).
+pub enum TimeDurationRp {}
+
+impl crate::ColumnSpec for TimeDurationRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "time_duration_rp";
+}
 
 /// Trimmed difference between the highest and lowest BP magnitudes
 ///
 /// Unit: mag
-pub const TRIMMED_RANGE_MAG_BP: crate::Column<Table, f32> =
-    crate::Column::new("trimmed_range_mag_bp");
+///
+/// Type: `f32`
+pub const TRIMMED_RANGE_MAG_BP: crate::Column<TrimmedRangeMagBp> = crate::Column::new();
+
+/// Identifies the column [`TRIMMED_RANGE_MAG_BP`](const@TRIMMED_RANGE_MAG_BP).
+pub enum TrimmedRangeMagBp {}
+
+impl crate::ColumnSpec for TrimmedRangeMagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "trimmed_range_mag_bp";
+}
 
 /// Trimmed difference between the highest and lowest G FoV magnitudes
 ///
 /// Unit: mag
-pub const TRIMMED_RANGE_MAG_G_FOV: crate::Column<Table, f32> =
-    crate::Column::new("trimmed_range_mag_g_fov");
+///
+/// Type: `f32`
+pub const TRIMMED_RANGE_MAG_G_FOV: crate::Column<TrimmedRangeMagGFov> = crate::Column::new();
+
+/// Identifies the column [`TRIMMED_RANGE_MAG_G_FOV`](const@TRIMMED_RANGE_MAG_G_FOV).
+pub enum TrimmedRangeMagGFov {}
+
+impl crate::ColumnSpec for TrimmedRangeMagGFov {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "trimmed_range_mag_g_fov";
+}
 
 /// Trimmed difference between the highest and lowest RP magnitudes
 ///
 /// Unit: mag
-pub const TRIMMED_RANGE_MAG_RP: crate::Column<Table, f32> =
-    crate::Column::new("trimmed_range_mag_rp");
+///
+/// Type: `f32`
+pub const TRIMMED_RANGE_MAG_RP: crate::Column<TrimmedRangeMagRp> = crate::Column::new();
+
+/// Identifies the column [`TRIMMED_RANGE_MAG_RP`](const@TRIMMED_RANGE_MAG_RP).
+pub enum TrimmedRangeMagRp {}
+
+impl crate::ColumnSpec for TrimmedRangeMagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "trimmed_range_mag_rp";
+}

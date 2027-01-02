@@ -17,338 +17,1075 @@ pub fn query() -> crate::Query<Table> {
 /// BP-band magnitude baseline (level 0)
 ///
 /// Unit: mag
-pub const PACZYNSKI0_BP0: crate::Column<Table, f32> = crate::Column::new("paczynski0_bp0");
+///
+/// Type: `f32`
+pub const PACZYNSKI0_BP0: crate::Column<Paczynski0Bp0> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI0_BP0`](const@PACZYNSKI0_BP0).
+pub enum Paczynski0Bp0 {}
+
+impl crate::ColumnSpec for Paczynski0Bp0 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski0_bp0";
+}
 
 /// Error of BP-band magnitude baseline (level 0)
 ///
 /// Unit: mag
-pub const PACZYNSKI0_BP0_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski0_bp0_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI0_BP0_ERROR: crate::Column<Paczynski0Bp0Error> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI0_BP0_ERROR`](const@PACZYNSKI0_BP0_ERROR).
+pub enum Paczynski0Bp0Error {}
+
+impl crate::ColumnSpec for Paczynski0Bp0Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski0_bp0_error";
+}
 
 /// Chi square of level 0 Paczynski fit
-pub const PACZYNSKI0_CHI2: crate::Column<Table, f32> = crate::Column::new("paczynski0_chi2");
+///
+/// Type: `f32`
+pub const PACZYNSKI0_CHI2: crate::Column<Paczynski0Chi2> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI0_CHI2`](const@PACZYNSKI0_CHI2).
+pub enum Paczynski0Chi2 {}
+
+impl crate::ColumnSpec for Paczynski0Chi2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski0_chi2";
+}
 
 /// Reduced chi square of level 0 Paczynski fit
-pub const PACZYNSKI0_CHI2_DOF: crate::Column<Table, f32> =
-    crate::Column::new("paczynski0_chi2_dof");
+///
+/// Type: `f32`
+pub const PACZYNSKI0_CHI2_DOF: crate::Column<Paczynski0Chi2Dof> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI0_CHI2_DOF`](const@PACZYNSKI0_CHI2_DOF).
+pub enum Paczynski0Chi2Dof {}
+
+impl crate::ColumnSpec for Paczynski0Chi2Dof {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski0_chi2_dof";
+}
 
 /// G-band magnitude baseline (level 0)
 ///
 /// Unit: mag
-pub const PACZYNSKI0_G0: crate::Column<Table, f32> = crate::Column::new("paczynski0_g0");
+///
+/// Type: `f32`
+pub const PACZYNSKI0_G0: crate::Column<Paczynski0G0> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI0_G0`](const@PACZYNSKI0_G0).
+pub enum Paczynski0G0 {}
+
+impl crate::ColumnSpec for Paczynski0G0 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski0_g0";
+}
 
 /// Error of G-band magnitude baseline (level 0)
 ///
 /// Unit: mag
-pub const PACZYNSKI0_G0_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski0_g0_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI0_G0_ERROR: crate::Column<Paczynski0G0Error> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI0_G0_ERROR`](const@PACZYNSKI0_G0_ERROR).
+pub enum Paczynski0G0Error {}
+
+impl crate::ColumnSpec for Paczynski0G0Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski0_g0_error";
+}
 
 /// RP-band magnitude baseline (level 0)
 ///
 /// Unit: mag
-pub const PACZYNSKI0_RP0: crate::Column<Table, f32> = crate::Column::new("paczynski0_rp0");
+///
+/// Type: `f32`
+pub const PACZYNSKI0_RP0: crate::Column<Paczynski0Rp0> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI0_RP0`](const@PACZYNSKI0_RP0).
+pub enum Paczynski0Rp0 {}
+
+impl crate::ColumnSpec for Paczynski0Rp0 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski0_rp0";
+}
 
 /// Error of RP-band magnitude baseline (level 0)
 ///
 /// Unit: mag
-pub const PACZYNSKI0_RP0_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski0_rp0_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI0_RP0_ERROR: crate::Column<Paczynski0Rp0Error> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI0_RP0_ERROR`](const@PACZYNSKI0_RP0_ERROR).
+pub enum Paczynski0Rp0Error {}
+
+impl crate::ColumnSpec for Paczynski0Rp0Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski0_rp0_error";
+}
 
 /// Event timescale (level 0)
 ///
 /// Unit: d
-pub const PACZYNSKI0_TE: crate::Column<Table, f32> = crate::Column::new("paczynski0_te");
+///
+/// Type: `f32`
+pub const PACZYNSKI0_TE: crate::Column<Paczynski0Te> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI0_TE`](const@PACZYNSKI0_TE).
+pub enum Paczynski0Te {}
+
+impl crate::ColumnSpec for Paczynski0Te {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski0_te";
+}
 
 /// Error of event timescale (level 0)
 ///
 /// Unit: d
-pub const PACZYNSKI0_TE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski0_te_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI0_TE_ERROR: crate::Column<Paczynski0TeError> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI0_TE_ERROR`](const@PACZYNSKI0_TE_ERROR).
+pub enum Paczynski0TeError {}
+
+impl crate::ColumnSpec for Paczynski0TeError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski0_te_error";
+}
 
 /// Time of maximum amplification (level 0)
 ///
 /// Unit: d
-pub const PACZYNSKI0_TMAX: crate::Column<Table, f64> = crate::Column::new("paczynski0_tmax");
+///
+/// Type: `f64`
+pub const PACZYNSKI0_TMAX: crate::Column<Paczynski0Tmax> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI0_TMAX`](const@PACZYNSKI0_TMAX).
+pub enum Paczynski0Tmax {}
+
+impl crate::ColumnSpec for Paczynski0Tmax {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "paczynski0_tmax";
+}
 
 /// Error of time of maximum amplification (level 0)
 ///
 /// Unit: d
-pub const PACZYNSKI0_TMAX_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("paczynski0_tmax_error");
+///
+/// Type: `f64`
+pub const PACZYNSKI0_TMAX_ERROR: crate::Column<Paczynski0TmaxError> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI0_TMAX_ERROR`](const@PACZYNSKI0_TMAX_ERROR).
+pub enum Paczynski0TmaxError {}
+
+impl crate::ColumnSpec for Paczynski0TmaxError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "paczynski0_tmax_error";
+}
 
 /// Impact parameter (level 0)
-pub const PACZYNSKI0_U0: crate::Column<Table, f64> = crate::Column::new("paczynski0_u0");
+///
+/// Type: `f64`
+pub const PACZYNSKI0_U0: crate::Column<Paczynski0U0> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI0_U0`](const@PACZYNSKI0_U0).
+pub enum Paczynski0U0 {}
+
+impl crate::ColumnSpec for Paczynski0U0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "paczynski0_u0";
+}
 
 /// Error of the impact parameter (level 0)
-pub const PACZYNSKI0_U0_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("paczynski0_u0_error");
+///
+/// Type: `f64`
+pub const PACZYNSKI0_U0_ERROR: crate::Column<Paczynski0U0Error> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI0_U0_ERROR`](const@PACZYNSKI0_U0_ERROR).
+pub enum Paczynski0U0Error {}
+
+impl crate::ColumnSpec for Paczynski0U0Error {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "paczynski0_u0_error";
+}
 
 /// BP-band magnitude baseline (level 1)
 ///
 /// Unit: mag
-pub const PACZYNSKI1_BP0: crate::Column<Table, f32> = crate::Column::new("paczynski1_bp0");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_BP0: crate::Column<Paczynski1Bp0> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_BP0`](const@PACZYNSKI1_BP0).
+pub enum Paczynski1Bp0 {}
+
+impl crate::ColumnSpec for Paczynski1Bp0 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_bp0";
+}
 
 /// Error of BP-band magnitude baseline (level 1)
 ///
 /// Unit: mag
-pub const PACZYNSKI1_BP0_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski1_bp0_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_BP0_ERROR: crate::Column<Paczynski1Bp0Error> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_BP0_ERROR`](const@PACZYNSKI1_BP0_ERROR).
+pub enum Paczynski1Bp0Error {}
+
+impl crate::ColumnSpec for Paczynski1Bp0Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_bp0_error";
+}
 
 /// Chi square of level 1 Paczynski fit
-pub const PACZYNSKI1_CHI2: crate::Column<Table, f32> = crate::Column::new("paczynski1_chi2");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_CHI2: crate::Column<Paczynski1Chi2> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_CHI2`](const@PACZYNSKI1_CHI2).
+pub enum Paczynski1Chi2 {}
+
+impl crate::ColumnSpec for Paczynski1Chi2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_chi2";
+}
 
 /// Reduced chi square of level 1 Paczynski fit
-pub const PACZYNSKI1_CHI2_DOF: crate::Column<Table, f32> =
-    crate::Column::new("paczynski1_chi2_dof");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_CHI2_DOF: crate::Column<Paczynski1Chi2Dof> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_CHI2_DOF`](const@PACZYNSKI1_CHI2_DOF).
+pub enum Paczynski1Chi2Dof {}
+
+impl crate::ColumnSpec for Paczynski1Chi2Dof {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_chi2_dof";
+}
 
 /// Blending factor in BP-band (level 1)
-pub const PACZYNSKI1_FS_BP: crate::Column<Table, f32> = crate::Column::new("paczynski1_fs_bp");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_FS_BP: crate::Column<Paczynski1FsBp> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_FS_BP`](const@PACZYNSKI1_FS_BP).
+pub enum Paczynski1FsBp {}
+
+impl crate::ColumnSpec for Paczynski1FsBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_fs_bp";
+}
 
 /// Error of blending factor in BP-band (level 1)
-pub const PACZYNSKI1_FS_BP_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski1_fs_bp_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_FS_BP_ERROR: crate::Column<Paczynski1FsBpError> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_FS_BP_ERROR`](const@PACZYNSKI1_FS_BP_ERROR).
+pub enum Paczynski1FsBpError {}
+
+impl crate::ColumnSpec for Paczynski1FsBpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_fs_bp_error";
+}
 
 /// Blending factor in G-band (level 1)
-pub const PACZYNSKI1_FS_G: crate::Column<Table, f32> = crate::Column::new("paczynski1_fs_g");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_FS_G: crate::Column<Paczynski1FsG> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_FS_G`](const@PACZYNSKI1_FS_G).
+pub enum Paczynski1FsG {}
+
+impl crate::ColumnSpec for Paczynski1FsG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_fs_g";
+}
 
 /// Error of blending factor in G-band (level 1)
-pub const PACZYNSKI1_FS_G_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski1_fs_g_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_FS_G_ERROR: crate::Column<Paczynski1FsGError> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_FS_G_ERROR`](const@PACZYNSKI1_FS_G_ERROR).
+pub enum Paczynski1FsGError {}
+
+impl crate::ColumnSpec for Paczynski1FsGError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_fs_g_error";
+}
 
 /// Blending factor in RP-band (level 1)
-pub const PACZYNSKI1_FS_RP: crate::Column<Table, f32> = crate::Column::new("paczynski1_fs_rp");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_FS_RP: crate::Column<Paczynski1FsRp> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_FS_RP`](const@PACZYNSKI1_FS_RP).
+pub enum Paczynski1FsRp {}
+
+impl crate::ColumnSpec for Paczynski1FsRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_fs_rp";
+}
 
 /// Error of blending factor in RP-band (level 1)
-pub const PACZYNSKI1_FS_RP_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski1_fs_rp_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_FS_RP_ERROR: crate::Column<Paczynski1FsRpError> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_FS_RP_ERROR`](const@PACZYNSKI1_FS_RP_ERROR).
+pub enum Paczynski1FsRpError {}
+
+impl crate::ColumnSpec for Paczynski1FsRpError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_fs_rp_error";
+}
 
 /// G-band magnitude baseline (level 1)
 ///
 /// Unit: mag
-pub const PACZYNSKI1_G0: crate::Column<Table, f32> = crate::Column::new("paczynski1_g0");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_G0: crate::Column<Paczynski1G0> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_G0`](const@PACZYNSKI1_G0).
+pub enum Paczynski1G0 {}
+
+impl crate::ColumnSpec for Paczynski1G0 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_g0";
+}
 
 /// Error of G-band magnitude baseline (level 1)
 ///
 /// Unit: mag
-pub const PACZYNSKI1_G0_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski1_g0_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_G0_ERROR: crate::Column<Paczynski1G0Error> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_G0_ERROR`](const@PACZYNSKI1_G0_ERROR).
+pub enum Paczynski1G0Error {}
+
+impl crate::ColumnSpec for Paczynski1G0Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_g0_error";
+}
 
 /// RP-band magnitude baseline (level 1)
 ///
 /// Unit: mag
-pub const PACZYNSKI1_RP0: crate::Column<Table, f32> = crate::Column::new("paczynski1_rp0");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_RP0: crate::Column<Paczynski1Rp0> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_RP0`](const@PACZYNSKI1_RP0).
+pub enum Paczynski1Rp0 {}
+
+impl crate::ColumnSpec for Paczynski1Rp0 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_rp0";
+}
 
 /// Error of RP-band magnitude baseline (level 1)
 ///
 /// Unit: mag
-pub const PACZYNSKI1_RP0_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski1_rp0_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_RP0_ERROR: crate::Column<Paczynski1Rp0Error> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_RP0_ERROR`](const@PACZYNSKI1_RP0_ERROR).
+pub enum Paczynski1Rp0Error {}
+
+impl crate::ColumnSpec for Paczynski1Rp0Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_rp0_error";
+}
 
 /// Event timescale (level 1)
 ///
 /// Unit: d
-pub const PACZYNSKI1_TE: crate::Column<Table, f32> = crate::Column::new("paczynski1_te");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_TE: crate::Column<Paczynski1Te> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_TE`](const@PACZYNSKI1_TE).
+pub enum Paczynski1Te {}
+
+impl crate::ColumnSpec for Paczynski1Te {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_te";
+}
 
 /// Error of event timescale (level 1)
 ///
 /// Unit: d
-pub const PACZYNSKI1_TE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski1_te_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI1_TE_ERROR: crate::Column<Paczynski1TeError> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_TE_ERROR`](const@PACZYNSKI1_TE_ERROR).
+pub enum Paczynski1TeError {}
+
+impl crate::ColumnSpec for Paczynski1TeError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski1_te_error";
+}
 
 /// Time of maximum amplification (level 1)
 ///
 /// Unit: d
-pub const PACZYNSKI1_TMAX: crate::Column<Table, f64> = crate::Column::new("paczynski1_tmax");
+///
+/// Type: `f64`
+pub const PACZYNSKI1_TMAX: crate::Column<Paczynski1Tmax> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_TMAX`](const@PACZYNSKI1_TMAX).
+pub enum Paczynski1Tmax {}
+
+impl crate::ColumnSpec for Paczynski1Tmax {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "paczynski1_tmax";
+}
 
 /// Error of time of maximum amplification (level 1)
 ///
 /// Unit: d
-pub const PACZYNSKI1_TMAX_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("paczynski1_tmax_error");
+///
+/// Type: `f64`
+pub const PACZYNSKI1_TMAX_ERROR: crate::Column<Paczynski1TmaxError> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_TMAX_ERROR`](const@PACZYNSKI1_TMAX_ERROR).
+pub enum Paczynski1TmaxError {}
+
+impl crate::ColumnSpec for Paczynski1TmaxError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "paczynski1_tmax_error";
+}
 
 /// Impact parameter (level 1)
-pub const PACZYNSKI1_U0: crate::Column<Table, f64> = crate::Column::new("paczynski1_u0");
+///
+/// Type: `f64`
+pub const PACZYNSKI1_U0: crate::Column<Paczynski1U0> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_U0`](const@PACZYNSKI1_U0).
+pub enum Paczynski1U0 {}
+
+impl crate::ColumnSpec for Paczynski1U0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "paczynski1_u0";
+}
 
 /// Error of the impact parameter (level 1)
-pub const PACZYNSKI1_U0_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("paczynski1_u0_error");
+///
+/// Type: `f64`
+pub const PACZYNSKI1_U0_ERROR: crate::Column<Paczynski1U0Error> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI1_U0_ERROR`](const@PACZYNSKI1_U0_ERROR).
+pub enum Paczynski1U0Error {}
+
+impl crate::ColumnSpec for Paczynski1U0Error {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "paczynski1_u0_error";
+}
 
 /// BP-band magnitude baseline (level 2)
 ///
 /// Unit: mag
-pub const PACZYNSKI2_BP0: crate::Column<Table, f32> = crate::Column::new("paczynski2_bp0");
+///
+/// Type: `f32`
+pub const PACZYNSKI2_BP0: crate::Column<Paczynski2Bp0> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_BP0`](const@PACZYNSKI2_BP0).
+pub enum Paczynski2Bp0 {}
+
+impl crate::ColumnSpec for Paczynski2Bp0 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski2_bp0";
+}
 
 /// Error of BP-band magnitude baseline (level 2)
 ///
 /// Unit: mag
-pub const PACZYNSKI2_BP0_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski2_bp0_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI2_BP0_ERROR: crate::Column<Paczynski2Bp0Error> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_BP0_ERROR`](const@PACZYNSKI2_BP0_ERROR).
+pub enum Paczynski2Bp0Error {}
+
+impl crate::ColumnSpec for Paczynski2Bp0Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski2_bp0_error";
+}
 
 /// Chi square of level 2 Paczynski fit
-pub const PACZYNSKI2_CHI2: crate::Column<Table, f32> = crate::Column::new("paczynski2_chi2");
+///
+/// Type: `f32`
+pub const PACZYNSKI2_CHI2: crate::Column<Paczynski2Chi2> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_CHI2`](const@PACZYNSKI2_CHI2).
+pub enum Paczynski2Chi2 {}
+
+impl crate::ColumnSpec for Paczynski2Chi2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski2_chi2";
+}
 
 /// Reduced chi square of level 2 Paczynski fit
-pub const PACZYNSKI2_CHI2_DOF: crate::Column<Table, f32> =
-    crate::Column::new("paczynski2_chi2_dof");
+///
+/// Type: `f32`
+pub const PACZYNSKI2_CHI2_DOF: crate::Column<Paczynski2Chi2Dof> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_CHI2_DOF`](const@PACZYNSKI2_CHI2_DOF).
+pub enum Paczynski2Chi2Dof {}
+
+impl crate::ColumnSpec for Paczynski2Chi2Dof {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski2_chi2_dof";
+}
 
 /// G-band magnitude baseline (level 2)
 ///
 /// Unit: mag
-pub const PACZYNSKI2_G0: crate::Column<Table, f32> = crate::Column::new("paczynski2_g0");
+///
+/// Type: `f32`
+pub const PACZYNSKI2_G0: crate::Column<Paczynski2G0> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_G0`](const@PACZYNSKI2_G0).
+pub enum Paczynski2G0 {}
+
+impl crate::ColumnSpec for Paczynski2G0 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski2_g0";
+}
 
 /// Error of G-band magnitude baseline (level 2)
 ///
 /// Unit: mag
-pub const PACZYNSKI2_G0_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski2_g0_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI2_G0_ERROR: crate::Column<Paczynski2G0Error> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_G0_ERROR`](const@PACZYNSKI2_G0_ERROR).
+pub enum Paczynski2G0Error {}
+
+impl crate::ColumnSpec for Paczynski2G0Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski2_g0_error";
+}
 
 /// East component of microlensing parallax (level 2)
-pub const PACZYNSKI2_PARALLAX_EAST: crate::Column<Table, f32> =
-    crate::Column::new("paczynski2_parallax_east");
+///
+/// Type: `f32`
+pub const PACZYNSKI2_PARALLAX_EAST: crate::Column<Paczynski2ParallaxEast> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_PARALLAX_EAST`](const@PACZYNSKI2_PARALLAX_EAST).
+pub enum Paczynski2ParallaxEast {}
+
+impl crate::ColumnSpec for Paczynski2ParallaxEast {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski2_parallax_east";
+}
 
 /// Error of East component of microlensing parallax (level 2)
-pub const PACZYNSKI2_PARALLAX_EAST_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski2_parallax_east_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI2_PARALLAX_EAST_ERROR: crate::Column<Paczynski2ParallaxEastError> =
+    crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_PARALLAX_EAST_ERROR`](const@PACZYNSKI2_PARALLAX_EAST_ERROR).
+pub enum Paczynski2ParallaxEastError {}
+
+impl crate::ColumnSpec for Paczynski2ParallaxEastError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski2_parallax_east_error";
+}
 
 /// North component of microlensing parallax (level 2)
-pub const PACZYNSKI2_PARALLAX_NORTH: crate::Column<Table, f32> =
-    crate::Column::new("paczynski2_parallax_north");
+///
+/// Type: `f32`
+pub const PACZYNSKI2_PARALLAX_NORTH: crate::Column<Paczynski2ParallaxNorth> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_PARALLAX_NORTH`](const@PACZYNSKI2_PARALLAX_NORTH).
+pub enum Paczynski2ParallaxNorth {}
+
+impl crate::ColumnSpec for Paczynski2ParallaxNorth {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski2_parallax_north";
+}
 
 /// Error of North component of microlensing parallax (level 2)
-pub const PACZYNSKI2_PARALLAX_NORTH_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski2_parallax_north_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI2_PARALLAX_NORTH_ERROR: crate::Column<Paczynski2ParallaxNorthError> =
+    crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_PARALLAX_NORTH_ERROR`](const@PACZYNSKI2_PARALLAX_NORTH_ERROR).
+pub enum Paczynski2ParallaxNorthError {}
+
+impl crate::ColumnSpec for Paczynski2ParallaxNorthError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski2_parallax_north_error";
+}
 
 /// RP-band magnitude baseline (level 2)
 ///
 /// Unit: mag
-pub const PACZYNSKI2_RP0: crate::Column<Table, f32> = crate::Column::new("paczynski2_rp0");
+///
+/// Type: `f32`
+pub const PACZYNSKI2_RP0: crate::Column<Paczynski2Rp0> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_RP0`](const@PACZYNSKI2_RP0).
+pub enum Paczynski2Rp0 {}
+
+impl crate::ColumnSpec for Paczynski2Rp0 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski2_rp0";
+}
 
 /// Error of RP-band magnitude baseline (level 2)
 ///
 /// Unit: mag
-pub const PACZYNSKI2_RP0_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski2_rp0_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI2_RP0_ERROR: crate::Column<Paczynski2Rp0Error> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_RP0_ERROR`](const@PACZYNSKI2_RP0_ERROR).
+pub enum Paczynski2Rp0Error {}
+
+impl crate::ColumnSpec for Paczynski2Rp0Error {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski2_rp0_error";
+}
 
 /// Moment of time for which the geocentric parallax model was calculated
 ///
 /// Unit: d
-pub const PACZYNSKI2_T0_PARALLAX: crate::Column<Table, f64> =
-    crate::Column::new("paczynski2_t0_parallax");
+///
+/// Type: `f64`
+pub const PACZYNSKI2_T0_PARALLAX: crate::Column<Paczynski2T0Parallax> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_T0_PARALLAX`](const@PACZYNSKI2_T0_PARALLAX).
+pub enum Paczynski2T0Parallax {}
+
+impl crate::ColumnSpec for Paczynski2T0Parallax {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "paczynski2_t0_parallax";
+}
 
 /// Event timescale (level 2)
 ///
 /// Unit: d
-pub const PACZYNSKI2_TE: crate::Column<Table, f32> = crate::Column::new("paczynski2_te");
+///
+/// Type: `f32`
+pub const PACZYNSKI2_TE: crate::Column<Paczynski2Te> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_TE`](const@PACZYNSKI2_TE).
+pub enum Paczynski2Te {}
+
+impl crate::ColumnSpec for Paczynski2Te {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski2_te";
+}
 
 /// Error of event timescale (level 2)
 ///
 /// Unit: d
-pub const PACZYNSKI2_TE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski2_te_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI2_TE_ERROR: crate::Column<Paczynski2TeError> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_TE_ERROR`](const@PACZYNSKI2_TE_ERROR).
+pub enum Paczynski2TeError {}
+
+impl crate::ColumnSpec for Paczynski2TeError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski2_te_error";
+}
 
 /// Time of maximum amplification (level 2)
 ///
 /// Unit: d
-pub const PACZYNSKI2_TMAX: crate::Column<Table, f64> = crate::Column::new("paczynski2_tmax");
+///
+/// Type: `f64`
+pub const PACZYNSKI2_TMAX: crate::Column<Paczynski2Tmax> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_TMAX`](const@PACZYNSKI2_TMAX).
+pub enum Paczynski2Tmax {}
+
+impl crate::ColumnSpec for Paczynski2Tmax {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "paczynski2_tmax";
+}
 
 /// Error of time of maximum amplification (level 2)
 ///
 /// Unit: d
-pub const PACZYNSKI2_TMAX_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("paczynski2_tmax_error");
+///
+/// Type: `f64`
+pub const PACZYNSKI2_TMAX_ERROR: crate::Column<Paczynski2TmaxError> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_TMAX_ERROR`](const@PACZYNSKI2_TMAX_ERROR).
+pub enum Paczynski2TmaxError {}
+
+impl crate::ColumnSpec for Paczynski2TmaxError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "paczynski2_tmax_error";
+}
 
 /// Impact parameter (level 2)
-pub const PACZYNSKI2_U0: crate::Column<Table, f64> = crate::Column::new("paczynski2_u0");
+///
+/// Type: `f64`
+pub const PACZYNSKI2_U0: crate::Column<Paczynski2U0> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_U0`](const@PACZYNSKI2_U0).
+pub enum Paczynski2U0 {}
+
+impl crate::ColumnSpec for Paczynski2U0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "paczynski2_u0";
+}
 
 /// Error of the impact parameter (level 2)
-pub const PACZYNSKI2_U0_ERROR: crate::Column<Table, f64> =
-    crate::Column::new("paczynski2_u0_error");
+///
+/// Type: `f64`
+pub const PACZYNSKI2_U0_ERROR: crate::Column<Paczynski2U0Error> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI2_U0_ERROR`](const@PACZYNSKI2_U0_ERROR).
+pub enum Paczynski2U0Error {}
+
+impl crate::ColumnSpec for Paczynski2U0Error {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "paczynski2_u0_error";
+}
 
 /// Chi square of level 3 Paczynski linear fit to astrometric data
-pub const PACZYNSKI3_CHI2: crate::Column<Table, f32> = crate::Column::new("paczynski3_chi2");
+///
+/// Type: `f32`
+pub const PACZYNSKI3_CHI2: crate::Column<Paczynski3Chi2> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_CHI2`](const@PACZYNSKI3_CHI2).
+pub enum Paczynski3Chi2 {}
+
+impl crate::ColumnSpec for Paczynski3Chi2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski3_chi2";
+}
 
 /// Reduced chi square of level 3 Paczynski linear fit to astrometric data
-pub const PACZYNSKI3_CHI2_DOF: crate::Column<Table, f32> =
-    crate::Column::new("paczynski3_chi2_dof");
+///
+/// Type: `f32`
+pub const PACZYNSKI3_CHI2_DOF: crate::Column<Paczynski3Chi2Dof> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_CHI2_DOF`](const@PACZYNSKI3_CHI2_DOF).
+pub enum Paczynski3Chi2Dof {}
+
+impl crate::ColumnSpec for Paczynski3Chi2Dof {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski3_chi2_dof";
+}
 
 /// Source position offset in Dec from astrometric linear model
 ///
 /// Unit: mas
-pub const PACZYNSKI3_DELTA_DEC_SOURCE: crate::Column<Table, f32> =
-    crate::Column::new("paczynski3_delta_dec_source");
+///
+/// Type: `f32`
+pub const PACZYNSKI3_DELTA_DEC_SOURCE: crate::Column<Paczynski3DeltaDecSource> =
+    crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_DELTA_DEC_SOURCE`](const@PACZYNSKI3_DELTA_DEC_SOURCE).
+pub enum Paczynski3DeltaDecSource {}
+
+impl crate::ColumnSpec for Paczynski3DeltaDecSource {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski3_delta_dec_source";
+}
 
 /// Error of source position offset in Dec from astrometric linear model
 ///
 /// Unit: mas
-pub const PACZYNSKI3_DELTA_DEC_SOURCE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski3_delta_dec_source_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI3_DELTA_DEC_SOURCE_ERROR: crate::Column<Paczynski3DeltaDecSourceError> =
+    crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_DELTA_DEC_SOURCE_ERROR`](const@PACZYNSKI3_DELTA_DEC_SOURCE_ERROR).
+pub enum Paczynski3DeltaDecSourceError {}
+
+impl crate::ColumnSpec for Paczynski3DeltaDecSourceError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski3_delta_dec_source_error";
+}
 
 /// Source position offset in RA from astrometric linear model
 ///
 /// Unit: mas
-pub const PACZYNSKI3_DELTA_RA_SOURCE: crate::Column<Table, f32> =
-    crate::Column::new("paczynski3_delta_ra_source");
+///
+/// Type: `f32`
+pub const PACZYNSKI3_DELTA_RA_SOURCE: crate::Column<Paczynski3DeltaRaSource> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_DELTA_RA_SOURCE`](const@PACZYNSKI3_DELTA_RA_SOURCE).
+pub enum Paczynski3DeltaRaSource {}
+
+impl crate::ColumnSpec for Paczynski3DeltaRaSource {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski3_delta_ra_source";
+}
 
 /// Error of source position offset in RA from astrometric linear model
 ///
 /// Unit: mas
-pub const PACZYNSKI3_DELTA_RA_SOURCE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski3_delta_ra_source_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI3_DELTA_RA_SOURCE_ERROR: crate::Column<Paczynski3DeltaRaSourceError> =
+    crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_DELTA_RA_SOURCE_ERROR`](const@PACZYNSKI3_DELTA_RA_SOURCE_ERROR).
+pub enum Paczynski3DeltaRaSourceError {}
+
+impl crate::ColumnSpec for Paczynski3DeltaRaSourceError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski3_delta_ra_source_error";
+}
 
 /// Einstein radius from astrometric linear model
 ///
 /// Unit: mas
-pub const PACZYNSKI3_EINSTEIN_RADIUS: crate::Column<Table, f32> =
-    crate::Column::new("paczynski3_einstein_radius");
+///
+/// Type: `f32`
+pub const PACZYNSKI3_EINSTEIN_RADIUS: crate::Column<Paczynski3EinsteinRadius> =
+    crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_EINSTEIN_RADIUS`](const@PACZYNSKI3_EINSTEIN_RADIUS).
+pub enum Paczynski3EinsteinRadius {}
+
+impl crate::ColumnSpec for Paczynski3EinsteinRadius {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski3_einstein_radius";
+}
 
 /// Error of the Einstein radius from astrometric linear model
 ///
 /// Unit: mas
-pub const PACZYNSKI3_EINSTEIN_RADIUS_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski3_einstein_radius_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI3_EINSTEIN_RADIUS_ERROR: crate::Column<Paczynski3EinsteinRadiusError> =
+    crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_EINSTEIN_RADIUS_ERROR`](const@PACZYNSKI3_EINSTEIN_RADIUS_ERROR).
+pub enum Paczynski3EinsteinRadiusError {}
+
+impl crate::ColumnSpec for Paczynski3EinsteinRadiusError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski3_einstein_radius_error";
+}
 
 /// Flag indicating if the negative solution was used in astrometric linear model
-pub const PACZYNSKI3_FLAG_NEGATIVE: crate::Column<Table, bool> =
-    crate::Column::new("paczynski3_flag_negative");
+///
+/// Type: `bool`
+pub const PACZYNSKI3_FLAG_NEGATIVE: crate::Column<Paczynski3FlagNegative> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_FLAG_NEGATIVE`](const@PACZYNSKI3_FLAG_NEGATIVE).
+pub enum Paczynski3FlagNegative {}
+
+impl crate::ColumnSpec for Paczynski3FlagNegative {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "paczynski3_flag_negative";
+}
 
 /// Source proper motion in Dec from astrometric linear model
 ///
 /// Unit: mas.yr\*\*-1
-pub const PACZYNSKI3_PMDEC_SOURCE: crate::Column<Table, f32> =
-    crate::Column::new("paczynski3_pmdec_source");
+///
+/// Type: `f32`
+pub const PACZYNSKI3_PMDEC_SOURCE: crate::Column<Paczynski3PmdecSource> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_PMDEC_SOURCE`](const@PACZYNSKI3_PMDEC_SOURCE).
+pub enum Paczynski3PmdecSource {}
+
+impl crate::ColumnSpec for Paczynski3PmdecSource {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski3_pmdec_source";
+}
 
 /// Error of source proper motion in Dec from astrometric linear model
 ///
 /// Unit: mas.yr\*\*-1
-pub const PACZYNSKI3_PMDEC_SOURCE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski3_pmdec_source_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI3_PMDEC_SOURCE_ERROR: crate::Column<Paczynski3PmdecSourceError> =
+    crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_PMDEC_SOURCE_ERROR`](const@PACZYNSKI3_PMDEC_SOURCE_ERROR).
+pub enum Paczynski3PmdecSourceError {}
+
+impl crate::ColumnSpec for Paczynski3PmdecSourceError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski3_pmdec_source_error";
+}
 
 /// Source proper motion in RA from astrometric linear model
 ///
 /// Unit: mas.yr\*\*-1
-pub const PACZYNSKI3_PMRA_SOURCE: crate::Column<Table, f32> =
-    crate::Column::new("paczynski3_pmra_source");
+///
+/// Type: `f32`
+pub const PACZYNSKI3_PMRA_SOURCE: crate::Column<Paczynski3PmraSource> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_PMRA_SOURCE`](const@PACZYNSKI3_PMRA_SOURCE).
+pub enum Paczynski3PmraSource {}
+
+impl crate::ColumnSpec for Paczynski3PmraSource {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski3_pmra_source";
+}
 
 /// Error of source proper motion in RA from astrometric linear model
 ///
 /// Unit: mas.yr\*\*-1
-pub const PACZYNSKI3_PMRA_SOURCE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski3_pmra_source_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI3_PMRA_SOURCE_ERROR: crate::Column<Paczynski3PmraSourceError> =
+    crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_PMRA_SOURCE_ERROR`](const@PACZYNSKI3_PMRA_SOURCE_ERROR).
+pub enum Paczynski3PmraSourceError {}
+
+impl crate::ColumnSpec for Paczynski3PmraSourceError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski3_pmra_source_error";
+}
 
 /// Source parallax from astrometric linear model
 ///
 /// Unit: mas
-pub const PACZYNSKI3_VARPI_SOURCE: crate::Column<Table, f32> =
-    crate::Column::new("paczynski3_varpi_source");
+///
+/// Type: `f32`
+pub const PACZYNSKI3_VARPI_SOURCE: crate::Column<Paczynski3VarpiSource> = crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_VARPI_SOURCE`](const@PACZYNSKI3_VARPI_SOURCE).
+pub enum Paczynski3VarpiSource {}
+
+impl crate::ColumnSpec for Paczynski3VarpiSource {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski3_varpi_source";
+}
 
 /// Error of source parallax from astrometric linear model
 ///
 /// Unit: mas
-pub const PACZYNSKI3_VARPI_SOURCE_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("paczynski3_varpi_source_error");
+///
+/// Type: `f32`
+pub const PACZYNSKI3_VARPI_SOURCE_ERROR: crate::Column<Paczynski3VarpiSourceError> =
+    crate::Column::new();
+
+/// Identifies the column [`PACZYNSKI3_VARPI_SOURCE_ERROR`](const@PACZYNSKI3_VARPI_SOURCE_ERROR).
+pub enum Paczynski3VarpiSourceError {}
+
+impl crate::ColumnSpec for Paczynski3VarpiSourceError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "paczynski3_varpi_source_error";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

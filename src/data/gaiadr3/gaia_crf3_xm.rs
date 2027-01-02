@@ -17,112 +17,519 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// The flag describing if the Gaia-CRF3 source was found in the ALMA calibrator catalogue
-pub const ALMA19: crate::Column<Table, bool> = crate::Column::new("alma19");
+///
+/// Type: `bool`
+pub const ALMA19: crate::Column<Alma19> = crate::Column::new();
+
+/// Identifies the column [`ALMA19`](const@ALMA19).
+pub enum Alma19 {}
+
+impl crate::ColumnSpec for Alma19 {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "alma19";
+}
 
 /// The name for this source in the ALMA calibrator catalogue
-pub const ALMA19_NAME: crate::Column<Table, String> = crate::Column::new("alma19_name");
+///
+/// Type: `String`
+pub const ALMA19_NAME: crate::Column<Alma19Name> = crate::Column::new();
+
+/// Identifies the column [`ALMA19_NAME`](const@ALMA19_NAME).
+pub enum Alma19Name {}
+
+impl crate::ColumnSpec for Alma19Name {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "alma19_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in allWISE
-pub const AW15: crate::Column<Table, bool> = crate::Column::new("aw15");
+///
+/// Type: `bool`
+pub const AW15: crate::Column<Aw15> = crate::Column::new();
+
+/// Identifies the column [`AW15`](const@AW15).
+pub enum Aw15 {}
+
+impl crate::ColumnSpec for Aw15 {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "aw15";
+}
 
 /// The name for this source in allWISE
-pub const AW15_NAME: crate::Column<Table, String> = crate::Column::new("aw15_name");
+///
+/// Type: `String`
+pub const AW15_NAME: crate::Column<Aw15Name> = crate::Column::new();
+
+/// Identifies the column [`AW15_NAME`](const@AW15_NAME).
+pub enum Aw15Name {}
+
+impl crate::ColumnSpec for Aw15Name {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "aw15_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in the Gaia DR2 quasar and galaxy classification catalogue
-pub const B19: crate::Column<Table, bool> = crate::Column::new("b19");
+///
+/// Type: `bool`
+pub const B19: crate::Column<B19> = crate::Column::new();
+
+/// Identifies the column [`B19`](const@B19).
+pub enum B19 {}
+
+impl crate::ColumnSpec for B19 {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "b19";
+}
 
 /// The name for this source in the Gaia DR2 quasar and galaxy classification catalogue
-pub const B19_NAME: crate::Column<Table, String> = crate::Column::new("b19_name");
+///
+/// Type: `String`
+pub const B19_NAME: crate::Column<B19Name> = crate::Column::new();
+
+/// Identifies the column [`B19_NAME`](const@B19_NAME).
+pub enum B19Name {}
+
+impl crate::ColumnSpec for B19Name {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "b19_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in Roma-BZCAT, v5
-pub const BZCAT5: crate::Column<Table, bool> = crate::Column::new("bzcat5");
+///
+/// Type: `bool`
+pub const BZCAT5: crate::Column<Bzcat5> = crate::Column::new();
+
+/// Identifies the column [`BZCAT5`](const@BZCAT5).
+pub enum Bzcat5 {}
+
+impl crate::ColumnSpec for Bzcat5 {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "bzcat5";
+}
 
 /// The name for this source in Roma-BZCAT, v5
-pub const BZCAT5_NAME: crate::Column<Table, String> = crate::Column::new("bzcat5_name");
+///
+/// Type: `String`
+pub const BZCAT5_NAME: crate::Column<Bzcat5Name> = crate::Column::new();
+
+/// Identifies the column [`BZCAT5_NAME`](const@BZCAT5_NAME).
+pub enum Bzcat5Name {}
+
+impl crate::ColumnSpec for Bzcat5Name {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "bzcat5_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in the catalogue C75
-pub const C75: crate::Column<Table, bool> = crate::Column::new("c75");
+///
+/// Type: `bool`
+pub const C75: crate::Column<C75> = crate::Column::new();
+
+/// Identifies the column [`C75`](const@C75).
+pub enum C75 {}
+
+impl crate::ColumnSpec for C75 {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "c75";
+}
 
 /// The name for this source in C75
-pub const C75_NAME: crate::Column<Table, String> = crate::Column::new("c75_name");
+///
+/// Type: `String`
+pub const C75_NAME: crate::Column<C75Name> = crate::Column::new();
+
+/// Identifies the column [`C75_NAME`](const@C75_NAME).
+pub enum C75Name {}
+
+impl crate::ColumnSpec for C75Name {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "c75_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in 2QZ
-pub const CAT2QZ: crate::Column<Table, bool> = crate::Column::new("cat2qz");
+///
+/// Type: `bool`
+pub const CAT2QZ: crate::Column<Cat2qz> = crate::Column::new();
+
+/// Identifies the column [`CAT2QZ`](const@CAT2QZ).
+pub enum Cat2qz {}
+
+impl crate::ColumnSpec for Cat2qz {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "cat2qz";
+}
 
 /// The name for this source in 2QZ
-pub const CAT2QZ_NAME: crate::Column<Table, String> = crate::Column::new("cat2qz_name");
+///
+/// Type: `String`
+pub const CAT2QZ_NAME: crate::Column<Cat2qzName> = crate::Column::new();
+
+/// Identifies the column [`CAT2QZ_NAME`](const@CAT2QZ_NAME).
+pub enum Cat2qzName {}
+
+impl crate::ColumnSpec for Cat2qzName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "cat2qz_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in 2WHSPJ
-pub const CAT2WHSPJ: crate::Column<Table, bool> = crate::Column::new("cat2whspj");
+///
+/// Type: `bool`
+pub const CAT2WHSPJ: crate::Column<Cat2whspj> = crate::Column::new();
+
+/// Identifies the column [`CAT2WHSPJ`](const@CAT2WHSPJ).
+pub enum Cat2whspj {}
+
+impl crate::ColumnSpec for Cat2whspj {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "cat2whspj";
+}
 
 /// The name for this source in 2WHSPJ
-pub const CAT2WHSPJ_NAME: crate::Column<Table, String> = crate::Column::new("cat2whspj_name");
+///
+/// Type: `String`
+pub const CAT2WHSPJ_NAME: crate::Column<Cat2whspjName> = crate::Column::new();
+
+/// Identifies the column [`CAT2WHSPJ_NAME`](const@CAT2WHSPJ_NAME).
+pub enum Cat2whspjName {}
+
+impl crate::ColumnSpec for Cat2whspjName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "cat2whspj_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in the catalogue SDSS DR14Q
-pub const DR14Q: crate::Column<Table, bool> = crate::Column::new("dr14q");
+///
+/// Type: `bool`
+pub const DR14Q: crate::Column<Dr14q> = crate::Column::new();
+
+/// Identifies the column [`DR14Q`](const@DR14Q).
+pub enum Dr14q {}
+
+impl crate::ColumnSpec for Dr14q {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "dr14q";
+}
 
 /// The name for this source in SDSS DR14Q
-pub const DR14Q_NAME: crate::Column<Table, String> = crate::Column::new("dr14q_name");
+///
+/// Type: `String`
+pub const DR14Q_NAME: crate::Column<Dr14qName> = crate::Column::new();
+
+/// Identifies the column [`DR14Q_NAME`](const@DR14Q_NAME).
+pub enum Dr14qName {}
+
+impl crate::ColumnSpec for Dr14qName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "dr14q_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in Gaia-unWISE
-pub const GUW: crate::Column<Table, bool> = crate::Column::new("guw");
+///
+/// Type: `bool`
+pub const GUW: crate::Column<Guw> = crate::Column::new();
+
+/// Identifies the column [`GUW`](const@GUW).
+pub enum Guw {}
+
+impl crate::ColumnSpec for Guw {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "guw";
+}
 
 /// The name for this source in Gaia-unWISE
-pub const GUW_NAME: crate::Column<Table, String> = crate::Column::new("guw_name");
+///
+/// Type: `String`
+pub const GUW_NAME: crate::Column<GuwName> = crate::Column::new();
+
+/// Identifies the column [`GUW_NAME`](const@GUW_NAME).
+pub enum GuwName {}
+
+impl crate::ColumnSpec for GuwName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "guw_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in ICRF3 K
-pub const ICRF3K: crate::Column<Table, bool> = crate::Column::new("icrf3k");
+///
+/// Type: `bool`
+pub const ICRF3K: crate::Column<Icrf3k> = crate::Column::new();
+
+/// Identifies the column [`ICRF3K`](const@ICRF3K).
+pub enum Icrf3k {}
+
+impl crate::ColumnSpec for Icrf3k {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "icrf3k";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in ICRF3 S/X
-pub const ICRF3SX: crate::Column<Table, bool> = crate::Column::new("icrf3sx");
+///
+/// Type: `bool`
+pub const ICRF3SX: crate::Column<Icrf3sx> = crate::Column::new();
+
+/// Identifies the column [`ICRF3SX`](const@ICRF3SX).
+pub enum Icrf3sx {}
+
+impl crate::ColumnSpec for Icrf3sx {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "icrf3sx";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in ICRF3 X/Ka
-pub const ICRF3XKA: crate::Column<Table, bool> = crate::Column::new("icrf3xka");
+///
+/// Type: `bool`
+pub const ICRF3XKA: crate::Column<Icrf3xka> = crate::Column::new();
+
+/// Identifies the column [`ICRF3XKA`](const@ICRF3XKA).
+pub enum Icrf3xka {}
+
+impl crate::ColumnSpec for Icrf3xka {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "icrf3xka";
+}
 
 /// The ICRF name of the source
-pub const ICRF_NAME: crate::Column<Table, String> = crate::Column::new("icrf_name");
+///
+/// Type: `String`
+pub const ICRF_NAME: crate::Column<IcrfName> = crate::Column::new();
+
+/// Identifies the column [`ICRF_NAME`](const@ICRF_NAME).
+pub enum IcrfName {}
+
+impl crate::ColumnSpec for IcrfName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "icrf_name";
+}
 
 /// The IERS name of the source
-pub const IERS_NAME: crate::Column<Table, String> = crate::Column::new("iers_name");
+///
+/// Type: `String`
+pub const IERS_NAME: crate::Column<IersName> = crate::Column::new();
+
+/// Identifies the column [`IERS_NAME`](const@IERS_NAME).
+pub enum IersName {}
+
+impl crate::ColumnSpec for IersName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "iers_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in the LAMOST QSO catalogue
-pub const LAMOST5: crate::Column<Table, bool> = crate::Column::new("lamost5");
+///
+/// Type: `bool`
+pub const LAMOST5: crate::Column<Lamost5> = crate::Column::new();
+
+/// Identifies the column [`LAMOST5`](const@LAMOST5).
+pub enum Lamost5 {}
+
+impl crate::ColumnSpec for Lamost5 {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "lamost5";
+}
 
 /// The name for this source in the LAMOST QSO catalogue
-pub const LAMOST5_NAME: crate::Column<Table, String> = crate::Column::new("lamost5_name");
+///
+/// Type: `String`
+pub const LAMOST5_NAME: crate::Column<Lamost5Name> = crate::Column::new();
+
+/// Identifies the column [`LAMOST5_NAME`](const@LAMOST5_NAME).
+pub enum Lamost5Name {}
+
+impl crate::ColumnSpec for Lamost5Name {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "lamost5_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in LQAC-5
-pub const LQAC5: crate::Column<Table, bool> = crate::Column::new("lqac5");
+///
+/// Type: `bool`
+pub const LQAC5: crate::Column<Lqac5> = crate::Column::new();
+
+/// Identifies the column [`LQAC5`](const@LQAC5).
+pub enum Lqac5 {}
+
+impl crate::ColumnSpec for Lqac5 {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "lqac5";
+}
 
 /// The name for this source in LQAC-5
-pub const LQAC5_NAME: crate::Column<Table, String> = crate::Column::new("lqac5_name");
+///
+/// Type: `String`
+pub const LQAC5_NAME: crate::Column<Lqac5Name> = crate::Column::new();
+
+/// Identifies the column [`LQAC5_NAME`](const@LQAC5_NAME).
+pub enum Lqac5Name {}
+
+impl crate::ColumnSpec for Lqac5Name {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "lqac5_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in LQRF
-pub const LQRF: crate::Column<Table, bool> = crate::Column::new("lqrf");
+///
+/// Type: `bool`
+pub const LQRF: crate::Column<Lqrf> = crate::Column::new();
+
+/// Identifies the column [`LQRF`](const@LQRF).
+pub enum Lqrf {}
+
+impl crate::ColumnSpec for Lqrf {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "lqrf";
+}
 
 /// The name for this source in LQRF
-pub const LQRF_NAME: crate::Column<Table, String> = crate::Column::new("lqrf_name");
+///
+/// Type: `String`
+pub const LQRF_NAME: crate::Column<LqrfName> = crate::Column::new();
+
+/// Identifies the column [`LQRF_NAME`](const@LQRF_NAME).
+pub enum LqrfName {}
+
+impl crate::ColumnSpec for LqrfName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "lqrf_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in Milliquas v6.5
-pub const M65: crate::Column<Table, bool> = crate::Column::new("m65");
+///
+/// Type: `bool`
+pub const M65: crate::Column<M65> = crate::Column::new();
+
+/// Identifies the column [`M65`](const@M65).
+pub enum M65 {}
+
+impl crate::ColumnSpec for M65 {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "m65";
+}
 
 /// The name for this source in Milliquas v6.5
-pub const M65_NAME: crate::Column<Table, String> = crate::Column::new("m65_name");
+///
+/// Type: `String`
+pub const M65_NAME: crate::Column<M65Name> = crate::Column::new();
+
+/// Identifies the column [`M65_NAME`](const@M65_NAME).
+pub enum M65Name {}
+
+impl crate::ColumnSpec for M65Name {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "m65_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in OCARS
-pub const OCARS: crate::Column<Table, bool> = crate::Column::new("ocars");
+///
+/// Type: `bool`
+pub const OCARS: crate::Column<Ocars> = crate::Column::new();
+
+/// Identifies the column [`OCARS`](const@OCARS).
+pub enum Ocars {}
+
+impl crate::ColumnSpec for Ocars {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "ocars";
+}
 
 /// The name for this source in OCARS
-pub const OCARS_NAME: crate::Column<Table, String> = crate::Column::new("ocars_name");
+///
+/// Type: `String`
+pub const OCARS_NAME: crate::Column<OcarsName> = crate::Column::new();
+
+/// Identifies the column [`OCARS_NAME`](const@OCARS_NAME).
+pub enum OcarsName {}
+
+impl crate::ColumnSpec for OcarsName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "ocars_name";
+}
 
 /// The flag describing if the Gaia-CRF3 source was found in the catalogue R90
-pub const R90: crate::Column<Table, bool> = crate::Column::new("r90");
+///
+/// Type: `bool`
+pub const R90: crate::Column<R90> = crate::Column::new();
+
+/// Identifies the column [`R90`](const@R90).
+pub enum R90 {}
+
+impl crate::ColumnSpec for R90 {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "r90";
+}
 
 /// The name for this source in R90
-pub const R90_NAME: crate::Column<Table, String> = crate::Column::new("r90_name");
+///
+/// Type: `String`
+pub const R90_NAME: crate::Column<R90Name> = crate::Column::new();
+
+/// Identifies the column [`R90_NAME`](const@R90_NAME).
+pub enum R90Name {}
+
+impl crate::ColumnSpec for R90Name {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "r90_name";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Gaia source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

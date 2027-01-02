@@ -25,7 +25,18 @@ pub fn query() -> crate::Query<Table> {
 /// {\\cal A}=\\frac{N}{2(N-1)}\\frac{\\sum\_{i=1}^{N-1} (y\_{i+1}-y_i)^2}{\\sum\_{i=1}^N (y_i-\\bar{y})}
 ///
 /// where \\bar{y} is the unweighted mean.
-pub const ABBE: crate::Column<Table, f64> = crate::Column::new("abbe");
+///
+/// Type: `f64`
+pub const ABBE: crate::Column<Abbe> = crate::Column::new();
+
+/// Identifies the column [`ABBE`](const@ABBE).
+pub enum Abbe {}
+
+impl crate::ColumnSpec for Abbe {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "abbe";
+}
 
 /// Name: The Interquartile Range (IQR)
 ///
@@ -38,19 +49,52 @@ pub const ABBE: crate::Column<Table, f64> = crate::Column::new("abbe");
 /// Let y\_{i} be a time series of size N ordered such as y\_{(1)} \\le y\_{(2)} \\le \\cdots \\le y\_{(N)}. The m-th (per cent) percentile P_m is defined for 0\<m\\leq 100 as follows: P_m=\\left\\{ \\begin{array}{ll} y\_{(1)} & \\mbox{if } 0\< m\< p_1 \\\\ y\_{(i)}+\\frac{m-p_i}{p\_{i+1}-p_i}\\,\\left(y\_{(i+1)}-y\_{(i)}\\right)& \\mbox{if } p_i\\leq m \\leq p\_{i+1} \\\\ y\_{(N)} & \\mbox{if } p_N \< m \\leq 100 \\end{array} \\right. where p_i=100\\,i/(N+1).
 ///
 /// Unit: mag
-pub const IQR: crate::Column<Table, f64> = crate::Column::new("iqr");
+///
+/// Type: `f64`
+pub const IQR: crate::Column<Iqr> = crate::Column::new();
+
+/// Identifies the column [`IQR`](const@IQR).
+pub enum Iqr {}
+
+impl crate::ColumnSpec for Iqr {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "iqr";
+}
 
 /// Name: The standardised unbiased unweighted kurtosis.
 ///
 /// Input: Gaia time series, only including observations with rejectedByVariabilityProcessing=false, as found in table PhotVariableTimeSeriesGfov.
 ///
 /// Output: Let y\_{i} be a time series of size N. The sample-size unbiased unweighted kurtosis cumulant \\mathcal{K} is defined as: \\mathcal{K} =\\frac{N(N+1)}{(N-1)(N-2)(N-3)}\\sum\_{i=1}^{N} (y_i-\\overline{y})^4 -\\frac{3}{(N-2)(N-3)}\\,\\left\[\\sum\_{i=1}^{N} (y_i-\\overline{y})^2\\right\]^2. The standardized unbiased kurtosis K is defined as: K= \\frac{\\mathcal{K}}{\\hat{\\sigma}^{4}} where \\hat{\\sigma}^2 is the unbiased unweighted variance around the unweighted mean. While \\mathcal{K} is an unbiased estimate of the population value, K becomes unbiased in the limit of large N.
-pub const KURTOSIS: crate::Column<Table, f64> = crate::Column::new("kurtosis");
+///
+/// Type: `f64`
+pub const KURTOSIS: crate::Column<Kurtosis> = crate::Column::new();
+
+/// Identifies the column [`KURTOSIS`](const@KURTOSIS).
+pub enum Kurtosis {}
+
+impl crate::ColumnSpec for Kurtosis {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "kurtosis";
+}
 
 /// Maximum magnitude of the G-band time series, only including observations with rejectedByVariabilityProcessing=false, as found in table PhotVariableTimeSeriesGfov.
 ///
 /// Unit: mag
-pub const MAXIMUM: crate::Column<Table, f64> = crate::Column::new("maximum");
+///
+/// Type: `f64`
+pub const MAXIMUM: crate::Column<Maximum> = crate::Column::new();
+
+/// Identifies the column [`MAXIMUM`](const@MAXIMUM).
+pub enum Maximum {}
+
+impl crate::ColumnSpec for Maximum {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "maximum";
+}
 
 /// Name: The mean magnitude of the G-band time series
 ///
@@ -63,7 +107,18 @@ pub const MAXIMUM: crate::Column<Table, f64> = crate::Column::new("maximum");
 /// \\overline{y} = \\frac{1}{N}\\sum\_{i=1}^N\\ y\_{i}. {\\label{eq:1}}
 ///
 /// Unit: mag
-pub const MEAN: crate::Column<Table, f64> = crate::Column::new("mean");
+///
+/// Type: `f64`
+pub const MEAN: crate::Column<Mean> = crate::Column::new();
+
+/// Identifies the column [`MEAN`](const@MEAN).
+pub enum Mean {}
+
+impl crate::ColumnSpec for Mean {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mean";
+}
 
 /// Name: The mean observation time
 ///
@@ -76,7 +131,18 @@ pub const MEAN: crate::Column<Table, f64> = crate::Column::new("mean");
 /// \\overline{t} = \\frac{1}{N}\\sum\_{i=1}^N\\ t\_{i}. {\\label{eq:1}}
 ///
 /// Unit: d
-pub const MEAN_OBS_TIME: crate::Column<Table, f64> = crate::Column::new("mean_obs_time");
+///
+/// Type: `f64`
+pub const MEAN_OBS_TIME: crate::Column<MeanObsTime> = crate::Column::new();
+
+/// Identifies the column [`MEAN_OBS_TIME`](const@MEAN_OBS_TIME).
+pub enum MeanObsTime {}
+
+impl crate::ColumnSpec for MeanObsTime {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "mean_obs_time";
+}
 
 /// Name: Median magnitude of the G-band time series
 ///
@@ -89,7 +155,18 @@ pub const MEAN_OBS_TIME: crate::Column<Table, f64> = crate::Column::new("mean_ob
 /// Let y\_{i} be a time series of size N ordered such as y\_{(1)} \\le y\_{(2)} \\le \\cdots \\le y\_{(N)}. The m-th (per cent) percentile P_m is defined for 0\<m\\leq 100 as follows: P_m=\\left\\{ \\begin{array}{ll} y\_{(1)} & \\mbox{if } 0\< m\< p_1 \\\\ y\_{(i)}+\\frac{m-p_i}{p\_{i+1}-p_i}\\,\\left(y\_{(i+1)}-y\_{(i)}\\right)& \\mbox{if } p_i\\leq m \\leq p\_{i+1} \\\\ y\_{(N)} & \\mbox{if } p_N \< m \\leq 100 \\end{array} \\right. where p_i=100\\,i/(N+1).
 ///
 /// Unit: mag
-pub const MEDIAN: crate::Column<Table, f64> = crate::Column::new("median");
+///
+/// Type: `f64`
+pub const MEDIAN: crate::Column<Median> = crate::Column::new();
+
+/// Identifies the column [`MEDIAN`](const@MEDIAN).
+pub enum Median {}
+
+impl crate::ColumnSpec for Median {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "median";
+}
 
 /// Name: The Median Absolute Deviation (MAD)
 ///
@@ -102,17 +179,49 @@ pub const MEDIAN: crate::Column<Table, f64> = crate::Column::new("median");
 /// \\mbox{MAD}=1.4826 \~ \\mbox{median}\\{\|y_i-\\mbox{median}\\{y_j, \\forall j\\in(1,N)\\} \|, \\forall i\\in(1,N) \\}.
 ///
 /// Unit: mag
-pub const MEDIAN_ABSOLUTE_DEVIATION: crate::Column<Table, f64> =
-    crate::Column::new("median_absolute_deviation");
+///
+/// Type: `f64`
+pub const MEDIAN_ABSOLUTE_DEVIATION: crate::Column<MedianAbsoluteDeviation> = crate::Column::new();
+
+/// Identifies the column [`MEDIAN_ABSOLUTE_DEVIATION`](const@MEDIAN_ABSOLUTE_DEVIATION).
+pub enum MedianAbsoluteDeviation {}
+
+impl crate::ColumnSpec for MedianAbsoluteDeviation {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "median_absolute_deviation";
+}
 
 /// Minimum magnitude of the G-band time series, only including observations with rejectedByVariabilityProcessing=false, as found in table PhotVariableTimeSeriesGfov.
 ///
 /// Unit: mag
-pub const MINIMUM: crate::Column<Table, f64> = crate::Column::new("minimum");
+///
+/// Type: `f64`
+pub const MINIMUM: crate::Column<Minimum> = crate::Column::new();
+
+/// Identifies the column [`MINIMUM`](const@MINIMUM).
+pub enum Minimum {}
+
+impl crate::ColumnSpec for Minimum {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "minimum";
+}
 
 /// The number of processed observations for variability analyses of this source, only including observations with rejectedByVariabilityProcessing=false, as found in table PhotVariableTimeSeriesGfov.
-pub const NUM_OBSERVATIONS_PROCESSED: crate::Column<Table, i32> =
-    crate::Column::new("num_observations_processed");
+///
+/// Type: `i32`
+pub const NUM_OBSERVATIONS_PROCESSED: crate::Column<NumObservationsProcessed> =
+    crate::Column::new();
+
+/// Identifies the column [`NUM_OBSERVATIONS_PROCESSED`](const@NUM_OBSERVATIONS_PROCESSED).
+pub enum NumObservationsProcessed {}
+
+impl crate::ColumnSpec for NumObservationsProcessed {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "num_observations_processed";
+}
 
 /// Name: Magnitude range of the G-band time series
 ///
@@ -125,20 +234,64 @@ pub const NUM_OBSERVATIONS_PROCESSED: crate::Column<Table, i32> =
 /// R = y\_{\\rm max} - y\_{\\rm min\\label{eq:3}}
 ///
 /// Unit: mag
-pub const RANGE: crate::Column<Table, f64> = crate::Column::new("range");
+///
+/// Type: `f64`
+pub const RANGE: crate::Column<Range> = crate::Column::new();
+
+/// Identifies the column [`RANGE`](const@RANGE).
+pub enum Range {}
+
+impl crate::ColumnSpec for Range {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "range";
+}
 
 /// Name: The standardised unbiased unweighted skewness.
 ///
 /// Input: Gaia time series, only including observations with rejectedByVariabilityProcessing=false, as found in table PhotVariableTimeSeriesGfov.
 ///
 /// Output: Let y\_{i} be a time series of size N. The sample-size unbiased unweighted skewness moment \\mathcal{E} is defined as: \\mathcal{E}= \\frac{N}{(N-1)(N-2)}\\sum\_{i=1}^{N}(y_i-\\overline{y})^3. The standardized unbiased skewness E is defined as: E= \\frac{\\mathcal{E}}{\\hat{\\sigma}^{3}} where \\hat{\\sigma} is the square root of the unbiased unweighted variance around the unweighted mean. While \\mathcal{E} is an unbiased estimate of the population value, E becomes unbiased in the limit of large N.
-pub const SKEWNESS: crate::Column<Table, f64> = crate::Column::new("skewness");
+///
+/// Type: `f64`
+pub const SKEWNESS: crate::Column<Skewness> = crate::Column::new();
+
+/// Identifies the column [`SKEWNESS`](const@SKEWNESS).
+pub enum Skewness {}
+
+impl crate::ColumnSpec for Skewness {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "skewness";
+}
 
 /// All Gaia data processed by the Data Processing and Analysis Consortium comes tagged with a solution identifier. This is a numeric field attached to each table row that can be used to unequivocally identify the version of all the subsystems that where used in the generation of the data as well as the input data used. It is mainly for internal DPAC use but is included in the published data releases to enable end users to examine the provenance of processed data products. To decode a given solution ID visit
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// A unique single numerical identifier of the source obtained from GaiaSource (for a detailed description see GaiaSource.sourceId)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Name: The square root of the unbiased unweighted variance.
 ///
@@ -147,9 +300,31 @@ pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id")
 /// Output: Let y\_{i} be a time series of size N. The unweighted standard deviation \\hat{\\sigma} is defined as the square root of the sample-size unbiased unweighted variance: \\hat{\\sigma}=\\sqrt{\\frac{1}{N-1}\\sum\_{i=1}^{N} (y_i-\\overline{y})^2 }.
 ///
 /// Unit: mag
-pub const STD_DEV: crate::Column<Table, f64> = crate::Column::new("std_dev");
+///
+/// Type: `f64`
+pub const STD_DEV: crate::Column<StdDev> = crate::Column::new();
+
+/// Identifies the column [`STD_DEV`](const@STD_DEV).
+pub enum StdDev {}
+
+impl crate::ColumnSpec for StdDev {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "std_dev";
+}
 
 /// Duration of Gaia time series, only including observations with rejectedByVariabilityProcessing=false, as found in table PhotVariableTimeSeriesGfov.
 ///
 /// Unit: d
-pub const TIME_DURATION: crate::Column<Table, f64> = crate::Column::new("time_duration");
+///
+/// Type: `f64`
+pub const TIME_DURATION: crate::Column<TimeDuration> = crate::Column::new();
+
+/// Identifies the column [`TIME_DURATION`](const@TIME_DURATION).
+pub enum TimeDuration {}
+
+impl crate::ColumnSpec for TimeDuration {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "time_duration";
+}

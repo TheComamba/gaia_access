@@ -17,29 +17,106 @@ pub fn query() -> crate::Query<Table> {
 /// G-band flux for the field-of-view transit observation.
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const G_FLUX: crate::Column<Table, f64> = crate::Column::new("g_flux");
+///
+/// Type: `f64`
+pub const G_FLUX: crate::Column<GFlux> = crate::Column::new();
+
+/// Identifies the column [`G_FLUX`](const@G_FLUX).
+pub enum GFlux {}
+
+impl crate::ColumnSpec for GFlux {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_flux";
+}
 
 /// Estimated uncertainty of G-band flux for the field-of-view transit observation.
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const G_FLUX_ERROR: crate::Column<Table, f64> = crate::Column::new("g_flux_error");
+///
+/// Type: `f64`
+pub const G_FLUX_ERROR: crate::Column<GFluxError> = crate::Column::new();
+
+/// Identifies the column [`G_FLUX_ERROR`](const@G_FLUX_ERROR).
+pub enum GFluxError {}
+
+impl crate::ColumnSpec for GFluxError {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_flux_error";
+}
 
 /// G-band magnitude for the field-of-view transit observation, computed from the gFlux field using magnitude zero-point defined in ExtPhotZeroPoint.
 ///
 /// Unit: mag
-pub const G_MAGNITUDE: crate::Column<Table, f64> = crate::Column::new("g_magnitude");
+///
+/// Type: `f64`
+pub const G_MAGNITUDE: crate::Column<GMagnitude> = crate::Column::new();
+
+/// Identifies the column [`G_MAGNITUDE`](const@G_MAGNITUDE).
+pub enum GMagnitude {}
+
+impl crate::ColumnSpec for GMagnitude {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "g_magnitude";
+}
 
 /// Field-of-view transit averaged observation time in units of Barycentric JD (in TCB) in days -2455197.5, computed as follows. First the observation time is converted from On-board Mission Time (OBMT) into Julian date in TCB (Temps Coordonnée Barycentrique). Next a correction is applied for the light-travel time to the Solar system barycentre, resulting in Barycentric Julian Date (BJD). Finally, an offset of 2455197.5 days is applied (corresponding to a reference time T_0 at 2010-01-01T00:00:00) to have a conveniently small numerical value. Although the centroiding time accuracy of the individual CCD observations is (much) below 1 ms, this per-FoV observation time is averaged over typically 9 CCD observations taken in a time range of about 44 sec.
 ///
 /// Unit: d
-pub const OBSERVATION_TIME: crate::Column<Table, f64> = crate::Column::new("observation_time");
+///
+/// Type: `f64`
+pub const OBSERVATION_TIME: crate::Column<ObservationTime> = crate::Column::new();
+
+/// Identifies the column [`OBSERVATION_TIME`](const@OBSERVATION_TIME).
+pub enum ObservationTime {}
+
+impl crate::ColumnSpec for ObservationTime {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "observation_time";
+}
 
 /// Observations with this flag true have been excluded from the variability result in tables VariableSummary, Cepheid, Rrlyrae, and PhotVariableTimeSeriesGfovStatisticalParameters.
-pub const REJECTED_BY_VARIABILITY_PROCESSING: crate::Column<Table, bool> =
-    crate::Column::new("rejected_by_variability_processing");
+///
+/// Type: `bool`
+pub const REJECTED_BY_VARIABILITY_PROCESSING: crate::Column<RejectedByVariabilityProcessing> =
+    crate::Column::new();
+
+/// Identifies the column [`REJECTED_BY_VARIABILITY_PROCESSING`](const@REJECTED_BY_VARIABILITY_PROCESSING).
+pub enum RejectedByVariabilityProcessing {}
+
+impl crate::ColumnSpec for RejectedByVariabilityProcessing {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "rejected_by_variability_processing";
+}
 
 /// All Gaia data processed by the Data Processing and Analysis Consortium comes tagged with a solution identifier. This is a numeric field attached to each table row that can be used to unequivocally identify the version of all the subsystems that where used in the generation of the data as well as the input data used. It is mainly for internal DPAC use but is included in the published data releases to enable end users to examine the provenance of processed data products. To decode a given solution ID visit
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// A unique single numerical identifier of the source obtained from GaiaSource (for a detailed description see GaiaSource.sourceId)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

@@ -17,348 +17,1033 @@ pub fn query() -> crate::Query<Table> {
 /// Best rotation period
 ///
 /// Unit: d
-pub const BEST_ROTATION_PERIOD: crate::Column<Table, f64> =
-    crate::Column::new("best_rotation_period");
+///
+/// Type: `f64`
+pub const BEST_ROTATION_PERIOD: crate::Column<BestRotationPeriod> = crate::Column::new();
+
+/// Identifies the column [`BEST_ROTATION_PERIOD`](const@BEST_ROTATION_PERIOD).
+pub enum BestRotationPeriod {}
+
+impl crate::ColumnSpec for BestRotationPeriod {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "best_rotation_period";
+}
 
 /// Error on best rotation period
 ///
 /// Unit: d
-pub const BEST_ROTATION_PERIOD_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("best_rotation_period_error");
+///
+/// Type: `f32`
+pub const BEST_ROTATION_PERIOD_ERROR: crate::Column<BestRotationPeriodError> = crate::Column::new();
+
+/// Identifies the column [`BEST_ROTATION_PERIOD_ERROR`](const@BEST_ROTATION_PERIOD_ERROR).
+pub enum BestRotationPeriodError {}
+
+impl crate::ColumnSpec for BestRotationPeriodError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "best_rotation_period_error";
+}
 
 /// Unspotted BP mag
 ///
 /// Unit: mag
-pub const BP_UNSPOTTED: crate::Column<Table, f32> = crate::Column::new("bp_unspotted");
+///
+/// Type: `f32`
+pub const BP_UNSPOTTED: crate::Column<BpUnspotted> = crate::Column::new();
+
+/// Identifies the column [`BP_UNSPOTTED`](const@BP_UNSPOTTED).
+pub enum BpUnspotted {}
+
+impl crate::ColumnSpec for BpUnspotted {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_unspotted";
+}
 
 /// Unspotted BP mag uncertainty
 ///
 /// Unit: mag
-pub const BP_UNSPOTTED_ERROR: crate::Column<Table, f32> = crate::Column::new("bp_unspotted_error");
+///
+/// Type: `f32`
+pub const BP_UNSPOTTED_ERROR: crate::Column<BpUnspottedError> = crate::Column::new();
+
+/// Identifies the column [`BP_UNSPOTTED_ERROR`](const@BP_UNSPOTTED_ERROR).
+pub enum BpUnspottedError {}
+
+impl crate::ColumnSpec for BpUnspottedError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_unspotted_error";
+}
 
 /// Unspotted G mag
 ///
 /// Unit: mag
-pub const G_UNSPOTTED: crate::Column<Table, f32> = crate::Column::new("g_unspotted");
+///
+/// Type: `f32`
+pub const G_UNSPOTTED: crate::Column<GUnspotted> = crate::Column::new();
+
+/// Identifies the column [`G_UNSPOTTED`](const@G_UNSPOTTED).
+pub enum GUnspotted {}
+
+impl crate::ColumnSpec for GUnspotted {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_unspotted";
+}
 
 /// Unspotted G mag uncertainty
 ///
 /// Unit: mag
-pub const G_UNSPOTTED_ERROR: crate::Column<Table, f32> = crate::Column::new("g_unspotted_error");
+///
+/// Type: `f32`
+pub const G_UNSPOTTED_ERROR: crate::Column<GUnspottedError> = crate::Column::new();
+
+/// Identifies the column [`G_UNSPOTTED_ERROR`](const@G_UNSPOTTED_ERROR).
+pub enum GUnspottedError {}
+
+impl crate::ColumnSpec for GUnspottedError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_unspotted_error";
+}
 
 /// The maximum Activity Index in the G band
 ///
 /// Unit: mag
-pub const MAX_ACTIVITY_INDEX_G: crate::Column<Table, f32> =
-    crate::Column::new("max_activity_index_g");
+///
+/// Type: `f32`
+pub const MAX_ACTIVITY_INDEX_G: crate::Column<MaxActivityIndexG> = crate::Column::new();
+
+/// Identifies the column [`MAX_ACTIVITY_INDEX_G`](const@MAX_ACTIVITY_INDEX_G).
+pub enum MaxActivityIndexG {}
+
+impl crate::ColumnSpec for MaxActivityIndexG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "max_activity_index_g";
+}
 
 /// Error on maximum activity index in the G band
 ///
 /// Unit: mag
-pub const MAX_ACTIVITY_INDEX_G_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("max_activity_index_g_error");
+///
+/// Type: `f32`
+pub const MAX_ACTIVITY_INDEX_G_ERROR: crate::Column<MaxActivityIndexGError> = crate::Column::new();
+
+/// Identifies the column [`MAX_ACTIVITY_INDEX_G_ERROR`](const@MAX_ACTIVITY_INDEX_G_ERROR).
+pub enum MaxActivityIndexGError {}
+
+impl crate::ColumnSpec for MaxActivityIndexGError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "max_activity_index_g_error";
+}
 
 /// Number of outliers
-pub const NUM_OUTLIERS: crate::Column<Table, i16> = crate::Column::new("num_outliers");
+///
+/// Type: `i16`
+pub const NUM_OUTLIERS: crate::Column<NumOutliers> = crate::Column::new();
+
+/// Identifies the column [`NUM_OUTLIERS`](const@NUM_OUTLIERS).
+pub enum NumOutliers {}
+
+impl crate::ColumnSpec for NumOutliers {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_outliers";
+}
 
 /// Number of segments
-pub const NUM_SEGMENTS: crate::Column<Table, i16> = crate::Column::new("num_segments");
+///
+/// Type: `i16`
+pub const NUM_SEGMENTS: crate::Column<NumSegments> = crate::Column::new();
+
+/// Identifies the column [`NUM_SEGMENTS`](const@NUM_SEGMENTS).
+pub enum NumSegments {}
+
+impl crate::ColumnSpec for NumSegments {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_segments";
+}
 
 /// Times at which outliers occurs
 ///
 /// Unit: d
-pub const OUTLIERS_TIME: crate::Column<Table, Vec<f64>> = crate::Column::new("outliers_time");
+///
+/// Type: `Vec<f64>`
+pub const OUTLIERS_TIME: crate::Column<OutliersTime> = crate::Column::new();
+
+/// Identifies the column [`OUTLIERS_TIME`](const@OUTLIERS_TIME).
+pub enum OutliersTime {}
+
+impl crate::ColumnSpec for OutliersTime {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "outliers_time";
+}
 
 /// Unspotted RP mag
 ///
 /// Unit: mag
-pub const RP_UNSPOTTED: crate::Column<Table, f32> = crate::Column::new("rp_unspotted");
+///
+/// Type: `f32`
+pub const RP_UNSPOTTED: crate::Column<RpUnspotted> = crate::Column::new();
+
+/// Identifies the column [`RP_UNSPOTTED`](const@RP_UNSPOTTED).
+pub enum RpUnspotted {}
+
+impl crate::ColumnSpec for RpUnspotted {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_unspotted";
+}
 
 /// Unspotted RP mag uncertainty
 ///
 /// Unit: mag
-pub const RP_UNSPOTTED_ERROR: crate::Column<Table, f32> = crate::Column::new("rp_unspotted_error");
+///
+/// Type: `f32`
+pub const RP_UNSPOTTED_ERROR: crate::Column<RpUnspottedError> = crate::Column::new();
+
+/// Identifies the column [`RP_UNSPOTTED_ERROR`](const@RP_UNSPOTTED_ERROR).
+pub enum RpUnspottedError {}
+
+impl crate::ColumnSpec for RpUnspottedError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_unspotted_error";
+}
 
 /// Constant term (A0) of linear fit in segment in the BP band
 ///
 /// Unit: mag
-pub const SEGMENTS_BP_A0_TERM: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_a0_term");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_A0_TERM: crate::Column<SegmentsBpA0Term> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_A0_TERM`](const@SEGMENTS_BP_A0_TERM).
+pub enum SegmentsBpA0Term {}
+
+impl crate::ColumnSpec for SegmentsBpA0Term {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_a0_term";
+}
 
 /// Errors on constant terms in the BP band
 ///
 /// Unit: mag
-pub const SEGMENTS_BP_A0_TERM_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_a0_term_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_A0_TERM_ERROR: crate::Column<SegmentsBpA0TermError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_A0_TERM_ERROR`](const@SEGMENTS_BP_A0_TERM_ERROR).
+pub enum SegmentsBpA0TermError {}
+
+impl crate::ColumnSpec for SegmentsBpA0TermError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_a0_term_error";
+}
 
 /// Activity Index in segment (computed in BP band)
 ///
 /// Unit: mag
-pub const SEGMENTS_BP_ACTIVITY_INDEX: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_activity_index");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_ACTIVITY_INDEX: crate::Column<SegmentsBpActivityIndex> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_ACTIVITY_INDEX`](const@SEGMENTS_BP_ACTIVITY_INDEX).
+pub enum SegmentsBpActivityIndex {}
+
+impl crate::ColumnSpec for SegmentsBpActivityIndex {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_activity_index";
+}
 
 /// error on Activity index in segment (computed in BP band)
 ///
 /// Unit: mag
-pub const SEGMENTS_BP_ACTIVITY_INDEX_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_activity_index_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_ACTIVITY_INDEX_ERROR: crate::Column<SegmentsBpActivityIndexError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_ACTIVITY_INDEX_ERROR`](const@SEGMENTS_BP_ACTIVITY_INDEX_ERROR).
+pub enum SegmentsBpActivityIndexError {}
+
+impl crate::ColumnSpec for SegmentsBpActivityIndexError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_activity_index_error";
+}
 
 /// Array of chisquares for linear models (BP band)
-pub const SEGMENTS_BP_CHI_SQUARE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_chi_square");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_CHI_SQUARE: crate::Column<SegmentsBpChiSquare> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_CHI_SQUARE`](const@SEGMENTS_BP_CHI_SQUARE).
+pub enum SegmentsBpChiSquare {}
+
+impl crate::ColumnSpec for SegmentsBpChiSquare {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_chi_square";
+}
 
 /// Coefficient of cosine term of linear fit in segment in the BP band
 ///
 /// Unit: mag
-pub const SEGMENTS_BP_COS_TERM: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_cos_term");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_COS_TERM: crate::Column<SegmentsBpCosTerm> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_COS_TERM`](const@SEGMENTS_BP_COS_TERM).
+pub enum SegmentsBpCosTerm {}
+
+impl crate::ColumnSpec for SegmentsBpCosTerm {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_cos_term";
+}
 
 /// Errors on cosine terms in the BP band
 ///
 /// Unit: mag
-pub const SEGMENTS_BP_COS_TERM_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_cos_term_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_COS_TERM_ERROR: crate::Column<SegmentsBpCosTermError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_COS_TERM_ERROR`](const@SEGMENTS_BP_COS_TERM_ERROR).
+pub enum SegmentsBpCosTermError {}
+
+impl crate::ColumnSpec for SegmentsBpCosTermError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_cos_term_error";
+}
 
 /// Pearson coefficient between BP and RP in segment
-pub const SEGMENTS_BP_RP_CORR_COEFF: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_rp_corr_coeff");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_RP_CORR_COEFF: crate::Column<SegmentsBpRpCorrCoeff> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_RP_CORR_COEFF`](const@SEGMENTS_BP_RP_CORR_COEFF).
+pub enum SegmentsBpRpCorrCoeff {}
+
+impl crate::ColumnSpec for SegmentsBpRpCorrCoeff {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_rp_corr_coeff";
+}
 
 /// Significance associated with Pearson coefficient
-pub const SEGMENTS_BP_RP_CORR_SIGNIF: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_rp_corr_signif");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_RP_CORR_SIGNIF: crate::Column<SegmentsBpRpCorrSignif> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_RP_CORR_SIGNIF`](const@SEGMENTS_BP_RP_CORR_SIGNIF).
+pub enum SegmentsBpRpCorrSignif {}
+
+impl crate::ColumnSpec for SegmentsBpRpCorrSignif {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_rp_corr_signif";
+}
 
 /// Intercept of regression fit of RP vs BP magnitudes in the segment
 ///
 /// Unit: mag
-pub const SEGMENTS_BP_RP_INTERCEPT: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_rp_intercept");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_RP_INTERCEPT: crate::Column<SegmentsBpRpIntercept> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_RP_INTERCEPT`](const@SEGMENTS_BP_RP_INTERCEPT).
+pub enum SegmentsBpRpIntercept {}
+
+impl crate::ColumnSpec for SegmentsBpRpIntercept {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_rp_intercept";
+}
 
 /// Error on intercept of regression fit of RP vs BP magnitudes in the segment
 ///
 /// Unit: mag
-pub const SEGMENTS_BP_RP_INTERCEPT_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_rp_intercept_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_RP_INTERCEPT_ERROR: crate::Column<SegmentsBpRpInterceptError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_RP_INTERCEPT_ERROR`](const@SEGMENTS_BP_RP_INTERCEPT_ERROR).
+pub enum SegmentsBpRpInterceptError {}
+
+impl crate::ColumnSpec for SegmentsBpRpInterceptError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_rp_intercept_error";
+}
 
 /// Slope of regression fit of RP vs BP magnitudes in the segment
-pub const SEGMENTS_BP_RP_SLOPE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_rp_slope");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_RP_SLOPE: crate::Column<SegmentsBpRpSlope> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_RP_SLOPE`](const@SEGMENTS_BP_RP_SLOPE).
+pub enum SegmentsBpRpSlope {}
+
+impl crate::ColumnSpec for SegmentsBpRpSlope {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_rp_slope";
+}
 
 /// Error on slope of regression fit of RP vs BP magnitudes in the segment
-pub const SEGMENTS_BP_RP_SLOPE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_rp_slope_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_RP_SLOPE_ERROR: crate::Column<SegmentsBpRpSlopeError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_RP_SLOPE_ERROR`](const@SEGMENTS_BP_RP_SLOPE_ERROR).
+pub enum SegmentsBpRpSlopeError {}
+
+impl crate::ColumnSpec for SegmentsBpRpSlopeError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_rp_slope_error";
+}
 
 /// Coefficient of sine term of linear fit in segment in the BP band
 ///
 /// Unit: mag
-pub const SEGMENTS_BP_SIN_TERM: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_sin_term");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_SIN_TERM: crate::Column<SegmentsBpSinTerm> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_SIN_TERM`](const@SEGMENTS_BP_SIN_TERM).
+pub enum SegmentsBpSinTerm {}
+
+impl crate::ColumnSpec for SegmentsBpSinTerm {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_sin_term";
+}
 
 /// Errors on sine terms in the BP band
 ///
 /// Unit: mag
-pub const SEGMENTS_BP_SIN_TERM_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_sin_term_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_SIN_TERM_ERROR: crate::Column<SegmentsBpSinTermError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_SIN_TERM_ERROR`](const@SEGMENTS_BP_SIN_TERM_ERROR).
+pub enum SegmentsBpSinTermError {}
+
+impl crate::ColumnSpec for SegmentsBpSinTermError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_sin_term_error";
+}
 
 /// The unspotted BP mag in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_BP_UNSPOTTED: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_unspotted");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_UNSPOTTED: crate::Column<SegmentsBpUnspotted> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_UNSPOTTED`](const@SEGMENTS_BP_UNSPOTTED).
+pub enum SegmentsBpUnspotted {}
+
+impl crate::ColumnSpec for SegmentsBpUnspotted {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_unspotted";
+}
 
 /// The unspotted BP mag uncertainties in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_BP_UNSPOTTED_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_bp_unspotted_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_BP_UNSPOTTED_ERROR: crate::Column<SegmentsBpUnspottedError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_BP_UNSPOTTED_ERROR`](const@SEGMENTS_BP_UNSPOTTED_ERROR).
+pub enum SegmentsBpUnspottedError {}
+
+impl crate::ColumnSpec for SegmentsBpUnspottedError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_bp_unspotted_error";
+}
 
 /// Colour-Magnitude Intercept in segments
-pub const SEGMENTS_COLOUR_MAG_INTERCEPT: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_colour_mag_intercept");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_COLOUR_MAG_INTERCEPT: crate::Column<SegmentsColourMagIntercept> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_COLOUR_MAG_INTERCEPT`](const@SEGMENTS_COLOUR_MAG_INTERCEPT).
+pub enum SegmentsColourMagIntercept {}
+
+impl crate::ColumnSpec for SegmentsColourMagIntercept {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_colour_mag_intercept";
+}
 
 /// Colour-Magnitude Intercept uncertainty in segments
-pub const SEGMENTS_COLOUR_MAG_INTERCEPT_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_colour_mag_intercept_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_COLOUR_MAG_INTERCEPT_ERROR: crate::Column<SegmentsColourMagInterceptError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_COLOUR_MAG_INTERCEPT_ERROR`](const@SEGMENTS_COLOUR_MAG_INTERCEPT_ERROR).
+pub enum SegmentsColourMagInterceptError {}
+
+impl crate::ColumnSpec for SegmentsColourMagInterceptError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_colour_mag_intercept_error";
+}
 
 /// Colour-Magnitude Slope in segments
-pub const SEGMENTS_COLOUR_MAG_SLOPE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_colour_mag_slope");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_COLOUR_MAG_SLOPE: crate::Column<SegmentsColourMagSlope> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_COLOUR_MAG_SLOPE`](const@SEGMENTS_COLOUR_MAG_SLOPE).
+pub enum SegmentsColourMagSlope {}
+
+impl crate::ColumnSpec for SegmentsColourMagSlope {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_colour_mag_slope";
+}
 
 /// Colour-Magnitude Slope uncertainty in segments
-pub const SEGMENTS_COLOUR_MAG_SLOPE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_colour_mag_slope_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_COLOUR_MAG_SLOPE_ERROR: crate::Column<SegmentsColourMagSlopeError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_COLOUR_MAG_SLOPE_ERROR`](const@SEGMENTS_COLOUR_MAG_SLOPE_ERROR).
+pub enum SegmentsColourMagSlopeError {}
+
+impl crate::ColumnSpec for SegmentsColourMagSlopeError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_colour_mag_slope_error";
+}
 
 /// Correlation coefficient in segments
-pub const SEGMENTS_CORRELATION_COEFFICIENT: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_correlation_coefficient");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_CORRELATION_COEFFICIENT: crate::Column<SegmentsCorrelationCoefficient> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_CORRELATION_COEFFICIENT`](const@SEGMENTS_CORRELATION_COEFFICIENT).
+pub enum SegmentsCorrelationCoefficient {}
+
+impl crate::ColumnSpec for SegmentsCorrelationCoefficient {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_correlation_coefficient";
+}
 
 /// Correlation coefficient significance in segments
-pub const SEGMENTS_CORRELATION_SIGNIFICANCE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_correlation_significance");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_CORRELATION_SIGNIFICANCE: crate::Column<SegmentsCorrelationSignificance> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_CORRELATION_SIGNIFICANCE`](const@SEGMENTS_CORRELATION_SIGNIFICANCE).
+pub enum SegmentsCorrelationSignificance {}
+
+impl crate::ColumnSpec for SegmentsCorrelationSignificance {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_correlation_significance";
+}
 
 /// Times at which segments end
 ///
 /// Unit: d
-pub const SEGMENTS_END_TIME: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_end_time");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_END_TIME: crate::Column<SegmentsEndTime> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_END_TIME`](const@SEGMENTS_END_TIME).
+pub enum SegmentsEndTime {}
+
+impl crate::ColumnSpec for SegmentsEndTime {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_end_time";
+}
 
 /// Constant term (A0) of linear fit in segment in the G band
 ///
 /// Unit: mag
-pub const SEGMENTS_G_A0_TERM: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_g_a0_term");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_G_A0_TERM: crate::Column<SegmentsGA0Term> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_G_A0_TERM`](const@SEGMENTS_G_A0_TERM).
+pub enum SegmentsGA0Term {}
+
+impl crate::ColumnSpec for SegmentsGA0Term {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_g_a0_term";
+}
 
 /// Errors on constant terms in the G band
 ///
 /// Unit: mag
-pub const SEGMENTS_G_A0_TERM_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_g_a0_term_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_G_A0_TERM_ERROR: crate::Column<SegmentsGA0TermError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_G_A0_TERM_ERROR`](const@SEGMENTS_G_A0_TERM_ERROR).
+pub enum SegmentsGA0TermError {}
+
+impl crate::ColumnSpec for SegmentsGA0TermError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_g_a0_term_error";
+}
 
 /// Activity Index in segment (computed in G band)
 ///
 /// Unit: mag
-pub const SEGMENTS_G_ACTIVITY_INDEX: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_g_activity_index");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_G_ACTIVITY_INDEX: crate::Column<SegmentsGActivityIndex> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_G_ACTIVITY_INDEX`](const@SEGMENTS_G_ACTIVITY_INDEX).
+pub enum SegmentsGActivityIndex {}
+
+impl crate::ColumnSpec for SegmentsGActivityIndex {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_g_activity_index";
+}
 
 /// error on Activity index in segment (computed in G band)
 ///
 /// Unit: mag
-pub const SEGMENTS_G_ACTIVITY_INDEX_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_g_activity_index_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_G_ACTIVITY_INDEX_ERROR: crate::Column<SegmentsGActivityIndexError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_G_ACTIVITY_INDEX_ERROR`](const@SEGMENTS_G_ACTIVITY_INDEX_ERROR).
+pub enum SegmentsGActivityIndexError {}
+
+impl crate::ColumnSpec for SegmentsGActivityIndexError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_g_activity_index_error";
+}
 
 /// Array of chisquares for linear models (G band)
-pub const SEGMENTS_G_CHI_SQUARE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_g_chi_square");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_G_CHI_SQUARE: crate::Column<SegmentsGChiSquare> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_G_CHI_SQUARE`](const@SEGMENTS_G_CHI_SQUARE).
+pub enum SegmentsGChiSquare {}
+
+impl crate::ColumnSpec for SegmentsGChiSquare {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_g_chi_square";
+}
 
 /// Coefficient of cosine term of linear fit in segment in the G band
 ///
 /// Unit: mag
-pub const SEGMENTS_G_COS_TERM: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_g_cos_term");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_G_COS_TERM: crate::Column<SegmentsGCosTerm> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_G_COS_TERM`](const@SEGMENTS_G_COS_TERM).
+pub enum SegmentsGCosTerm {}
+
+impl crate::ColumnSpec for SegmentsGCosTerm {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_g_cos_term";
+}
 
 /// Errors on cosine terms in the G band
 ///
 /// Unit: mag
-pub const SEGMENTS_G_COS_TERM_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_g_cos_term_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_G_COS_TERM_ERROR: crate::Column<SegmentsGCosTermError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_G_COS_TERM_ERROR`](const@SEGMENTS_G_COS_TERM_ERROR).
+pub enum SegmentsGCosTermError {}
+
+impl crate::ColumnSpec for SegmentsGCosTermError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_g_cos_term_error";
+}
 
 /// Coefficient of sine term of linear fit in segment in the G band
 ///
 /// Unit: mag
-pub const SEGMENTS_G_SIN_TERM: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_g_sin_term");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_G_SIN_TERM: crate::Column<SegmentsGSinTerm> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_G_SIN_TERM`](const@SEGMENTS_G_SIN_TERM).
+pub enum SegmentsGSinTerm {}
+
+impl crate::ColumnSpec for SegmentsGSinTerm {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_g_sin_term";
+}
 
 /// Errors on sine terms in the G band
 ///
 /// Unit: mag
-pub const SEGMENTS_G_SIN_TERM_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_g_sin_term_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_G_SIN_TERM_ERROR: crate::Column<SegmentsGSinTermError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_G_SIN_TERM_ERROR`](const@SEGMENTS_G_SIN_TERM_ERROR).
+pub enum SegmentsGSinTermError {}
+
+impl crate::ColumnSpec for SegmentsGSinTermError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_g_sin_term_error";
+}
 
 /// The unspotted G mags in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_G_UNSPOTTED: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_g_unspotted");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_G_UNSPOTTED: crate::Column<SegmentsGUnspotted> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_G_UNSPOTTED`](const@SEGMENTS_G_UNSPOTTED).
+pub enum SegmentsGUnspotted {}
+
+impl crate::ColumnSpec for SegmentsGUnspotted {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_g_unspotted";
+}
 
 /// The unspotted G mag uncertainties in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_G_UNSPOTTED_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_g_unspotted_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_G_UNSPOTTED_ERROR: crate::Column<SegmentsGUnspottedError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_G_UNSPOTTED_ERROR`](const@SEGMENTS_G_UNSPOTTED_ERROR).
+pub enum SegmentsGUnspottedError {}
+
+impl crate::ColumnSpec for SegmentsGUnspottedError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_g_unspotted_error";
+}
 
 /// Time used as reference time for the period search procedure in the segment
 ///
 /// Unit: d
-pub const SEGMENTS_MODEL_REFERENCE_TIME: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_model_reference_time");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_MODEL_REFERENCE_TIME: crate::Column<SegmentsModelReferenceTime> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_MODEL_REFERENCE_TIME`](const@SEGMENTS_MODEL_REFERENCE_TIME).
+pub enum SegmentsModelReferenceTime {}
+
+impl crate::ColumnSpec for SegmentsModelReferenceTime {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_model_reference_time";
+}
 
 /// Rotation period in segment
 ///
 /// Unit: d
-pub const SEGMENTS_ROTATION_PERIOD: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_rotation_period");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_ROTATION_PERIOD: crate::Column<SegmentsRotationPeriod> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_ROTATION_PERIOD`](const@SEGMENTS_ROTATION_PERIOD).
+pub enum SegmentsRotationPeriod {}
+
+impl crate::ColumnSpec for SegmentsRotationPeriod {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_rotation_period";
+}
 
 /// Rotation period uncertainty in segment
 ///
 /// Unit: d
-pub const SEGMENTS_ROTATION_PERIOD_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_rotation_period_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_ROTATION_PERIOD_ERROR: crate::Column<SegmentsRotationPeriodError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_ROTATION_PERIOD_ERROR`](const@SEGMENTS_ROTATION_PERIOD_ERROR).
+pub enum SegmentsRotationPeriodError {}
+
+impl crate::ColumnSpec for SegmentsRotationPeriodError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_rotation_period_error";
+}
 
 /// FAP on rotation period in segment
-pub const SEGMENTS_ROTATION_PERIOD_FAP: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_rotation_period_fap");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_ROTATION_PERIOD_FAP: crate::Column<SegmentsRotationPeriodFap> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_ROTATION_PERIOD_FAP`](const@SEGMENTS_ROTATION_PERIOD_FAP).
+pub enum SegmentsRotationPeriodFap {}
+
+impl crate::ColumnSpec for SegmentsRotationPeriodFap {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_rotation_period_fap";
+}
 
 /// Constant term (A0) of linear fit in segment in the RP band
 ///
 /// Unit: mag
-pub const SEGMENTS_RP_A0_TERM: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_rp_a0_term");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_RP_A0_TERM: crate::Column<SegmentsRpA0Term> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_RP_A0_TERM`](const@SEGMENTS_RP_A0_TERM).
+pub enum SegmentsRpA0Term {}
+
+impl crate::ColumnSpec for SegmentsRpA0Term {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_rp_a0_term";
+}
 
 /// Errors on constant terms in the RP band
 ///
 /// Unit: mag
-pub const SEGMENTS_RP_A0_TERM_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_rp_a0_term_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_RP_A0_TERM_ERROR: crate::Column<SegmentsRpA0TermError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_RP_A0_TERM_ERROR`](const@SEGMENTS_RP_A0_TERM_ERROR).
+pub enum SegmentsRpA0TermError {}
+
+impl crate::ColumnSpec for SegmentsRpA0TermError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_rp_a0_term_error";
+}
 
 /// Activity Index in segment (computed in RP band)
 ///
 /// Unit: mag
-pub const SEGMENTS_RP_ACTIVITY_INDEX: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_rp_activity_index");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_RP_ACTIVITY_INDEX: crate::Column<SegmentsRpActivityIndex> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_RP_ACTIVITY_INDEX`](const@SEGMENTS_RP_ACTIVITY_INDEX).
+pub enum SegmentsRpActivityIndex {}
+
+impl crate::ColumnSpec for SegmentsRpActivityIndex {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_rp_activity_index";
+}
 
 /// error on Activity index in segment (computed in RP band)
 ///
 /// Unit: mag
-pub const SEGMENTS_RP_ACTIVITY_INDEX_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_rp_activity_index_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_RP_ACTIVITY_INDEX_ERROR: crate::Column<SegmentsRpActivityIndexError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_RP_ACTIVITY_INDEX_ERROR`](const@SEGMENTS_RP_ACTIVITY_INDEX_ERROR).
+pub enum SegmentsRpActivityIndexError {}
+
+impl crate::ColumnSpec for SegmentsRpActivityIndexError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_rp_activity_index_error";
+}
 
 /// Array of chisquares for linear models (RP band)
-pub const SEGMENTS_RP_CHI_SQUARE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_rp_chi_square");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_RP_CHI_SQUARE: crate::Column<SegmentsRpChiSquare> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_RP_CHI_SQUARE`](const@SEGMENTS_RP_CHI_SQUARE).
+pub enum SegmentsRpChiSquare {}
+
+impl crate::ColumnSpec for SegmentsRpChiSquare {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_rp_chi_square";
+}
 
 /// Coefficient of cosine term of linear fit in segment in the RP band
 ///
 /// Unit: mag
-pub const SEGMENTS_RP_COS_TERM: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_rp_cos_term");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_RP_COS_TERM: crate::Column<SegmentsRpCosTerm> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_RP_COS_TERM`](const@SEGMENTS_RP_COS_TERM).
+pub enum SegmentsRpCosTerm {}
+
+impl crate::ColumnSpec for SegmentsRpCosTerm {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_rp_cos_term";
+}
 
 /// Errors on cosine terms in the RP band
 ///
 /// Unit: mag
-pub const SEGMENTS_RP_COS_TERM_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_rp_cos_term_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_RP_COS_TERM_ERROR: crate::Column<SegmentsRpCosTermError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_RP_COS_TERM_ERROR`](const@SEGMENTS_RP_COS_TERM_ERROR).
+pub enum SegmentsRpCosTermError {}
+
+impl crate::ColumnSpec for SegmentsRpCosTermError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_rp_cos_term_error";
+}
 
 /// Coefficient of sine term of linear fit in segment in the RP band
 ///
 /// Unit: mag
-pub const SEGMENTS_RP_SIN_TERM: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_rp_sin_term");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_RP_SIN_TERM: crate::Column<SegmentsRpSinTerm> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_RP_SIN_TERM`](const@SEGMENTS_RP_SIN_TERM).
+pub enum SegmentsRpSinTerm {}
+
+impl crate::ColumnSpec for SegmentsRpSinTerm {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_rp_sin_term";
+}
 
 /// Errors on sine terms in the RP band
 ///
 /// Unit: mag
-pub const SEGMENTS_RP_SIN_TERM_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_rp_sin_term_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_RP_SIN_TERM_ERROR: crate::Column<SegmentsRpSinTermError> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_RP_SIN_TERM_ERROR`](const@SEGMENTS_RP_SIN_TERM_ERROR).
+pub enum SegmentsRpSinTermError {}
+
+impl crate::ColumnSpec for SegmentsRpSinTermError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_rp_sin_term_error";
+}
 
 /// The unspotted RP mag in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_RP_UNSPOTTED: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_rp_unspotted");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_RP_UNSPOTTED: crate::Column<SegmentsRpUnspotted> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_RP_UNSPOTTED`](const@SEGMENTS_RP_UNSPOTTED).
+pub enum SegmentsRpUnspotted {}
+
+impl crate::ColumnSpec for SegmentsRpUnspotted {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_rp_unspotted";
+}
 
 /// The unspotted RP mag uncertainties in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_RP_UNSPOTTED_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_rp_unspotted_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_RP_UNSPOTTED_ERROR: crate::Column<SegmentsRpUnspottedError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_RP_UNSPOTTED_ERROR`](const@SEGMENTS_RP_UNSPOTTED_ERROR).
+pub enum SegmentsRpUnspottedError {}
+
+impl crate::ColumnSpec for SegmentsRpUnspottedError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_rp_unspotted_error";
+}
 
 /// Times at which segments start
 ///
 /// Unit: d
-pub const SEGMENTS_START_TIME: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_start_time");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_START_TIME: crate::Column<SegmentsStartTime> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_START_TIME`](const@SEGMENTS_START_TIME).
+pub enum SegmentsStartTime {}
+
+impl crate::ColumnSpec for SegmentsStartTime {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_start_time";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

@@ -15,22 +15,99 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Additional information on the source
-pub const COMMENTS: crate::Column<Table, String> = crate::Column::new("comments");
+///
+/// Type: `String`
+pub const COMMENTS: crate::Column<Comments> = crate::Column::new();
+
+/// Identifies the column [`COMMENTS`](const@COMMENTS).
+pub enum Comments {}
+
+impl crate::ColumnSpec for Comments {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "comments";
+}
 
 /// Gaia candidate ID
-pub const GAIA_CANDIDATE_ID: crate::Column<Table, String> = crate::Column::new("gaia_candidate_id");
+///
+/// Type: `String`
+pub const GAIA_CANDIDATE_ID: crate::Column<GaiaCandidateId> = crate::Column::new();
+
+/// Identifies the column [`GAIA_CANDIDATE_ID`](const@GAIA_CANDIDATE_ID).
+pub enum GaiaCandidateId {}
+
+impl crate::ColumnSpec for GaiaCandidateId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "gaia_candidate_id";
+}
 
 /// Gaia confirmed ID
-pub const GAIA_CONFIRMED_ID: crate::Column<Table, String> = crate::Column::new("gaia_confirmed_id");
+///
+/// Type: `String`
+pub const GAIA_CONFIRMED_ID: crate::Column<GaiaConfirmedId> = crate::Column::new();
+
+/// Identifies the column [`GAIA_CONFIRMED_ID`](const@GAIA_CONFIRMED_ID).
+pub enum GaiaConfirmedId {}
+
+impl crate::ColumnSpec for GaiaConfirmedId {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "gaia_confirmed_id";
+}
 
 /// Common name of known exoplanet host
-pub const KNOWN_SYSTEM: crate::Column<Table, String> = crate::Column::new("known_system");
+///
+/// Type: `String`
+pub const KNOWN_SYSTEM: crate::Column<KnownSystem> = crate::Column::new();
+
+/// Identifies the column [`KNOWN_SYSTEM`](const@KNOWN_SYSTEM).
+pub enum KnownSystem {}
+
+impl crate::ColumnSpec for KnownSystem {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "known_system";
+}
 
 /// Candidate selection criteria
-pub const ORIGIN: crate::Column<Table, String> = crate::Column::new("origin");
+///
+/// Type: `String`
+pub const ORIGIN: crate::Column<Origin> = crate::Column::new();
+
+/// Identifies the column [`ORIGIN`](const@ORIGIN).
+pub enum Origin {}
+
+impl crate::ColumnSpec for Origin {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "origin";
+}
 
 /// Orbital solution type
-pub const SOLUTION_TYPE: crate::Column<Table, String> = crate::Column::new("solution_type");
+///
+/// Type: `String`
+pub const SOLUTION_TYPE: crate::Column<SolutionType> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_TYPE`](const@SOLUTION_TYPE).
+pub enum SolutionType {}
+
+impl crate::ColumnSpec for SolutionType {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "solution_type";
+}
 
 /// Gaia DR4 source Identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

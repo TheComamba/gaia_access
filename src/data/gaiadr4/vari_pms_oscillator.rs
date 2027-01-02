@@ -15,51 +15,167 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Membership to the classes of PMS Oscillator
-pub const MEMBERSHIP_PMS_OSC: crate::Column<Table, String> =
-    crate::Column::new("membership_pms_osc");
+///
+/// Type: `String`
+pub const MEMBERSHIP_PMS_OSC: crate::Column<MembershipPmsOsc> = crate::Column::new();
+
+/// Identifies the column [`MEMBERSHIP_PMS_OSC`](const@MEMBERSHIP_PMS_OSC).
+pub enum MembershipPmsOsc {}
+
+impl crate::ColumnSpec for MembershipPmsOsc {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "membership_pms_osc";
+}
 
 /// Number of frequencies stored
-pub const NUM_FREQUENCIES: crate::Column<Table, i16> = crate::Column::new("num_frequencies");
+///
+/// Type: `i16`
+pub const NUM_FREQUENCIES: crate::Column<NumFrequencies> = crate::Column::new();
+
+/// Identifies the column [`NUM_FREQUENCIES`](const@NUM_FREQUENCIES).
+pub enum NumFrequencies {}
+
+impl crate::ColumnSpec for NumFrequencies {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_frequencies";
+}
 
 /// Final amplitudes in the G band
 ///
 /// Unit: mmag
-pub const PMS_AMPLITUDES_G: crate::Column<Table, Vec<f32>> = crate::Column::new("pms_amplitudes_g");
+///
+/// Type: `Vec<f32>`
+pub const PMS_AMPLITUDES_G: crate::Column<PmsAmplitudesG> = crate::Column::new();
+
+/// Identifies the column [`PMS_AMPLITUDES_G`](const@PMS_AMPLITUDES_G).
+pub enum PmsAmplitudesG {}
+
+impl crate::ColumnSpec for PmsAmplitudesG {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "pms_amplitudes_g";
+}
 
 /// Final amplitude errors in the G band
 ///
 /// Unit: mmag
-pub const PMS_AMPLITUDES_G_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("pms_amplitudes_g_error");
+///
+/// Type: `Vec<f32>`
+pub const PMS_AMPLITUDES_G_ERROR: crate::Column<PmsAmplitudesGError> = crate::Column::new();
+
+/// Identifies the column [`PMS_AMPLITUDES_G_ERROR`](const@PMS_AMPLITUDES_G_ERROR).
+pub enum PmsAmplitudesGError {}
+
+impl crate::ColumnSpec for PmsAmplitudesGError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "pms_amplitudes_g_error";
+}
 
 /// Final frequencies in the G band
 ///
 /// Unit: d\*\*-1
-pub const PMS_FREQUENCIES_G: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("pms_frequencies_g");
+///
+/// Type: `Vec<f64>`
+pub const PMS_FREQUENCIES_G: crate::Column<PmsFrequenciesG> = crate::Column::new();
+
+/// Identifies the column [`PMS_FREQUENCIES_G`](const@PMS_FREQUENCIES_G).
+pub enum PmsFrequenciesG {}
+
+impl crate::ColumnSpec for PmsFrequenciesG {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "pms_frequencies_g";
+}
 
 /// Final frequency errors in the G band
 ///
 /// Unit: d\*\*-1
-pub const PMS_FREQUENCIES_G_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("pms_frequencies_g_error");
+///
+/// Type: `Vec<f32>`
+pub const PMS_FREQUENCIES_G_ERROR: crate::Column<PmsFrequenciesGError> = crate::Column::new();
+
+/// Identifies the column [`PMS_FREQUENCIES_G_ERROR`](const@PMS_FREQUENCIES_G_ERROR).
+pub enum PmsFrequenciesGError {}
+
+impl crate::ColumnSpec for PmsFrequenciesGError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "pms_frequencies_g_error";
+}
 
 /// Final phases in the G band
 ///
 /// Unit: rad
-pub const PMS_PHASES_G: crate::Column<Table, Vec<f32>> = crate::Column::new("pms_phases_g");
+///
+/// Type: `Vec<f32>`
+pub const PMS_PHASES_G: crate::Column<PmsPhasesG> = crate::Column::new();
+
+/// Identifies the column [`PMS_PHASES_G`](const@PMS_PHASES_G).
+pub enum PmsPhasesG {}
+
+impl crate::ColumnSpec for PmsPhasesG {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "pms_phases_g";
+}
 
 /// Final phase errors in the G band
 ///
 /// Unit: rad
-pub const PMS_PHASES_G_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("pms_phases_g_error");
+///
+/// Type: `Vec<f32>`
+pub const PMS_PHASES_G_ERROR: crate::Column<PmsPhasesGError> = crate::Column::new();
+
+/// Identifies the column [`PMS_PHASES_G_ERROR`](const@PMS_PHASES_G_ERROR).
+pub enum PmsPhasesGError {}
+
+impl crate::ColumnSpec for PmsPhasesGError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "pms_phases_g_error";
+}
 
 /// Signal-To-Noise ratio for frequencies in the G band
-pub const SN_FREQ_G: crate::Column<Table, Vec<f32>> = crate::Column::new("sn_freq_g");
+///
+/// Type: `Vec<f32>`
+pub const SN_FREQ_G: crate::Column<SnFreqG> = crate::Column::new();
+
+/// Identifies the column [`SN_FREQ_G`](const@SN_FREQ_G).
+pub enum SnFreqG {}
+
+impl crate::ColumnSpec for SnFreqG {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "sn_freq_g";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

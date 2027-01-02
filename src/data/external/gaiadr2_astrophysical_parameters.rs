@@ -17,404 +17,1339 @@ pub fn query() -> crate::Query<Table> {
 /// multivariate maximum posterior estimate for the dust exctinction A₀ towards this source.
 ///
 /// Unit: mag
-pub const A0_BEST: crate::Column<Table, f32> = crate::Column::new("a0_best");
+///
+/// Type: `f32`
+pub const A0_BEST: crate::Column<A0Best> = crate::Column::new();
+
+/// Identifies the column [`A0_BEST`](const@A0_BEST).
+pub enum A0Best {}
+
+impl crate::ColumnSpec for A0Best {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a0_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the dust exctinction A₀ towards this source. In ADQL, write a0_dist\[1\] for the minimum, a0_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: mag
-pub const A0_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("a0_dist");
+///
+/// Type: `Vec<f32>`
+pub const A0_DIST: crate::Column<A0Dist> = crate::Column::new();
+
+/// Identifies the column [`A0_DIST`](const@A0_DIST).
+pub enum A0Dist {}
+
+impl crate::ColumnSpec for A0Dist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "a0_dist";
+}
 
 /// median of the distribution of dust exctinction A₀ towards this source.
 ///
 /// Unit: mag
-pub const A0_P50: crate::Column<Table, f32> = crate::Column::new("a0_p50");
+///
+/// Type: `f32`
+pub const A0_P50: crate::Column<A0P50> = crate::Column::new();
+
+/// Identifies the column [`A0_P50`](const@A0_P50).
+pub enum A0P50 {}
+
+impl crate::ColumnSpec for A0P50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a0_p50";
+}
 
 /// multivariate maximum posterior estimate for the attenuation in the Gaia BP band towards this source..
 ///
 /// Unit: mag
-pub const A_BP_BEST: crate::Column<Table, f32> = crate::Column::new("a_bp_best");
+///
+/// Type: `f32`
+pub const A_BP_BEST: crate::Column<ABpBest> = crate::Column::new();
+
+/// Identifies the column [`A_BP_BEST`](const@A_BP_BEST).
+pub enum ABpBest {}
+
+impl crate::ColumnSpec for ABpBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a_bp_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the attenuation in the Gaia BP band towards this source.. In ADQL, write a_bp_dist\[1\] for the minimum, a_bp_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: mag
-pub const A_BP_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("a_bp_dist");
+///
+/// Type: `Vec<f32>`
+pub const A_BP_DIST: crate::Column<ABpDist> = crate::Column::new();
+
+/// Identifies the column [`A_BP_DIST`](const@A_BP_DIST).
+pub enum ABpDist {}
+
+impl crate::ColumnSpec for ABpDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "a_bp_dist";
+}
 
 /// median of the distribution of attenuation in the Gaia BP band towards this source..
 ///
 /// Unit: mag
-pub const A_BP_P50: crate::Column<Table, f32> = crate::Column::new("a_bp_p50");
+///
+/// Type: `f32`
+pub const A_BP_P50: crate::Column<ABpP50> = crate::Column::new();
+
+/// Identifies the column [`A_BP_P50`](const@A_BP_P50).
+pub enum ABpP50 {}
+
+impl crate::ColumnSpec for ABpP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a_bp_p50";
+}
 
 /// multivariate maximum posterior estimate for the attenuation in the Gaia G band towards this source..
 ///
 /// Unit: mag
-pub const A_G_BEST: crate::Column<Table, f32> = crate::Column::new("a_g_best");
+///
+/// Type: `f32`
+pub const A_G_BEST: crate::Column<AGBest> = crate::Column::new();
+
+/// Identifies the column [`A_G_BEST`](const@A_G_BEST).
+pub enum AGBest {}
+
+impl crate::ColumnSpec for AGBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a_g_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the attenuation in the Gaia G band towards this source.. In ADQL, write a_g_dist\[1\] for the minimum, a_g_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: mag
-pub const A_G_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("a_g_dist");
+///
+/// Type: `Vec<f32>`
+pub const A_G_DIST: crate::Column<AGDist> = crate::Column::new();
+
+/// Identifies the column [`A_G_DIST`](const@A_G_DIST).
+pub enum AGDist {}
+
+impl crate::ColumnSpec for AGDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "a_g_dist";
+}
 
 /// median of the distribution of attenuation in the Gaia G band towards this source..
 ///
 /// Unit: mag
-pub const A_G_P50: crate::Column<Table, f32> = crate::Column::new("a_g_p50");
+///
+/// Type: `f32`
+pub const A_G_P50: crate::Column<AGP50> = crate::Column::new();
+
+/// Identifies the column [`A_G_P50`](const@A_G_P50).
+pub enum AGP50 {}
+
+impl crate::ColumnSpec for AGP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a_g_p50";
+}
 
 /// multivariate maximum posterior estimate for the attenuation in the Gaia RP band towards this source..
 ///
 /// Unit: mag
-pub const A_RP_BEST: crate::Column<Table, f32> = crate::Column::new("a_rp_best");
+///
+/// Type: `f32`
+pub const A_RP_BEST: crate::Column<ARpBest> = crate::Column::new();
+
+/// Identifies the column [`A_RP_BEST`](const@A_RP_BEST).
+pub enum ARpBest {}
+
+impl crate::ColumnSpec for ARpBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a_rp_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the attenuation in the Gaia RP band towards this source.. In ADQL, write a_rp_dist\[1\] for the minimum, a_rp_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: mag
-pub const A_RP_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("a_rp_dist");
+///
+/// Type: `Vec<f32>`
+pub const A_RP_DIST: crate::Column<ARpDist> = crate::Column::new();
+
+/// Identifies the column [`A_RP_DIST`](const@A_RP_DIST).
+pub enum ARpDist {}
+
+impl crate::ColumnSpec for ARpDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "a_rp_dist";
+}
 
 /// median of the distribution of attenuation in the Gaia RP band towards this source..
 ///
 /// Unit: mag
-pub const A_RP_P50: crate::Column<Table, f32> = crate::Column::new("a_rp_p50");
+///
+/// Type: `f32`
+pub const A_RP_P50: crate::Column<ARpP50> = crate::Column::new();
+
+/// Identifies the column [`A_RP_P50`](const@A_RP_P50).
+pub enum ARpP50 {}
+
+impl crate::ColumnSpec for ARpP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "a_rp_p50";
+}
 
 /// multivariate maximum posterior estimate for the Gaia BP magnitude.
 ///
 /// Unit: mag
-pub const BP_BEST: crate::Column<Table, f32> = crate::Column::new("bp_best");
+///
+/// Type: `f32`
+pub const BP_BEST: crate::Column<BpBest> = crate::Column::new();
+
+/// Identifies the column [`BP_BEST`](const@BP_BEST).
+pub enum BpBest {}
+
+impl crate::ColumnSpec for BpBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the Gaia BP magnitude. In ADQL, write bp_dist\[1\] for the minimum, bp_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: mag
-pub const BP_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("bp_dist");
+///
+/// Type: `Vec<f32>`
+pub const BP_DIST: crate::Column<BpDist> = crate::Column::new();
+
+/// Identifies the column [`BP_DIST`](const@BP_DIST).
+pub enum BpDist {}
+
+impl crate::ColumnSpec for BpDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "bp_dist";
+}
 
 /// median of the distribution of Gaia BP magnitude.
 ///
 /// Unit: mag
-pub const BP_P50: crate::Column<Table, f32> = crate::Column::new("bp_p50");
+///
+/// Type: `f32`
+pub const BP_P50: crate::Column<BpP50> = crate::Column::new();
+
+/// Identifies the column [`BP_P50`](const@BP_P50).
+pub enum BpP50 {}
+
+impl crate::ColumnSpec for BpP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bp_p50";
+}
 
 /// multivariate maximum posterior estimate for the distance modulus.
 ///
 /// Unit: mag
-pub const DMOD_BEST: crate::Column<Table, f32> = crate::Column::new("dmod_best");
+///
+/// Type: `f32`
+pub const DMOD_BEST: crate::Column<DmodBest> = crate::Column::new();
+
+/// Identifies the column [`DMOD_BEST`](const@DMOD_BEST).
+pub enum DmodBest {}
+
+impl crate::ColumnSpec for DmodBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dmod_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the distance modulus. In ADQL, write dmod_dist\[1\] for the minimum, dmod_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: mag
-pub const DMOD_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("dmod_dist");
+///
+/// Type: `Vec<f32>`
+pub const DMOD_DIST: crate::Column<DmodDist> = crate::Column::new();
+
+/// Identifies the column [`DMOD_DIST`](const@DMOD_DIST).
+pub enum DmodDist {}
+
+impl crate::ColumnSpec for DmodDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "dmod_dist";
+}
 
 /// median of the distribution of distance modulus.
 ///
 /// Unit: mag
-pub const DMOD_P50: crate::Column<Table, f32> = crate::Column::new("dmod_p50");
+///
+/// Type: `f32`
+pub const DMOD_P50: crate::Column<DmodP50> = crate::Column::new();
+
+/// Identifies the column [`DMOD_P50`](const@DMOD_P50).
+pub enum DmodP50 {}
+
+impl crate::ColumnSpec for DmodP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dmod_p50";
+}
 
 /// Recalibrated error from original Gaia BP magnitude.
 ///
 /// Unit: mag
-pub const ERR_BP: crate::Column<Table, f32> = crate::Column::new("err_bp");
+///
+/// Type: `f32`
+pub const ERR_BP: crate::Column<ErrBp> = crate::Column::new();
+
+/// Identifies the column [`ERR_BP`](const@ERR_BP).
+pub enum ErrBp {}
+
+impl crate::ColumnSpec for ErrBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "err_bp";
+}
 
 /// Recalibrated error from original Gaia G magnitude.
 ///
 /// Unit: mag
-pub const ERR_G: crate::Column<Table, f32> = crate::Column::new("err_g");
+///
+/// Type: `f32`
+pub const ERR_G: crate::Column<ErrG> = crate::Column::new();
+
+/// Identifies the column [`ERR_G`](const@ERR_G).
+pub enum ErrG {}
+
+impl crate::ColumnSpec for ErrG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "err_g";
+}
 
 /// Recalibrated error from original 2MASS H magnitude.
 ///
 /// Unit: mag
-pub const ERR_H: crate::Column<Table, f32> = crate::Column::new("err_h");
+///
+/// Type: `f32`
+pub const ERR_H: crate::Column<ErrH> = crate::Column::new();
+
+/// Identifies the column [`ERR_H`](const@ERR_H).
+pub enum ErrH {}
+
+impl crate::ColumnSpec for ErrH {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "err_h";
+}
 
 /// Recalibrated error from original 2MASS J magnitude.
 ///
 /// Unit: mag
-pub const ERR_J: crate::Column<Table, f32> = crate::Column::new("err_j");
+///
+/// Type: `f32`
+pub const ERR_J: crate::Column<ErrJ> = crate::Column::new();
+
+/// Identifies the column [`ERR_J`](const@ERR_J).
+pub enum ErrJ {}
+
+impl crate::ColumnSpec for ErrJ {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "err_j";
+}
 
 /// Recalibrated error from original 2MASS Ks magnitude.
 ///
 /// Unit: mag
-pub const ERR_KS: crate::Column<Table, f32> = crate::Column::new("err_ks");
+///
+/// Type: `f32`
+pub const ERR_KS: crate::Column<ErrKs> = crate::Column::new();
+
+/// Identifies the column [`ERR_KS`](const@ERR_KS).
+pub enum ErrKs {}
+
+impl crate::ColumnSpec for ErrKs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "err_ks";
+}
 
 /// Error in recalibrated parallax.
 ///
 /// Unit: mas
-pub const ERR_PARALLAX: crate::Column<Table, f32> = crate::Column::new("err_parallax");
+///
+/// Type: `f32`
+pub const ERR_PARALLAX: crate::Column<ErrParallax> = crate::Column::new();
+
+/// Identifies the column [`ERR_PARALLAX`](const@ERR_PARALLAX).
+pub enum ErrParallax {}
+
+impl crate::ColumnSpec for ErrParallax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "err_parallax";
+}
 
 /// Recalibrated error from original Gaia RP magnitude.
 ///
 /// Unit: mag
-pub const ERR_RP: crate::Column<Table, f32> = crate::Column::new("err_rp");
+///
+/// Type: `f32`
+pub const ERR_RP: crate::Column<ErrRp> = crate::Column::new();
+
+/// Identifies the column [`ERR_RP`](const@ERR_RP).
+pub enum ErrRp {}
+
+impl crate::ColumnSpec for ErrRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "err_rp";
+}
 
 /// Recalibrated error from original WISE W1 magnitude.
 ///
 /// Unit: mag
-pub const ERR_W1: crate::Column<Table, f32> = crate::Column::new("err_w1");
+///
+/// Type: `f32`
+pub const ERR_W1: crate::Column<ErrW1> = crate::Column::new();
+
+/// Identifies the column [`ERR_W1`](const@ERR_W1).
+pub enum ErrW1 {}
+
+impl crate::ColumnSpec for ErrW1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "err_w1";
+}
 
 /// Recalibrated error from original WISE W2 magnitude.
 ///
 /// Unit: mag
-pub const ERR_W2: crate::Column<Table, f32> = crate::Column::new("err_w2");
+///
+/// Type: `f32`
+pub const ERR_W2: crate::Column<ErrW2> = crate::Column::new();
+
+/// Identifies the column [`ERR_W2`](const@ERR_W2).
+pub enum ErrW2 {}
+
+impl crate::ColumnSpec for ErrW2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "err_w2";
+}
 
 /// multivariate maximum posterior estimate for the Gaia G magnitude.
 ///
 /// Unit: mag
-pub const G_BEST: crate::Column<Table, f32> = crate::Column::new("g_best");
+///
+/// Type: `f32`
+pub const G_BEST: crate::Column<GBest> = crate::Column::new();
+
+/// Identifies the column [`G_BEST`](const@G_BEST).
+pub enum GBest {}
+
+impl crate::ColumnSpec for GBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the Gaia G magnitude. In ADQL, write g_dist\[1\] for the minimum, g_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: mag
-pub const G_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("g_dist");
+///
+/// Type: `Vec<f32>`
+pub const G_DIST: crate::Column<GDist> = crate::Column::new();
+
+/// Identifies the column [`G_DIST`](const@G_DIST).
+pub enum GDist {}
+
+impl crate::ColumnSpec for GDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "g_dist";
+}
 
 /// median of the distribution of Gaia G magnitude.
 ///
 /// Unit: mag
-pub const G_P50: crate::Column<Table, f32> = crate::Column::new("g_p50");
+///
+/// Type: `f32`
+pub const G_P50: crate::Column<GP50> = crate::Column::new();
+
+/// Identifies the column [`G_P50`](const@G_P50).
+pub enum GP50 {}
+
+impl crate::ColumnSpec for GP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_p50";
+}
 
 /// multivariate maximum posterior estimate for the 2MASS H magnitude.
 ///
 /// Unit: mag
-pub const H_BEST: crate::Column<Table, f32> = crate::Column::new("h_best");
+///
+/// Type: `f32`
+pub const H_BEST: crate::Column<HBest> = crate::Column::new();
+
+/// Identifies the column [`H_BEST`](const@H_BEST).
+pub enum HBest {}
+
+impl crate::ColumnSpec for HBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "h_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the 2MASS H magnitude. In ADQL, write h_dist\[1\] for the minimum, h_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: mag
-pub const H_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("h_dist");
+///
+/// Type: `Vec<f32>`
+pub const H_DIST: crate::Column<HDist> = crate::Column::new();
+
+/// Identifies the column [`H_DIST`](const@H_DIST).
+pub enum HDist {}
+
+impl crate::ColumnSpec for HDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "h_dist";
+}
 
 /// median of the distribution of 2MASS H magnitude.
 ///
 /// Unit: mag
-pub const H_P50: crate::Column<Table, f32> = crate::Column::new("h_p50");
+///
+/// Type: `f32`
+pub const H_P50: crate::Column<HP50> = crate::Column::new();
+
+/// Identifies the column [`H_P50`](const@H_P50).
+pub enum HP50 {}
+
+impl crate::ColumnSpec for HP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "h_p50";
+}
 
 /// multivariate maximum posterior estimate for the 2MASS J magnitude.
 ///
 /// Unit: mag
-pub const J_BEST: crate::Column<Table, f32> = crate::Column::new("j_best");
+///
+/// Type: `f32`
+pub const J_BEST: crate::Column<JBest> = crate::Column::new();
+
+/// Identifies the column [`J_BEST`](const@J_BEST).
+pub enum JBest {}
+
+impl crate::ColumnSpec for JBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "j_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the 2MASS J magnitude. In ADQL, write j_dist\[1\] for the minimum, j_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: mag
-pub const J_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("j_dist");
+///
+/// Type: `Vec<f32>`
+pub const J_DIST: crate::Column<JDist> = crate::Column::new();
+
+/// Identifies the column [`J_DIST`](const@J_DIST).
+pub enum JDist {}
+
+impl crate::ColumnSpec for JDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "j_dist";
+}
 
 /// median of the distribution of 2MASS J magnitude.
 ///
 /// Unit: mag
-pub const J_P50: crate::Column<Table, f32> = crate::Column::new("j_p50");
+///
+/// Type: `f32`
+pub const J_P50: crate::Column<JP50> = crate::Column::new();
+
+/// Identifies the column [`J_P50`](const@J_P50).
+pub enum JP50 {}
+
+impl crate::ColumnSpec for JP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "j_p50";
+}
 
 /// multivariate maximum posterior estimate for the 2MASS Ks magnitude.
 ///
 /// Unit: mag
-pub const KS_BEST: crate::Column<Table, f32> = crate::Column::new("ks_best");
+///
+/// Type: `f32`
+pub const KS_BEST: crate::Column<KsBest> = crate::Column::new();
+
+/// Identifies the column [`KS_BEST`](const@KS_BEST).
+pub enum KsBest {}
+
+impl crate::ColumnSpec for KsBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ks_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the 2MASS Ks magnitude. In ADQL, write ks_dist\[1\] for the minimum, ks_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: mag
-pub const KS_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("ks_dist");
+///
+/// Type: `Vec<f32>`
+pub const KS_DIST: crate::Column<KsDist> = crate::Column::new();
+
+/// Identifies the column [`KS_DIST`](const@KS_DIST).
+pub enum KsDist {}
+
+impl crate::ColumnSpec for KsDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "ks_dist";
+}
 
 /// median of the distribution of 2MASS Ks magnitude.
 ///
 /// Unit: mag
-pub const KS_P50: crate::Column<Table, f32> = crate::Column::new("ks_p50");
+///
+/// Type: `f32`
+pub const KS_P50: crate::Column<KsP50> = crate::Column::new();
+
+/// Identifies the column [`KS_P50`](const@KS_P50).
+pub enum KsP50 {}
+
+impl crate::ColumnSpec for KsP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ks_p50";
+}
 
 /// multivariate maximum posterior estimate for the log likelihood of the solution (paper Eq. 1).
-pub const LNLIKE_BEST: crate::Column<Table, f32> = crate::Column::new("lnlike_best");
+///
+/// Type: `f32`
+pub const LNLIKE_BEST: crate::Column<LnlikeBest> = crate::Column::new();
+
+/// Identifies the column [`LNLIKE_BEST`](const@LNLIKE_BEST).
+pub enum LnlikeBest {}
+
+impl crate::ColumnSpec for LnlikeBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lnlike_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the log likelihood of the solution (paper Eq. 1). In ADQL, write lnlike_dist\[1\] for the minimum, lnlike_dist\[2\] for the 16th percentile, and so on.
-pub const LNLIKE_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("lnlike_dist");
+///
+/// Type: `Vec<f32>`
+pub const LNLIKE_DIST: crate::Column<LnlikeDist> = crate::Column::new();
+
+/// Identifies the column [`LNLIKE_DIST`](const@LNLIKE_DIST).
+pub enum LnlikeDist {}
+
+impl crate::ColumnSpec for LnlikeDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "lnlike_dist";
+}
 
 /// median of the distribution of log likelihood of the solution (paper Eq. 1).
-pub const LNLIKE_P50: crate::Column<Table, f32> = crate::Column::new("lnlike_p50");
+///
+/// Type: `f32`
+pub const LNLIKE_P50: crate::Column<LnlikeP50> = crate::Column::new();
+
+/// Identifies the column [`LNLIKE_P50`](const@LNLIKE_P50).
+pub enum LnlikeP50 {}
+
+impl crate::ColumnSpec for LnlikeP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lnlike_p50";
+}
 
 /// multivariate maximum posterior estimate for the log posterior of the solution (paper Eq. 2).
-pub const LNP_BEST: crate::Column<Table, f32> = crate::Column::new("lnp_best");
+///
+/// Type: `f32`
+pub const LNP_BEST: crate::Column<LnpBest> = crate::Column::new();
+
+/// Identifies the column [`LNP_BEST`](const@LNP_BEST).
+pub enum LnpBest {}
+
+impl crate::ColumnSpec for LnpBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lnp_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the log posterior of the solution (paper Eq. 2). In ADQL, write lnp_dist\[1\] for the minimum, lnp_dist\[2\] for the 16th percentile, and so on.
-pub const LNP_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("lnp_dist");
+///
+/// Type: `Vec<f32>`
+pub const LNP_DIST: crate::Column<LnpDist> = crate::Column::new();
+
+/// Identifies the column [`LNP_DIST`](const@LNP_DIST).
+pub enum LnpDist {}
+
+impl crate::ColumnSpec for LnpDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "lnp_dist";
+}
 
 /// median of the distribution of log posterior of the solution (paper Eq. 2).
-pub const LNP_P50: crate::Column<Table, f32> = crate::Column::new("lnp_p50");
+///
+/// Type: `f32`
+pub const LNP_P50: crate::Column<LnpP50> = crate::Column::new();
+
+/// Identifies the column [`LNP_P50`](const@LNP_P50).
+pub enum LnpP50 {}
+
+impl crate::ColumnSpec for LnpP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lnp_p50";
+}
 
 /// multivariate maximum posterior estimate for the log photometric likelihood jitter common to all bands.
 ///
 /// Unit: log(mag)
-pub const LOG10JITTER_BEST: crate::Column<Table, f32> = crate::Column::new("log10jitter_best");
+///
+/// Type: `f32`
+pub const LOG10JITTER_BEST: crate::Column<Log10jitterBest> = crate::Column::new();
+
+/// Identifies the column [`LOG10JITTER_BEST`](const@LOG10JITTER_BEST).
+pub enum Log10jitterBest {}
+
+impl crate::ColumnSpec for Log10jitterBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "log10jitter_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the log photometric likelihood jitter common to all bands. In ADQL, write log10jitter_dist\[1\] for the minimum, log10jitter_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: log(mag)
-pub const LOG10JITTER_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("log10jitter_dist");
+///
+/// Type: `Vec<f32>`
+pub const LOG10JITTER_DIST: crate::Column<Log10jitterDist> = crate::Column::new();
+
+/// Identifies the column [`LOG10JITTER_DIST`](const@LOG10JITTER_DIST).
+pub enum Log10jitterDist {}
+
+impl crate::ColumnSpec for Log10jitterDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "log10jitter_dist";
+}
 
 /// median of the distribution of log photometric likelihood jitter common to all bands.
 ///
 /// Unit: log(mag)
-pub const LOG10JITTER_P50: crate::Column<Table, f32> = crate::Column::new("log10jitter_p50");
+///
+/// Type: `f32`
+pub const LOG10JITTER_P50: crate::Column<Log10jitterP50> = crate::Column::new();
+
+/// Identifies the column [`LOG10JITTER_P50`](const@LOG10JITTER_P50).
+pub enum Log10jitterP50 {}
+
+impl crate::ColumnSpec for Log10jitterP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "log10jitter_p50";
+}
 
 /// multivariate maximum posterior estimate for the log10 of the age.
 ///
 /// Unit: log(yr)
-pub const LOGA_BEST: crate::Column<Table, f32> = crate::Column::new("loga_best");
+///
+/// Type: `f32`
+pub const LOGA_BEST: crate::Column<LogaBest> = crate::Column::new();
+
+/// Identifies the column [`LOGA_BEST`](const@LOGA_BEST).
+pub enum LogaBest {}
+
+impl crate::ColumnSpec for LogaBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "loga_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the log10 of the age. In ADQL, write loga_dist\[1\] for the minimum, loga_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: log(yr)
-pub const LOGA_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("loga_dist");
+///
+/// Type: `Vec<f32>`
+pub const LOGA_DIST: crate::Column<LogaDist> = crate::Column::new();
+
+/// Identifies the column [`LOGA_DIST`](const@LOGA_DIST).
+pub enum LogaDist {}
+
+impl crate::ColumnSpec for LogaDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "loga_dist";
+}
 
 /// median of the distribution of log10 of the age.
 ///
 /// Unit: log(yr)
-pub const LOGA_P50: crate::Column<Table, f32> = crate::Column::new("loga_p50");
+///
+/// Type: `f32`
+pub const LOGA_P50: crate::Column<LogaP50> = crate::Column::new();
+
+/// Identifies the column [`LOGA_P50`](const@LOGA_P50).
+pub enum LogaP50 {}
+
+impl crate::ColumnSpec for LogaP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "loga_p50";
+}
 
 /// multivariate maximum posterior estimate for the log10 of the surface gravity.
 ///
 /// Unit: log(cm/s\*\*2)
-pub const LOGG_BEST: crate::Column<Table, f32> = crate::Column::new("logg_best");
+///
+/// Type: `f32`
+pub const LOGG_BEST: crate::Column<LoggBest> = crate::Column::new();
+
+/// Identifies the column [`LOGG_BEST`](const@LOGG_BEST).
+pub enum LoggBest {}
+
+impl crate::ColumnSpec for LoggBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the log10 of the surface gravity. In ADQL, write logg_dist\[1\] for the minimum, logg_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: log(cm/s\*\*2)
-pub const LOGG_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("logg_dist");
+///
+/// Type: `Vec<f32>`
+pub const LOGG_DIST: crate::Column<LoggDist> = crate::Column::new();
+
+/// Identifies the column [`LOGG_DIST`](const@LOGG_DIST).
+pub enum LoggDist {}
+
+impl crate::ColumnSpec for LoggDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "logg_dist";
+}
 
 /// median of the distribution of log10 of the surface gravity.
 ///
 /// Unit: log(cm/s\*\*2)
-pub const LOGG_P50: crate::Column<Table, f32> = crate::Column::new("logg_p50");
+///
+/// Type: `f32`
+pub const LOGG_P50: crate::Column<LoggP50> = crate::Column::new();
+
+/// Identifies the column [`LOGG_P50`](const@LOGG_P50).
+pub enum LoggP50 {}
+
+impl crate::ColumnSpec for LoggP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logg_p50";
+}
 
 /// multivariate maximum posterior estimate for the log10 of the luminosity.
 ///
 /// Unit: log(solLum)
-pub const LOGL_BEST: crate::Column<Table, f32> = crate::Column::new("logl_best");
+///
+/// Type: `f32`
+pub const LOGL_BEST: crate::Column<LoglBest> = crate::Column::new();
+
+/// Identifies the column [`LOGL_BEST`](const@LOGL_BEST).
+pub enum LoglBest {}
+
+impl crate::ColumnSpec for LoglBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logl_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the log10 of the luminosity. In ADQL, write logl_dist\[1\] for the minimum, logl_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: log(solLum)
-pub const LOGL_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("logl_dist");
+///
+/// Type: `Vec<f32>`
+pub const LOGL_DIST: crate::Column<LoglDist> = crate::Column::new();
+
+/// Identifies the column [`LOGL_DIST`](const@LOGL_DIST).
+pub enum LoglDist {}
+
+impl crate::ColumnSpec for LoglDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "logl_dist";
+}
 
 /// median of the distribution of log10 of the luminosity.
 ///
 /// Unit: log(solLum)
-pub const LOGL_P50: crate::Column<Table, f32> = crate::Column::new("logl_p50");
+///
+/// Type: `f32`
+pub const LOGL_P50: crate::Column<LoglP50> = crate::Column::new();
+
+/// Identifies the column [`LOGL_P50`](const@LOGL_P50).
+pub enum LoglP50 {}
+
+impl crate::ColumnSpec for LoglP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logl_p50";
+}
 
 /// multivariate maximum posterior estimate for the log10 of the mass.
 ///
 /// Unit: log(solMass)
-pub const LOGM_BEST: crate::Column<Table, f32> = crate::Column::new("logm_best");
+///
+/// Type: `f32`
+pub const LOGM_BEST: crate::Column<LogmBest> = crate::Column::new();
+
+/// Identifies the column [`LOGM_BEST`](const@LOGM_BEST).
+pub enum LogmBest {}
+
+impl crate::ColumnSpec for LogmBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logm_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the log10 of the mass. In ADQL, write logm_dist\[1\] for the minimum, logm_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: log(solMass)
-pub const LOGM_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("logm_dist");
+///
+/// Type: `Vec<f32>`
+pub const LOGM_DIST: crate::Column<LogmDist> = crate::Column::new();
+
+/// Identifies the column [`LOGM_DIST`](const@LOGM_DIST).
+pub enum LogmDist {}
+
+impl crate::ColumnSpec for LogmDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "logm_dist";
+}
 
 /// median of the distribution of log10 of the mass.
 ///
 /// Unit: log(solMass)
-pub const LOGM_P50: crate::Column<Table, f32> = crate::Column::new("logm_p50");
+///
+/// Type: `f32`
+pub const LOGM_P50: crate::Column<LogmP50> = crate::Column::new();
+
+/// Identifies the column [`LOGM_P50`](const@LOGM_P50).
+pub enum LogmP50 {}
+
+impl crate::ColumnSpec for LogmP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logm_p50";
+}
 
 /// multivariate maximum posterior estimate for the log10 of the effective temperature.
 ///
 /// Unit: log(K)
-pub const LOGT_BEST: crate::Column<Table, f32> = crate::Column::new("logt_best");
+///
+/// Type: `f32`
+pub const LOGT_BEST: crate::Column<LogtBest> = crate::Column::new();
+
+/// Identifies the column [`LOGT_BEST`](const@LOGT_BEST).
+pub enum LogtBest {}
+
+impl crate::ColumnSpec for LogtBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logt_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the log10 of the effective temperature. In ADQL, write logt_dist\[1\] for the minimum, logt_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: log(K)
-pub const LOGT_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("logt_dist");
+///
+/// Type: `Vec<f32>`
+pub const LOGT_DIST: crate::Column<LogtDist> = crate::Column::new();
+
+/// Identifies the column [`LOGT_DIST`](const@LOGT_DIST).
+pub enum LogtDist {}
+
+impl crate::ColumnSpec for LogtDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "logt_dist";
+}
 
 /// median of the distribution of log10 of the effective temperature.
 ///
 /// Unit: log(K)
-pub const LOGT_P50: crate::Column<Table, f32> = crate::Column::new("logt_p50");
+///
+/// Type: `f32`
+pub const LOGT_P50: crate::Column<LogtP50> = crate::Column::new();
+
+/// Identifies the column [`LOGT_P50`](const@LOGT_P50).
+pub enum LogtP50 {}
+
+impl crate::ColumnSpec for LogtP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "logt_p50";
+}
 
 /// Recalibrated Gaia BP magnitude.
 ///
 /// Unit: mag
-pub const MAG_BP: crate::Column<Table, f32> = crate::Column::new("mag_bp");
+///
+/// Type: `f32`
+pub const MAG_BP: crate::Column<MagBp> = crate::Column::new();
+
+/// Identifies the column [`MAG_BP`](const@MAG_BP).
+pub enum MagBp {}
+
+impl crate::ColumnSpec for MagBp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_bp";
+}
 
 /// Recalibrated Gaia G magnitude.
 ///
 /// Unit: mag
-pub const MAG_G: crate::Column<Table, f32> = crate::Column::new("mag_g");
+///
+/// Type: `f32`
+pub const MAG_G: crate::Column<MagG> = crate::Column::new();
+
+/// Identifies the column [`MAG_G`](const@MAG_G).
+pub enum MagG {}
+
+impl crate::ColumnSpec for MagG {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_g";
+}
 
 /// Recalibrated 2MASS H magnitude.
 ///
 /// Unit: mag
-pub const MAG_H: crate::Column<Table, f32> = crate::Column::new("mag_h");
+///
+/// Type: `f32`
+pub const MAG_H: crate::Column<MagH> = crate::Column::new();
+
+/// Identifies the column [`MAG_H`](const@MAG_H).
+pub enum MagH {}
+
+impl crate::ColumnSpec for MagH {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_h";
+}
 
 /// Recalibrated 2MASS J magnitude.
 ///
 /// Unit: mag
-pub const MAG_J: crate::Column<Table, f32> = crate::Column::new("mag_j");
+///
+/// Type: `f32`
+pub const MAG_J: crate::Column<MagJ> = crate::Column::new();
+
+/// Identifies the column [`MAG_J`](const@MAG_J).
+pub enum MagJ {}
+
+impl crate::ColumnSpec for MagJ {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_j";
+}
 
 /// Recalibrated 2MASS Ks magnitude.
 ///
 /// Unit: mag
-pub const MAG_KS: crate::Column<Table, f32> = crate::Column::new("mag_ks");
+///
+/// Type: `f32`
+pub const MAG_KS: crate::Column<MagKs> = crate::Column::new();
+
+/// Identifies the column [`MAG_KS`](const@MAG_KS).
+pub enum MagKs {}
+
+impl crate::ColumnSpec for MagKs {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_ks";
+}
 
 /// Recalibrated Gaia RP magnitude.
 ///
 /// Unit: mag
-pub const MAG_RP: crate::Column<Table, f32> = crate::Column::new("mag_rp");
+///
+/// Type: `f32`
+pub const MAG_RP: crate::Column<MagRp> = crate::Column::new();
+
+/// Identifies the column [`MAG_RP`](const@MAG_RP).
+pub enum MagRp {}
+
+impl crate::ColumnSpec for MagRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_rp";
+}
 
 /// Recalibrated WISE W1 magnitude.
 ///
 /// Unit: mag
-pub const MAG_W1: crate::Column<Table, f32> = crate::Column::new("mag_w1");
+///
+/// Type: `f32`
+pub const MAG_W1: crate::Column<MagW1> = crate::Column::new();
+
+/// Identifies the column [`MAG_W1`](const@MAG_W1).
+pub enum MagW1 {}
+
+impl crate::ColumnSpec for MagW1 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_w1";
+}
 
 /// Recalibrated WISE W2 magnitude.
 ///
 /// Unit: mag
-pub const MAG_W2: crate::Column<Table, f32> = crate::Column::new("mag_w2");
+///
+/// Type: `f32`
+pub const MAG_W2: crate::Column<MagW2> = crate::Column::new();
+
+/// Identifies the column [`MAG_W2`](const@MAG_W2).
+pub enum MagW2 {}
+
+impl crate::ColumnSpec for MagW2 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "mag_w2";
+}
 
 /// Recalibrated parallax.
 ///
 /// Unit: mas
-pub const PARALLAX: crate::Column<Table, f32> = crate::Column::new("parallax");
+///
+/// Type: `f32`
+pub const PARALLAX: crate::Column<Parallax> = crate::Column::new();
+
+/// Identifies the column [`PARALLAX`](const@PARALLAX).
+pub enum Parallax {}
+
+impl crate::ColumnSpec for Parallax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "parallax";
+}
 
 /// multivariate maximum posterior estimate for the average dust grain size extinction parameter.
-pub const R0_BEST: crate::Column<Table, f32> = crate::Column::new("r0_best");
+///
+/// Type: `f32`
+pub const R0_BEST: crate::Column<R0Best> = crate::Column::new();
+
+/// Identifies the column [`R0_BEST`](const@R0_BEST).
+pub enum R0Best {}
+
+impl crate::ColumnSpec for R0Best {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r0_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the average dust grain size extinction parameter. In ADQL, write r0_dist\[1\] for the minimum, r0_dist\[2\] for the 16th percentile, and so on.
-pub const R0_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("r0_dist");
+///
+/// Type: `Vec<f32>`
+pub const R0_DIST: crate::Column<R0Dist> = crate::Column::new();
+
+/// Identifies the column [`R0_DIST`](const@R0_DIST).
+pub enum R0Dist {}
+
+impl crate::ColumnSpec for R0Dist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "r0_dist";
+}
 
 /// median of the distribution of average dust grain size extinction parameter.
-pub const R0_P50: crate::Column<Table, f32> = crate::Column::new("r0_p50");
+///
+/// Type: `f32`
+pub const R0_P50: crate::Column<R0P50> = crate::Column::new();
+
+/// Identifies the column [`R0_P50`](const@R0_P50).
+pub enum R0P50 {}
+
+impl crate::ColumnSpec for R0P50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "r0_p50";
+}
 
 /// multivariate maximum posterior estimate for the Gaia RP magnitude.
 ///
 /// Unit: mag
-pub const RP_BEST: crate::Column<Table, f32> = crate::Column::new("rp_best");
+///
+/// Type: `f32`
+pub const RP_BEST: crate::Column<RpBest> = crate::Column::new();
+
+/// Identifies the column [`RP_BEST`](const@RP_BEST).
+pub enum RpBest {}
+
+impl crate::ColumnSpec for RpBest {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the Gaia RP magnitude. In ADQL, write rp_dist\[1\] for the minimum, rp_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: mag
-pub const RP_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("rp_dist");
+///
+/// Type: `Vec<f32>`
+pub const RP_DIST: crate::Column<RpDist> = crate::Column::new();
+
+/// Identifies the column [`RP_DIST`](const@RP_DIST).
+pub enum RpDist {}
+
+impl crate::ColumnSpec for RpDist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "rp_dist";
+}
 
 /// median of the distribution of Gaia RP magnitude.
 ///
 /// Unit: mag
-pub const RP_P50: crate::Column<Table, f32> = crate::Column::new("rp_p50");
+///
+/// Type: `f32`
+pub const RP_P50: crate::Column<RpP50> = crate::Column::new();
+
+/// Identifies the column [`RP_P50`](const@RP_P50).
+pub enum RpP50 {}
+
+impl crate::ColumnSpec for RpP50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rp_p50";
+}
 
 /// Unique source identifier. Note that this \*cannot\* be matched against the DR1 source_id.
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// multivariate maximum posterior estimate for the WISE W1 magnitude.
 ///
 /// Unit: mag
-pub const W1_BEST: crate::Column<Table, f32> = crate::Column::new("w1_best");
+///
+/// Type: `f32`
+pub const W1_BEST: crate::Column<W1Best> = crate::Column::new();
+
+/// Identifies the column [`W1_BEST`](const@W1_BEST).
+pub enum W1Best {}
+
+impl crate::ColumnSpec for W1Best {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "w1_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the WISE W1 magnitude. In ADQL, write w1_dist\[1\] for the minimum, w1_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: mag
-pub const W1_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("w1_dist");
+///
+/// Type: `Vec<f32>`
+pub const W1_DIST: crate::Column<W1Dist> = crate::Column::new();
+
+/// Identifies the column [`W1_DIST`](const@W1_DIST).
+pub enum W1Dist {}
+
+impl crate::ColumnSpec for W1Dist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "w1_dist";
+}
 
 /// median of the distribution of WISE W1 magnitude.
 ///
 /// Unit: mag
-pub const W1_P50: crate::Column<Table, f32> = crate::Column::new("w1_p50");
+///
+/// Type: `f32`
+pub const W1_P50: crate::Column<W1P50> = crate::Column::new();
+
+/// Identifies the column [`W1_P50`](const@W1_P50).
+pub enum W1P50 {}
+
+impl crate::ColumnSpec for W1P50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "w1_p50";
+}
 
 /// multivariate maximum posterior estimate for the WISE W2 magnitude.
 ///
 /// Unit: mag
-pub const W2_BEST: crate::Column<Table, f32> = crate::Column::new("w2_best");
+///
+/// Type: `f32`
+pub const W2_BEST: crate::Column<W2Best> = crate::Column::new();
+
+/// Identifies the column [`W2_BEST`](const@W2_BEST).
+pub enum W2Best {}
+
+impl crate::ColumnSpec for W2Best {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "w2_best";
+}
 
 /// Distribution (min, p16, p25, p50, p75, p84, max) of the WISE W2 magnitude. In ADQL, write w2_dist\[1\] for the minimum, w2_dist\[2\] for the 16th percentile, and so on.
 ///
 /// Unit: mag
-pub const W2_DIST: crate::Column<Table, Vec<f32>> = crate::Column::new("w2_dist");
+///
+/// Type: `Vec<f32>`
+pub const W2_DIST: crate::Column<W2Dist> = crate::Column::new();
+
+/// Identifies the column [`W2_DIST`](const@W2_DIST).
+pub enum W2Dist {}
+
+impl crate::ColumnSpec for W2Dist {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "w2_dist";
+}
 
 /// median of the distribution of WISE W2 magnitude.
 ///
 /// Unit: mag
-pub const W2_P50: crate::Column<Table, f32> = crate::Column::new("w2_p50");
+///
+/// Type: `f32`
+pub const W2_P50: crate::Column<W2P50> = crate::Column::new();
+
+/// Identifies the column [`W2_P50`](const@W2_P50).
+pub enum W2P50 {}
+
+impl crate::ColumnSpec for W2P50 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "w2_p50";
+}

@@ -15,7 +15,29 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// IERS name
-pub const IERS_NAME: crate::Column<Table, String> = crate::Column::new("iers_name");
+///
+/// Type: `String`
+pub const IERS_NAME: crate::Column<IersName> = crate::Column::new();
+
+/// Identifies the column [`IERS_NAME`](const@IERS_NAME).
+pub enum IersName {}
+
+impl crate::ColumnSpec for IersName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "iers_name";
+}
 
 /// Gaia source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

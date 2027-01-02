@@ -7,17 +7,12 @@ use std::{fmt, marker::PhantomData};
 /// `a.or(b).and(c)` means `(a OR b) AND c`.
 ///
 /// ```
-/// # mod gaia_source {
-/// #     pub struct Table;
-/// #     impl gaia_access::Table for Table {
-/// #         const NAME: &'static str = "gaiadr3.gaia_source";
-/// #     }
-/// #     pub const PARALLAX: gaia_access::Column<Table, f64> = gaia_access::Column::new("parallax");
-/// #     pub const HAS_RVS: gaia_access::Column<Table, bool> = gaia_access::Column::new("has_rvs");
-/// # }
+/// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+/// # fn main() {
 /// use gaia_source as gs;
 ///
 /// let close_or_with_spectrum = gs::PARALLAX.gt(100.0).or(gs::HAS_RVS.eq(true));
+/// # }
 /// ```
 #[must_use = "a condition does nothing until it is passed to Query::filter"]
 pub struct Condition<T> {

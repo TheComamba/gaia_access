@@ -17,198 +17,693 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Upper confidence limit of the orbital eccentricity computed assuming the Staeckel approximation.
-pub const ECC_HI: crate::Column<Table, f32> = crate::Column::new("ecc_hi");
+///
+/// Type: `f32`
+pub const ECC_HI: crate::Column<EccHi> = crate::Column::new();
+
+/// Identifies the column [`ECC_HI`](const@ECC_HI).
+pub enum EccHi {}
+
+impl crate::ColumnSpec for EccHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ecc_hi";
+}
 
 /// Lower confidence limit of the orbital eccentricity computed assuming the Staeckel approximation.
-pub const ECC_LO: crate::Column<Table, f32> = crate::Column::new("ecc_lo");
+///
+/// Type: `f32`
+pub const ECC_LO: crate::Column<EccLo> = crate::Column::new();
+
+/// Identifies the column [`ECC_LO`](const@ECC_LO).
+pub enum EccLo {}
+
+impl crate::ColumnSpec for EccLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ecc_lo";
+}
 
 /// Median orbital eccentricity computed assuming the Staeckel approximation.
-pub const ECC_MED: crate::Column<Table, f32> = crate::Column::new("ecc_med");
+///
+/// Type: `f32`
+pub const ECC_MED: crate::Column<EccMed> = crate::Column::new();
+
+/// Identifies the column [`ECC_MED`](const@ECC_MED).
+pub enum EccMed {}
+
+impl crate::ColumnSpec for EccMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ecc_med";
+}
 
 /// Total energy per unit mass assuming median coordinates and velocities.
 ///
 /// Unit: km\*\*2.s\*\*-2
-pub const ENERGY_MED: crate::Column<Table, f32> = crate::Column::new("energy_med");
+///
+/// Type: `f32`
+pub const ENERGY_MED: crate::Column<EnergyMed> = crate::Column::new();
+
+/// Identifies the column [`ENERGY_MED`](const@ENERGY_MED).
+pub enum EnergyMed {}
+
+impl crate::ColumnSpec for EnergyMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "energy_med";
+}
 
 /// Upper confidence limit of the azimuthal action per unit mass (positive clockwise) in units of 1967.3865 km/s kpc.
-pub const JPHI_HI: crate::Column<Table, f32> = crate::Column::new("jphi_hi");
+///
+/// Type: `f32`
+pub const JPHI_HI: crate::Column<JphiHi> = crate::Column::new();
+
+/// Identifies the column [`JPHI_HI`](const@JPHI_HI).
+pub enum JphiHi {}
+
+impl crate::ColumnSpec for JphiHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "jphi_hi";
+}
 
 /// Lower confidence limit of the azimuthal action per unit mass (positive clockwise) in units of 1967.3865 km/s kpc. Equivalent to the lower confidence limit of the vertical component of the angular momentum.
-pub const JPHI_LO: crate::Column<Table, f32> = crate::Column::new("jphi_lo");
+///
+/// Type: `f32`
+pub const JPHI_LO: crate::Column<JphiLo> = crate::Column::new();
+
+/// Identifies the column [`JPHI_LO`](const@JPHI_LO).
+pub enum JphiLo {}
+
+impl crate::ColumnSpec for JphiLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "jphi_lo";
+}
 
 /// Median azimuthal action per unit mass (positive clockwise) in units of 1967.3865 km/s kpc. Equivalent to the median vertical component of the angular momentum.
-pub const JPHI_MED: crate::Column<Table, f32> = crate::Column::new("jphi_med");
+///
+/// Type: `f32`
+pub const JPHI_MED: crate::Column<JphiMed> = crate::Column::new();
+
+/// Identifies the column [`JPHI_MED`](const@JPHI_MED).
+pub enum JphiMed {}
+
+impl crate::ColumnSpec for JphiMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "jphi_med";
+}
 
 /// Upper confidence limit of the radial action per unit mass in units of 1967.3865 km/s kpc computed assuming the Staeckel approximation.
-pub const JR_HI: crate::Column<Table, f32> = crate::Column::new("jr_hi");
+///
+/// Type: `f32`
+pub const JR_HI: crate::Column<JrHi> = crate::Column::new();
+
+/// Identifies the column [`JR_HI`](const@JR_HI).
+pub enum JrHi {}
+
+impl crate::ColumnSpec for JrHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "jr_hi";
+}
 
 /// Lower confidence limit of the radial action per unit mass in units of 1967.3865 km/s kpc computed assuming the Staeckel approximation.
-pub const JR_LO: crate::Column<Table, f32> = crate::Column::new("jr_lo");
+///
+/// Type: `f32`
+pub const JR_LO: crate::Column<JrLo> = crate::Column::new();
+
+/// Identifies the column [`JR_LO`](const@JR_LO).
+pub enum JrLo {}
+
+impl crate::ColumnSpec for JrLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "jr_lo";
+}
 
 /// Median radial action per unit mass in units of 1967.3865 km/s kpc computed assuming the Staeckel approximation.
-pub const JR_MED: crate::Column<Table, f32> = crate::Column::new("jr_med");
+///
+/// Type: `f32`
+pub const JR_MED: crate::Column<JrMed> = crate::Column::new();
+
+/// Identifies the column [`JR_MED`](const@JR_MED).
+pub enum JrMed {}
+
+impl crate::ColumnSpec for JrMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "jr_med";
+}
 
 /// Upper confidence limit of the vertical action per unit mass in units of 1967.3865 km/s kpc computed assuming the Staeckel approximation.
-pub const JZ_HI: crate::Column<Table, f32> = crate::Column::new("jz_hi");
+///
+/// Type: `f32`
+pub const JZ_HI: crate::Column<JzHi> = crate::Column::new();
+
+/// Identifies the column [`JZ_HI`](const@JZ_HI).
+pub enum JzHi {}
+
+impl crate::ColumnSpec for JzHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "jz_hi";
+}
 
 /// Lower confidence limit of the vertical action per unit mass in units of 1967.3865 km/s kpc computed assuming the Staeckel approximation.
-pub const JZ_LO: crate::Column<Table, f32> = crate::Column::new("jz_lo");
+///
+/// Type: `f32`
+pub const JZ_LO: crate::Column<JzLo> = crate::Column::new();
+
+/// Identifies the column [`JZ_LO`](const@JZ_LO).
+pub enum JzLo {}
+
+impl crate::ColumnSpec for JzLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "jz_lo";
+}
 
 /// Median vertical action per unit mass in units of 1967.3865 km/s kpc computed assuming the Staeckel approximation.
-pub const JZ_MED: crate::Column<Table, f32> = crate::Column::new("jz_med");
+///
+/// Type: `f32`
+pub const JZ_MED: crate::Column<JzMed> = crate::Column::new();
+
+/// Identifies the column [`JZ_MED`](const@JZ_MED).
+pub enum JzMed {}
+
+impl crate::ColumnSpec for JzMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "jz_med";
+}
 
 /// Upper confidence limit of the of the maximum Galactocentric distance computed assuming the Staeckel approximation.
 ///
 /// Unit: kpc
-pub const RAPO_HI: crate::Column<Table, f32> = crate::Column::new("rapo_hi");
+///
+/// Type: `f32`
+pub const RAPO_HI: crate::Column<RapoHi> = crate::Column::new();
+
+/// Identifies the column [`RAPO_HI`](const@RAPO_HI).
+pub enum RapoHi {}
+
+impl crate::ColumnSpec for RapoHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rapo_hi";
+}
 
 /// Lower confidence limit of the of the maximum Galactocentric distance computed assuming the Staeckel approximation.
 ///
 /// Unit: kpc
-pub const RAPO_LO: crate::Column<Table, f32> = crate::Column::new("rapo_lo");
+///
+/// Type: `f32`
+pub const RAPO_LO: crate::Column<RapoLo> = crate::Column::new();
+
+/// Identifies the column [`RAPO_LO`](const@RAPO_LO).
+pub enum RapoLo {}
+
+impl crate::ColumnSpec for RapoLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rapo_lo";
+}
 
 /// Median of the maximum Galactocentric distance computed assuming the Staeckel approximation.
 ///
 /// Unit: kpc
-pub const RAPO_MED: crate::Column<Table, f32> = crate::Column::new("rapo_med");
+///
+/// Type: `f32`
+pub const RAPO_MED: crate::Column<RapoMed> = crate::Column::new();
+
+/// Identifies the column [`RAPO_MED`](const@RAPO_MED).
+pub enum RapoMed {}
+
+impl crate::ColumnSpec for RapoMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rapo_med";
+}
 
 /// Upper confidence limit of the of the minimum Galactocentric distance computed assuming the Staeckel approximation.
 ///
 /// Unit: kpc
-pub const RPERI_HI: crate::Column<Table, f32> = crate::Column::new("rperi_hi");
+///
+/// Type: `f32`
+pub const RPERI_HI: crate::Column<RperiHi> = crate::Column::new();
+
+/// Identifies the column [`RPERI_HI`](const@RPERI_HI).
+pub enum RperiHi {}
+
+impl crate::ColumnSpec for RperiHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rperi_hi";
+}
 
 /// Lower confidence limit of the of the minimum Galactocentric distance computed assuming the Staeckel approximation.
 ///
 /// Unit: kpc
-pub const RPERI_LO: crate::Column<Table, f32> = crate::Column::new("rperi_lo");
+///
+/// Type: `f32`
+pub const RPERI_LO: crate::Column<RperiLo> = crate::Column::new();
+
+/// Identifies the column [`RPERI_LO`](const@RPERI_LO).
+pub enum RperiLo {}
+
+impl crate::ColumnSpec for RperiLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rperi_lo";
+}
 
 /// Median of the minimum Galactocentric distance computed assuming the Staeckel approximation.
 ///
 /// Unit: kpc
-pub const RPERI_MED: crate::Column<Table, f32> = crate::Column::new("rperi_med");
+///
+/// Type: `f32`
+pub const RPERI_MED: crate::Column<RperiMed> = crate::Column::new();
+
+/// Identifies the column [`RPERI_MED`](const@RPERI_MED).
+pub enum RperiMed {}
+
+impl crate::ColumnSpec for RperiMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rperi_med";
+}
 
 /// Upper confidence limit of the in-plane projection of the Galactocentric distance.
 ///
 /// Unit: kpc
-pub const RPLANE_HI: crate::Column<Table, f32> = crate::Column::new("rplane_hi");
+///
+/// Type: `f32`
+pub const RPLANE_HI: crate::Column<RplaneHi> = crate::Column::new();
+
+/// Identifies the column [`RPLANE_HI`](const@RPLANE_HI).
+pub enum RplaneHi {}
+
+impl crate::ColumnSpec for RplaneHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rplane_hi";
+}
 
 /// Lower confidence limit of the in-plane projection of the Galactocentric distance.
 ///
 /// Unit: kpc
-pub const RPLANE_LO: crate::Column<Table, f32> = crate::Column::new("rplane_lo");
+///
+/// Type: `f32`
+pub const RPLANE_LO: crate::Column<RplaneLo> = crate::Column::new();
+
+/// Identifies the column [`RPLANE_LO`](const@RPLANE_LO).
+pub enum RplaneLo {}
+
+impl crate::ColumnSpec for RplaneLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rplane_lo";
+}
 
 /// Median in-plane projection of the Galactocentric distance.
 ///
 /// Unit: kpc
-pub const RPLANE_MED: crate::Column<Table, f32> = crate::Column::new("rplane_med");
+///
+/// Type: `f32`
+pub const RPLANE_MED: crate::Column<RplaneMed> = crate::Column::new();
+
+/// Identifies the column [`RPLANE_MED`](const@RPLANE_MED).
+pub enum RplaneMed {}
+
+impl crate::ColumnSpec for RplaneMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "rplane_med";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Source Identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Upper confidence limit of the Galactocentric azimuthal velocity (positive clockwise). Equivalent to the upper confidence limit of the vertical component of the angular momentum.
 ///
 /// Unit: km.s\*\*-1
-pub const VPHI_HI: crate::Column<Table, f32> = crate::Column::new("vphi_hi");
+///
+/// Type: `f32`
+pub const VPHI_HI: crate::Column<VphiHi> = crate::Column::new();
+
+/// Identifies the column [`VPHI_HI`](const@VPHI_HI).
+pub enum VphiHi {}
+
+impl crate::ColumnSpec for VphiHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vphi_hi";
+}
 
 /// Lower confidence limit of the Galactocentric azimuthal velocity (positive clockwise).
 ///
 /// Unit: km.s\*\*-1
-pub const VPHI_LO: crate::Column<Table, f32> = crate::Column::new("vphi_lo");
+///
+/// Type: `f32`
+pub const VPHI_LO: crate::Column<VphiLo> = crate::Column::new();
+
+/// Identifies the column [`VPHI_LO`](const@VPHI_LO).
+pub enum VphiLo {}
+
+impl crate::ColumnSpec for VphiLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vphi_lo";
+}
 
 /// Median Galactocentric azimuthal velocity (positive clockwise).
 ///
 /// Unit: km.s\*\*-1
-pub const VPHI_MED: crate::Column<Table, f32> = crate::Column::new("vphi_med");
+///
+/// Type: `f32`
+pub const VPHI_MED: crate::Column<VphiMed> = crate::Column::new();
+
+/// Identifies the column [`VPHI_MED`](const@VPHI_MED).
+pub enum VphiMed {}
+
+impl crate::ColumnSpec for VphiMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vphi_med";
+}
 
 /// Upper confidence limit of the Galactocentric radial velocity.
 ///
 /// Unit: km.s\*\*-1
-pub const VRPLANE_HI: crate::Column<Table, f32> = crate::Column::new("vrplane_hi");
+///
+/// Type: `f32`
+pub const VRPLANE_HI: crate::Column<VrplaneHi> = crate::Column::new();
+
+/// Identifies the column [`VRPLANE_HI`](const@VRPLANE_HI).
+pub enum VrplaneHi {}
+
+impl crate::ColumnSpec for VrplaneHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vrplane_hi";
+}
 
 /// Lower confidence limit of the Galactocentric radial velocity.
 ///
 /// Unit: km.s\*\*-1
-pub const VRPLANE_LO: crate::Column<Table, f32> = crate::Column::new("vrplane_lo");
+///
+/// Type: `f32`
+pub const VRPLANE_LO: crate::Column<VrplaneLo> = crate::Column::new();
+
+/// Identifies the column [`VRPLANE_LO`](const@VRPLANE_LO).
+pub enum VrplaneLo {}
+
+impl crate::ColumnSpec for VrplaneLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vrplane_lo";
+}
 
 /// Median Galactocentric radial velocity.
 ///
 /// Unit: km.s\*\*-1
-pub const VRPLANE_MED: crate::Column<Table, f32> = crate::Column::new("vrplane_med");
+///
+/// Type: `f32`
+pub const VRPLANE_MED: crate::Column<VrplaneMed> = crate::Column::new();
+
+/// Identifies the column [`VRPLANE_MED`](const@VRPLANE_MED).
+pub enum VrplaneMed {}
+
+impl crate::ColumnSpec for VrplaneMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vrplane_med";
+}
 
 /// Upper confidence limit of the vertical velocity.
 ///
 /// Unit: km.s\*\*-1
-pub const VZ_HI: crate::Column<Table, f32> = crate::Column::new("vz_hi");
+///
+/// Type: `f32`
+pub const VZ_HI: crate::Column<VzHi> = crate::Column::new();
+
+/// Identifies the column [`VZ_HI`](const@VZ_HI).
+pub enum VzHi {}
+
+impl crate::ColumnSpec for VzHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vz_hi";
+}
 
 /// Lower confidence limit of the vertical velocity.
 ///
 /// Unit: km.s\*\*-1
-pub const VZ_LO: crate::Column<Table, f32> = crate::Column::new("vz_lo");
+///
+/// Type: `f32`
+pub const VZ_LO: crate::Column<VzLo> = crate::Column::new();
+
+/// Identifies the column [`VZ_LO`](const@VZ_LO).
+pub enum VzLo {}
+
+impl crate::ColumnSpec for VzLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vz_lo";
+}
 
 /// Median vertical velocity.
 ///
 /// Unit: km.s\*\*-1
-pub const VZ_MED: crate::Column<Table, f32> = crate::Column::new("vz_med");
+///
+/// Type: `f32`
+pub const VZ_MED: crate::Column<VzMed> = crate::Column::new();
+
+/// Identifies the column [`VZ_MED`](const@VZ_MED).
+pub enum VzMed {}
+
+impl crate::ColumnSpec for VzMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vz_med";
+}
 
 /// Upper confidence limit of the Cartesian coordinate X.
 ///
 /// Unit: kpc
-pub const X_HI: crate::Column<Table, f32> = crate::Column::new("x_hi");
+///
+/// Type: `f32`
+pub const X_HI: crate::Column<XHi> = crate::Column::new();
+
+/// Identifies the column [`X_HI`](const@X_HI).
+pub enum XHi {}
+
+impl crate::ColumnSpec for XHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "x_hi";
+}
 
 /// Lower confidence limit of the Cartesian coordinate X.
 ///
 /// Unit: kpc
-pub const X_LO: crate::Column<Table, f32> = crate::Column::new("x_lo");
+///
+/// Type: `f32`
+pub const X_LO: crate::Column<XLo> = crate::Column::new();
+
+/// Identifies the column [`X_LO`](const@X_LO).
+pub enum XLo {}
+
+impl crate::ColumnSpec for XLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "x_lo";
+}
 
 /// Median of the Cartesian coordinate X.
 ///
 /// Unit: kpc
-pub const X_MED: crate::Column<Table, f32> = crate::Column::new("x_med");
+///
+/// Type: `f32`
+pub const X_MED: crate::Column<XMed> = crate::Column::new();
+
+/// Identifies the column [`X_MED`](const@X_MED).
+pub enum XMed {}
+
+impl crate::ColumnSpec for XMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "x_med";
+}
 
 /// Upper confidence limit of the Cartesian coordinate Y.
 ///
 /// Unit: kpc
-pub const Y_HI: crate::Column<Table, f32> = crate::Column::new("y_hi");
+///
+/// Type: `f32`
+pub const Y_HI: crate::Column<YHi> = crate::Column::new();
+
+/// Identifies the column [`Y_HI`](const@Y_HI).
+pub enum YHi {}
+
+impl crate::ColumnSpec for YHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "y_hi";
+}
 
 /// Lower confidence limit of the Cartesian coordinate Y.
 ///
 /// Unit: kpc
-pub const Y_LO: crate::Column<Table, f32> = crate::Column::new("y_lo");
+///
+/// Type: `f32`
+pub const Y_LO: crate::Column<YLo> = crate::Column::new();
+
+/// Identifies the column [`Y_LO`](const@Y_LO).
+pub enum YLo {}
+
+impl crate::ColumnSpec for YLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "y_lo";
+}
 
 /// Median of the Cartesian coordinate Y.
 ///
 /// Unit: kpc
-pub const Y_MED: crate::Column<Table, f32> = crate::Column::new("y_med");
+///
+/// Type: `f32`
+pub const Y_MED: crate::Column<YMed> = crate::Column::new();
+
+/// Identifies the column [`Y_MED`](const@Y_MED).
+pub enum YMed {}
+
+impl crate::ColumnSpec for YMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "y_med";
+}
 
 /// Upper confidence limit of the maximum Galactic height (in absolute value) computed assuming the Staeckel approximation.
 ///
 /// Unit: kpc
-pub const ZMAX_HI: crate::Column<Table, f32> = crate::Column::new("zmax_hi");
+///
+/// Type: `f32`
+pub const ZMAX_HI: crate::Column<ZmaxHi> = crate::Column::new();
+
+/// Identifies the column [`ZMAX_HI`](const@ZMAX_HI).
+pub enum ZmaxHi {}
+
+impl crate::ColumnSpec for ZmaxHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zmax_hi";
+}
 
 /// Lower confidence limit of the maximum Galactic height (in absolute value) computed assuming the Staeckel approximation.
 ///
 /// Unit: kpc
-pub const ZMAX_LO: crate::Column<Table, f32> = crate::Column::new("zmax_lo");
+///
+/// Type: `f32`
+pub const ZMAX_LO: crate::Column<ZmaxLo> = crate::Column::new();
+
+/// Identifies the column [`ZMAX_LO`](const@ZMAX_LO).
+pub enum ZmaxLo {}
+
+impl crate::ColumnSpec for ZmaxLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zmax_lo";
+}
 
 /// Median maximum Galactic height (in absolute value) computed assuming the Staeckel approximation.
 ///
 /// Unit: kpc
-pub const ZMAX_MED: crate::Column<Table, f32> = crate::Column::new("zmax_med");
+///
+/// Type: `f32`
+pub const ZMAX_MED: crate::Column<ZmaxMed> = crate::Column::new();
+
+/// Identifies the column [`ZMAX_MED`](const@ZMAX_MED).
+pub enum ZmaxMed {}
+
+impl crate::ColumnSpec for ZmaxMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "zmax_med";
+}
 
 /// Upper confidence limit of the Cartesian coordinate Z.
 ///
 /// Unit: kpc
-pub const Z_HI: crate::Column<Table, f32> = crate::Column::new("z_hi");
+///
+/// Type: `f32`
+pub const Z_HI: crate::Column<ZHi> = crate::Column::new();
+
+/// Identifies the column [`Z_HI`](const@Z_HI).
+pub enum ZHi {}
+
+impl crate::ColumnSpec for ZHi {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_hi";
+}
 
 /// Lower confidence limit of the Cartesian coordinate Z.
 ///
 /// Unit: kpc
-pub const Z_LO: crate::Column<Table, f32> = crate::Column::new("z_lo");
+///
+/// Type: `f32`
+pub const Z_LO: crate::Column<ZLo> = crate::Column::new();
+
+/// Identifies the column [`Z_LO`](const@Z_LO).
+pub enum ZLo {}
+
+impl crate::ColumnSpec for ZLo {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_lo";
+}
 
 /// Median of the Cartesian coordinate Z.
 ///
 /// Unit: kpc
-pub const Z_MED: crate::Column<Table, f32> = crate::Column::new("z_med");
+///
+/// Type: `f32`
+pub const Z_MED: crate::Column<ZMed> = crate::Column::new();
+
+/// Identifies the column [`Z_MED`](const@Z_MED).
+pub enum ZMed {}
+
+impl crate::ColumnSpec for ZMed {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "z_med";
+}

@@ -15,226 +15,712 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Character indicating whether it is a O-rich or C-rich star
-pub const CHEMICAL_TYPE: crate::Column<Table, String> = crate::Column::new("chemical_type");
+///
+/// Type: `String`
+pub const CHEMICAL_TYPE: crate::Column<ChemicalType> = crate::Column::new();
+
+/// Identifies the column [`CHEMICAL_TYPE`](const@CHEMICAL_TYPE).
+pub enum ChemicalType {}
+
+impl crate::ColumnSpec for ChemicalType {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "chemical_type";
+}
 
 /// Median of the pseudo-wavelength separations between the two highest peaks in RP spectra
-pub const MEDIAN_DELTA_WL_RP: crate::Column<Table, f32> = crate::Column::new("median_delta_wl_rp");
+///
+/// Type: `f32`
+pub const MEDIAN_DELTA_WL_RP: crate::Column<MedianDeltaWlRp> = crate::Column::new();
+
+/// Identifies the column [`MEDIAN_DELTA_WL_RP`](const@MEDIAN_DELTA_WL_RP).
+pub enum MedianDeltaWlRp {}
+
+impl crate::ColumnSpec for MedianDeltaWlRp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_delta_wl_rp";
+}
 
 /// Median of the flux ratio between the two highest maxima
-pub const MEDIAN_RP_FLUX_RATIO_MAX_MAX: crate::Column<Table, f32> =
-    crate::Column::new("median_rp_flux_ratio_max_max");
+///
+/// Type: `f32`
+pub const MEDIAN_RP_FLUX_RATIO_MAX_MAX: crate::Column<MedianRpFluxRatioMaxMax> =
+    crate::Column::new();
+
+/// Identifies the column [`MEDIAN_RP_FLUX_RATIO_MAX_MAX`](const@MEDIAN_RP_FLUX_RATIO_MAX_MAX).
+pub enum MedianRpFluxRatioMaxMax {}
+
+impl crate::ColumnSpec for MedianRpFluxRatioMaxMax {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_rp_flux_ratio_max_max";
+}
 
 /// Median of the flux ratio between the highest maximum and the minimum between the two highest maxima
-pub const MEDIAN_RP_FLUX_RATIO_MAX_MIN: crate::Column<Table, f32> =
-    crate::Column::new("median_rp_flux_ratio_max_min");
+///
+/// Type: `f32`
+pub const MEDIAN_RP_FLUX_RATIO_MAX_MIN: crate::Column<MedianRpFluxRatioMaxMin> =
+    crate::Column::new();
+
+/// Identifies the column [`MEDIAN_RP_FLUX_RATIO_MAX_MIN`](const@MEDIAN_RP_FLUX_RATIO_MAX_MIN).
+pub enum MedianRpFluxRatioMaxMin {}
+
+impl crate::ColumnSpec for MedianRpFluxRatioMaxMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_rp_flux_ratio_max_min";
+}
 
 /// Median of the pseudo-wavelengths of the maximum in RP spectra
-pub const MEDIAN_WL_RP_MAXIMUM: crate::Column<Table, f32> =
-    crate::Column::new("median_wl_rp_maximum");
+///
+/// Type: `f32`
+pub const MEDIAN_WL_RP_MAXIMUM: crate::Column<MedianWlRpMaximum> = crate::Column::new();
+
+/// Identifies the column [`MEDIAN_WL_RP_MAXIMUM`](const@MEDIAN_WL_RP_MAXIMUM).
+pub enum MedianWlRpMaximum {}
+
+impl crate::ColumnSpec for MedianWlRpMaximum {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_wl_rp_maximum";
+}
 
 /// Median of the pseudo-wavelengths of the minimum in RP spectra located between the two highest maxima
-pub const MEDIAN_WL_RP_MINIMUM: crate::Column<Table, f32> =
-    crate::Column::new("median_wl_rp_minimum");
+///
+/// Type: `f32`
+pub const MEDIAN_WL_RP_MINIMUM: crate::Column<MedianWlRpMinimum> = crate::Column::new();
+
+/// Identifies the column [`MEDIAN_WL_RP_MINIMUM`](const@MEDIAN_WL_RP_MINIMUM).
+pub enum MedianWlRpMinimum {}
+
+impl crate::ColumnSpec for MedianWlRpMinimum {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "median_wl_rp_minimum";
+}
 
 /// Amplitude in the Fourier Series model of the BP time series
 ///
 /// Unit: mag
-pub const MODEL_BP_AMPLITUDE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("model_bp_amplitude");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_BP_AMPLITUDE: crate::Column<ModelBpAmplitude> = crate::Column::new();
+
+/// Identifies the column [`MODEL_BP_AMPLITUDE`](const@MODEL_BP_AMPLITUDE).
+pub enum ModelBpAmplitude {}
+
+impl crate::ColumnSpec for ModelBpAmplitude {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_bp_amplitude";
+}
 
 /// Uncertainty on the amplitude in the Fourier Series model of the BP time series
 ///
 /// Unit: mag
-pub const MODEL_BP_AMPLITUDE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("model_bp_amplitude_error");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_BP_AMPLITUDE_ERROR: crate::Column<ModelBpAmplitudeError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_BP_AMPLITUDE_ERROR`](const@MODEL_BP_AMPLITUDE_ERROR).
+pub enum ModelBpAmplitudeError {}
+
+impl crate::ColumnSpec for ModelBpAmplitudeError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_bp_amplitude_error";
+}
 
 /// The constant term in the Fourier Series modeling the BP time series
 ///
 /// Unit: mag
-pub const MODEL_BP_MEAN_MAG: crate::Column<Table, f32> = crate::Column::new("model_bp_mean_mag");
+///
+/// Type: `f32`
+pub const MODEL_BP_MEAN_MAG: crate::Column<ModelBpMeanMag> = crate::Column::new();
+
+/// Identifies the column [`MODEL_BP_MEAN_MAG`](const@MODEL_BP_MEAN_MAG).
+pub enum ModelBpMeanMag {}
+
+impl crate::ColumnSpec for ModelBpMeanMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_bp_mean_mag";
+}
 
 /// Uncertainty on the constant term in the Fourier Series modeling the BP time series
 ///
 /// Unit: mag
-pub const MODEL_BP_MEAN_MAG_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("model_bp_mean_mag_error");
+///
+/// Type: `f32`
+pub const MODEL_BP_MEAN_MAG_ERROR: crate::Column<ModelBpMeanMagError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_BP_MEAN_MAG_ERROR`](const@MODEL_BP_MEAN_MAG_ERROR).
+pub enum ModelBpMeanMagError {}
+
+impl crate::ColumnSpec for ModelBpMeanMagError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_bp_mean_mag_error";
+}
 
 /// Phase in the Fourier Series model of the BP time series
-pub const MODEL_BP_PHASE: crate::Column<Table, Vec<f32>> = crate::Column::new("model_bp_phase");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_BP_PHASE: crate::Column<ModelBpPhase> = crate::Column::new();
+
+/// Identifies the column [`MODEL_BP_PHASE`](const@MODEL_BP_PHASE).
+pub enum ModelBpPhase {}
+
+impl crate::ColumnSpec for ModelBpPhase {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_bp_phase";
+}
 
 /// Uncertainty on the phase in the Fourier Series model of the BP time series
-pub const MODEL_BP_PHASE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("model_bp_phase_error");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_BP_PHASE_ERROR: crate::Column<ModelBpPhaseError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_BP_PHASE_ERROR`](const@MODEL_BP_PHASE_ERROR).
+pub enum ModelBpPhaseError {}
+
+impl crate::ColumnSpec for ModelBpPhaseError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_bp_phase_error";
+}
 
 /// Trimmed range of the BP residual time series
 ///
 /// Unit: mag
-pub const MODEL_BP_QR5_RESIDUALS: crate::Column<Table, f32> =
-    crate::Column::new("model_bp_qr5_residuals");
+///
+/// Type: `f32`
+pub const MODEL_BP_QR5_RESIDUALS: crate::Column<ModelBpQr5Residuals> = crate::Column::new();
+
+/// Identifies the column [`MODEL_BP_QR5_RESIDUALS`](const@MODEL_BP_QR5_RESIDUALS).
+pub enum ModelBpQr5Residuals {}
+
+impl crate::ColumnSpec for ModelBpQr5Residuals {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_bp_qr5_residuals";
+}
 
 /// Amplitude in the Fourier Series model of the G FoV time series
 ///
 /// Unit: mag
-pub const MODEL_G_AMPLITUDE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("model_g_amplitude");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_G_AMPLITUDE: crate::Column<ModelGAmplitude> = crate::Column::new();
+
+/// Identifies the column [`MODEL_G_AMPLITUDE`](const@MODEL_G_AMPLITUDE).
+pub enum ModelGAmplitude {}
+
+impl crate::ColumnSpec for ModelGAmplitude {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_g_amplitude";
+}
 
 /// Uncertainty on the amplitude in the Fourier Series model of the G FoV time series
 ///
 /// Unit: mag
-pub const MODEL_G_AMPLITUDE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("model_g_amplitude_error");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_G_AMPLITUDE_ERROR: crate::Column<ModelGAmplitudeError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_G_AMPLITUDE_ERROR`](const@MODEL_G_AMPLITUDE_ERROR).
+pub enum ModelGAmplitudeError {}
+
+impl crate::ColumnSpec for ModelGAmplitudeError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_g_amplitude_error";
+}
 
 /// The constant term in the Fourier Series modeling the G FoV time serie
 ///
 /// Unit: mag
-pub const MODEL_G_MEAN_MAG: crate::Column<Table, f32> = crate::Column::new("model_g_mean_mag");
+///
+/// Type: `f32`
+pub const MODEL_G_MEAN_MAG: crate::Column<ModelGMeanMag> = crate::Column::new();
+
+/// Identifies the column [`MODEL_G_MEAN_MAG`](const@MODEL_G_MEAN_MAG).
+pub enum ModelGMeanMag {}
+
+impl crate::ColumnSpec for ModelGMeanMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_g_mean_mag";
+}
 
 /// Uncertainty on the constant term in the Fourier Series modeling the G FoV time series
 ///
 /// Unit: mag
-pub const MODEL_G_MEAN_MAG_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("model_g_mean_mag_error");
+///
+/// Type: `f32`
+pub const MODEL_G_MEAN_MAG_ERROR: crate::Column<ModelGMeanMagError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_G_MEAN_MAG_ERROR`](const@MODEL_G_MEAN_MAG_ERROR).
+pub enum ModelGMeanMagError {}
+
+impl crate::ColumnSpec for ModelGMeanMagError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_g_mean_mag_error";
+}
 
 /// Phase in the Fourier Series model of the G FoV time series
-pub const MODEL_G_PHASE: crate::Column<Table, Vec<f32>> = crate::Column::new("model_g_phase");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_G_PHASE: crate::Column<ModelGPhase> = crate::Column::new();
+
+/// Identifies the column [`MODEL_G_PHASE`](const@MODEL_G_PHASE).
+pub enum ModelGPhase {}
+
+impl crate::ColumnSpec for ModelGPhase {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_g_phase";
+}
 
 /// Uncertainty on the phase in the Fourier Series model of the G FoV time series
-pub const MODEL_G_PHASE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("model_g_phase_error");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_G_PHASE_ERROR: crate::Column<ModelGPhaseError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_G_PHASE_ERROR`](const@MODEL_G_PHASE_ERROR).
+pub enum ModelGPhaseError {}
+
+impl crate::ColumnSpec for ModelGPhaseError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_g_phase_error";
+}
 
 /// Trimmed range of the G FoV residual time series
 ///
 /// Unit: mag
-pub const MODEL_G_QR5_RESIDUALS: crate::Column<Table, f32> =
-    crate::Column::new("model_g_qr5_residuals");
+///
+/// Type: `f32`
+pub const MODEL_G_QR5_RESIDUALS: crate::Column<ModelGQr5Residuals> = crate::Column::new();
+
+/// Identifies the column [`MODEL_G_QR5_RESIDUALS`](const@MODEL_G_QR5_RESIDUALS).
+pub enum ModelGQr5Residuals {}
+
+impl crate::ColumnSpec for ModelGQr5Residuals {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_g_qr5_residuals";
+}
 
 /// Frequency in the Fourier Series model of the photometric time series (G FoV, RP, BP)
 ///
 /// Unit: d\*\*-1
-pub const MODEL_PHOT_FREQUENCY: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("model_phot_frequency");
+///
+/// Type: `Vec<f64>`
+pub const MODEL_PHOT_FREQUENCY: crate::Column<ModelPhotFrequency> = crate::Column::new();
+
+/// Identifies the column [`MODEL_PHOT_FREQUENCY`](const@MODEL_PHOT_FREQUENCY).
+pub enum ModelPhotFrequency {}
+
+impl crate::ColumnSpec for ModelPhotFrequency {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "model_phot_frequency";
+}
 
 /// Uncertainty on the frequency in the model of the photometric time series (G FoV, RP, BP)
 ///
 /// Unit: d\*\*-1
-pub const MODEL_PHOT_FREQUENCY_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("model_phot_frequency_error");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_PHOT_FREQUENCY_ERROR: crate::Column<ModelPhotFrequencyError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_PHOT_FREQUENCY_ERROR`](const@MODEL_PHOT_FREQUENCY_ERROR).
+pub enum ModelPhotFrequencyError {}
+
+impl crate::ColumnSpec for ModelPhotFrequencyError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_phot_frequency_error";
+}
 
 /// A four digit integer array indicating a compatible frequency detection in G, RP, BP, RV time series, respectively
-pub const MODEL_PHOT_MULTIBAND_INFO: crate::Column<Table, Vec<i32>> =
-    crate::Column::new("model_phot_multiband_info");
+///
+/// Type: `Vec<i32>`
+pub const MODEL_PHOT_MULTIBAND_INFO: crate::Column<ModelPhotMultibandInfo> = crate::Column::new();
+
+/// Identifies the column [`MODEL_PHOT_MULTIBAND_INFO`](const@MODEL_PHOT_MULTIBAND_INFO).
+pub enum ModelPhotMultibandInfo {}
+
+impl crate::ColumnSpec for ModelPhotMultibandInfo {
+    type Table = Table;
+    type Value = Vec<i32>;
+    const NAME: &'static str = "model_phot_multiband_info";
+}
 
 /// Number of frequencies included in the models of the photometric time series (G FoV, RP, BP)
-pub const MODEL_PHOT_NUM_FREQUENCIES: crate::Column<Table, i16> =
-    crate::Column::new("model_phot_num_frequencies");
+///
+/// Type: `i16`
+pub const MODEL_PHOT_NUM_FREQUENCIES: crate::Column<ModelPhotNumFrequencies> = crate::Column::new();
+
+/// Identifies the column [`MODEL_PHOT_NUM_FREQUENCIES`](const@MODEL_PHOT_NUM_FREQUENCIES).
+pub enum ModelPhotNumFrequencies {}
+
+impl crate::ColumnSpec for ModelPhotNumFrequencies {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "model_phot_num_frequencies";
+}
 
 /// Reference time used in the Fourier Series models of the time series (G FoV, RP, BP, and RV where applicable)
 ///
 /// Unit: d
-pub const MODEL_REFERENCE_TIME: crate::Column<Table, f32> =
-    crate::Column::new("model_reference_time");
+///
+/// Type: `f32`
+pub const MODEL_REFERENCE_TIME: crate::Column<ModelReferenceTime> = crate::Column::new();
+
+/// Identifies the column [`MODEL_REFERENCE_TIME`](const@MODEL_REFERENCE_TIME).
+pub enum ModelReferenceTime {}
+
+impl crate::ColumnSpec for ModelReferenceTime {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_reference_time";
+}
 
 /// Amplitude in the Fourier Series model of the RP time series
 ///
 /// Unit: mag
-pub const MODEL_RP_AMPLITUDE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("model_rp_amplitude");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_RP_AMPLITUDE: crate::Column<ModelRpAmplitude> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RP_AMPLITUDE`](const@MODEL_RP_AMPLITUDE).
+pub enum ModelRpAmplitude {}
+
+impl crate::ColumnSpec for ModelRpAmplitude {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_rp_amplitude";
+}
 
 /// Uncertainty on the amplitude in the Fourier Series model of the RP time series
 ///
 /// Unit: mag
-pub const MODEL_RP_AMPLITUDE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("model_rp_amplitude_error");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_RP_AMPLITUDE_ERROR: crate::Column<ModelRpAmplitudeError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RP_AMPLITUDE_ERROR`](const@MODEL_RP_AMPLITUDE_ERROR).
+pub enum ModelRpAmplitudeError {}
+
+impl crate::ColumnSpec for ModelRpAmplitudeError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_rp_amplitude_error";
+}
 
 /// The constant term in the Fourier Series modeling the RP time series
 ///
 /// Unit: mag
-pub const MODEL_RP_MEAN_MAG: crate::Column<Table, f32> = crate::Column::new("model_rp_mean_mag");
+///
+/// Type: `f32`
+pub const MODEL_RP_MEAN_MAG: crate::Column<ModelRpMeanMag> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RP_MEAN_MAG`](const@MODEL_RP_MEAN_MAG).
+pub enum ModelRpMeanMag {}
+
+impl crate::ColumnSpec for ModelRpMeanMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_rp_mean_mag";
+}
 
 /// Uncertainty on the constant term in the Fourier Series modeling the RP time series
 ///
 /// Unit: mag
-pub const MODEL_RP_MEAN_MAG_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("model_rp_mean_mag_error");
+///
+/// Type: `f32`
+pub const MODEL_RP_MEAN_MAG_ERROR: crate::Column<ModelRpMeanMagError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RP_MEAN_MAG_ERROR`](const@MODEL_RP_MEAN_MAG_ERROR).
+pub enum ModelRpMeanMagError {}
+
+impl crate::ColumnSpec for ModelRpMeanMagError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_rp_mean_mag_error";
+}
 
 /// Phase in the Fourier Series model of the RP time series
-pub const MODEL_RP_PHASE: crate::Column<Table, Vec<f32>> = crate::Column::new("model_rp_phase");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_RP_PHASE: crate::Column<ModelRpPhase> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RP_PHASE`](const@MODEL_RP_PHASE).
+pub enum ModelRpPhase {}
+
+impl crate::ColumnSpec for ModelRpPhase {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_rp_phase";
+}
 
 /// Uncertainty on the phase in the Fourier Series model of the RP time series
-pub const MODEL_RP_PHASE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("model_rp_phase_error");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_RP_PHASE_ERROR: crate::Column<ModelRpPhaseError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RP_PHASE_ERROR`](const@MODEL_RP_PHASE_ERROR).
+pub enum ModelRpPhaseError {}
+
+impl crate::ColumnSpec for ModelRpPhaseError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_rp_phase_error";
+}
 
 /// Trimmed range of the RP residual time series
 ///
 /// Unit: mag
-pub const MODEL_RP_QR5_RESIDUALS: crate::Column<Table, f32> =
-    crate::Column::new("model_rp_qr5_residuals");
+///
+/// Type: `f32`
+pub const MODEL_RP_QR5_RESIDUALS: crate::Column<ModelRpQr5Residuals> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RP_QR5_RESIDUALS`](const@MODEL_RP_QR5_RESIDUALS).
+pub enum ModelRpQr5Residuals {}
+
+impl crate::ColumnSpec for ModelRpQr5Residuals {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_rp_qr5_residuals";
+}
 
 /// Amplitude in the Fourier Series model of the radial velocity time series
 ///
 /// Unit: km.s\*\*-1
-pub const MODEL_RV_AMPLITUDE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("model_rv_amplitude");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_RV_AMPLITUDE: crate::Column<ModelRvAmplitude> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RV_AMPLITUDE`](const@MODEL_RV_AMPLITUDE).
+pub enum ModelRvAmplitude {}
+
+impl crate::ColumnSpec for ModelRvAmplitude {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_rv_amplitude";
+}
 
 /// Uncertainty on the amplitude in the Fourier Series model of the radial velocity time series
 ///
 /// Unit: km.s\*\*-1
-pub const MODEL_RV_AMPLITUDE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("model_rv_amplitude_error");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_RV_AMPLITUDE_ERROR: crate::Column<ModelRvAmplitudeError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RV_AMPLITUDE_ERROR`](const@MODEL_RV_AMPLITUDE_ERROR).
+pub enum ModelRvAmplitudeError {}
+
+impl crate::ColumnSpec for ModelRvAmplitudeError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_rv_amplitude_error";
+}
 
 /// Frequency in the Fourier Series model of the radial velocity time series
 ///
 /// Unit: d\*\*-1
-pub const MODEL_RV_FREQUENCY: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("model_rv_frequency");
+///
+/// Type: `Vec<f64>`
+pub const MODEL_RV_FREQUENCY: crate::Column<ModelRvFrequency> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RV_FREQUENCY`](const@MODEL_RV_FREQUENCY).
+pub enum ModelRvFrequency {}
+
+impl crate::ColumnSpec for ModelRvFrequency {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "model_rv_frequency";
+}
 
 /// Uncertainty on the frequency in the model of the radial velocity time series
 ///
 /// Unit: d\*\*-1
-pub const MODEL_RV_FREQUENCY_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("model_rv_frequency_error");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_RV_FREQUENCY_ERROR: crate::Column<ModelRvFrequencyError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RV_FREQUENCY_ERROR`](const@MODEL_RV_FREQUENCY_ERROR).
+pub enum ModelRvFrequencyError {}
+
+impl crate::ColumnSpec for ModelRvFrequencyError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_rv_frequency_error";
+}
 
 /// The constant term in the Fourier Series modeling the radial velocity time series
 ///
 /// Unit: km.s\*\*-1
-pub const MODEL_RV_MEAN: crate::Column<Table, f32> = crate::Column::new("model_rv_mean");
+///
+/// Type: `f32`
+pub const MODEL_RV_MEAN: crate::Column<ModelRvMean> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RV_MEAN`](const@MODEL_RV_MEAN).
+pub enum ModelRvMean {}
+
+impl crate::ColumnSpec for ModelRvMean {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_rv_mean";
+}
 
 /// Uncertainty on the constant term in the Fourier Series modeling the radial velocity time series
 ///
 /// Unit: km.s\*\*-1
-pub const MODEL_RV_MEAN_ERROR: crate::Column<Table, f32> =
-    crate::Column::new("model_rv_mean_error");
+///
+/// Type: `f32`
+pub const MODEL_RV_MEAN_ERROR: crate::Column<ModelRvMeanError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RV_MEAN_ERROR`](const@MODEL_RV_MEAN_ERROR).
+pub enum ModelRvMeanError {}
+
+impl crate::ColumnSpec for ModelRvMeanError {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_rv_mean_error";
+}
 
 /// Number of frequencies included in the model of the radial velocity time series
-pub const MODEL_RV_NUM_FREQUENCIES: crate::Column<Table, i16> =
-    crate::Column::new("model_rv_num_frequencies");
+///
+/// Type: `i16`
+pub const MODEL_RV_NUM_FREQUENCIES: crate::Column<ModelRvNumFrequencies> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RV_NUM_FREQUENCIES`](const@MODEL_RV_NUM_FREQUENCIES).
+pub enum ModelRvNumFrequencies {}
+
+impl crate::ColumnSpec for ModelRvNumFrequencies {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "model_rv_num_frequencies";
+}
 
 /// Phase in the Fourier Series model of the radial velocity time series
-pub const MODEL_RV_PHASE: crate::Column<Table, Vec<f32>> = crate::Column::new("model_rv_phase");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_RV_PHASE: crate::Column<ModelRvPhase> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RV_PHASE`](const@MODEL_RV_PHASE).
+pub enum ModelRvPhase {}
+
+impl crate::ColumnSpec for ModelRvPhase {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_rv_phase";
+}
 
 /// Uncertainty on the phase in the Fourier Series model of the radial velocity time series
-pub const MODEL_RV_PHASE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("model_rv_phase_error");
+///
+/// Type: `Vec<f32>`
+pub const MODEL_RV_PHASE_ERROR: crate::Column<ModelRvPhaseError> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RV_PHASE_ERROR`](const@MODEL_RV_PHASE_ERROR).
+pub enum ModelRvPhaseError {}
+
+impl crate::ColumnSpec for ModelRvPhaseError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "model_rv_phase_error";
+}
 
 /// Trimmed range of the radial velocity residual time series
 ///
 /// Unit: km.s\*\*-1
-pub const MODEL_RV_QR5_RESIDUALS: crate::Column<Table, f32> =
-    crate::Column::new("model_rv_qr5_residuals");
+///
+/// Type: `f32`
+pub const MODEL_RV_QR5_RESIDUALS: crate::Column<ModelRvQr5Residuals> = crate::Column::new();
+
+/// Identifies the column [`MODEL_RV_QR5_RESIDUALS`](const@MODEL_RV_QR5_RESIDUALS).
+pub enum ModelRvQr5Residuals {}
+
+impl crate::ColumnSpec for ModelRvQr5Residuals {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "model_rv_qr5_residuals";
+}
 
 /// Number of RP spectra having valid pseudo-wavelength locations of the two highest peaks
-pub const NUM_RP_SPECTRA_TWO_VALID_MAXIMA: crate::Column<Table, i16> =
-    crate::Column::new("num_rp_spectra_two_valid_maxima");
+///
+/// Type: `i16`
+pub const NUM_RP_SPECTRA_TWO_VALID_MAXIMA: crate::Column<NumRpSpectraTwoValidMaxima> =
+    crate::Column::new();
+
+/// Identifies the column [`NUM_RP_SPECTRA_TWO_VALID_MAXIMA`](const@NUM_RP_SPECTRA_TWO_VALID_MAXIMA).
+pub enum NumRpSpectraTwoValidMaxima {}
+
+impl crate::ColumnSpec for NumRpSpectraTwoValidMaxima {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_rp_spectra_two_valid_maxima";
+}
 
 /// Number of overall valid RP spectra, based on Abbe value
-pub const NUM_RP_SPECTRA_VALID_ABBE: crate::Column<Table, i16> =
-    crate::Column::new("num_rp_spectra_valid_abbe");
+///
+/// Type: `i16`
+pub const NUM_RP_SPECTRA_VALID_ABBE: crate::Column<NumRpSpectraValidAbbe> = crate::Column::new();
+
+/// Identifies the column [`NUM_RP_SPECTRA_VALID_ABBE`](const@NUM_RP_SPECTRA_VALID_ABBE).
+pub enum NumRpSpectraValidAbbe {}
+
+impl crate::ColumnSpec for NumRpSpectraValidAbbe {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_rp_spectra_valid_abbe";
+}
 
 /// A score reflecting the consistency of periodicity detections
-pub const SCORE_LPV: crate::Column<Table, i16> = crate::Column::new("score_lpv");
+///
+/// Type: `i16`
+pub const SCORE_LPV: crate::Column<ScoreLpv> = crate::Column::new();
+
+/// Identifies the column [`SCORE_LPV`](const@SCORE_LPV).
+pub enum ScoreLpv {}
+
+impl crate::ColumnSpec for ScoreLpv {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "score_lpv";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

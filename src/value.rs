@@ -1,3 +1,5 @@
+use std::fmt::Debug;
+
 use crate::response::Cell;
 
 /// A type that a column of the archive can have.
@@ -9,7 +11,19 @@ use crate::response::Cell;
 ///
 /// Arrays of `f64` and `f32` can contain `NaN`, and in some columns often do. A column that is not an array appears to
 /// be null instead: the archive sends a computed scalar `NaN` as null, so it cannot be told apart from a missing value.
-pub trait Value: sealed::Value {}
+pub trait Value: sealed::Value + Clone + Debug + 'static {
+    /// How a [row](crate::Row) lends a value: `&str` for text, a slice for arrays, and the type itself for everything
+    /// else.
+    type Borrowed<'a>: Copy + Debug;
+
+    /// Lends the value without copying text or arrays.
+    #[doc(hidden)]
+    fn borrow(&self) -> Self::Borrowed<'_>;
+
+    /// Copies what [`borrow`](Value::borrow) lends.
+    #[doc(hidden)]
+    fn from_borrowed(value: Self::Borrowed<'_>) -> Self;
+}
 
 /// A [`Value`] that conditions can compare for equality: everything except arrays.
 pub trait Comparable: Value {
@@ -63,7 +77,17 @@ macro_rules! impl_integer {
             }
         }
 
-        impl Value for $type {}
+        impl Value for $type {
+            type Borrowed<'a> = $type;
+
+            fn borrow(&self) -> $type {
+                *self
+            }
+
+            fn from_borrowed(value: $type) -> Self {
+                value
+            }
+        }
 
         impl Comparable for $type {
             type Operand<'a> = $type;
@@ -125,7 +149,17 @@ impl sealed::Value for f32 {
 
 macro_rules! impl_float {
     ($($type:ident),*) => {$(
-        impl Value for $type {}
+        impl Value for $type {
+            type Borrowed<'a> = $type;
+
+            fn borrow(&self) -> $type {
+                *self
+            }
+
+            fn from_borrowed(value: $type) -> Self {
+                value
+            }
+        }
 
         impl Comparable for $type {
             type Operand<'a> = $type;
@@ -168,7 +202,17 @@ impl sealed::Value for bool {
     }
 }
 
-impl Value for bool {}
+impl Value for bool {
+    type Borrowed<'a> = bool;
+
+    fn borrow(&self) -> bool {
+        *self
+    }
+
+    fn from_borrowed(value: bool) -> Self {
+        value
+    }
+}
 
 impl Comparable for bool {
     type Operand<'a> = bool;
@@ -188,7 +232,17 @@ impl sealed::Value for String {
     }
 }
 
-impl Value for String {}
+impl Value for String {
+    type Borrowed<'a> = &'a str;
+
+    fn borrow(&self) -> &str {
+        self
+    }
+
+    fn from_borrowed(value: &str) -> Self {
+        value.to_string()
+    }
+}
 
 impl Comparable for String {
     type Operand<'a> = &'a str;
@@ -215,7 +269,17 @@ impl<V: sealed::Scalar> sealed::Value for Vec<V> {
     }
 }
 
-impl<V: Value + sealed::Scalar> Value for Vec<V> {}
+impl<V: Value + sealed::Scalar> Value for Vec<V> {
+    type Borrowed<'a> = &'a [V];
+
+    fn borrow(&self) -> &[V] {
+        self
+    }
+
+    fn from_borrowed(value: &[V]) -> Self {
+        value.to_vec()
+    }
+}
 
 #[cfg(test)]
 mod tests {

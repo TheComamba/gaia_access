@@ -17,16 +17,71 @@ pub fn query() -> crate::Query<Table> {
 /// Centre of bin in G magnitude
 ///
 /// Unit: mag
-pub const G_BIN_CENTRE: crate::Column<Table, f32> = crate::Column::new("g_bin_centre");
+///
+/// Type: `f32`
+pub const G_BIN_CENTRE: crate::Column<GBinCentre> = crate::Column::new();
+
+/// Identifies the column [`G_BIN_CENTRE`](const@G_BIN_CENTRE).
+pub enum GBinCentre {}
+
+impl crate::ColumnSpec for GBinCentre {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "g_bin_centre";
+}
 
 /// Level 5 HEALPix identifier
-pub const HEALPIX_LEVEL5: crate::Column<Table, i32> = crate::Column::new("healpix_level5");
+///
+/// Type: `i32`
+pub const HEALPIX_LEVEL5: crate::Column<HealpixLevel5> = crate::Column::new();
+
+/// Identifies the column [`HEALPIX_LEVEL5`](const@HEALPIX_LEVEL5).
+pub enum HealpixLevel5 {}
+
+impl crate::ColumnSpec for HealpixLevel5 {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "healpix_level5";
+}
 
 /// Selection Function value for a given HEALPix and G magnitude bin (Gaia and GBMS catalogue)
-pub const SF: crate::Column<Table, f32> = crate::Column::new("sf");
+///
+/// Type: `f32`
+pub const SF: crate::Column<Sf> = crate::Column::new();
+
+/// Identifies the column [`SF`](const@SF).
+pub enum Sf {}
+
+impl crate::ColumnSpec for Sf {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sf";
+}
 
 /// Gaia Selection Function value for a given HEALPix and G magnitude bin
-pub const SF_GAIA: crate::Column<Table, f32> = crate::Column::new("sf_gaia");
+///
+/// Type: `f32`
+pub const SF_GAIA: crate::Column<SfGaia> = crate::Column::new();
+
+/// Identifies the column [`SF_GAIA`](const@SF_GAIA).
+pub enum SfGaia {}
+
+impl crate::ColumnSpec for SfGaia {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sf_gaia";
+}
 
 /// Gaia Bottom of the main sequence catalogue Selection Function value for a given HEALPix and G magnitude bin
-pub const SF_GBMS: crate::Column<Table, f32> = crate::Column::new("sf_gbms");
+///
+/// Type: `f32`
+pub const SF_GBMS: crate::Column<SfGbms> = crate::Column::new();
+
+/// Identifies the column [`SF_GBMS`](const@SF_GBMS).
+pub enum SfGbms {}
+
+impl crate::ColumnSpec for SfGbms {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sf_gbms";
+}

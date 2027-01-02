@@ -17,175 +17,569 @@ pub fn query() -> crate::Query<Table> {
 /// Absolute fluxes of flares in the BP band
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const ABSOLUTE_FLUX_BP: crate::Column<Table, Vec<f32>> = crate::Column::new("absolute_flux_bp");
+///
+/// Type: `Vec<f32>`
+pub const ABSOLUTE_FLUX_BP: crate::Column<AbsoluteFluxBp> = crate::Column::new();
+
+/// Identifies the column [`ABSOLUTE_FLUX_BP`](const@ABSOLUTE_FLUX_BP).
+pub enum AbsoluteFluxBp {}
+
+impl crate::ColumnSpec for AbsoluteFluxBp {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "absolute_flux_bp";
+}
 
 /// Absolute fluxes of flares in the G band
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const ABSOLUTE_FLUX_G: crate::Column<Table, Vec<f32>> = crate::Column::new("absolute_flux_g");
+///
+/// Type: `Vec<f32>`
+pub const ABSOLUTE_FLUX_G: crate::Column<AbsoluteFluxG> = crate::Column::new();
+
+/// Identifies the column [`ABSOLUTE_FLUX_G`](const@ABSOLUTE_FLUX_G).
+pub enum AbsoluteFluxG {}
+
+impl crate::ColumnSpec for AbsoluteFluxG {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "absolute_flux_g";
+}
 
 /// Absolute fluxes of flares in the RP band
 ///
 /// Unit: 'electron'.s\*\*-1
-pub const ABSOLUTE_FLUX_RP: crate::Column<Table, Vec<f32>> = crate::Column::new("absolute_flux_rp");
+///
+/// Type: `Vec<f32>`
+pub const ABSOLUTE_FLUX_RP: crate::Column<AbsoluteFluxRp> = crate::Column::new();
+
+/// Identifies the column [`ABSOLUTE_FLUX_RP`](const@ABSOLUTE_FLUX_RP).
+pub enum AbsoluteFluxRp {}
+
+impl crate::ColumnSpec for AbsoluteFluxRp {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "absolute_flux_rp";
+}
 
 /// BP Amplitude of flare events
 ///
 /// Unit: mag
-pub const FLARES_BP_AMPLITUDE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("flares_bp_amplitude");
+///
+/// Type: `Vec<f32>`
+pub const FLARES_BP_AMPLITUDE: crate::Column<FlaresBpAmplitude> = crate::Column::new();
+
+/// Identifies the column [`FLARES_BP_AMPLITUDE`](const@FLARES_BP_AMPLITUDE).
+pub enum FlaresBpAmplitude {}
+
+impl crate::ColumnSpec for FlaresBpAmplitude {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "flares_bp_amplitude";
+}
 
 /// Error on the BP amplitude of the flare events
 ///
 /// Unit: mag
-pub const FLARES_BP_AMPLITUDE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("flares_bp_amplitude_error");
+///
+/// Type: `Vec<f32>`
+pub const FLARES_BP_AMPLITUDE_ERROR: crate::Column<FlaresBpAmplitudeError> = crate::Column::new();
+
+/// Identifies the column [`FLARES_BP_AMPLITUDE_ERROR`](const@FLARES_BP_AMPLITUDE_ERROR).
+pub enum FlaresBpAmplitudeError {}
+
+impl crate::ColumnSpec for FlaresBpAmplitudeError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "flares_bp_amplitude_error";
+}
 
 /// BP-RP amplitudes of the flare events
 ///
 /// Unit: mag
-pub const FLARES_BP_MINUS_RP_AMPLITUDE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("flares_bp_minus_rp_amplitude");
+///
+/// Type: `Vec<f32>`
+pub const FLARES_BP_MINUS_RP_AMPLITUDE: crate::Column<FlaresBpMinusRpAmplitude> =
+    crate::Column::new();
+
+/// Identifies the column [`FLARES_BP_MINUS_RP_AMPLITUDE`](const@FLARES_BP_MINUS_RP_AMPLITUDE).
+pub enum FlaresBpMinusRpAmplitude {}
+
+impl crate::ColumnSpec for FlaresBpMinusRpAmplitude {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "flares_bp_minus_rp_amplitude";
+}
 
 /// BP-RP amplitude uncertainties
 ///
 /// Unit: mag
-pub const FLARES_BP_MINUS_RP_AMPLITUDE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("flares_bp_minus_rp_amplitude_error");
+///
+/// Type: `Vec<f32>`
+pub const FLARES_BP_MINUS_RP_AMPLITUDE_ERROR: crate::Column<FlaresBpMinusRpAmplitudeError> =
+    crate::Column::new();
+
+/// Identifies the column [`FLARES_BP_MINUS_RP_AMPLITUDE_ERROR`](const@FLARES_BP_MINUS_RP_AMPLITUDE_ERROR).
+pub enum FlaresBpMinusRpAmplitudeError {}
+
+impl crate::ColumnSpec for FlaresBpMinusRpAmplitudeError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "flares_bp_minus_rp_amplitude_error";
+}
 
 /// G Amplitude of flare events
 ///
 /// Unit: mag
-pub const FLARES_G_AMPLITUDE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("flares_g_amplitude");
+///
+/// Type: `Vec<f32>`
+pub const FLARES_G_AMPLITUDE: crate::Column<FlaresGAmplitude> = crate::Column::new();
+
+/// Identifies the column [`FLARES_G_AMPLITUDE`](const@FLARES_G_AMPLITUDE).
+pub enum FlaresGAmplitude {}
+
+impl crate::ColumnSpec for FlaresGAmplitude {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "flares_g_amplitude";
+}
 
 /// Error on the G amplitude of the flare events
 ///
 /// Unit: mag
-pub const FLARES_G_AMPLITUDE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("flares_g_amplitude_error");
+///
+/// Type: `Vec<f32>`
+pub const FLARES_G_AMPLITUDE_ERROR: crate::Column<FlaresGAmplitudeError> = crate::Column::new();
+
+/// Identifies the column [`FLARES_G_AMPLITUDE_ERROR`](const@FLARES_G_AMPLITUDE_ERROR).
+pub enum FlaresGAmplitudeError {}
+
+impl crate::ColumnSpec for FlaresGAmplitudeError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "flares_g_amplitude_error";
+}
 
 /// RP Amplitude of flare events
 ///
 /// Unit: mag
-pub const FLARES_RP_AMPLITUDE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("flares_rp_amplitude");
+///
+/// Type: `Vec<f32>`
+pub const FLARES_RP_AMPLITUDE: crate::Column<FlaresRpAmplitude> = crate::Column::new();
+
+/// Identifies the column [`FLARES_RP_AMPLITUDE`](const@FLARES_RP_AMPLITUDE).
+pub enum FlaresRpAmplitude {}
+
+impl crate::ColumnSpec for FlaresRpAmplitude {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "flares_rp_amplitude";
+}
 
 /// Error on the RP amplitude of the flare events
 ///
 /// Unit: mag
-pub const FLARES_RP_AMPLITUDE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("flares_rp_amplitude_error");
+///
+/// Type: `Vec<f32>`
+pub const FLARES_RP_AMPLITUDE_ERROR: crate::Column<FlaresRpAmplitudeError> = crate::Column::new();
+
+/// Identifies the column [`FLARES_RP_AMPLITUDE_ERROR`](const@FLARES_RP_AMPLITUDE_ERROR).
+pub enum FlaresRpAmplitudeError {}
+
+impl crate::ColumnSpec for FlaresRpAmplitudeError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "flares_rp_amplitude_error";
+}
 
 /// Times at which flares occurred
 ///
 /// Unit: d
-pub const FLARES_TIME: crate::Column<Table, Vec<f64>> = crate::Column::new("flares_time");
+///
+/// Type: `Vec<f64>`
+pub const FLARES_TIME: crate::Column<FlaresTime> = crate::Column::new();
+
+/// Identifies the column [`FLARES_TIME`](const@FLARES_TIME).
+pub enum FlaresTime {}
+
+impl crate::ColumnSpec for FlaresTime {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "flares_time";
+}
 
 /// Number of flares detected
-pub const NUM_FLARES: crate::Column<Table, i16> = crate::Column::new("num_flares");
+///
+/// Type: `i16`
+pub const NUM_FLARES: crate::Column<NumFlares> = crate::Column::new();
+
+/// Identifies the column [`NUM_FLARES`](const@NUM_FLARES).
+pub enum NumFlares {}
+
+impl crate::ColumnSpec for NumFlares {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_flares";
+}
 
 /// Number of outliers
-pub const NUM_OUTLIERS: crate::Column<Table, i16> = crate::Column::new("num_outliers");
+///
+/// Type: `i16`
+pub const NUM_OUTLIERS: crate::Column<NumOutliers> = crate::Column::new();
+
+/// Identifies the column [`NUM_OUTLIERS`](const@NUM_OUTLIERS).
+pub enum NumOutliers {}
+
+impl crate::ColumnSpec for NumOutliers {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_outliers";
+}
 
 /// Number of segments
-pub const NUM_SEGMENTS: crate::Column<Table, i16> = crate::Column::new("num_segments");
+///
+/// Type: `i16`
+pub const NUM_SEGMENTS: crate::Column<NumSegments> = crate::Column::new();
+
+/// Identifies the column [`NUM_SEGMENTS`](const@NUM_SEGMENTS).
+pub enum NumSegments {}
+
+impl crate::ColumnSpec for NumSegments {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num_segments";
+}
 
 /// Times at which outliers occurs
 ///
 /// Unit: d
-pub const OUTLIERS_TIME: crate::Column<Table, Vec<f64>> = crate::Column::new("outliers_time");
+///
+/// Type: `Vec<f64>`
+pub const OUTLIERS_TIME: crate::Column<OutliersTime> = crate::Column::new();
+
+/// Identifies the column [`OUTLIERS_TIME`](const@OUTLIERS_TIME).
+pub enum OutliersTime {}
+
+impl crate::ColumnSpec for OutliersTime {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "outliers_time";
+}
 
 /// Model number used to compute quiet state
-pub const REFERENCE_MODEL: crate::Column<Table, Vec<u8>> = crate::Column::new("reference_model");
+///
+/// Type: `Vec<u8>`
+pub const REFERENCE_MODEL: crate::Column<ReferenceModel> = crate::Column::new();
+
+/// Identifies the column [`REFERENCE_MODEL`](const@REFERENCE_MODEL).
+pub enum ReferenceModel {}
+
+impl crate::ColumnSpec for ReferenceModel {
+    type Table = Table;
+    type Value = Vec<u8>;
+    const NAME: &'static str = "reference_model";
+}
 
 /// Ordinal number of segments for detected flares
-pub const REFERENCE_SEGMENT: crate::Column<Table, Vec<u8>> =
-    crate::Column::new("reference_segment");
+///
+/// Type: `Vec<u8>`
+pub const REFERENCE_SEGMENT: crate::Column<ReferenceSegment> = crate::Column::new();
+
+/// Identifies the column [`REFERENCE_SEGMENT`](const@REFERENCE_SEGMENT).
+pub enum ReferenceSegment {}
+
+impl crate::ColumnSpec for ReferenceSegment {
+    type Table = Table;
+    type Value = Vec<u8>;
+    const NAME: &'static str = "reference_segment";
+}
 
 /// Relative fluxes of flares in the BP band
-pub const RELATIVE_FLUX_BP: crate::Column<Table, Vec<f32>> = crate::Column::new("relative_flux_bp");
+///
+/// Type: `Vec<f32>`
+pub const RELATIVE_FLUX_BP: crate::Column<RelativeFluxBp> = crate::Column::new();
+
+/// Identifies the column [`RELATIVE_FLUX_BP`](const@RELATIVE_FLUX_BP).
+pub enum RelativeFluxBp {}
+
+impl crate::ColumnSpec for RelativeFluxBp {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "relative_flux_bp";
+}
 
 /// Relative fluxes of flares in the G band
-pub const RELATIVE_FLUX_G: crate::Column<Table, Vec<f32>> = crate::Column::new("relative_flux_g");
+///
+/// Type: `Vec<f32>`
+pub const RELATIVE_FLUX_G: crate::Column<RelativeFluxG> = crate::Column::new();
+
+/// Identifies the column [`RELATIVE_FLUX_G`](const@RELATIVE_FLUX_G).
+pub enum RelativeFluxG {}
+
+impl crate::ColumnSpec for RelativeFluxG {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "relative_flux_g";
+}
 
 /// Relative fluxes of flares in the RP band
-pub const RELATIVE_FLUX_RP: crate::Column<Table, Vec<f32>> = crate::Column::new("relative_flux_rp");
+///
+/// Type: `Vec<f32>`
+pub const RELATIVE_FLUX_RP: crate::Column<RelativeFluxRp> = crate::Column::new();
+
+/// Identifies the column [`RELATIVE_FLUX_RP`](const@RELATIVE_FLUX_RP).
+pub enum RelativeFluxRp {}
+
+impl crate::ColumnSpec for RelativeFluxRp {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "relative_flux_rp";
+}
 
 /// Colour-Magnitude Intercept in segments
-pub const SEGMENTS_COLOUR_MAG_INTERCEPT: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_colour_mag_intercept");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_COLOUR_MAG_INTERCEPT: crate::Column<SegmentsColourMagIntercept> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_COLOUR_MAG_INTERCEPT`](const@SEGMENTS_COLOUR_MAG_INTERCEPT).
+pub enum SegmentsColourMagIntercept {}
+
+impl crate::ColumnSpec for SegmentsColourMagIntercept {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_colour_mag_intercept";
+}
 
 /// Colour-Magnitude Intercept uncertainty in segments
-pub const SEGMENTS_COLOUR_MAG_INTERCEPT_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_colour_mag_intercept_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_COLOUR_MAG_INTERCEPT_ERROR: crate::Column<SegmentsColourMagInterceptError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_COLOUR_MAG_INTERCEPT_ERROR`](const@SEGMENTS_COLOUR_MAG_INTERCEPT_ERROR).
+pub enum SegmentsColourMagInterceptError {}
+
+impl crate::ColumnSpec for SegmentsColourMagInterceptError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_colour_mag_intercept_error";
+}
 
 /// Colour-Magnitude Slope in segments
-pub const SEGMENTS_COLOUR_MAG_SLOPE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_colour_mag_slope");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_COLOUR_MAG_SLOPE: crate::Column<SegmentsColourMagSlope> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_COLOUR_MAG_SLOPE`](const@SEGMENTS_COLOUR_MAG_SLOPE).
+pub enum SegmentsColourMagSlope {}
+
+impl crate::ColumnSpec for SegmentsColourMagSlope {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_colour_mag_slope";
+}
 
 /// Colour-Magnitude Slope uncertainty in segments
-pub const SEGMENTS_COLOUR_MAG_SLOPE_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_colour_mag_slope_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_COLOUR_MAG_SLOPE_ERROR: crate::Column<SegmentsColourMagSlopeError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_COLOUR_MAG_SLOPE_ERROR`](const@SEGMENTS_COLOUR_MAG_SLOPE_ERROR).
+pub enum SegmentsColourMagSlopeError {}
+
+impl crate::ColumnSpec for SegmentsColourMagSlopeError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_colour_mag_slope_error";
+}
 
 /// Correlation coefficient in segments
-pub const SEGMENTS_CORRELATION_COEFFICIENT: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_correlation_coefficient");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_CORRELATION_COEFFICIENT: crate::Column<SegmentsCorrelationCoefficient> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_CORRELATION_COEFFICIENT`](const@SEGMENTS_CORRELATION_COEFFICIENT).
+pub enum SegmentsCorrelationCoefficient {}
+
+impl crate::ColumnSpec for SegmentsCorrelationCoefficient {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_correlation_coefficient";
+}
 
 /// Correlation coefficient significance in segments
-pub const SEGMENTS_CORRELATION_SIGNIFICANCE: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_correlation_significance");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_CORRELATION_SIGNIFICANCE: crate::Column<SegmentsCorrelationSignificance> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_CORRELATION_SIGNIFICANCE`](const@SEGMENTS_CORRELATION_SIGNIFICANCE).
+pub enum SegmentsCorrelationSignificance {}
+
+impl crate::ColumnSpec for SegmentsCorrelationSignificance {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_correlation_significance";
+}
 
 /// Times at which segments end
 ///
 /// Unit: d
-pub const SEGMENTS_END_TIME: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_end_time");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_END_TIME: crate::Column<SegmentsEndTime> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_END_TIME`](const@SEGMENTS_END_TIME).
+pub enum SegmentsEndTime {}
+
+impl crate::ColumnSpec for SegmentsEndTime {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_end_time";
+}
 
 /// Quiet State BP magnitude in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_QUIET_BP_MEAN: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_quiet_bp_mean");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_QUIET_BP_MEAN: crate::Column<SegmentsQuietBpMean> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_QUIET_BP_MEAN`](const@SEGMENTS_QUIET_BP_MEAN).
+pub enum SegmentsQuietBpMean {}
+
+impl crate::ColumnSpec for SegmentsQuietBpMean {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_quiet_bp_mean";
+}
 
 /// Error on quiet state BP magnitude in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_QUIET_BP_MEAN_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_quiet_bp_mean_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_QUIET_BP_MEAN_ERROR: crate::Column<SegmentsQuietBpMeanError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_QUIET_BP_MEAN_ERROR`](const@SEGMENTS_QUIET_BP_MEAN_ERROR).
+pub enum SegmentsQuietBpMeanError {}
+
+impl crate::ColumnSpec for SegmentsQuietBpMeanError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_quiet_bp_mean_error";
+}
 
 /// Quiet State G magnitude in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_QUIET_G_MEAN: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_quiet_g_mean");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_QUIET_G_MEAN: crate::Column<SegmentsQuietGMean> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_QUIET_G_MEAN`](const@SEGMENTS_QUIET_G_MEAN).
+pub enum SegmentsQuietGMean {}
+
+impl crate::ColumnSpec for SegmentsQuietGMean {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_quiet_g_mean";
+}
 
 /// Error on quiet state G magnitude in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_QUIET_G_MEAN_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_quiet_g_mean_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_QUIET_G_MEAN_ERROR: crate::Column<SegmentsQuietGMeanError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_QUIET_G_MEAN_ERROR`](const@SEGMENTS_QUIET_G_MEAN_ERROR).
+pub enum SegmentsQuietGMeanError {}
+
+impl crate::ColumnSpec for SegmentsQuietGMeanError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_quiet_g_mean_error";
+}
 
 /// Quiet State RP magnitude in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_QUIET_RP_MEAN: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_quiet_rp_mean");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_QUIET_RP_MEAN: crate::Column<SegmentsQuietRpMean> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_QUIET_RP_MEAN`](const@SEGMENTS_QUIET_RP_MEAN).
+pub enum SegmentsQuietRpMean {}
+
+impl crate::ColumnSpec for SegmentsQuietRpMean {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_quiet_rp_mean";
+}
 
 /// Error on quiet state RP magnitude in segment
 ///
 /// Unit: mag
-pub const SEGMENTS_QUIET_RP_MEAN_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("segments_quiet_rp_mean_error");
+///
+/// Type: `Vec<f32>`
+pub const SEGMENTS_QUIET_RP_MEAN_ERROR: crate::Column<SegmentsQuietRpMeanError> =
+    crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_QUIET_RP_MEAN_ERROR`](const@SEGMENTS_QUIET_RP_MEAN_ERROR).
+pub enum SegmentsQuietRpMeanError {}
+
+impl crate::ColumnSpec for SegmentsQuietRpMeanError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "segments_quiet_rp_mean_error";
+}
 
 /// Times at which segments start
 ///
 /// Unit: d
-pub const SEGMENTS_START_TIME: crate::Column<Table, Vec<f64>> =
-    crate::Column::new("segments_start_time");
+///
+/// Type: `Vec<f64>`
+pub const SEGMENTS_START_TIME: crate::Column<SegmentsStartTime> = crate::Column::new();
+
+/// Identifies the column [`SEGMENTS_START_TIME`](const@SEGMENTS_START_TIME).
+pub enum SegmentsStartTime {}
+
+impl crate::ColumnSpec for SegmentsStartTime {
+    type Table = Table;
+    type Value = Vec<f64>;
+    const NAME: &'static str = "segments_start_time";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

@@ -1,12 +1,17 @@
 use std::{fmt, iter::FusedIterator};
 
-use crate::{Client, Column, Error, Query, Selection, Table, client::ROW_LIMIT, selection::Keyed};
+use crate::{
+    Client, Condition, Error, Query, Row, Selection, Table, client::ROW_LIMIT, selection::Keyed,
+};
 
 /// Downloads the result of a query in several requests, and so returns more rows than the archive does at once.
 /// Created by [`Client::fetch_batched`] and [`Query::fetch_batched`].
 ///
 /// Each step of the iterator returns up to 50,000 rows, or up to the [`batch_size`](Batches::batch_size). Most steps
 /// send one request, but a step sends another one when the answer has no rows, so a batch is never empty.
+///
+/// The last step [counts](Client::count) the rows of the query, unless its [`top`](Query::top) was reached. If there are
+/// more than were returned, it is an [`Error::Incomplete`] instead of `None`.
 ///
 /// The rows are sorted by the key column, and those whose key is null come last. Their order within the same key is
 /// arbitrary.
@@ -15,73 +20,61 @@ use crate::{Client, Column, Error, Query, Selection, Table, client::ROW_LIMIT, s
 ///
 /// # Errors
 ///
-/// After an error that can go away, the next step repeats the failed request. No rows are lost or returned twice, so a
-/// long download can go on when the archive was overloaded for a while:
+/// The archive is often overloaded for minutes. A long download should therefore use a client that
+/// [repeats](Client::retry) requests:
 ///
 /// ```no_run
-/// # mod gaia_source {
-/// #     use gaia_access::Column;
-/// #     pub struct Table;
-/// #     impl gaia_access::Table for Table {
-/// #         const NAME: &'static str = "gaiadr3.gaia_source";
-/// #     }
-/// #     pub fn query() -> gaia_access::Query<Table> { gaia_access::Query::new() }
-/// #     pub const SOURCE_ID: Column<Table, i64> = Column::new("source_id");
-/// #     pub const RA: Column<Table, f64> = Column::new("ra");
-/// #     pub const PHOT_G_MEAN_MAG: Column<Table, f32> = Column::new("phot_g_mean_mag");
-/// # }
-/// use std::{thread::sleep, time::Duration};
+/// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+/// # fn main() -> Result<(), gaia_access::Error> {
+/// use std::time::Duration;
 ///
-/// use gaia_access::Error;
+/// use gaia_access::Client;
 /// use gaia_source as gs;
 ///
+/// let client = Client::new().retry(10, Duration::from_secs(20));
 /// let query = gs::query()
 ///     .select(gs::RA.required())
 ///     .filter(gs::PHOT_G_MEAN_MAG.lt(11.0));
 /// let mut stars = Vec::new();
-/// let mut failures = 0;
-/// for batch in query.fetch_batched(gs::SOURCE_ID) {
-///     match batch {
-///         Ok(rows) => {
-///             stars.extend(rows);
-///             failures = 0;
-///         }
-///         Err(Error::Service { status: 503, .. }) if failures < 10 => {
-///             failures += 1;
-///             sleep(Duration::from_secs(20));
-///         }
-///         Err(error) => return Err(error),
-///     }
+/// for batch in client.fetch_batched(&query, gs::SOURCE_ID) {
+///     stars.extend(batch?);
 /// }
-/// # Ok::<(), gaia_access::Error>(())
+/// # Ok(())
+/// # }
 /// ```
+///
+/// If an error that can go away is returned all the same, the next step repeats the failed request. No rows are lost or
+/// returned twice, so the download can still go on.
 ///
 /// An error that does not go away is returned once and ends the iterator. These are:
 ///
-/// - [`Error::InvalidQuery`], [`Error::Truncated`] and [`Error::Decode`],
+/// - [`Error::InvalidQuery`], [`Error::Truncated`], [`Error::Incomplete`] and [`Error::Decode`],
 /// - [`Error::Http`] if the answer [is too large](crate::HttpError::is_too_large),
 /// - [`Error::Service`] with a status from 300 to 499, such as a rejected query, except for 408 and 429.
 ///
 /// The iterator then returns `None`, as it does after the last batch. So **do not skip errors**, for example with
 /// [`flatten`](Iterator::flatten): an incomplete download would look like a complete one. Calling
-/// [`batch_size`](Batches::batch_size) lets the iterator go on where it stopped, because another size can help.
+/// [`batch_size`](Batches::batch_size) lets the iterator go on where it stopped, because another size can help. Only
+/// after an [`Error::Incomplete`], the download has to start again, because it is unknown which rows are missing.
 ///
 /// **All other errors do not end the iterator**, even if they last, for example because there is no network. A loop
-/// that skips them may never end. Stop at the first error, or limit the number of retries as above.
+/// that skips them may never end. Stop at the first error, or limit how often the loop goes on after one.
 ///
 /// [`Error::Truncated`] means that the rows with the same key, or those with none, fill a whole batch, so that this key
 /// cannot divide them. Use another key, or leave out the latter with a filter on
-/// [`is_not_null`](Column::is_not_null).
+/// [`is_not_null`](crate::Column::is_not_null).
 #[must_use = "an iterator sends nothing until it is used"]
 pub struct Batches<T, S> {
     client: Client,
     query: Query<T, S>,
-    /// Integers of every size are read as `i64`.
-    key: Column<T, i64>,
+    /// The name of the key. Integers of every size are read as `i64`.
+    key: &'static str,
     /// The largest number of rows in a request. Only checked when it is used.
     batch_size: usize,
     /// How many rows the query's `top` still allows.
     remaining: Option<usize>,
+    /// How many rows were returned.
+    received: u64,
     next: Page,
     /// An error occurred that repeating the request would not solve.
     failed: bool,
@@ -96,6 +89,8 @@ enum Page {
     After(i64),
     /// Those whose key is null. They are never part of the other pages.
     WithoutKey,
+    /// None, but the number of rows that should have been returned.
+    Count,
     End,
 }
 
@@ -105,8 +100,9 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
             client,
             remaining: query.top,
             query,
-            key: Column::new(key),
+            key,
             batch_size: ROW_LIMIT,
+            received: 0,
             next: Page::First,
             failed: false,
         }
@@ -133,7 +129,7 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
     }
 
     /// Sends one request and returns its rows, which can be none.
-    fn fetch_page(&mut self) -> Result<Vec<S::Row>, Error> {
+    fn fetch_page(&mut self) -> Result<Vec<Row<S>>, Error> {
         if !(1..=ROW_LIMIT).contains(&self.batch_size) {
             return Err(Error::InvalidQuery(format!(
                 "the size of a batch has to be between 1 and {ROW_LIMIT}, not {}",
@@ -144,9 +140,14 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
             .remaining
             .map_or(self.batch_size, |rows| rows.min(self.batch_size));
         let condition = match self.next {
-            Page::First => self.key.is_not_null(),
-            Page::After(key) => self.key.gt(key),
-            Page::WithoutKey => self.key.is_null(),
+            Page::First => format!("{} IS NOT NULL", self.key),
+            Page::After(key) => format!("{} > {key}", self.key),
+            Page::WithoutKey => format!("{} IS NULL", self.key),
+            Page::Count => {
+                self.check_count()?;
+                self.next = Page::End;
+                return Ok(Vec::new());
+            }
             Page::End => return Ok(Vec::new()),
         };
         // The archive accepts the key twice, so it does not matter if the user selects it as well.
@@ -154,11 +155,11 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
             selection: &self.query.selection,
             key: self.key,
         };
-        let page = self.query.part(selection, condition, limit);
+        let page = self.query.part(selection, Condition::new(condition), limit);
         let mut adql = page.to_adql()?;
         if self.next != Page::WithoutKey {
             adql.push_str(" ORDER BY ");
-            adql.push_str(self.key.name());
+            adql.push_str(self.key);
         }
         if limit == 0 {
             self.next = Page::End;
@@ -172,14 +173,14 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
                 response.row_count()
             )));
         }
-        let mut rows = response.into_rows(&page.selection)?;
+        let mut rows = response.into_values(&page.selection)?;
         self.check_keys(rows.iter().map(|(_, key)| *key))?;
 
         let next = if self.remaining == Some(rows.len()) {
             Page::End
         } else if rows.len() < limit {
             match self.next {
-                Page::WithoutKey => Page::End,
+                Page::WithoutKey => Page::Count,
                 _ => Page::WithoutKey,
             }
         } else {
@@ -195,16 +196,33 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
         };
 
         self.next = next;
+        self.received = self.received.saturating_add(rows.len() as u64);
         self.remaining = self
             .remaining
             .map(|remaining| remaining.saturating_sub(rows.len()));
-        Ok(rows.into_iter().map(|(row, _)| row).collect())
+        Ok(rows
+            .into_iter()
+            .map(|(values, _)| Row::new(values))
+            .collect())
+    }
+
+    /// Fails if the archive left out rows. A page with fewer rows than requested is taken for the last one, which is
+    /// wrong if the server has a lower limit.
+    fn check_count(&self) -> Result<(), Error> {
+        let expected = self.client.count(&self.query)?;
+        if self.received < expected {
+            return Err(Error::Incomplete {
+                expected,
+                received: self.received,
+            });
+        }
+        Ok(())
     }
 
     /// Fails if the rows are not the requested ones or not sorted. Going on would lose or repeat rows.
     fn check_keys(&self, keys: impl Iterator<Item = Option<i64>>) -> Result<(), Error> {
         let invalid = |message| {
-            let name = self.key.name();
+            let name = self.key;
             Err(Error::InvalidResponse(format!("column {name}: {message}")))
         };
         let mut previous = None;
@@ -231,7 +249,7 @@ impl<T: Table, S: Selection<T>> Batches<T, S> {
 }
 
 impl<T: Table, S: Selection<T>> Iterator for Batches<T, S> {
-    type Item = Result<Vec<S::Row>, Error>;
+    type Item = Result<Vec<Row<S>>, Error>;
 
     fn next(&mut self) -> Option<Self::Item> {
         while !self.failed && self.next != Page::End {
@@ -259,6 +277,7 @@ impl<T, S: fmt::Debug> fmt::Debug for Batches<T, S> {
             .field("key", &self.key)
             .field("batch_size", &self.batch_size)
             .field("remaining", &self.remaining)
+            .field("received", &self.received)
             .field("next", &self.next)
             .field("failed", &self.failed)
             .finish()
@@ -267,8 +286,11 @@ impl<T, S: fmt::Debug> fmt::Debug for Batches<T, S> {
 
 #[cfg(test)]
 mod tests {
+    use std::time::Duration;
+
     use super::*;
     use crate::{
+        Column, ColumnSpec, Required,
         test_server::{Answer, Server},
         test_table::*,
     };
@@ -283,6 +305,12 @@ mod tests {
             })
             .collect();
         Answer::table(2, &rows.join(","))
+    }
+
+    /// The values of `INT` in each batch.
+    fn ints(batches: impl IntoIterator<Item = Vec<Row<Required<Int>>>>) -> Vec<Vec<i32>> {
+        let batches = batches.into_iter();
+        batches.map(|batch| values(&batch, INT)).collect()
     }
 
     fn overloaded() -> Answer {
@@ -305,16 +333,19 @@ mod tests {
         let client = server.client();
         let batches = client.fetch_batched(&query, LONG).batch_size(batch_size);
         let batches: Result<Vec<_>, _> = batches.collect();
-        assert_eq!(batches.unwrap(), expected);
+        assert_eq!(ints(batches.unwrap()), expected);
         assert_requests(&server, &requests);
     }
 
-    /// `expected` are numbers of rows and conditions, such as `3 long > 5`.
+    /// `expected` are numbers of rows and conditions, such as `3 long > 5`, or [`COUNT`].
     #[track_caller]
     fn assert_requests(server: &Server, expected: &[&str]) {
         let expected: Vec<_> = expected
             .iter()
             .map(|request| {
+                if *request == COUNT {
+                    return "SELECT COUNT(*) FROM test.table".to_string();
+                }
                 let (top, condition) = request.split_once(' ').unwrap();
                 let order = match condition {
                     "long IS NULL" => "",
@@ -339,6 +370,11 @@ mod tests {
 
     const FIRST: &str = "3 long IS NOT NULL";
     const NULL: &str = "3 long IS NULL";
+    const COUNT: &str = "count";
+
+    fn count(rows: i64) -> Answer {
+        Answer::longs([rows])
+    }
 
     #[test]
     fn rows_with_the_last_key_of_a_full_batch_are_requested_again() {
@@ -353,6 +389,7 @@ mod tests {
                 ),
                 ("3 long > 7", rows(&[(5, Some(8)), (4, Some(8))])),
                 (NULL, rows(&[])),
+                (COUNT, count(5)),
             ],
             [&[1, 2], &[3], &[5, 4]],
         );
@@ -367,6 +404,7 @@ mod tests {
                 (FIRST, rows(&[(1, Some(1)), (2, Some(2)), (3, Some(3))])),
                 ("3 long > 2", rows(&[(3, Some(3))])),
                 (NULL, rows(&[])),
+                (COUNT, count(3)),
             ],
             [&[1, 2], &[3]],
         );
@@ -374,7 +412,12 @@ mod tests {
 
     #[test]
     fn an_empty_result_has_no_batches() {
-        assert_batches(3, None, [(FIRST, rows(&[])), (NULL, rows(&[]))], []);
+        assert_batches(
+            3,
+            None,
+            [(FIRST, rows(&[])), (NULL, rows(&[])), (COUNT, count(0))],
+            [],
+        );
     }
 
     #[test]
@@ -385,13 +428,18 @@ mod tests {
             [
                 (FIRST, rows(&[(1, Some(1))])),
                 (NULL, rows(&[(2, None), (3, None)])),
+                (COUNT, count(3)),
             ],
             [&[1], &[2, 3]],
         );
         assert_batches(
             3,
             None,
-            [(FIRST, rows(&[])), (NULL, rows(&[(2, None)]))],
+            [
+                (FIRST, rows(&[])),
+                (NULL, rows(&[(2, None)])),
+                (COUNT, count(1)),
+            ],
             [&[2]],
         );
     }
@@ -432,9 +480,46 @@ mod tests {
         assert_batches(
             3,
             Some(9),
-            [(FIRST, rows(&[(1, Some(1))])), (NULL, rows(&[(2, None)]))],
+            [
+                (FIRST, rows(&[(1, Some(1))])),
+                (NULL, rows(&[(2, None)])),
+                (COUNT, count(2)),
+            ],
             [&[1], &[2]],
         );
+    }
+
+    #[test]
+    fn missing_rows_are_reported_at_the_end() {
+        // The server returns at most two rows, so the first batch looks like the last one.
+        for (top, expected_count) in [(None, 5), (Some(4), 4)] {
+            let server = Server::start([
+                rows(&[(1, Some(1)), (2, Some(2))]),
+                rows(&[]),
+                overloaded(),
+                count(5),
+            ]);
+            let mut query = query().select(INT.required());
+            query.top = top;
+            let mut batches = server.client().fetch_batched(&query, LONG).batch_size(3);
+            assert_eq!(values(&batches.next().unwrap().unwrap(), INT), [1, 2]);
+            // Only counting is repeated.
+            let error = batches.next().unwrap().unwrap_err();
+            assert!(matches!(error, Error::Service { status: 503, .. }));
+            match batches.next() {
+                Some(Err(Error::Incomplete { expected, received })) => {
+                    assert_eq!((expected, received), (expected_count, 2));
+                }
+                other => panic!("{other:?}"),
+            }
+            assert!(batches.next().is_none());
+            let null = if top.is_some() {
+                "2 long IS NULL"
+            } else {
+                NULL
+            };
+            assert_requests(&server, &[FIRST, null, COUNT, COUNT]);
+        }
     }
 
     #[test]
@@ -453,20 +538,21 @@ mod tests {
             rows(&[(2, Some(2)), (3, Some(2)), (4, Some(2))]),
             rows(&[(2, Some(2)), (3, Some(2)), (4, Some(2))]),
             rows(&[]),
+            count(4),
         ]);
         let query = query().select(INT.required());
         let client = server.client();
         let mut batches = client.fetch_batched(&query, LONG).batch_size(3);
-        assert_eq!(batches.next().unwrap().unwrap(), [1]);
+        assert_eq!(values(&batches.next().unwrap().unwrap(), INT), [1]);
         let result = batches.next();
         assert!(matches!(result, Some(Err(Error::Truncated { limit: 3 }))));
         assert!(batches.next().is_none());
         // Larger batches solve it, and nothing is lost.
         let batches: Vec<_> = batches.batch_size(4).map(Result::unwrap).collect();
-        assert_eq!(batches, [[2, 3, 4]]);
+        assert_eq!(ints(batches), [[2, 3, 4]]);
         assert_requests(
             &server,
-            &[FIRST, "3 long > 1", "4 long > 1", "4 long IS NULL"],
+            &[FIRST, "3 long > 1", "4 long > 1", "4 long IS NULL", COUNT],
         );
     }
 
@@ -499,6 +585,7 @@ mod tests {
                 ),
                 ("2 long > 0", rows(&[(3, Some(i64::MAX))])),
                 ("2 long IS NULL", rows(&[])),
+                (COUNT, count(3)),
             ],
             [&[1], &[2], &[3]],
         );
@@ -543,12 +630,15 @@ mod tests {
             rows(&[(3, Some(3)), (4, Some(4))]),
             overloaded(),
             rows(&[(5, None)]),
+            overloaded(),
+            count(5),
         ]);
         let query = query().select(INT.required()).top(6);
         let client = server.client();
         let batches = client.fetch_batched(&query, LONG).batch_size(3);
         // An iterator that does not recover would never end.
-        let results: Vec<_> = batches.map(Result::ok).take(20).collect();
+        let results = batches.map(|batch| batch.ok().map(|rows| values(&rows, INT)));
+        let results: Vec<_> = results.take(20).collect();
         let (failure, batch) = (None, |rows: &[i32]| Some(rows.to_vec()));
         assert_eq!(
             results,
@@ -560,21 +650,47 @@ mod tests {
                 failure.clone(),
                 failure.clone(),
                 batch(&[3, 4]),
-                failure,
+                failure.clone(),
                 batch(&[5]),
+                failure,
             ]
         );
         let after = "3 long > 2";
         let null = "2 long IS NULL";
         assert_requests(
             &server,
-            &[FIRST, FIRST, after, after, after, after, after, null, null],
+            &[
+                FIRST, FIRST, after, after, after, after, after, null, null, COUNT, COUNT,
+            ],
         );
     }
 
     #[test]
+    fn the_client_can_repeat_every_batch() {
+        let server = Server::start([
+            overloaded(),
+            rows(&[(1, Some(1))]),
+            overloaded(),
+            rows(&[(2, None)]),
+            overloaded(),
+            count(2),
+        ]);
+        let query = query().select(INT.required());
+        let client = server.client().retry(1, Duration::ZERO);
+        let batches = client.fetch_batched(&query, LONG).batch_size(3);
+        let batches: Result<Vec<_>, _> = batches.collect();
+        assert_eq!(ints(batches.unwrap()), [[1], [2]]);
+        assert_requests(&server, &[FIRST, FIRST, NULL, NULL, COUNT, COUNT]);
+    }
+
+    #[test]
     fn nothing_follows_the_end() {
-        let server = Server::start([rows(&[(1, Some(1))]), rows(&[]), rows(&[(2, None)])]);
+        let server = Server::start([
+            rows(&[(1, Some(1))]),
+            rows(&[]),
+            count(1),
+            rows(&[(2, None)]),
+        ]);
         let query = query().select(INT);
         let client = server.client();
         let mut batches = client.fetch_batched(&query, LONG).batch_size(3);
@@ -582,7 +698,7 @@ mod tests {
         for _ in 0..3 {
             assert!(batches.next().is_none());
         }
-        assert_eq!(server.requests().len(), 2);
+        assert_eq!(server.requests().len(), 3);
     }
 
     #[test]
@@ -629,6 +745,7 @@ mod tests {
             Answer::table(4, r#"[1,"a",1,1],[2,null,2,2]"#),
             Answer::table(4, r#"[2,null,2,2]"#),
             Answer::table(4, ""),
+            count(2),
         ]);
         let query = query()
             // Contains the key as well.
@@ -638,12 +755,11 @@ mod tests {
         let client = server.client();
         let batches = client.fetch_batched(&query, SIZE).batch_size(2);
         let rows: Vec<_> = batches.flat_map(Result::unwrap).collect();
-        assert_eq!(
-            rows,
-            [(1, (Some("a".to_string()), Some(1))), (2, (None, Some(2)))]
-        );
-        let start = "SELECT TOP 2 int, text, \"size\", \"size\" FROM test.table WHERE \
-                     ((\"size\" > 0) OR (text IS NULL)) AND (\"size\" <> 5) AND";
+        assert_eq!(values(&rows, INT), [1, 2]);
+        assert_eq!(values(&rows, TEXT), [Some("a"), None]);
+        assert_eq!(values(&rows, SIZE), [Some(1), Some(2)]);
+        let end = "FROM test.table WHERE ((\"size\" > 0) OR (text IS NULL)) AND (\"size\" <> 5)";
+        let start = format!("SELECT TOP 2 int, text, \"size\", \"size\" {end} AND");
         let requests = server.requests();
         let requests: Vec<_> = requests.iter().map(|request| request.adql()).collect();
         assert_eq!(
@@ -652,6 +768,7 @@ mod tests {
                 format!("{start} (\"size\" IS NOT NULL) ORDER BY \"size\""),
                 format!("{start} (\"size\" > 1) ORDER BY \"size\""),
                 format!("{start} (\"size\" IS NULL)"),
+                format!("SELECT COUNT(*) {end}"),
             ]
         );
     }
@@ -671,7 +788,7 @@ mod tests {
     #[test]
     fn impossible_batch_sizes_are_rejected() {
         for size in [0, 50_001] {
-            let server = Server::start([rows(&[(1, Some(1))]), rows(&[])]);
+            let server = Server::start([rows(&[(1, Some(1))]), rows(&[]), count(1)]);
             let query = query().select(INT.required());
             let mut batches = server.client().fetch_batched(&query, LONG).batch_size(size);
             let error = batches.next().unwrap().unwrap_err();
@@ -684,17 +801,23 @@ mod tests {
             assert!(batches.next().is_none());
             // Nothing was sent until the size was corrected.
             let batches: Result<Vec<_>, _> = batches.batch_size(50_000).collect();
-            assert_eq!(batches.unwrap(), [[1]]);
-            assert_requests(&server, &["50000 long IS NOT NULL", "50000 long IS NULL"]);
+            assert_eq!(ints(batches.unwrap()), [[1]]);
+            assert_requests(
+                &server,
+                &["50000 long IS NOT NULL", "50000 long IS NULL", COUNT],
+            );
         }
     }
 
     #[test]
     fn integers_of_every_size_can_be_the_key() {
-        fn check<V: crate::Integer>(key: Column<TestTable, V>, name: &str) {
+        fn check<K>(key: Column<K>, name: &str)
+        where
+            K: ColumnSpec<Table = TestTable, Value: crate::Integer>,
+        {
             let query = query().select(INT);
             let batches = query.fetch_batched(key);
-            assert_eq!(batches.key.name(), name);
+            assert_eq!(batches.key, name);
         }
         check(LONG, "long");
         check(INT, "int");
@@ -704,7 +827,7 @@ mod tests {
 
     #[test]
     fn a_loop_can_contain_the_whole_query() {
-        let server = Server::start([rows(&[(1, Some(1))]), rows(&[])]);
+        let server = Server::start([rows(&[(1, Some(1))]), rows(&[]), count(1)]);
         let mut found = Vec::new();
         for batch in server
             .client()
@@ -712,7 +835,7 @@ mod tests {
         {
             found.extend(batch.unwrap());
         }
-        assert_eq!(found, [1]);
+        assert_eq!(values(&found, INT), [1]);
         // The shortcut always uses the archive, so this is a query that sends nothing.
         let batch = query().select(INT).top(0).fetch_batched(LONG).next();
         assert!(batch.is_none());
@@ -726,7 +849,7 @@ mod tests {
         // The query does not exist any more when its batches are used.
         let batches = check(query().select(INT).top(5).fetch_batched(LONG));
         let shown = format!("{batches:?}");
-        for part in ["Column(\"int\")", "Column(\"long\")", "Some(5)", "First"] {
+        for part in ["Column(\"int\")", "key: \"long\"", "Some(5)", "First"] {
             assert!(shown.contains(part), "{shown}");
         }
         // This needs a copy of the selection, which is possible for the largest tuple, too.
@@ -740,6 +863,9 @@ mod tests {
     fn evaluate(table: &[(i32, Option<i64>)], request: usize, adql: &str) -> Answer {
         if request % 3 == 2 {
             return overloaded();
+        }
+        if adql == "SELECT COUNT(*) FROM test.table" {
+            return count(table.len() as i64);
         }
         let adql = adql.strip_prefix("SELECT TOP ").unwrap();
         let (top, adql) = adql
@@ -819,7 +945,7 @@ mod tests {
                         match batches.next() {
                             Some(Ok(batch)) => {
                                 assert!((1..=batch_size).contains(&batch.len()), "{case}");
-                                found.extend(batch);
+                                found.extend(values(&batch, INT));
                             }
                             Some(Err(Error::Service { status: 503, .. })) => {}
                             Some(Err(Error::Truncated { .. })) => break true,

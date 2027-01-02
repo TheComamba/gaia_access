@@ -25,63 +25,206 @@ pub fn query() -> crate::Query<Table> {
 /// J2000 declination with respect to the ICRS
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Sexagesimal, equatorial position-based source name in the form: hmmssss+ddmmsss\[ABC...\] The prefix “2MASS J” in not explicitely listed in the designation.
-pub const DESIGNATION: crate::Column<Table, String> = crate::Column::new("designation");
+///
+/// Type: `String`
+pub const DESIGNATION: crate::Column<Designation> = crate::Column::new();
+
+/// Identifies the column [`DESIGNATION`](const@DESIGNATION).
+pub enum Designation {}
+
+impl crate::ColumnSpec for Designation {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "designation";
+}
 
 /// Position angle on the sky of the semi-major axis of the position uncertainty ellipse (East of North)
 ///
 /// Unit: deg
-pub const ERR_ANG: crate::Column<Table, i32> = crate::Column::new("err_ang");
+///
+/// Type: `i32`
+pub const ERR_ANG: crate::Column<ErrAng> = crate::Column::new();
+
+/// Identifies the column [`ERR_ANG`](const@ERR_ANG).
+pub enum ErrAng {}
+
+impl crate::ColumnSpec for ErrAng {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "err_ang";
+}
 
 /// Semi-major axis length of the one sigma position uncertainty ellipse
 ///
 /// Unit: arcsec
-pub const ERR_MAJ: crate::Column<Table, f32> = crate::Column::new("err_maj");
+///
+/// Type: `f32`
+pub const ERR_MAJ: crate::Column<ErrMaj> = crate::Column::new();
+
+/// Identifies the column [`ERR_MAJ`](const@ERR_MAJ).
+pub enum ErrMaj {}
+
+impl crate::ColumnSpec for ErrMaj {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "err_maj";
+}
 
 /// Semi-minor axis length of the one sigma position uncertainty ellipse
 ///
 /// Unit: arcsec
-pub const ERR_MIN: crate::Column<Table, f32> = crate::Column::new("err_min");
+///
+/// Type: `f32`
+pub const ERR_MIN: crate::Column<ErrMin> = crate::Column::new();
+
+/// Identifies the column [`ERR_MIN`](const@ERR_MIN).
+pub enum ErrMin {}
+
+impl crate::ColumnSpec for ErrMin {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "err_min";
+}
 
 /// Unique identification number of the record in the XSC (2MASS Extended Source Catalogue) that corresponds to this point source. Can be NULL if no corresponding extended source is present in the XSC.
-pub const EXT_KEY: crate::Column<Table, i64> = crate::Column::new("ext_key");
+///
+/// Type: `i64`
+pub const EXT_KEY: crate::Column<ExtKey> = crate::Column::new();
+
+/// Identifies the column [`EXT_KEY`](const@EXT_KEY).
+pub enum ExtKey {}
+
+impl crate::ColumnSpec for ExtKey {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "ext_key";
+}
 
 /// Default H-band magnitude. In case of a source not detected in the H-band, it is an upper limit and the corresponding total photometric uncertainty is NULL. In case of a source detected in the H-band and with no useful brightness estimate, it is set to NULL.
 ///
 /// Unit: mag
-pub const H_M: crate::Column<Table, f32> = crate::Column::new("h_m");
+///
+/// Type: `f32`
+pub const H_M: crate::Column<HM> = crate::Column::new();
+
+/// Identifies the column [`H_M`](const@H_M).
+pub enum HM {}
+
+impl crate::ColumnSpec for HM {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "h_m";
+}
 
 /// Total photometric uncertainty for the default H-band magnitude. This column is NULL if the default magnitude is a 95% confidence upper limit (i.e. the source is not detected, or inconsistently deblended in the H-band).
 ///
 /// Unit: mag
-pub const H_MSIGCOM: crate::Column<Table, f32> = crate::Column::new("h_msigcom");
+///
+/// Type: `f32`
+pub const H_MSIGCOM: crate::Column<HMsigcom> = crate::Column::new();
+
+/// Identifies the column [`H_MSIGCOM`](const@H_MSIGCOM).
+pub enum HMsigcom {}
+
+impl crate::ColumnSpec for HMsigcom {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "h_msigcom";
+}
 
 /// The Julian Date of the source measurement accurate to +30 seconds. This value is extrapolated from the start time of the Survey scan using the difference between the declinations of the source and the first row in the Tile divided by the scanning rate of the telescope (approximately 5sec). The scanning rate of the two 2MASS telescopes was slightly different because of the need to optimize the dithering of images on the arrays.
 ///
 /// Unit: d
-pub const J_DATE: crate::Column<Table, f64> = crate::Column::new("j_date");
+///
+/// Type: `f64`
+pub const J_DATE: crate::Column<JDate> = crate::Column::new();
+
+/// Identifies the column [`J_DATE`](const@J_DATE).
+pub enum JDate {}
+
+impl crate::ColumnSpec for JDate {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "j_date";
+}
 
 /// Default J-band magnitude. In case of a source not detected in the J-band, it is an upper limit and the corresponding total photometric uncertainty is NULL. In case of a source detected in the J-band and with no useful brightness estimate, it is set to NULL.
 ///
 /// Unit: mag
-pub const J_M: crate::Column<Table, f32> = crate::Column::new("j_m");
+///
+/// Type: `f32`
+pub const J_M: crate::Column<JM> = crate::Column::new();
+
+/// Identifies the column [`J_M`](const@J_M).
+pub enum JM {}
+
+impl crate::ColumnSpec for JM {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "j_m";
+}
 
 /// Total photometric uncertainty for the default J-band magnitude. This column is NULL if the default magnitude is a 95% confidence upper limit (i.e. the source is not detected, or inconsistently deblended in the J-band).
 ///
 /// Unit: mag
-pub const J_MSIGCOM: crate::Column<Table, f32> = crate::Column::new("j_msigcom");
+///
+/// Type: `f32`
+pub const J_MSIGCOM: crate::Column<JMsigcom> = crate::Column::new();
+
+/// Identifies the column [`J_MSIGCOM`](const@J_MSIGCOM).
+pub enum JMsigcom {}
+
+impl crate::ColumnSpec for JMsigcom {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "j_msigcom";
+}
 
 /// Default Ks-band magnitude. In case of a source not detected in the Ks-band, it is an upper limit and the corresponding total photometric uncertainty is NULL. In case of a source detected in the Ks-band and with no useful brightness estimate, it is set to NULL.
 ///
 /// Unit: mag
-pub const KS_M: crate::Column<Table, f32> = crate::Column::new("ks_m");
+///
+/// Type: `f32`
+pub const KS_M: crate::Column<KsM> = crate::Column::new();
+
+/// Identifies the column [`KS_M`](const@KS_M).
+pub enum KsM {}
+
+impl crate::ColumnSpec for KsM {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ks_m";
+}
 
 /// Total photometric uncertainty for the default Ks-band magnitude. This column is NULL if the default magnitude is a 95% confidence upper limit (i.e. the source is not detected, or inconsistently deblended in the Ks-band.
 ///
 /// Unit: mag
-pub const KS_MSIGCOM: crate::Column<Table, f32> = crate::Column::new("ks_msigcom");
+///
+/// Type: `f32`
+pub const KS_MSIGCOM: crate::Column<KsMsigcom> = crate::Column::new();
+
+/// Identifies the column [`KS_MSIGCOM`](const@KS_MSIGCOM).
+pub enum KsMsigcom {}
+
+impl crate::ColumnSpec for KsMsigcom {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ks_msigcom";
+}
 
 /// Photometric quality flag. Three character flag, one character per band \[JHKs\], that provides a summary of the net quality of the default photometry in each band. The value for ph_qual is set for a band according to the precedence of the table below. For example, a source that is tested and meets the conditions for category “X” is not tested for subsequent qualities.
 ///
@@ -100,12 +243,45 @@ pub const KS_MSIGCOM: crate::Column<Table, f32> = crate::Column::new("ks_msigcom
 /// - “C” - Detections in any brightness regime where valid measurements were made with \[jhk\]\_snr\>5 AND \[jhk\]\_cmsig\<0.21714.
 ///
 /// - “D” - Detections in any brightness regime where valid measurements were made with no \[jhk\]\_snr or \[jhk\]\_cmsig requirement.
-pub const PH_QUAL: crate::Column<Table, String> = crate::Column::new("ph_qual");
+///
+/// Type: `String`
+pub const PH_QUAL: crate::Column<PhQual> = crate::Column::new();
+
+/// Identifies the column [`PH_QUAL`](const@PH_QUAL).
+pub enum PhQual {}
+
+impl crate::ColumnSpec for PhQual {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "ph_qual";
+}
 
 /// J2000 right ascension with respect to the ICRS
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Incremental unique numeric identifier (increasing with declination). This is the only field which was not in the original 2MASS catalogue, but was added for cross-match purposes.
-pub const TMASS_OID: crate::Column<Table, i64> = crate::Column::new("tmass_oid");
+///
+/// Type: `i64`
+pub const TMASS_OID: crate::Column<TmassOid> = crate::Column::new();
+
+/// Identifies the column [`TMASS_OID`](const@TMASS_OID).
+pub enum TmassOid {}
+
+impl crate::ColumnSpec for TmassOid {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "tmass_oid";
+}

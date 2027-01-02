@@ -67,212 +67,795 @@ pub fn query() -> crate::Query<Table> {
 /// Tycho-2 BT magnitude
 ///
 /// Unit: mag
-pub const BT_MAG: crate::Column<Table, f32> = crate::Column::new("bt_mag");
+///
+/// Type: `f32`
+pub const BT_MAG: crate::Column<BtMag> = crate::Column::new();
+
+/// Identifies the column [`BT_MAG`](const@BT_MAG).
+pub enum BtMag {}
+
+impl crate::ColumnSpec for BtMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bt_mag";
+}
 
 /// CCDM component identifier for HIP stars
-pub const CCDM: crate::Column<Table, String> = crate::Column::new("ccdm");
+///
+/// Type: `String`
+pub const CCDM: crate::Column<Ccdm> = crate::Column::new();
+
+/// Identifies the column [`CCDM`](const@CCDM).
+pub enum Ccdm {}
+
+impl crate::ColumnSpec for Ccdm {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "ccdm";
+}
 
 /// Component designation
-pub const CMP: crate::Column<Table, String> = crate::Column::new("cmp");
+///
+/// Type: `String`
+pub const CMP: crate::Column<Cmp> = crate::Column::new();
+
+/// Identifies the column [`CMP`](const@CMP).
+pub enum Cmp {}
+
+impl crate::ColumnSpec for Cmp {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "cmp";
+}
 
 /// Correlation (RAdeg,DEdeg)
-pub const CORR: crate::Column<Table, f64> = crate::Column::new("corr");
+///
+/// Type: `f64`
+pub const CORR: crate::Column<Corr> = crate::Column::new();
+
+/// Identifies the column [`CORR`](const@CORR).
+pub enum Corr {}
+
+impl crate::ColumnSpec for Corr {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "corr";
+}
 
 /// Observed Tycho-2 Declination, ICRS
 ///
 /// Unit: deg
-pub const DEC: crate::Column<Table, f64> = crate::Column::new("dec");
+///
+/// Type: `f64`
+pub const DEC: crate::Column<Dec> = crate::Column::new();
+
+/// Identifies the column [`DEC`](const@DEC).
+pub enum Dec {}
+
+impl crate::ColumnSpec for Dec {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "dec";
+}
 
 /// Observed Tycho-2 Declination, ICRS
 ///
 /// Unit: deg
-pub const DE_DEG: crate::Column<Table, f64> = crate::Column::new("de_deg");
+///
+/// Type: `f64`
+pub const DE_DEG: crate::Column<DeDeg> = crate::Column::new();
+
+/// Identifies the column [`DE_DEG`](const@DE_DEG).
+pub enum DeDeg {}
+
+impl crate::ColumnSpec for DeDeg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "de_deg";
+}
 
 /// Mean Declination, ICRS, at epoch=J2000
 ///
 /// Unit: deg
-pub const DE_MDEG: crate::Column<Table, f64> = crate::Column::new("de_mdeg");
+///
+/// Type: `f64`
+pub const DE_MDEG: crate::Column<DeMdeg> = crate::Column::new();
+
+/// Identifies the column [`DE_MDEG`](const@DE_MDEG).
+pub enum DeMdeg {}
+
+impl crate::ColumnSpec for DeMdeg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "de_mdeg";
+}
 
 /// Epoch--1990 of deDeg
 ///
 /// Unit: yr
-pub const EP_DE1990: crate::Column<Table, f32> = crate::Column::new("ep_de1990");
+///
+/// Type: `f32`
+pub const EP_DE1990: crate::Column<EpDe1990> = crate::Column::new();
+
+/// Identifies the column [`EP_DE1990`](const@EP_DE1990).
+pub enum EpDe1990 {}
+
+impl crate::ColumnSpec for EpDe1990 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ep_de1990";
+}
 
 /// Mean epoch of Dec.
 ///
 /// Unit: yr
-pub const EP_DE_M: crate::Column<Table, f32> = crate::Column::new("ep_de_m");
+///
+/// Type: `f32`
+pub const EP_DE_M: crate::Column<EpDeM> = crate::Column::new();
+
+/// Identifies the column [`EP_DE_M`](const@EP_DE_M).
+pub enum EpDeM {}
+
+impl crate::ColumnSpec for EpDeM {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ep_de_m";
+}
 
 /// Epoch--1990 of raDeg
 ///
 /// Unit: yr
-pub const EP_RA1990: crate::Column<Table, f32> = crate::Column::new("ep_ra1990");
+///
+/// Type: `f32`
+pub const EP_RA1990: crate::Column<EpRa1990> = crate::Column::new();
+
+/// Identifies the column [`EP_RA1990`](const@EP_RA1990).
+pub enum EpRa1990 {}
+
+impl crate::ColumnSpec for EpRa1990 {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ep_ra1990";
+}
 
 /// Mean epoch of RA.
 ///
 /// Unit: yr
-pub const EP_RA_M: crate::Column<Table, f32> = crate::Column::new("ep_ra_m");
+///
+/// Type: `f32`
+pub const EP_RA_M: crate::Column<EpRaM> = crate::Column::new();
+
+/// Identifies the column [`EP_RA_M`](const@EP_RA_M).
+pub enum EpRaM {}
+
+impl crate::ColumnSpec for EpRaM {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ep_ra_m";
+}
 
 /// Uncertainty of BT
 ///
 /// Unit: mag
-pub const E_BT_MAG: crate::Column<Table, f32> = crate::Column::new("e_bt_mag");
+///
+/// Type: `f32`
+pub const E_BT_MAG: crate::Column<EBtMag> = crate::Column::new();
+
+/// Identifies the column [`E_BT_MAG`](const@E_BT_MAG).
+pub enum EBtMag {}
+
+impl crate::ColumnSpec for EBtMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_bt_mag";
+}
 
 /// Uncertainty of observed Tycho-2 Dec.
 ///
 /// Unit: mas
-pub const E_DE_DEG: crate::Column<Table, f64> = crate::Column::new("e_de_deg");
+///
+/// Type: `f64`
+pub const E_DE_DEG: crate::Column<EDeDeg> = crate::Column::new();
+
+/// Identifies the column [`E_DE_DEG`](const@E_DE_DEG).
+pub enum EDeDeg {}
+
+impl crate::ColumnSpec for EDeDeg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_de_deg";
+}
 
 /// Uncertainty of Dec at mean epoch.
 ///
 /// Unit: mas
-pub const E_DE_MDEG: crate::Column<Table, f64> = crate::Column::new("e_de_mdeg");
+///
+/// Type: `f64`
+pub const E_DE_MDEG: crate::Column<EDeMdeg> = crate::Column::new();
+
+/// Identifies the column [`E_DE_MDEG`](const@E_DE_MDEG).
+pub enum EDeMdeg {}
+
+impl crate::ColumnSpec for EDeMdeg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_de_mdeg";
+}
 
 /// Uncertainty of the position angle
 ///
 /// Unit: deg
-pub const E_PA: crate::Column<Table, f32> = crate::Column::new("e_pa");
+///
+/// Type: `f32`
+pub const E_PA: crate::Column<EPa> = crate::Column::new();
+
+/// Identifies the column [`E_PA`](const@E_PA).
+pub enum EPa {}
+
+impl crate::ColumnSpec for EPa {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_pa";
+}
 
 /// Uncertainty of the position angle \* separation
-pub const E_PA_SEP: crate::Column<Table, i16> = crate::Column::new("e_pa_sep");
+///
+/// Type: `i16`
+pub const E_PA_SEP: crate::Column<EPaSep> = crate::Column::new();
+
+/// Identifies the column [`E_PA_SEP`](const@E_PA_SEP).
+pub enum EPaSep {}
+
+impl crate::ColumnSpec for EPaSep {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "e_pa_sep";
+}
 
 /// Uncertainty of proper motion in Dec.
 ///
 /// Unit: mas/yr
-pub const E_PM_DE: crate::Column<Table, f32> = crate::Column::new("e_pm_de");
+///
+/// Type: `f32`
+pub const E_PM_DE: crate::Column<EPmDe> = crate::Column::new();
+
+/// Identifies the column [`E_PM_DE`](const@E_PM_DE).
+pub enum EPmDe {}
+
+impl crate::ColumnSpec for EPmDe {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_pm_de";
+}
 
 /// Uncertainty proper motion in RA\*cos(dec).
 ///
 /// Unit: mas/yr
-pub const E_PM_RA: crate::Column<Table, f32> = crate::Column::new("e_pm_ra");
+///
+/// Type: `f32`
+pub const E_PM_RA: crate::Column<EPmRa> = crate::Column::new();
+
+/// Identifies the column [`E_PM_RA`](const@E_PM_RA).
+pub enum EPmRa {}
+
+impl crate::ColumnSpec for EPmRa {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_pm_ra";
+}
 
 /// Uncertainty RA\*cos(dec), of observed Tycho-2 RA.
 ///
 /// Unit: mas
-pub const E_RA_DEG: crate::Column<Table, f64> = crate::Column::new("e_ra_deg");
+///
+/// Type: `f64`
+pub const E_RA_DEG: crate::Column<ERaDeg> = crate::Column::new();
+
+/// Identifies the column [`E_RA_DEG`](const@E_RA_DEG).
+pub enum ERaDeg {}
+
+impl crate::ColumnSpec for ERaDeg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_ra_deg";
+}
 
 /// Uncertainty RA\*cos(dec),at mean epoch.
 ///
 /// Unit: mas
-pub const E_RA_MDEG: crate::Column<Table, f64> = crate::Column::new("e_ra_mdeg");
+///
+/// Type: `f64`
+pub const E_RA_MDEG: crate::Column<ERaMdeg> = crate::Column::new();
+
+/// Identifies the column [`E_RA_MDEG`](const@E_RA_MDEG).
+pub enum ERaMdeg {}
+
+impl crate::ColumnSpec for ERaMdeg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "e_ra_mdeg";
+}
 
 /// Uncertainty of the separation
 ///
 /// Unit: mas
-pub const E_SEP: crate::Column<Table, i16> = crate::Column::new("e_sep");
+///
+/// Type: `i16`
+pub const E_SEP: crate::Column<ESep> = crate::Column::new();
+
+/// Identifies the column [`E_SEP`](const@E_SEP).
+pub enum ESep {}
+
+impl crate::ColumnSpec for ESep {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "e_sep";
+}
 
 /// Uncertainty of VT
 ///
 /// Unit: mag
-pub const E_VT_MAG: crate::Column<Table, f32> = crate::Column::new("e_vt_mag");
+///
+/// Type: `f32`
+pub const E_VT_MAG: crate::Column<EVtMag> = crate::Column::new();
+
+/// Identifies the column [`E_VT_MAG`](const@E_VT_MAG).
+pub enum EVtMag {}
+
+impl crate::ColumnSpec for EVtMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "e_vt_mag";
+}
 
 /// HD identifier for TDSC entries
-pub const HD: crate::Column<Table, i32> = crate::Column::new("hd");
+///
+/// Type: `i32`
+pub const HD: crate::Column<Hd> = crate::Column::new();
+
+/// Identifies the column [`HD`](const@HD).
+pub enum Hd {}
+
+impl crate::ColumnSpec for Hd {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "hd";
+}
 
 /// Hipparcos number
-pub const HIP: crate::Column<Table, i32> = crate::Column::new("hip");
+///
+/// Type: `i32`
+pub const HIP: crate::Column<Hip> = crate::Column::new();
+
+/// Identifies the column [`HIP`](const@HIP).
+pub enum Hip {}
+
+impl crate::ColumnSpec for Hip {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "hip";
+}
 
 /// Tycho-2 identifier
-pub const ID: crate::Column<Table, String> = crate::Column::new("id");
+///
+/// Type: `String`
+pub const ID: crate::Column<Id> = crate::Column::new();
+
+/// Identifies the column [`ID`](const@ID).
+pub enum Id {}
+
+impl crate::ColumnSpec for Id {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "id";
+}
 
 /// Numeric Tycho-2 identifier
-pub const ID_TYCHO: crate::Column<Table, i64> = crate::Column::new("id_tycho");
+///
+/// Type: `i64`
+pub const ID_TYCHO: crate::Column<IdTycho> = crate::Column::new();
+
+/// Identifies the column [`ID_TYCHO`](const@ID_TYCHO).
+pub enum IdTycho {}
+
+impl crate::ColumnSpec for IdTycho {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "id_tycho";
+}
 
 /// TDSC photometry flag
-pub const MAGFLG: crate::Column<Table, String> = crate::Column::new("magflg");
+///
+/// Type: `String`
+pub const MAGFLG: crate::Column<Magflg> = crate::Column::new();
+
+/// Identifies the column [`MAGFLG`](const@MAGFLG).
+pub enum Magflg {}
+
+impl crate::ColumnSpec for Magflg {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "magflg";
+}
 
 /// TDSC notes
-pub const NOTE: crate::Column<Table, String> = crate::Column::new("note");
+///
+/// Type: `String`
+pub const NOTE: crate::Column<Note> = crate::Column::new();
+
+/// Identifies the column [`NOTE`](const@NOTE).
+pub enum Note {}
+
+impl crate::ColumnSpec for Note {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "note";
+}
 
 /// Number of positions used for forming mean data
-pub const NUM: crate::Column<Table, i16> = crate::Column::new("num");
+///
+/// Type: `i16`
+pub const NUM: crate::Column<Num> = crate::Column::new();
+
+/// Identifies the column [`NUM`](const@NUM).
+pub enum Num {}
+
+impl crate::ColumnSpec for Num {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "num";
+}
 
 /// Number of components in TDSC main catalogue
-pub const N_MAIN: crate::Column<Table, i16> = crate::Column::new("n_main");
+///
+/// Type: `i16`
+pub const N_MAIN: crate::Column<NMain> = crate::Column::new();
+
+/// Identifies the column [`N_MAIN`](const@N_MAIN).
+pub enum NMain {}
+
+impl crate::ColumnSpec for NMain {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "n_main";
+}
 
 /// Number of components in the TDSC supplement
-pub const N_SUP: crate::Column<Table, i16> = crate::Column::new("n_sup");
+///
+/// Type: `i16`
+pub const N_SUP: crate::Column<NSup> = crate::Column::new();
+
+/// Identifies the column [`N_SUP`](const@N_SUP).
+pub enum NSup {}
+
+impl crate::ColumnSpec for NSup {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "n_sup";
+}
 
 /// Position angle
 ///
 /// Unit: deg
-pub const PA: crate::Column<Table, f32> = crate::Column::new("pa");
+///
+/// Type: `f32`
+pub const PA: crate::Column<Pa> = crate::Column::new();
+
+/// Identifies the column [`PA`](const@PA).
+pub enum Pa {}
+
+impl crate::ColumnSpec for Pa {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pa";
+}
 
 /// Mean position flag
-pub const PFLAG: crate::Column<Table, String> = crate::Column::new("pflag");
+///
+/// Type: `String`
+pub const PFLAG: crate::Column<Pflag> = crate::Column::new();
+
+/// Identifies the column [`PFLAG`](const@PFLAG).
+pub enum Pflag {}
+
+impl crate::ColumnSpec for Pflag {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "pflag";
+}
 
 /// Proper motion in Dec
 ///
 /// Unit: mas/yr
-pub const PM_DE: crate::Column<Table, f32> = crate::Column::new("pm_de");
+///
+/// Type: `f32`
+pub const PM_DE: crate::Column<PmDe> = crate::Column::new();
+
+/// Identifies the column [`PM_DE`](const@PM_DE).
+pub enum PmDe {}
+
+impl crate::ColumnSpec for PmDe {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pm_de";
+}
 
 /// Proper motion in RA\*cos(dec)
 ///
 /// Unit: mas/yr
-pub const PM_RA: crate::Column<Table, f32> = crate::Column::new("pm_ra");
+///
+/// Type: `f32`
+pub const PM_RA: crate::Column<PmRa> = crate::Column::new();
+
+/// Identifies the column [`PM_RA`](const@PM_RA).
+pub enum PmRa {}
+
+impl crate::ColumnSpec for PmRa {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "pm_ra";
+}
 
 /// Type of Tycho-2 solution
-pub const POSFLG: crate::Column<Table, String> = crate::Column::new("posflg");
+///
+/// Type: `String`
+pub const POSFLG: crate::Column<Posflg> = crate::Column::new();
+
+/// Identifies the column [`POSFLG`](const@POSFLG).
+pub enum Posflg {}
+
+impl crate::ColumnSpec for Posflg {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "posflg";
+}
 
 /// Proximity indicator
 ///
 /// Unit: mas.100
-pub const PROX: crate::Column<Table, i16> = crate::Column::new("prox");
+///
+/// Type: `i16`
+pub const PROX: crate::Column<Prox> = crate::Column::new();
+
+/// Identifies the column [`PROX`](const@PROX).
+pub enum Prox {}
+
+impl crate::ColumnSpec for Prox {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "prox";
+}
 
 /// Goodness of fit for mean Dec
-pub const Q_DE_MDEG: crate::Column<Table, f32> = crate::Column::new("q_de_mdeg");
+///
+/// Type: `f32`
+pub const Q_DE_MDEG: crate::Column<QDeMdeg> = crate::Column::new();
+
+/// Identifies the column [`Q_DE_MDEG`](const@Q_DE_MDEG).
+pub enum QDeMdeg {}
+
+impl crate::ColumnSpec for QDeMdeg {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "q_de_mdeg";
+}
 
 /// Goodness of fit for pmDe
-pub const Q_PM_DE: crate::Column<Table, f32> = crate::Column::new("q_pm_de");
+///
+/// Type: `f32`
+pub const Q_PM_DE: crate::Column<QPmDe> = crate::Column::new();
+
+/// Identifies the column [`Q_PM_DE`](const@Q_PM_DE).
+pub enum QPmDe {}
+
+impl crate::ColumnSpec for QPmDe {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "q_pm_de";
+}
 
 /// Goodness of fit for pmRa
-pub const Q_PM_RA: crate::Column<Table, f32> = crate::Column::new("q_pm_ra");
+///
+/// Type: `f32`
+pub const Q_PM_RA: crate::Column<QPmRa> = crate::Column::new();
+
+/// Identifies the column [`Q_PM_RA`](const@Q_PM_RA).
+pub enum QPmRa {}
+
+impl crate::ColumnSpec for QPmRa {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "q_pm_ra";
+}
 
 /// Goodness of fit for mean RA
-pub const Q_RA_MDEG: crate::Column<Table, f32> = crate::Column::new("q_ra_mdeg");
+///
+/// Type: `f32`
+pub const Q_RA_MDEG: crate::Column<QRaMdeg> = crate::Column::new();
+
+/// Identifies the column [`Q_RA_MDEG`](const@Q_RA_MDEG).
+pub enum QRaMdeg {}
+
+impl crate::ColumnSpec for QRaMdeg {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "q_ra_mdeg";
+}
 
 /// Observed Tycho-2 Right Ascension, ICRS
 ///
 /// Unit: deg
-pub const RA: crate::Column<Table, f64> = crate::Column::new("ra");
+///
+/// Type: `f64`
+pub const RA: crate::Column<Ra> = crate::Column::new();
+
+/// Identifies the column [`RA`](const@RA).
+pub enum Ra {}
+
+impl crate::ColumnSpec for Ra {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra";
+}
 
 /// Observed Tycho-2 Right Ascension, ICRS
 ///
 /// Unit: deg
-pub const RA_DEG: crate::Column<Table, f64> = crate::Column::new("ra_deg");
+///
+/// Type: `f64`
+pub const RA_DEG: crate::Column<RaDeg> = crate::Column::new();
+
+/// Identifies the column [`RA_DEG`](const@RA_DEG).
+pub enum RaDeg {}
+
+impl crate::ColumnSpec for RaDeg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_deg";
+}
 
 /// Mean Right Ascension, ICRS, epoch=J2000
 ///
 /// Unit: deg
-pub const RA_MDEG: crate::Column<Table, f64> = crate::Column::new("ra_mdeg");
+///
+/// Type: `f64`
+pub const RA_MDEG: crate::Column<RaMdeg> = crate::Column::new();
+
+/// Identifies the column [`RA_MDEG`](const@RA_MDEG).
+pub enum RaMdeg {}
+
+impl crate::ColumnSpec for RaMdeg {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "ra_mdeg";
+}
 
 /// Reference component for position angle and separation
-pub const RCMP: crate::Column<Table, String> = crate::Column::new("rcmp");
+///
+/// Type: `String`
+pub const RCMP: crate::Column<Rcmp> = crate::Column::new();
+
+/// Identifies the column [`RCMP`](const@RCMP).
+pub enum Rcmp {}
+
+impl crate::ColumnSpec for Rcmp {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "rcmp";
+}
 
 /// Separation
 ///
 /// Unit: arcsec
-pub const SEP: crate::Column<Table, f32> = crate::Column::new("sep");
+///
+/// Type: `f32`
+pub const SEP: crate::Column<Sep> = crate::Column::new();
+
+/// Identifies the column [`SEP`](const@SEP).
+pub enum Sep {}
+
+impl crate::ColumnSpec for Sep {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sep";
+}
 
 /// TDSC identifier for the system
-pub const SYS_NO: crate::Column<Table, i32> = crate::Column::new("sys_no");
+///
+/// Type: `i32`
+pub const SYS_NO: crate::Column<SysNo> = crate::Column::new();
+
+/// Identifies the column [`SYS_NO`](const@SYS_NO).
+pub enum SysNo {}
+
+impl crate::ColumnSpec for SysNo {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "sys_no";
+}
 
 /// Tycho-1 star
-pub const TYC: crate::Column<Table, String> = crate::Column::new("tyc");
+///
+/// Type: `String`
+pub const TYC: crate::Column<Tyc> = crate::Column::new();
+
+/// Identifies the column [`TYC`](const@TYC).
+pub enum Tyc {}
+
+impl crate::ColumnSpec for Tyc {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "tyc";
+}
 
 /// TYC1 component from TYC or GSC
-pub const TYC1: crate::Column<Table, String> = crate::Column::new("tyc1");
+///
+/// Type: `String`
+pub const TYC1: crate::Column<Tyc1> = crate::Column::new();
+
+/// Identifies the column [`TYC1`](const@TYC1).
+pub enum Tyc1 {}
+
+impl crate::ColumnSpec for Tyc1 {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "tyc1";
+}
 
 /// TYC2 component from TYC or GSC
-pub const TYC2: crate::Column<Table, String> = crate::Column::new("tyc2");
+///
+/// Type: `String`
+pub const TYC2: crate::Column<Tyc2> = crate::Column::new();
+
+/// Identifies the column [`TYC2`](const@TYC2).
+pub enum Tyc2 {}
+
+impl crate::ColumnSpec for Tyc2 {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "tyc2";
+}
 
 /// TYC3 component from TYC or TDSC
-pub const TYC3: crate::Column<Table, String> = crate::Column::new("tyc3");
+///
+/// Type: `String`
+pub const TYC3: crate::Column<Tyc3> = crate::Column::new();
+
+/// Identifies the column [`TYC3`](const@TYC3).
+pub enum Tyc3 {}
+
+impl crate::ColumnSpec for Tyc3 {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "tyc3";
+}
 
 /// Tycho-2 VT magnitude
 ///
 /// Unit: mag
-pub const VT_MAG: crate::Column<Table, f32> = crate::Column::new("vt_mag");
+///
+/// Type: `f32`
+pub const VT_MAG: crate::Column<VtMag> = crate::Column::new();
+
+/// Identifies the column [`VT_MAG`](const@VT_MAG).
+pub enum VtMag {}
+
+impl crate::ColumnSpec for VtMag {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "vt_mag";
+}
 
 /// WDS identifier for the system
-pub const WDS: crate::Column<Table, String> = crate::Column::new("wds");
+///
+/// Type: `String`
+pub const WDS: crate::Column<Wds> = crate::Column::new();
+
+/// Identifies the column [`WDS`](const@WDS).
+pub enum Wds {}
+
+impl crate::ColumnSpec for Wds {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "wds";
+}

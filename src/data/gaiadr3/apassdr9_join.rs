@@ -21,8 +21,29 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// External Catalogue source identifier
-pub const CLEAN_APASSDR9_OID: crate::Column<Table, i32> = crate::Column::new("clean_apassdr9_oid");
+///
+/// Type: `i32`
+pub const CLEAN_APASSDR9_OID: crate::Column<CleanApassdr9Oid> = crate::Column::new();
+
+/// Identifies the column [`CLEAN_APASSDR9_OID`](const@CLEAN_APASSDR9_OID).
+pub enum CleanApassdr9Oid {}
+
+impl crate::ColumnSpec for CleanApassdr9Oid {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "clean_apassdr9_oid";
+}
 
 /// Original External Catalogue source identifier
-pub const ORIGINAL_EXT_SOURCE_ID: crate::Column<Table, i64> =
-    crate::Column::new("original_ext_source_id");
+///
+/// Type: `i64`
+pub const ORIGINAL_EXT_SOURCE_ID: crate::Column<OriginalExtSourceId> = crate::Column::new();
+
+/// Identifies the column [`ORIGINAL_EXT_SOURCE_ID`](const@ORIGINAL_EXT_SOURCE_ID).
+pub enum OriginalExtSourceId {}
+
+impl crate::ColumnSpec for OriginalExtSourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "original_ext_source_id";
+}

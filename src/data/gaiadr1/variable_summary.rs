@@ -15,16 +15,59 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Photometric variability classification for the types included in this data release: ‘RRLYR’ (RR Lyrae) or ‘CEP’ (Cepheid). The tables Cepheid and Rrlyrae contain detailed results for each type.
-pub const CLASSIFICATION: crate::Column<Table, String> = crate::Column::new("classification");
+///
+/// Type: `String`
+pub const CLASSIFICATION: crate::Column<Classification> = crate::Column::new();
+
+/// Identifies the column [`CLASSIFICATION`](const@CLASSIFICATION).
+pub enum Classification {}
+
+impl crate::ColumnSpec for Classification {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classification";
+}
 
 /// Identified 1st fundamental frequencies in the photometric G band, copied from either the Cepheid or Rrlyrae table depending on the value of classification.
 ///
 /// Unit: d\*\*-1
-pub const PHOT_VARIABLE_FUNDAM_FREQ1: crate::Column<Table, f64> =
-    crate::Column::new("phot_variable_fundam_freq1");
+///
+/// Type: `f64`
+pub const PHOT_VARIABLE_FUNDAM_FREQ1: crate::Column<PhotVariableFundamFreq1> = crate::Column::new();
+
+/// Identifies the column [`PHOT_VARIABLE_FUNDAM_FREQ1`](const@PHOT_VARIABLE_FUNDAM_FREQ1).
+pub enum PhotVariableFundamFreq1 {}
+
+impl crate::ColumnSpec for PhotVariableFundamFreq1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "phot_variable_fundam_freq1";
+}
 
 /// All Gaia data processed by the Data Processing and Analysis Consortium comes tagged with a solution identifier. This is a numeric field attached to each table row that can be used to unequivocally identify the version of all the subsystems that where used in the generation of the data as well as the input data used. It is mainly for internal DPAC use but is included in the published data releases to enable end users to examine the provenance of processed data products. To decode a given solution ID visit
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// A unique single numerical identifier of the source obtained from GaiaSource (for a detailed description see GaiaSource.sourceId)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

@@ -18,8 +18,10 @@ let stars = gs::query()
     .top(3)
     .fetch()?;
 
-for (name, ra, temperature) in stars {
-    // name: String, ra: f64, temperature: Option<f32>
+for star in stars {
+    let name: &str = star.get(gs::DESIGNATION);
+    let ra: f64 = star.get(gs::RA);
+    let temperature: Option<f32> = star.get(gs::TEFF_GSPPHOT);
 }
 ```
 
@@ -69,7 +71,7 @@ for (name, ra, temperature) in stars {
 
 ### Generated code
 
-One module per table, containing a marker type, a `query()` function and one constant per column:
+One module per table, containing a marker type, a `query()` function, and a constant and a type per column:
 
 ```rust
 pub mod gaia_source {
@@ -79,9 +81,24 @@ pub mod gaia_source {
     /// Right ascension
     ///
     /// Unit: deg
-    pub const RA: Column<Table, f64> = Column::new("ra");
+    ///
+    /// Type: `f64`
+    pub const RA: Column<Ra> = Column::new();
+
+    /// Identifies the column `RA`.
+    pub enum Ra {}
+
+    impl ColumnSpec for Ra {
+        type Table = Table;
+        type Value = f64;
+        const NAME: &'static str = "ra";
+    }
 }
 ```
+
+- **Every column has a type of its own**, so that the compiler can tell `RA` and `DEC` apart when a row is read. It is
+  an enum without variants, because it then cannot be confused with the constant, and columns such as `g` need the same
+  name for both.
 
 - **Upper case** is idiomatic and removes the lint exceptions and the special names (`type_col`). Lower-case
   constants would also break `let ra = …` for anyone who glob-imports a module.
@@ -98,11 +115,19 @@ pub mod gaia_source {
 
 ### Selecting and reading
 
-- `select` takes a column or a tuple of columns. The row type follows from it.
+- `select` takes a column or a tuple of columns. The result consists of `Row`s of this selection.
+- `row.get(gs::RA)` reads a value. Columns cannot be swapped, and the order and nesting of the selection do not matter.
+  Reading a column that was not selected, or was selected twice, does not compile.
 - A column yields `Option<T>`, because the archive does not say which columns can be null.
 - `.required()` yields `T`, and a null becomes an error naming the column. This is the distinction
   `astro_utils` makes by hand today.
+- `get` returns numbers and booleans by value, so they need no `*`. It lends text as `&str` and arrays as slices, so
+  nothing is copied unless the user asks for it.
 - Tuples can be nested for long selections. `fetch` is only available after `select`.
+- Functions that take rows name their type: `Row<(Required<gs::Ra>, Column<gs::TeffGspphot>)>`.
+- Tests can build rows without the archive: `Row::from((gs::RA.required().with(1.0), gs::TEFF_GSPPHOT.with(None)))`.
+  Every value is named by its column, because a plain tuple of values would allow swapping `RA` and `DEC`. `with` takes
+  what `get` returns, and returns a row of this one column, so no further types are needed.
 
 ### Conditions
 
@@ -116,23 +141,29 @@ pub mod gaia_source {
 ### Sending
 
 - `Query` only describes a query. `to_adql()` shows it, and `fetch()` sends it with default settings.
-- `Client` holds endpoint, timeout and size limit: `client.fetch(&query)`. Requests use POST, so long queries
+- `Client` holds endpoint, timeout, size limit and retries: `client.fetch(&query)`. Requests use POST, so long queries
   do not run into URL limits.
 - `client.fetch_adql("…")` takes any ADQL and returns column names and untyped values. It covers joins, sky regions and
   aggregates until the builder does. It does not interpret the query, so 50,000 rows are always reported as
   truncated, even with `TOP 50000`.
+- `count()` returns the number of rows of a query, also of one without a selection. `.top(n)` limits it, so that it always
+  is the number of rows that `fetch_batched` returns. `SELECT TOP n COUNT(*)` would ignore `n`.
 - A timeout and an answer above the size limit are `Error::Http`. `HttpError::is_timeout()` and `is_too_large()` tell
   them apart, because repeating the request only helps with the former.
+- `client.retry(10, Duration::from_secs(20))` repeats each request while the archive answers HTTP 503 or 429, in all
+  methods that send. Other errors are not repeated: ten timeouts would take 100 minutes. It is off by default, because a
+  plain `fetch()` should not block for minutes without a visible reason.
 - The crate stays blocking.
 
 ### More than 50,000 rows
 
-`fetch()` sends one request and returns `Error::Truncated` if the limit was reached. For larger results there is
+`fetch()` sends one request. If the limit was reached, a second one counts the rows, and the result is
+`Error::Truncated` if there are more. For larger results there is
 `fetch_batched`, which takes an integer column to page by:
 
 ```rust
 for batch in query.fetch_batched(gs::SOURCE_ID) {
-    for (name, ra, temperature) in batch? { … }
+    for star in batch? { … }
 }
 ```
 
@@ -141,7 +172,7 @@ for batch in query.fetch_batched(gs::SOURCE_ID) {
 - Each request sorts by the key and continues after the last key seen (`WHERE source_id > … ORDER BY source_id`).
   The key is always added to the request, even if it is selected as well, but does not appear in the rows.
 - After an error that can go away, calling `next()` again repeats the same batch. The archive often answers HTTP 503
-  when busy, and a long download should not have to start over. Callers have to limit their retries.
+  when busy, and a long download should not have to start over. `Client::retry` does this without a loop.
 - An error that does not go away, such as a rejected query, is returned once and ends the iterator. Otherwise, a loop
   that skips errors would never end. Setting another `batch_size` lets it go on.
 - `.top(n)` limits the total over all batches.
@@ -152,6 +183,8 @@ for batch in query.fetch_batched(gs::SOURCE_ID) {
   `Error::Truncated`.
 - Rows whose key is null are requested separately at the end, so they are not lost. If they fill a whole batch, the
   result is `Error::Truncated` as well.
+- At the end, the returned rows are compared with `count()`, unless `top` was reached. If some are missing, the last
+  item is an `Error::Incomplete`. This reveals a server with a lower limit, whose batches look like the last one.
 - Batches are never empty. An answer that is not sorted or has other rows than requested is an `Error::InvalidResponse`.
 
 **Why the user names the key:** the archive does not reliably publish which column identifies a row. Its
@@ -170,7 +203,8 @@ pub enum Error {
     InvalidQuery(String),                      // e.g. a NaN threshold
     Http(HttpError),                           // opaque, hides ureq
     Service { status: u16, message: String },  // the archive's own explanation
-    Truncated { limit: usize },                // 50,000 rows reached
+    Truncated { limit: usize },                // more than 50,000 rows
+    Incomplete { expected: u64, received: u64 }, // batches ended too early
     InvalidResponse(String),                   // not the expected JSON structure
     Decode { column: String, message: String },
 }
@@ -178,7 +212,7 @@ pub enum Error {
 
 It implements `Display` and `std::error::Error`. `Truncated` is an error, not a flag, because incomplete data
 that looks complete is the worst outcome. A query with `.top(n)` up to the limit never triggers it. A result of
-exactly 50,000 rows without `top` is reported although it may be complete.
+exactly 50,000 rows is only reported by `fetch_adql`, which cannot count them.
 
 ### Tests
 
@@ -203,8 +237,12 @@ With the finished crate, `fetch_batched` returned all 174,390 stars of DR4 brigh
 - **Extending the current design** (new cell variants, `get_int`, `get_bool`). It is less work and fixes
   precision and booleans, but not items 5 to 8. Fixing those later means another breaking release.
 - **A struct per table with all fields.** `gaia_source` has over 100 columns and queries usually need five.
-- **A derive macro for row structs.** It needs a second crate, and `.map()` on a tuple does the job. It can be
-  added later.
+- **Tuples as rows.** Swapping two columns of the same type, such as `RA` and `DEC`, would compile.
+- **A macro for row structs.** A derive macro needs a second crate, and both kinds are harder to understand than `get`.
+  One can be added later.
+- **A closure that builds a struct and also determines the columns**, `.select(|row| Star { ra: row.get(gs::RA) })`. It
+  names each column only once, but has to be called with invented values to find the columns. A closure that depends on
+  the values would then compile and fail when it runs.
 - **Async Rust.** No known user needs it, and it would add dependencies.
 
 ## Can follow later without a breaking change
@@ -213,7 +251,7 @@ See [future-ideas.md](future-ideas.md).
 
 ## Decided
 
-1. Columns are typed constants.
+1. Columns are typed constants, each with a type of its own. Rows are read by column.
 2. Value types are exactly the archive's, without implicit conversions.
 3. Truncated results are never returned silently.
 4. `fetch_batched` is part of 0.3.0.

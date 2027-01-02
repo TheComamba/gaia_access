@@ -17,11 +17,43 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Description of this classifier
-pub const CLASSIFIER_DESCRIPTION: crate::Column<Table, String> =
-    crate::Column::new("classifier_description");
+///
+/// Type: `String`
+pub const CLASSIFIER_DESCRIPTION: crate::Column<ClassifierDescription> = crate::Column::new();
+
+/// Identifies the column [`CLASSIFIER_DESCRIPTION`](const@CLASSIFIER_DESCRIPTION).
+pub enum ClassifierDescription {}
+
+impl crate::ColumnSpec for ClassifierDescription {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classifier_description";
+}
 
 /// Name of the classifier that is detailed in this entry
-pub const CLASSIFIER_NAME: crate::Column<Table, String> = crate::Column::new("classifier_name");
+///
+/// Type: `String`
+pub const CLASSIFIER_NAME: crate::Column<ClassifierName> = crate::Column::new();
+
+/// Identifies the column [`CLASSIFIER_NAME`](const@CLASSIFIER_NAME).
+pub enum ClassifierName {}
+
+impl crate::ColumnSpec for ClassifierName {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "classifier_name";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}

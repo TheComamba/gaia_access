@@ -15,30 +15,107 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Result regime flag: number of modes in the posterior (1 or 2).
-pub const MODALITY_FLAG: crate::Column<Table, i16> = crate::Column::new("modality_flag");
+///
+/// Type: `i16`
+pub const MODALITY_FLAG: crate::Column<ModalityFlag> = crate::Column::new();
+
+/// Identifies the column [`MODALITY_FLAG`](const@MODALITY_FLAG).
+pub enum ModalityFlag {}
+
+impl crate::ColumnSpec for ModalityFlag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "modality_flag";
+}
 
 /// Type of result. Three possible values: 0 = failed estimate (r_est, r_lo, r_hi are all null) ; 1 = r_est is the mode (highest if the posterior is bimodal); r_lo/r_hi define the lower/upper limits of the highest density interval (HDI) containing 68% of the posterior probability ; 2 = r_est is the median; r_lo/r_hi define the lower/upper limits of the equal-tailed interval (ETI), containing 68% of the posterior probability.
-pub const RESULT_FLAG: crate::Column<Table, i16> = crate::Column::new("result_flag");
+///
+/// Type: `i16`
+pub const RESULT_FLAG: crate::Column<ResultFlag> = crate::Column::new();
+
+/// Identifies the column [`RESULT_FLAG`](const@RESULT_FLAG).
+pub enum ResultFlag {}
+
+impl crate::ColumnSpec for ResultFlag {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "result_flag";
+}
 
 /// Estimated distance.
 ///
 /// Unit: pc
-pub const R_EST: crate::Column<Table, f64> = crate::Column::new("r_est");
+///
+/// Type: `f64`
+pub const R_EST: crate::Column<REst> = crate::Column::new();
+
+/// Identifies the column [`R_EST`](const@R_EST).
+pub enum REst {}
+
+impl crate::ColumnSpec for REst {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_est";
+}
 
 /// Upper bound on the confidence interval of the estimated distance.
 ///
 /// Unit: pc
-pub const R_HI: crate::Column<Table, f64> = crate::Column::new("r_hi");
+///
+/// Type: `f64`
+pub const R_HI: crate::Column<RHi> = crate::Column::new();
+
+/// Identifies the column [`R_HI`](const@R_HI).
+pub enum RHi {}
+
+impl crate::ColumnSpec for RHi {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_hi";
+}
 
 /// Length scale used in the prior for the distance estimation.
 ///
 /// Unit: pc
-pub const R_LEN: crate::Column<Table, f64> = crate::Column::new("r_len");
+///
+/// Type: `f64`
+pub const R_LEN: crate::Column<RLen> = crate::Column::new();
+
+/// Identifies the column [`R_LEN`](const@R_LEN).
+pub enum RLen {}
+
+impl crate::ColumnSpec for RLen {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_len";
+}
 
 /// Lower bound on the confidence interval of the estimated distance.
 ///
 /// Unit: pc
-pub const R_LO: crate::Column<Table, f64> = crate::Column::new("r_lo");
+///
+/// Type: `f64`
+pub const R_LO: crate::Column<RLo> = crate::Column::new();
+
+/// Identifies the column [`R_LO`](const@R_LO).
+pub enum RLo {}
+
+impl crate::ColumnSpec for RLo {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "r_lo";
+}
 
 /// Gaia source identifier, identical to the Gaia-DR2 source_id.
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

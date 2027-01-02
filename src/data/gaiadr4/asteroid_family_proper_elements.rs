@@ -17,27 +17,115 @@ pub fn query() -> crate::Query<Table> {
 /// Proper semi-major axis
 ///
 /// Unit: AU
-pub const AP: crate::Column<Table, f32> = crate::Column::new("ap");
+///
+/// Type: `f32`
+pub const AP: crate::Column<Ap> = crate::Column::new();
+
+/// Identifies the column [`AP`](const@AP).
+pub enum Ap {}
+
+impl crate::ColumnSpec for Ap {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ap";
+}
 
 /// Proper eccentricity
-pub const EP: crate::Column<Table, f32> = crate::Column::new("ep");
+///
+/// Type: `f32`
+pub const EP: crate::Column<Ep> = crate::Column::new();
+
+/// Identifies the column [`EP`](const@EP).
+pub enum Ep {}
+
+impl crate::ColumnSpec for Ep {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "ep";
+}
 
 /// Family membership
-pub const FAMILY_MEMBERSHIP: crate::Column<Table, i32> = crate::Column::new("family_membership");
+///
+/// Type: `i32`
+pub const FAMILY_MEMBERSHIP: crate::Column<FamilyMembership> = crate::Column::new();
+
+/// Identifies the column [`FAMILY_MEMBERSHIP`](const@FAMILY_MEMBERSHIP).
+pub enum FamilyMembership {}
+
+impl crate::ColumnSpec for FamilyMembership {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "family_membership";
+}
 
 /// Integration time
 ///
 /// Unit: Myr
-pub const INTEGRATION_TIME: crate::Column<Table, i32> = crate::Column::new("integration_time");
+///
+/// Type: `i32`
+pub const INTEGRATION_TIME: crate::Column<IntegrationTime> = crate::Column::new();
+
+/// Identifies the column [`INTEGRATION_TIME`](const@INTEGRATION_TIME).
+pub enum IntegrationTime {}
+
+impl crate::ColumnSpec for IntegrationTime {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "integration_time";
+}
 
 /// Lyapunov exponent
-pub const LYAPUNOV_EXP: crate::Column<Table, i64> = crate::Column::new("lyapunov_exp");
+///
+/// Type: `i64`
+pub const LYAPUNOV_EXP: crate::Column<LyapunovExp> = crate::Column::new();
+
+/// Identifies the column [`LYAPUNOV_EXP`](const@LYAPUNOV_EXP).
+pub enum LyapunovExp {}
+
+impl crate::ColumnSpec for LyapunovExp {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "lyapunov_exp";
+}
 
 /// Source number following MPC conventions
-pub const NUMBER_MP: crate::Column<Table, i64> = crate::Column::new("number_mp");
+///
+/// Type: `i64`
+pub const NUMBER_MP: crate::Column<NumberMp> = crate::Column::new();
+
+/// Identifies the column [`NUMBER_MP`](const@NUMBER_MP).
+pub enum NumberMp {}
+
+impl crate::ColumnSpec for NumberMp {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "number_mp";
+}
 
 /// Proper sin of inclination
-pub const SIN_IP: crate::Column<Table, f32> = crate::Column::new("sin_ip");
+///
+/// Type: `f32`
+pub const SIN_IP: crate::Column<SinIp> = crate::Column::new();
+
+/// Identifies the column [`SIN_IP`](const@SIN_IP).
+pub enum SinIp {}
+
+impl crate::ColumnSpec for SinIp {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "sin_ip";
+}
 
 /// Source Identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}

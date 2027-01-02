@@ -17,31 +17,119 @@ pub fn query() -> crate::Query<Table> {
 /// Central galactic latitude of voxel
 ///
 /// Unit: deg
-pub const BC: crate::Column<Table, f32> = crate::Column::new("bc");
+///
+/// Type: `f32`
+pub const BC: crate::Column<Bc> = crate::Column::new();
+
+/// Identifies the column [`BC`](const@BC).
+pub enum Bc {}
+
+impl crate::ColumnSpec for Bc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "bc";
+}
 
 /// Central heliocentric distance of voxel
 ///
 /// Unit: kpc
-pub const DC: crate::Column<Table, f32> = crate::Column::new("dc");
+///
+/// Type: `f32`
+pub const DC: crate::Column<Dc> = crate::Column::new();
+
+/// Identifies the column [`DC`](const@DC).
+pub enum Dc {}
+
+impl crate::ColumnSpec for Dc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "dc";
+}
 
 /// Normalised flux
-pub const FLUX: crate::Column<Table, f32> = crate::Column::new("flux");
+///
+/// Type: `f32`
+pub const FLUX: crate::Column<Flux> = crate::Column::new();
+
+/// Identifies the column [`FLUX`](const@FLUX).
+pub enum Flux {}
+
+impl crate::ColumnSpec for Flux {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "flux";
+}
 
 /// Uncertainty of the normalised flux
-pub const FLUX_UNCERTAINTY: crate::Column<Table, f32> = crate::Column::new("flux_uncertainty");
+///
+/// Type: `f32`
+pub const FLUX_UNCERTAINTY: crate::Column<FluxUncertainty> = crate::Column::new();
+
+/// Identifies the column [`FLUX_UNCERTAINTY`](const@FLUX_UNCERTAINTY).
+pub enum FluxUncertainty {}
+
+impl crate::ColumnSpec for FluxUncertainty {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "flux_uncertainty";
+}
 
 /// Pixel number determined by a level 6 HEALPix scheme
-pub const HEALPIX: crate::Column<Table, i32> = crate::Column::new("healpix");
+///
+/// Type: `i32`
+pub const HEALPIX: crate::Column<Healpix> = crate::Column::new();
+
+/// Identifies the column [`HEALPIX`](const@HEALPIX).
+pub enum Healpix {}
+
+impl crate::ColumnSpec for Healpix {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "healpix";
+}
 
 /// Wavelength in vacuum
 ///
 /// Unit: angstrom
-pub const LAMBDA: crate::Column<Table, f32> = crate::Column::new("lambda");
+///
+/// Type: `f32`
+pub const LAMBDA: crate::Column<Lambda> = crate::Column::new();
+
+/// Identifies the column [`LAMBDA`](const@LAMBDA).
+pub enum Lambda {}
+
+impl crate::ColumnSpec for Lambda {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lambda";
+}
 
 /// Central galactic longitude of voxel
 ///
 /// Unit: deg
-pub const LC: crate::Column<Table, f32> = crate::Column::new("lc");
+///
+/// Type: `f32`
+pub const LC: crate::Column<Lc> = crate::Column::new();
+
+/// Identifies the column [`LC`](const@LC).
+pub enum Lc {}
+
+impl crate::ColumnSpec for Lc {
+    type Table = Table;
+    type Value = f32;
+    const NAME: &'static str = "lc";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}

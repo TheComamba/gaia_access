@@ -15,27 +15,102 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Number of epoch spectra used to compute the average
-pub const NUM_OF_SPECTRA: crate::Column<Table, i32> = crate::Column::new("num_of_spectra");
+///
+/// Type: `i32`
+pub const NUM_OF_SPECTRA: crate::Column<NumOfSpectra> = crate::Column::new();
+
+/// Identifies the column [`NUM_OF_SPECTRA`](const@NUM_OF_SPECTRA).
+pub enum NumOfSpectra {}
+
+impl crate::ColumnSpec for NumOfSpectra {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "num_of_spectra";
+}
 
 /// Reflectance spectrum
-pub const REFLECTANCE_SPECTRUM: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("reflectance_spectrum");
+///
+/// Type: `Vec<f32>`
+pub const REFLECTANCE_SPECTRUM: crate::Column<ReflectanceSpectrum> = crate::Column::new();
+
+/// Identifies the column [`REFLECTANCE_SPECTRUM`](const@REFLECTANCE_SPECTRUM).
+pub enum ReflectanceSpectrum {}
+
+impl crate::ColumnSpec for ReflectanceSpectrum {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "reflectance_spectrum";
+}
 
 /// Error in reflectance spectrum
-pub const REFLECTANCE_SPECTRUM_ERROR: crate::Column<Table, Vec<f32>> =
-    crate::Column::new("reflectance_spectrum_error");
+///
+/// Type: `Vec<f32>`
+pub const REFLECTANCE_SPECTRUM_ERROR: crate::Column<ReflectanceSpectrumError> =
+    crate::Column::new();
+
+/// Identifies the column [`REFLECTANCE_SPECTRUM_ERROR`](const@REFLECTANCE_SPECTRUM_ERROR).
+pub enum ReflectanceSpectrumError {}
+
+impl crate::ColumnSpec for ReflectanceSpectrumError {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "reflectance_spectrum_error";
+}
 
 /// Reflectance spectrum value flag
-pub const REFLECTANCE_SPECTRUM_FLAG: crate::Column<Table, Vec<u8>> =
-    crate::Column::new("reflectance_spectrum_flag");
+///
+/// Type: `Vec<u8>`
+pub const REFLECTANCE_SPECTRUM_FLAG: crate::Column<ReflectanceSpectrumFlag> = crate::Column::new();
+
+/// Identifies the column [`REFLECTANCE_SPECTRUM_FLAG`](const@REFLECTANCE_SPECTRUM_FLAG).
+pub enum ReflectanceSpectrumFlag {}
+
+impl crate::ColumnSpec for ReflectanceSpectrumFlag {
+    type Table = Table;
+    type Value = Vec<u8>;
+    const NAME: &'static str = "reflectance_spectrum_flag";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Internally-calibrated wavelength of reflectance spectrum
 ///
 /// Unit: nm
-pub const WAVELENGTH: crate::Column<Table, Vec<f32>> = crate::Column::new("wavelength");
+///
+/// Type: `Vec<f32>`
+pub const WAVELENGTH: crate::Column<Wavelength> = crate::Column::new();
+
+/// Identifies the column [`WAVELENGTH`](const@WAVELENGTH).
+pub enum Wavelength {}
+
+impl crate::ColumnSpec for Wavelength {
+    type Table = Table;
+    type Value = Vec<f32>;
+    const NAME: &'static str = "wavelength";
+}

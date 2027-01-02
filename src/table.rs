@@ -4,7 +4,7 @@
 /// table that the crate does not know:
 ///
 /// ```
-/// use gaia_access::{Column, Query, Table};
+/// use gaia_access::{Column, ColumnSpec, Query, Table};
 ///
 /// struct MyTable;
 ///
@@ -12,7 +12,16 @@
 ///     const NAME: &'static str = "my_schema.my_table";
 /// }
 ///
-/// const RA: Column<MyTable, f64> = Column::new("ra");
+/// /// Identifies the column `ra`. It has no values, so it cannot be confused with the constant.
+/// enum Ra {}
+///
+/// impl ColumnSpec for Ra {
+///     type Table = MyTable;
+///     type Value = f64;
+///     const NAME: &'static str = "ra";
+/// }
+///
+/// const RA: Column<Ra> = Column::new();
 ///
 /// let query = Query::<MyTable>::new().select(RA);
 /// assert_eq!(query.to_adql()?, "SELECT ra FROM my_schema.my_table");

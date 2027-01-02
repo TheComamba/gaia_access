@@ -15,427 +15,1989 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF00_0: crate::Column<Table, i16> = crate::Column::new("cf00_0");
+///
+/// Type: `i16`
+pub const CF00_0: crate::Column<Cf00_0> = crate::Column::new();
 
+/// Identifies the column [`CF00_0`](const@CF00_0).
+pub enum Cf00_0 {}
+
+impl crate::ColumnSpec for Cf00_0 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf00_0";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF00_1: crate::Column<Table, i16> = crate::Column::new("cf00_1");
+///
+/// Type: `i16`
+pub const CF00_1: crate::Column<Cf00_1> = crate::Column::new();
+
+/// Identifies the column [`CF00_1`](const@CF00_1).
+pub enum Cf00_1 {}
+
+impl crate::ColumnSpec for Cf00_1 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf00_1";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF00_2: crate::Column<Table, i16> = crate::Column::new("cf00_2");
+///
+/// Type: `i16`
+pub const CF00_2: crate::Column<Cf00_2> = crate::Column::new();
 
+/// Identifies the column [`CF00_2`](const@CF00_2).
+pub enum Cf00_2 {}
+
+impl crate::ColumnSpec for Cf00_2 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf00_2";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF00_3: crate::Column<Table, i16> = crate::Column::new("cf00_3");
+///
+/// Type: `i16`
+pub const CF00_3: crate::Column<Cf00_3> = crate::Column::new();
+
+/// Identifies the column [`CF00_3`](const@CF00_3).
+pub enum Cf00_3 {}
+
+impl crate::ColumnSpec for Cf00_3 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf00_3";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF00_4: crate::Column<Table, i16> = crate::Column::new("cf00_4");
+///
+/// Type: `i16`
+pub const CF00_4: crate::Column<Cf00_4> = crate::Column::new();
 
+/// Identifies the column [`CF00_4`](const@CF00_4).
+pub enum Cf00_4 {}
+
+impl crate::ColumnSpec for Cf00_4 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf00_4";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF00_5: crate::Column<Table, i16> = crate::Column::new("cf00_5");
+///
+/// Type: `i16`
+pub const CF00_5: crate::Column<Cf00_5> = crate::Column::new();
+
+/// Identifies the column [`CF00_5`](const@CF00_5).
+pub enum Cf00_5 {}
+
+impl crate::ColumnSpec for Cf00_5 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf00_5";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF00_6: crate::Column<Table, i16> = crate::Column::new("cf00_6");
+///
+/// Type: `i16`
+pub const CF00_6: crate::Column<Cf00_6> = crate::Column::new();
 
+/// Identifies the column [`CF00_6`](const@CF00_6).
+pub enum Cf00_6 {}
+
+impl crate::ColumnSpec for Cf00_6 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf00_6";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF00_7: crate::Column<Table, i16> = crate::Column::new("cf00_7");
+///
+/// Type: `i16`
+pub const CF00_7: crate::Column<Cf00_7> = crate::Column::new();
 
+/// Identifies the column [`CF00_7`](const@CF00_7).
+pub enum Cf00_7 {}
+
+impl crate::ColumnSpec for Cf00_7 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf00_7";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF00_8: crate::Column<Table, i16> = crate::Column::new("cf00_8");
+///
+/// Type: `i16`
+pub const CF00_8: crate::Column<Cf00_8> = crate::Column::new();
+
+/// Identifies the column [`CF00_8`](const@CF00_8).
+pub enum Cf00_8 {}
 
+impl crate::ColumnSpec for Cf00_8 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf00_8";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF00_9: crate::Column<Table, i16> = crate::Column::new("cf00_9");
+///
+/// Type: `i16`
+pub const CF00_9: crate::Column<Cf00_9> = crate::Column::new();
+
+/// Identifies the column [`CF00_9`](const@CF00_9).
+pub enum Cf00_9 {}
 
+impl crate::ColumnSpec for Cf00_9 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf00_9";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF01_0: crate::Column<Table, i16> = crate::Column::new("cf01_0");
+///
+/// Type: `i16`
+pub const CF01_0: crate::Column<Cf01_0> = crate::Column::new();
+
+/// Identifies the column [`CF01_0`](const@CF01_0).
+pub enum Cf01_0 {}
 
+impl crate::ColumnSpec for Cf01_0 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf01_0";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF01_1: crate::Column<Table, i16> = crate::Column::new("cf01_1");
+///
+/// Type: `i16`
+pub const CF01_1: crate::Column<Cf01_1> = crate::Column::new();
+
+/// Identifies the column [`CF01_1`](const@CF01_1).
+pub enum Cf01_1 {}
 
+impl crate::ColumnSpec for Cf01_1 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf01_1";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF01_2: crate::Column<Table, i16> = crate::Column::new("cf01_2");
+///
+/// Type: `i16`
+pub const CF01_2: crate::Column<Cf01_2> = crate::Column::new();
+
+/// Identifies the column [`CF01_2`](const@CF01_2).
+pub enum Cf01_2 {}
+
+impl crate::ColumnSpec for Cf01_2 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf01_2";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF01_3: crate::Column<Table, i16> = crate::Column::new("cf01_3");
+///
+/// Type: `i16`
+pub const CF01_3: crate::Column<Cf01_3> = crate::Column::new();
 
+/// Identifies the column [`CF01_3`](const@CF01_3).
+pub enum Cf01_3 {}
+
+impl crate::ColumnSpec for Cf01_3 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf01_3";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF01_4: crate::Column<Table, i16> = crate::Column::new("cf01_4");
+///
+/// Type: `i16`
+pub const CF01_4: crate::Column<Cf01_4> = crate::Column::new();
+
+/// Identifies the column [`CF01_4`](const@CF01_4).
+pub enum Cf01_4 {}
+
+impl crate::ColumnSpec for Cf01_4 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf01_4";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF01_5: crate::Column<Table, i16> = crate::Column::new("cf01_5");
+///
+/// Type: `i16`
+pub const CF01_5: crate::Column<Cf01_5> = crate::Column::new();
 
+/// Identifies the column [`CF01_5`](const@CF01_5).
+pub enum Cf01_5 {}
+
+impl crate::ColumnSpec for Cf01_5 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf01_5";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF01_6: crate::Column<Table, i16> = crate::Column::new("cf01_6");
+///
+/// Type: `i16`
+pub const CF01_6: crate::Column<Cf01_6> = crate::Column::new();
 
+/// Identifies the column [`CF01_6`](const@CF01_6).
+pub enum Cf01_6 {}
+
+impl crate::ColumnSpec for Cf01_6 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf01_6";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF01_7: crate::Column<Table, i16> = crate::Column::new("cf01_7");
+///
+/// Type: `i16`
+pub const CF01_7: crate::Column<Cf01_7> = crate::Column::new();
+
+/// Identifies the column [`CF01_7`](const@CF01_7).
+pub enum Cf01_7 {}
 
+impl crate::ColumnSpec for Cf01_7 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf01_7";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF01_8: crate::Column<Table, i16> = crate::Column::new("cf01_8");
+///
+/// Type: `i16`
+pub const CF01_8: crate::Column<Cf01_8> = crate::Column::new();
+
+/// Identifies the column [`CF01_8`](const@CF01_8).
+pub enum Cf01_8 {}
 
+impl crate::ColumnSpec for Cf01_8 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf01_8";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF01_9: crate::Column<Table, i16> = crate::Column::new("cf01_9");
+///
+/// Type: `i16`
+pub const CF01_9: crate::Column<Cf01_9> = crate::Column::new();
+
+/// Identifies the column [`CF01_9`](const@CF01_9).
+pub enum Cf01_9 {}
 
+impl crate::ColumnSpec for Cf01_9 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf01_9";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF02_0: crate::Column<Table, i16> = crate::Column::new("cf02_0");
+///
+/// Type: `i16`
+pub const CF02_0: crate::Column<Cf02_0> = crate::Column::new();
+
+/// Identifies the column [`CF02_0`](const@CF02_0).
+pub enum Cf02_0 {}
 
+impl crate::ColumnSpec for Cf02_0 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf02_0";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF02_1: crate::Column<Table, i16> = crate::Column::new("cf02_1");
+///
+/// Type: `i16`
+pub const CF02_1: crate::Column<Cf02_1> = crate::Column::new();
+
+/// Identifies the column [`CF02_1`](const@CF02_1).
+pub enum Cf02_1 {}
 
+impl crate::ColumnSpec for Cf02_1 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf02_1";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF02_2: crate::Column<Table, i16> = crate::Column::new("cf02_2");
+///
+/// Type: `i16`
+pub const CF02_2: crate::Column<Cf02_2> = crate::Column::new();
+
+/// Identifies the column [`CF02_2`](const@CF02_2).
+pub enum Cf02_2 {}
 
+impl crate::ColumnSpec for Cf02_2 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf02_2";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF02_3: crate::Column<Table, i16> = crate::Column::new("cf02_3");
+///
+/// Type: `i16`
+pub const CF02_3: crate::Column<Cf02_3> = crate::Column::new();
+
+/// Identifies the column [`CF02_3`](const@CF02_3).
+pub enum Cf02_3 {}
 
+impl crate::ColumnSpec for Cf02_3 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf02_3";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF02_4: crate::Column<Table, i16> = crate::Column::new("cf02_4");
+///
+/// Type: `i16`
+pub const CF02_4: crate::Column<Cf02_4> = crate::Column::new();
+
+/// Identifies the column [`CF02_4`](const@CF02_4).
+pub enum Cf02_4 {}
 
+impl crate::ColumnSpec for Cf02_4 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf02_4";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF02_5: crate::Column<Table, i16> = crate::Column::new("cf02_5");
+///
+/// Type: `i16`
+pub const CF02_5: crate::Column<Cf02_5> = crate::Column::new();
+
+/// Identifies the column [`CF02_5`](const@CF02_5).
+pub enum Cf02_5 {}
+
+impl crate::ColumnSpec for Cf02_5 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf02_5";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF02_6: crate::Column<Table, i16> = crate::Column::new("cf02_6");
+///
+/// Type: `i16`
+pub const CF02_6: crate::Column<Cf02_6> = crate::Column::new();
 
+/// Identifies the column [`CF02_6`](const@CF02_6).
+pub enum Cf02_6 {}
+
+impl crate::ColumnSpec for Cf02_6 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf02_6";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF02_7: crate::Column<Table, i16> = crate::Column::new("cf02_7");
+///
+/// Type: `i16`
+pub const CF02_7: crate::Column<Cf02_7> = crate::Column::new();
+
+/// Identifies the column [`CF02_7`](const@CF02_7).
+pub enum Cf02_7 {}
+
+impl crate::ColumnSpec for Cf02_7 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf02_7";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF02_8: crate::Column<Table, i16> = crate::Column::new("cf02_8");
+///
+/// Type: `i16`
+pub const CF02_8: crate::Column<Cf02_8> = crate::Column::new();
 
+/// Identifies the column [`CF02_8`](const@CF02_8).
+pub enum Cf02_8 {}
+
+impl crate::ColumnSpec for Cf02_8 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf02_8";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF02_9: crate::Column<Table, i16> = crate::Column::new("cf02_9");
+///
+/// Type: `i16`
+pub const CF02_9: crate::Column<Cf02_9> = crate::Column::new();
 
+/// Identifies the column [`CF02_9`](const@CF02_9).
+pub enum Cf02_9 {}
+
+impl crate::ColumnSpec for Cf02_9 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf02_9";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF03_0: crate::Column<Table, i16> = crate::Column::new("cf03_0");
+///
+/// Type: `i16`
+pub const CF03_0: crate::Column<Cf03_0> = crate::Column::new();
+
+/// Identifies the column [`CF03_0`](const@CF03_0).
+pub enum Cf03_0 {}
 
+impl crate::ColumnSpec for Cf03_0 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf03_0";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF03_1: crate::Column<Table, i16> = crate::Column::new("cf03_1");
+///
+/// Type: `i16`
+pub const CF03_1: crate::Column<Cf03_1> = crate::Column::new();
+
+/// Identifies the column [`CF03_1`](const@CF03_1).
+pub enum Cf03_1 {}
 
+impl crate::ColumnSpec for Cf03_1 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf03_1";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF03_2: crate::Column<Table, i16> = crate::Column::new("cf03_2");
+///
+/// Type: `i16`
+pub const CF03_2: crate::Column<Cf03_2> = crate::Column::new();
+
+/// Identifies the column [`CF03_2`](const@CF03_2).
+pub enum Cf03_2 {}
 
+impl crate::ColumnSpec for Cf03_2 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf03_2";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF03_3: crate::Column<Table, i16> = crate::Column::new("cf03_3");
+///
+/// Type: `i16`
+pub const CF03_3: crate::Column<Cf03_3> = crate::Column::new();
+
+/// Identifies the column [`CF03_3`](const@CF03_3).
+pub enum Cf03_3 {}
 
+impl crate::ColumnSpec for Cf03_3 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf03_3";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF03_4: crate::Column<Table, i16> = crate::Column::new("cf03_4");
+///
+/// Type: `i16`
+pub const CF03_4: crate::Column<Cf03_4> = crate::Column::new();
+
+/// Identifies the column [`CF03_4`](const@CF03_4).
+pub enum Cf03_4 {}
+
+impl crate::ColumnSpec for Cf03_4 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf03_4";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF03_5: crate::Column<Table, i16> = crate::Column::new("cf03_5");
+///
+/// Type: `i16`
+pub const CF03_5: crate::Column<Cf03_5> = crate::Column::new();
 
+/// Identifies the column [`CF03_5`](const@CF03_5).
+pub enum Cf03_5 {}
+
+impl crate::ColumnSpec for Cf03_5 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf03_5";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF03_6: crate::Column<Table, i16> = crate::Column::new("cf03_6");
+///
+/// Type: `i16`
+pub const CF03_6: crate::Column<Cf03_6> = crate::Column::new();
+
+/// Identifies the column [`CF03_6`](const@CF03_6).
+pub enum Cf03_6 {}
+
+impl crate::ColumnSpec for Cf03_6 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf03_6";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF03_7: crate::Column<Table, i16> = crate::Column::new("cf03_7");
+///
+/// Type: `i16`
+pub const CF03_7: crate::Column<Cf03_7> = crate::Column::new();
 
+/// Identifies the column [`CF03_7`](const@CF03_7).
+pub enum Cf03_7 {}
+
+impl crate::ColumnSpec for Cf03_7 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf03_7";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF03_8: crate::Column<Table, i16> = crate::Column::new("cf03_8");
+///
+/// Type: `i16`
+pub const CF03_8: crate::Column<Cf03_8> = crate::Column::new();
+
+/// Identifies the column [`CF03_8`](const@CF03_8).
+pub enum Cf03_8 {}
+
+impl crate::ColumnSpec for Cf03_8 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf03_8";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF03_9: crate::Column<Table, i16> = crate::Column::new("cf03_9");
+///
+/// Type: `i16`
+pub const CF03_9: crate::Column<Cf03_9> = crate::Column::new();
 
+/// Identifies the column [`CF03_9`](const@CF03_9).
+pub enum Cf03_9 {}
+
+impl crate::ColumnSpec for Cf03_9 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf03_9";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF04_0: crate::Column<Table, i16> = crate::Column::new("cf04_0");
+///
+/// Type: `i16`
+pub const CF04_0: crate::Column<Cf04_0> = crate::Column::new();
+
+/// Identifies the column [`CF04_0`](const@CF04_0).
+pub enum Cf04_0 {}
+
+impl crate::ColumnSpec for Cf04_0 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf04_0";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF04_1: crate::Column<Table, i16> = crate::Column::new("cf04_1");
+///
+/// Type: `i16`
+pub const CF04_1: crate::Column<Cf04_1> = crate::Column::new();
 
+/// Identifies the column [`CF04_1`](const@CF04_1).
+pub enum Cf04_1 {}
+
+impl crate::ColumnSpec for Cf04_1 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf04_1";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF04_2: crate::Column<Table, i16> = crate::Column::new("cf04_2");
+///
+/// Type: `i16`
+pub const CF04_2: crate::Column<Cf04_2> = crate::Column::new();
 
+/// Identifies the column [`CF04_2`](const@CF04_2).
+pub enum Cf04_2 {}
+
+impl crate::ColumnSpec for Cf04_2 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf04_2";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF04_3: crate::Column<Table, i16> = crate::Column::new("cf04_3");
+///
+/// Type: `i16`
+pub const CF04_3: crate::Column<Cf04_3> = crate::Column::new();
+
+/// Identifies the column [`CF04_3`](const@CF04_3).
+pub enum Cf04_3 {}
 
+impl crate::ColumnSpec for Cf04_3 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf04_3";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF04_4: crate::Column<Table, i16> = crate::Column::new("cf04_4");
+///
+/// Type: `i16`
+pub const CF04_4: crate::Column<Cf04_4> = crate::Column::new();
+
+/// Identifies the column [`CF04_4`](const@CF04_4).
+pub enum Cf04_4 {}
 
+impl crate::ColumnSpec for Cf04_4 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf04_4";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF04_5: crate::Column<Table, i16> = crate::Column::new("cf04_5");
+///
+/// Type: `i16`
+pub const CF04_5: crate::Column<Cf04_5> = crate::Column::new();
+
+/// Identifies the column [`CF04_5`](const@CF04_5).
+pub enum Cf04_5 {}
 
+impl crate::ColumnSpec for Cf04_5 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf04_5";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF04_6: crate::Column<Table, i16> = crate::Column::new("cf04_6");
+///
+/// Type: `i16`
+pub const CF04_6: crate::Column<Cf04_6> = crate::Column::new();
+
+/// Identifies the column [`CF04_6`](const@CF04_6).
+pub enum Cf04_6 {}
 
+impl crate::ColumnSpec for Cf04_6 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf04_6";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF04_7: crate::Column<Table, i16> = crate::Column::new("cf04_7");
+///
+/// Type: `i16`
+pub const CF04_7: crate::Column<Cf04_7> = crate::Column::new();
+
+/// Identifies the column [`CF04_7`](const@CF04_7).
+pub enum Cf04_7 {}
+
+impl crate::ColumnSpec for Cf04_7 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf04_7";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF04_8: crate::Column<Table, i16> = crate::Column::new("cf04_8");
+///
+/// Type: `i16`
+pub const CF04_8: crate::Column<Cf04_8> = crate::Column::new();
 
+/// Identifies the column [`CF04_8`](const@CF04_8).
+pub enum Cf04_8 {}
+
+impl crate::ColumnSpec for Cf04_8 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf04_8";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF04_9: crate::Column<Table, i16> = crate::Column::new("cf04_9");
+///
+/// Type: `i16`
+pub const CF04_9: crate::Column<Cf04_9> = crate::Column::new();
+
+/// Identifies the column [`CF04_9`](const@CF04_9).
+pub enum Cf04_9 {}
+
+impl crate::ColumnSpec for Cf04_9 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf04_9";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF05_0: crate::Column<Table, i16> = crate::Column::new("cf05_0");
+///
+/// Type: `i16`
+pub const CF05_0: crate::Column<Cf05_0> = crate::Column::new();
 
+/// Identifies the column [`CF05_0`](const@CF05_0).
+pub enum Cf05_0 {}
+
+impl crate::ColumnSpec for Cf05_0 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf05_0";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF05_1: crate::Column<Table, i16> = crate::Column::new("cf05_1");
+///
+/// Type: `i16`
+pub const CF05_1: crate::Column<Cf05_1> = crate::Column::new();
 
+/// Identifies the column [`CF05_1`](const@CF05_1).
+pub enum Cf05_1 {}
+
+impl crate::ColumnSpec for Cf05_1 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf05_1";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF05_2: crate::Column<Table, i16> = crate::Column::new("cf05_2");
+///
+/// Type: `i16`
+pub const CF05_2: crate::Column<Cf05_2> = crate::Column::new();
+
+/// Identifies the column [`CF05_2`](const@CF05_2).
+pub enum Cf05_2 {}
 
+impl crate::ColumnSpec for Cf05_2 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf05_2";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF05_3: crate::Column<Table, i16> = crate::Column::new("cf05_3");
+///
+/// Type: `i16`
+pub const CF05_3: crate::Column<Cf05_3> = crate::Column::new();
+
+/// Identifies the column [`CF05_3`](const@CF05_3).
+pub enum Cf05_3 {}
 
+impl crate::ColumnSpec for Cf05_3 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf05_3";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF05_4: crate::Column<Table, f64> = crate::Column::new("cf05_4");
+///
+/// Type: `f64`
+pub const CF05_4: crate::Column<Cf05_4> = crate::Column::new();
+
+/// Identifies the column [`CF05_4`](const@CF05_4).
+pub enum Cf05_4 {}
 
+impl crate::ColumnSpec for Cf05_4 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf05_4";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF05_5: crate::Column<Table, i16> = crate::Column::new("cf05_5");
+///
+/// Type: `i16`
+pub const CF05_5: crate::Column<Cf05_5> = crate::Column::new();
+
+/// Identifies the column [`CF05_5`](const@CF05_5).
+pub enum Cf05_5 {}
 
+impl crate::ColumnSpec for Cf05_5 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf05_5";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF05_6: crate::Column<Table, i16> = crate::Column::new("cf05_6");
+///
+/// Type: `i16`
+pub const CF05_6: crate::Column<Cf05_6> = crate::Column::new();
+
+/// Identifies the column [`CF05_6`](const@CF05_6).
+pub enum Cf05_6 {}
+
+impl crate::ColumnSpec for Cf05_6 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf05_6";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF05_7: crate::Column<Table, i16> = crate::Column::new("cf05_7");
+///
+/// Type: `i16`
+pub const CF05_7: crate::Column<Cf05_7> = crate::Column::new();
 
+/// Identifies the column [`CF05_7`](const@CF05_7).
+pub enum Cf05_7 {}
+
+impl crate::ColumnSpec for Cf05_7 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf05_7";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF05_8: crate::Column<Table, i16> = crate::Column::new("cf05_8");
+///
+/// Type: `i16`
+pub const CF05_8: crate::Column<Cf05_8> = crate::Column::new();
+
+/// Identifies the column [`CF05_8`](const@CF05_8).
+pub enum Cf05_8 {}
+
+impl crate::ColumnSpec for Cf05_8 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf05_8";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF05_9: crate::Column<Table, i16> = crate::Column::new("cf05_9");
+///
+/// Type: `i16`
+pub const CF05_9: crate::Column<Cf05_9> = crate::Column::new();
 
+/// Identifies the column [`CF05_9`](const@CF05_9).
+pub enum Cf05_9 {}
+
+impl crate::ColumnSpec for Cf05_9 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf05_9";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF06_0: crate::Column<Table, i16> = crate::Column::new("cf06_0");
+///
+/// Type: `i16`
+pub const CF06_0: crate::Column<Cf06_0> = crate::Column::new();
 
+/// Identifies the column [`CF06_0`](const@CF06_0).
+pub enum Cf06_0 {}
+
+impl crate::ColumnSpec for Cf06_0 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf06_0";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF06_1: crate::Column<Table, i16> = crate::Column::new("cf06_1");
+///
+/// Type: `i16`
+pub const CF06_1: crate::Column<Cf06_1> = crate::Column::new();
+
+/// Identifies the column [`CF06_1`](const@CF06_1).
+pub enum Cf06_1 {}
 
+impl crate::ColumnSpec for Cf06_1 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf06_1";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF06_2: crate::Column<Table, i16> = crate::Column::new("cf06_2");
+///
+/// Type: `i16`
+pub const CF06_2: crate::Column<Cf06_2> = crate::Column::new();
+
+/// Identifies the column [`CF06_2`](const@CF06_2).
+pub enum Cf06_2 {}
 
+impl crate::ColumnSpec for Cf06_2 {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "cf06_2";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF06_3: crate::Column<Table, f64> = crate::Column::new("cf06_3");
+///
+/// Type: `f64`
+pub const CF06_3: crate::Column<Cf06_3> = crate::Column::new();
+
+/// Identifies the column [`CF06_3`](const@CF06_3).
+pub enum Cf06_3 {}
 
+impl crate::ColumnSpec for Cf06_3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf06_3";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF06_4: crate::Column<Table, f64> = crate::Column::new("cf06_4");
+///
+/// Type: `f64`
+pub const CF06_4: crate::Column<Cf06_4> = crate::Column::new();
+
+/// Identifies the column [`CF06_4`](const@CF06_4).
+pub enum Cf06_4 {}
 
+impl crate::ColumnSpec for Cf06_4 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf06_4";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF06_5: crate::Column<Table, f64> = crate::Column::new("cf06_5");
+///
+/// Type: `f64`
+pub const CF06_5: crate::Column<Cf06_5> = crate::Column::new();
+
+/// Identifies the column [`CF06_5`](const@CF06_5).
+pub enum Cf06_5 {}
+
+impl crate::ColumnSpec for Cf06_5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf06_5";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF06_6: crate::Column<Table, f64> = crate::Column::new("cf06_6");
+///
+/// Type: `f64`
+pub const CF06_6: crate::Column<Cf06_6> = crate::Column::new();
 
+/// Identifies the column [`CF06_6`](const@CF06_6).
+pub enum Cf06_6 {}
+
+impl crate::ColumnSpec for Cf06_6 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf06_6";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF06_7: crate::Column<Table, f64> = crate::Column::new("cf06_7");
+///
+/// Type: `f64`
+pub const CF06_7: crate::Column<Cf06_7> = crate::Column::new();
+
+/// Identifies the column [`CF06_7`](const@CF06_7).
+pub enum Cf06_7 {}
+
+impl crate::ColumnSpec for Cf06_7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf06_7";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF06_8: crate::Column<Table, f64> = crate::Column::new("cf06_8");
+///
+/// Type: `f64`
+pub const CF06_8: crate::Column<Cf06_8> = crate::Column::new();
 
+/// Identifies the column [`CF06_8`](const@CF06_8).
+pub enum Cf06_8 {}
+
+impl crate::ColumnSpec for Cf06_8 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf06_8";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF06_9: crate::Column<Table, f64> = crate::Column::new("cf06_9");
+///
+/// Type: `f64`
+pub const CF06_9: crate::Column<Cf06_9> = crate::Column::new();
 
+/// Identifies the column [`CF06_9`](const@CF06_9).
+pub enum Cf06_9 {}
+
+impl crate::ColumnSpec for Cf06_9 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf06_9";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF07_0: crate::Column<Table, f64> = crate::Column::new("cf07_0");
+///
+/// Type: `f64`
+pub const CF07_0: crate::Column<Cf07_0> = crate::Column::new();
+
+/// Identifies the column [`CF07_0`](const@CF07_0).
+pub enum Cf07_0 {}
 
+impl crate::ColumnSpec for Cf07_0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf07_0";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF07_1: crate::Column<Table, f64> = crate::Column::new("cf07_1");
+///
+/// Type: `f64`
+pub const CF07_1: crate::Column<Cf07_1> = crate::Column::new();
+
+/// Identifies the column [`CF07_1`](const@CF07_1).
+pub enum Cf07_1 {}
 
+impl crate::ColumnSpec for Cf07_1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf07_1";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF07_2: crate::Column<Table, f64> = crate::Column::new("cf07_2");
+///
+/// Type: `f64`
+pub const CF07_2: crate::Column<Cf07_2> = crate::Column::new();
+
+/// Identifies the column [`CF07_2`](const@CF07_2).
+pub enum Cf07_2 {}
 
+impl crate::ColumnSpec for Cf07_2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf07_2";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF07_3: crate::Column<Table, f64> = crate::Column::new("cf07_3");
+///
+/// Type: `f64`
+pub const CF07_3: crate::Column<Cf07_3> = crate::Column::new();
+
+/// Identifies the column [`CF07_3`](const@CF07_3).
+pub enum Cf07_3 {}
 
+impl crate::ColumnSpec for Cf07_3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf07_3";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF07_4: crate::Column<Table, f64> = crate::Column::new("cf07_4");
+///
+/// Type: `f64`
+pub const CF07_4: crate::Column<Cf07_4> = crate::Column::new();
+
+/// Identifies the column [`CF07_4`](const@CF07_4).
+pub enum Cf07_4 {}
 
+impl crate::ColumnSpec for Cf07_4 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf07_4";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF07_5: crate::Column<Table, f64> = crate::Column::new("cf07_5");
+///
+/// Type: `f64`
+pub const CF07_5: crate::Column<Cf07_5> = crate::Column::new();
+
+/// Identifies the column [`CF07_5`](const@CF07_5).
+pub enum Cf07_5 {}
 
+impl crate::ColumnSpec for Cf07_5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf07_5";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF07_6: crate::Column<Table, f64> = crate::Column::new("cf07_6");
+///
+/// Type: `f64`
+pub const CF07_6: crate::Column<Cf07_6> = crate::Column::new();
+
+/// Identifies the column [`CF07_6`](const@CF07_6).
+pub enum Cf07_6 {}
 
+impl crate::ColumnSpec for Cf07_6 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf07_6";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF07_7: crate::Column<Table, f64> = crate::Column::new("cf07_7");
+///
+/// Type: `f64`
+pub const CF07_7: crate::Column<Cf07_7> = crate::Column::new();
+
+/// Identifies the column [`CF07_7`](const@CF07_7).
+pub enum Cf07_7 {}
 
+impl crate::ColumnSpec for Cf07_7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf07_7";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF07_8: crate::Column<Table, f64> = crate::Column::new("cf07_8");
+///
+/// Type: `f64`
+pub const CF07_8: crate::Column<Cf07_8> = crate::Column::new();
+
+/// Identifies the column [`CF07_8`](const@CF07_8).
+pub enum Cf07_8 {}
+
+impl crate::ColumnSpec for Cf07_8 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf07_8";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF07_9: crate::Column<Table, f64> = crate::Column::new("cf07_9");
+///
+/// Type: `f64`
+pub const CF07_9: crate::Column<Cf07_9> = crate::Column::new();
 
+/// Identifies the column [`CF07_9`](const@CF07_9).
+pub enum Cf07_9 {}
+
+impl crate::ColumnSpec for Cf07_9 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf07_9";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF08_0: crate::Column<Table, f64> = crate::Column::new("cf08_0");
+///
+/// Type: `f64`
+pub const CF08_0: crate::Column<Cf08_0> = crate::Column::new();
+
+/// Identifies the column [`CF08_0`](const@CF08_0).
+pub enum Cf08_0 {}
+
+impl crate::ColumnSpec for Cf08_0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf08_0";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF08_1: crate::Column<Table, f64> = crate::Column::new("cf08_1");
+///
+/// Type: `f64`
+pub const CF08_1: crate::Column<Cf08_1> = crate::Column::new();
 
+/// Identifies the column [`CF08_1`](const@CF08_1).
+pub enum Cf08_1 {}
+
+impl crate::ColumnSpec for Cf08_1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf08_1";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF08_2: crate::Column<Table, f64> = crate::Column::new("cf08_2");
+///
+/// Type: `f64`
+pub const CF08_2: crate::Column<Cf08_2> = crate::Column::new();
 
+/// Identifies the column [`CF08_2`](const@CF08_2).
+pub enum Cf08_2 {}
+
+impl crate::ColumnSpec for Cf08_2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf08_2";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF08_3: crate::Column<Table, f64> = crate::Column::new("cf08_3");
+///
+/// Type: `f64`
+pub const CF08_3: crate::Column<Cf08_3> = crate::Column::new();
+
+/// Identifies the column [`CF08_3`](const@CF08_3).
+pub enum Cf08_3 {}
 
+impl crate::ColumnSpec for Cf08_3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf08_3";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF08_4: crate::Column<Table, f64> = crate::Column::new("cf08_4");
+///
+/// Type: `f64`
+pub const CF08_4: crate::Column<Cf08_4> = crate::Column::new();
+
+/// Identifies the column [`CF08_4`](const@CF08_4).
+pub enum Cf08_4 {}
 
+impl crate::ColumnSpec for Cf08_4 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf08_4";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF08_5: crate::Column<Table, f64> = crate::Column::new("cf08_5");
+///
+/// Type: `f64`
+pub const CF08_5: crate::Column<Cf08_5> = crate::Column::new();
+
+/// Identifies the column [`CF08_5`](const@CF08_5).
+pub enum Cf08_5 {}
 
+impl crate::ColumnSpec for Cf08_5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf08_5";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF08_6: crate::Column<Table, f64> = crate::Column::new("cf08_6");
+///
+/// Type: `f64`
+pub const CF08_6: crate::Column<Cf08_6> = crate::Column::new();
+
+/// Identifies the column [`CF08_6`](const@CF08_6).
+pub enum Cf08_6 {}
 
+impl crate::ColumnSpec for Cf08_6 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf08_6";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF08_7: crate::Column<Table, f64> = crate::Column::new("cf08_7");
+///
+/// Type: `f64`
+pub const CF08_7: crate::Column<Cf08_7> = crate::Column::new();
+
+/// Identifies the column [`CF08_7`](const@CF08_7).
+pub enum Cf08_7 {}
+
+impl crate::ColumnSpec for Cf08_7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf08_7";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF08_8: crate::Column<Table, f64> = crate::Column::new("cf08_8");
+///
+/// Type: `f64`
+pub const CF08_8: crate::Column<Cf08_8> = crate::Column::new();
 
+/// Identifies the column [`CF08_8`](const@CF08_8).
+pub enum Cf08_8 {}
+
+impl crate::ColumnSpec for Cf08_8 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf08_8";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF08_9: crate::Column<Table, f64> = crate::Column::new("cf08_9");
+///
+/// Type: `f64`
+pub const CF08_9: crate::Column<Cf08_9> = crate::Column::new();
+
+/// Identifies the column [`CF08_9`](const@CF08_9).
+pub enum Cf08_9 {}
+
+impl crate::ColumnSpec for Cf08_9 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf08_9";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF09_0: crate::Column<Table, f64> = crate::Column::new("cf09_0");
+///
+/// Type: `f64`
+pub const CF09_0: crate::Column<Cf09_0> = crate::Column::new();
 
+/// Identifies the column [`CF09_0`](const@CF09_0).
+pub enum Cf09_0 {}
+
+impl crate::ColumnSpec for Cf09_0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf09_0";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF09_1: crate::Column<Table, f64> = crate::Column::new("cf09_1");
+///
+/// Type: `f64`
+pub const CF09_1: crate::Column<Cf09_1> = crate::Column::new();
+
+/// Identifies the column [`CF09_1`](const@CF09_1).
+pub enum Cf09_1 {}
+
+impl crate::ColumnSpec for Cf09_1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf09_1";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF09_2: crate::Column<Table, f64> = crate::Column::new("cf09_2");
+///
+/// Type: `f64`
+pub const CF09_2: crate::Column<Cf09_2> = crate::Column::new();
 
+/// Identifies the column [`CF09_2`](const@CF09_2).
+pub enum Cf09_2 {}
+
+impl crate::ColumnSpec for Cf09_2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf09_2";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF09_3: crate::Column<Table, f64> = crate::Column::new("cf09_3");
+///
+/// Type: `f64`
+pub const CF09_3: crate::Column<Cf09_3> = crate::Column::new();
+
+/// Identifies the column [`CF09_3`](const@CF09_3).
+pub enum Cf09_3 {}
+
+impl crate::ColumnSpec for Cf09_3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf09_3";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF09_4: crate::Column<Table, f64> = crate::Column::new("cf09_4");
+///
+/// Type: `f64`
+pub const CF09_4: crate::Column<Cf09_4> = crate::Column::new();
 
+/// Identifies the column [`CF09_4`](const@CF09_4).
+pub enum Cf09_4 {}
+
+impl crate::ColumnSpec for Cf09_4 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf09_4";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF09_5: crate::Column<Table, f64> = crate::Column::new("cf09_5");
+///
+/// Type: `f64`
+pub const CF09_5: crate::Column<Cf09_5> = crate::Column::new();
 
+/// Identifies the column [`CF09_5`](const@CF09_5).
+pub enum Cf09_5 {}
+
+impl crate::ColumnSpec for Cf09_5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf09_5";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF09_6: crate::Column<Table, f64> = crate::Column::new("cf09_6");
+///
+/// Type: `f64`
+pub const CF09_6: crate::Column<Cf09_6> = crate::Column::new();
+
+/// Identifies the column [`CF09_6`](const@CF09_6).
+pub enum Cf09_6 {}
 
+impl crate::ColumnSpec for Cf09_6 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf09_6";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF09_7: crate::Column<Table, f64> = crate::Column::new("cf09_7");
+///
+/// Type: `f64`
+pub const CF09_7: crate::Column<Cf09_7> = crate::Column::new();
+
+/// Identifies the column [`CF09_7`](const@CF09_7).
+pub enum Cf09_7 {}
 
+impl crate::ColumnSpec for Cf09_7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf09_7";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF09_8: crate::Column<Table, f64> = crate::Column::new("cf09_8");
+///
+/// Type: `f64`
+pub const CF09_8: crate::Column<Cf09_8> = crate::Column::new();
+
+/// Identifies the column [`CF09_8`](const@CF09_8).
+pub enum Cf09_8 {}
 
+impl crate::ColumnSpec for Cf09_8 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf09_8";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF09_9: crate::Column<Table, f64> = crate::Column::new("cf09_9");
+///
+/// Type: `f64`
+pub const CF09_9: crate::Column<Cf09_9> = crate::Column::new();
+
+/// Identifies the column [`CF09_9`](const@CF09_9).
+pub enum Cf09_9 {}
 
+impl crate::ColumnSpec for Cf09_9 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf09_9";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF10_0: crate::Column<Table, f64> = crate::Column::new("cf10_0");
+///
+/// Type: `f64`
+pub const CF10_0: crate::Column<Cf10_0> = crate::Column::new();
+
+/// Identifies the column [`CF10_0`](const@CF10_0).
+pub enum Cf10_0 {}
+
+impl crate::ColumnSpec for Cf10_0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf10_0";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF10_1: crate::Column<Table, f64> = crate::Column::new("cf10_1");
+///
+/// Type: `f64`
+pub const CF10_1: crate::Column<Cf10_1> = crate::Column::new();
 
+/// Identifies the column [`CF10_1`](const@CF10_1).
+pub enum Cf10_1 {}
+
+impl crate::ColumnSpec for Cf10_1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf10_1";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF10_2: crate::Column<Table, f64> = crate::Column::new("cf10_2");
+///
+/// Type: `f64`
+pub const CF10_2: crate::Column<Cf10_2> = crate::Column::new();
+
+/// Identifies the column [`CF10_2`](const@CF10_2).
+pub enum Cf10_2 {}
+
+impl crate::ColumnSpec for Cf10_2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf10_2";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF10_3: crate::Column<Table, f64> = crate::Column::new("cf10_3");
+///
+/// Type: `f64`
+pub const CF10_3: crate::Column<Cf10_3> = crate::Column::new();
 
+/// Identifies the column [`CF10_3`](const@CF10_3).
+pub enum Cf10_3 {}
+
+impl crate::ColumnSpec for Cf10_3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf10_3";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF10_4: crate::Column<Table, f64> = crate::Column::new("cf10_4");
+///
+/// Type: `f64`
+pub const CF10_4: crate::Column<Cf10_4> = crate::Column::new();
 
+/// Identifies the column [`CF10_4`](const@CF10_4).
+pub enum Cf10_4 {}
+
+impl crate::ColumnSpec for Cf10_4 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf10_4";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF10_5: crate::Column<Table, f64> = crate::Column::new("cf10_5");
+///
+/// Type: `f64`
+pub const CF10_5: crate::Column<Cf10_5> = crate::Column::new();
+
+/// Identifies the column [`CF10_5`](const@CF10_5).
+pub enum Cf10_5 {}
 
+impl crate::ColumnSpec for Cf10_5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf10_5";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF10_6: crate::Column<Table, f64> = crate::Column::new("cf10_6");
+///
+/// Type: `f64`
+pub const CF10_6: crate::Column<Cf10_6> = crate::Column::new();
+
+/// Identifies the column [`CF10_6`](const@CF10_6).
+pub enum Cf10_6 {}
 
+impl crate::ColumnSpec for Cf10_6 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf10_6";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF10_7: crate::Column<Table, f64> = crate::Column::new("cf10_7");
+///
+/// Type: `f64`
+pub const CF10_7: crate::Column<Cf10_7> = crate::Column::new();
+
+/// Identifies the column [`CF10_7`](const@CF10_7).
+pub enum Cf10_7 {}
 
+impl crate::ColumnSpec for Cf10_7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf10_7";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF10_8: crate::Column<Table, f64> = crate::Column::new("cf10_8");
+///
+/// Type: `f64`
+pub const CF10_8: crate::Column<Cf10_8> = crate::Column::new();
+
+/// Identifies the column [`CF10_8`](const@CF10_8).
+pub enum Cf10_8 {}
 
+impl crate::ColumnSpec for Cf10_8 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf10_8";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF10_9: crate::Column<Table, f64> = crate::Column::new("cf10_9");
+///
+/// Type: `f64`
+pub const CF10_9: crate::Column<Cf10_9> = crate::Column::new();
+
+/// Identifies the column [`CF10_9`](const@CF10_9).
+pub enum Cf10_9 {}
 
+impl crate::ColumnSpec for Cf10_9 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf10_9";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF11_0: crate::Column<Table, f64> = crate::Column::new("cf11_0");
+///
+/// Type: `f64`
+pub const CF11_0: crate::Column<Cf11_0> = crate::Column::new();
+
+/// Identifies the column [`CF11_0`](const@CF11_0).
+pub enum Cf11_0 {}
 
+impl crate::ColumnSpec for Cf11_0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf11_0";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF11_1: crate::Column<Table, f64> = crate::Column::new("cf11_1");
+///
+/// Type: `f64`
+pub const CF11_1: crate::Column<Cf11_1> = crate::Column::new();
+
+/// Identifies the column [`CF11_1`](const@CF11_1).
+pub enum Cf11_1 {}
 
+impl crate::ColumnSpec for Cf11_1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf11_1";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF11_2: crate::Column<Table, f64> = crate::Column::new("cf11_2");
+///
+/// Type: `f64`
+pub const CF11_2: crate::Column<Cf11_2> = crate::Column::new();
+
+/// Identifies the column [`CF11_2`](const@CF11_2).
+pub enum Cf11_2 {}
 
+impl crate::ColumnSpec for Cf11_2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf11_2";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF11_3: crate::Column<Table, f64> = crate::Column::new("cf11_3");
+///
+/// Type: `f64`
+pub const CF11_3: crate::Column<Cf11_3> = crate::Column::new();
+
+/// Identifies the column [`CF11_3`](const@CF11_3).
+pub enum Cf11_3 {}
+
+impl crate::ColumnSpec for Cf11_3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf11_3";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF11_4: crate::Column<Table, f64> = crate::Column::new("cf11_4");
+///
+/// Type: `f64`
+pub const CF11_4: crate::Column<Cf11_4> = crate::Column::new();
 
+/// Identifies the column [`CF11_4`](const@CF11_4).
+pub enum Cf11_4 {}
+
+impl crate::ColumnSpec for Cf11_4 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf11_4";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF11_5: crate::Column<Table, f64> = crate::Column::new("cf11_5");
+///
+/// Type: `f64`
+pub const CF11_5: crate::Column<Cf11_5> = crate::Column::new();
+
+/// Identifies the column [`CF11_5`](const@CF11_5).
+pub enum Cf11_5 {}
+
+impl crate::ColumnSpec for Cf11_5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf11_5";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF11_6: crate::Column<Table, f64> = crate::Column::new("cf11_6");
+///
+/// Type: `f64`
+pub const CF11_6: crate::Column<Cf11_6> = crate::Column::new();
 
+/// Identifies the column [`CF11_6`](const@CF11_6).
+pub enum Cf11_6 {}
+
+impl crate::ColumnSpec for Cf11_6 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf11_6";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF11_7: crate::Column<Table, f64> = crate::Column::new("cf11_7");
+///
+/// Type: `f64`
+pub const CF11_7: crate::Column<Cf11_7> = crate::Column::new();
 
+/// Identifies the column [`CF11_7`](const@CF11_7).
+pub enum Cf11_7 {}
+
+impl crate::ColumnSpec for Cf11_7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf11_7";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF11_8: crate::Column<Table, f64> = crate::Column::new("cf11_8");
+///
+/// Type: `f64`
+pub const CF11_8: crate::Column<Cf11_8> = crate::Column::new();
+
+/// Identifies the column [`CF11_8`](const@CF11_8).
+pub enum Cf11_8 {}
 
+impl crate::ColumnSpec for Cf11_8 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf11_8";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF11_9: crate::Column<Table, f64> = crate::Column::new("cf11_9");
+///
+/// Type: `f64`
+pub const CF11_9: crate::Column<Cf11_9> = crate::Column::new();
+
+/// Identifies the column [`CF11_9`](const@CF11_9).
+pub enum Cf11_9 {}
 
+impl crate::ColumnSpec for Cf11_9 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf11_9";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF12_0: crate::Column<Table, f64> = crate::Column::new("cf12_0");
+///
+/// Type: `f64`
+pub const CF12_0: crate::Column<Cf12_0> = crate::Column::new();
+
+/// Identifies the column [`CF12_0`](const@CF12_0).
+pub enum Cf12_0 {}
 
+impl crate::ColumnSpec for Cf12_0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf12_0";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF12_1: crate::Column<Table, f64> = crate::Column::new("cf12_1");
+///
+/// Type: `f64`
+pub const CF12_1: crate::Column<Cf12_1> = crate::Column::new();
+
+/// Identifies the column [`CF12_1`](const@CF12_1).
+pub enum Cf12_1 {}
 
+impl crate::ColumnSpec for Cf12_1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf12_1";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF12_2: crate::Column<Table, f64> = crate::Column::new("cf12_2");
+///
+/// Type: `f64`
+pub const CF12_2: crate::Column<Cf12_2> = crate::Column::new();
+
+/// Identifies the column [`CF12_2`](const@CF12_2).
+pub enum Cf12_2 {}
+
+impl crate::ColumnSpec for Cf12_2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf12_2";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF12_3: crate::Column<Table, f64> = crate::Column::new("cf12_3");
+///
+/// Type: `f64`
+pub const CF12_3: crate::Column<Cf12_3> = crate::Column::new();
 
+/// Identifies the column [`CF12_3`](const@CF12_3).
+pub enum Cf12_3 {}
+
+impl crate::ColumnSpec for Cf12_3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf12_3";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF12_4: crate::Column<Table, f64> = crate::Column::new("cf12_4");
+///
+/// Type: `f64`
+pub const CF12_4: crate::Column<Cf12_4> = crate::Column::new();
+
+/// Identifies the column [`CF12_4`](const@CF12_4).
+pub enum Cf12_4 {}
+
+impl crate::ColumnSpec for Cf12_4 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf12_4";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF12_5: crate::Column<Table, f64> = crate::Column::new("cf12_5");
+///
+/// Type: `f64`
+pub const CF12_5: crate::Column<Cf12_5> = crate::Column::new();
 
+/// Identifies the column [`CF12_5`](const@CF12_5).
+pub enum Cf12_5 {}
+
+impl crate::ColumnSpec for Cf12_5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf12_5";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF12_6: crate::Column<Table, f64> = crate::Column::new("cf12_6");
+///
+/// Type: `f64`
+pub const CF12_6: crate::Column<Cf12_6> = crate::Column::new();
 
+/// Identifies the column [`CF12_6`](const@CF12_6).
+pub enum Cf12_6 {}
+
+impl crate::ColumnSpec for Cf12_6 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf12_6";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF12_7: crate::Column<Table, f64> = crate::Column::new("cf12_7");
+///
+/// Type: `f64`
+pub const CF12_7: crate::Column<Cf12_7> = crate::Column::new();
+
+/// Identifies the column [`CF12_7`](const@CF12_7).
+pub enum Cf12_7 {}
 
+impl crate::ColumnSpec for Cf12_7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf12_7";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF12_8: crate::Column<Table, f64> = crate::Column::new("cf12_8");
+///
+/// Type: `f64`
+pub const CF12_8: crate::Column<Cf12_8> = crate::Column::new();
+
+/// Identifies the column [`CF12_8`](const@CF12_8).
+pub enum Cf12_8 {}
 
+impl crate::ColumnSpec for Cf12_8 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf12_8";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF12_9: crate::Column<Table, f64> = crate::Column::new("cf12_9");
+///
+/// Type: `f64`
+pub const CF12_9: crate::Column<Cf12_9> = crate::Column::new();
+
+/// Identifies the column [`CF12_9`](const@CF12_9).
+pub enum Cf12_9 {}
 
+impl crate::ColumnSpec for Cf12_9 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf12_9";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF13_0: crate::Column<Table, f64> = crate::Column::new("cf13_0");
+///
+/// Type: `f64`
+pub const CF13_0: crate::Column<Cf13_0> = crate::Column::new();
+
+/// Identifies the column [`CF13_0`](const@CF13_0).
+pub enum Cf13_0 {}
 
+impl crate::ColumnSpec for Cf13_0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf13_0";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF13_1: crate::Column<Table, f64> = crate::Column::new("cf13_1");
+///
+/// Type: `f64`
+pub const CF13_1: crate::Column<Cf13_1> = crate::Column::new();
+
+/// Identifies the column [`CF13_1`](const@CF13_1).
+pub enum Cf13_1 {}
+
+impl crate::ColumnSpec for Cf13_1 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf13_1";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF13_2: crate::Column<Table, f64> = crate::Column::new("cf13_2");
+///
+/// Type: `f64`
+pub const CF13_2: crate::Column<Cf13_2> = crate::Column::new();
 
+/// Identifies the column [`CF13_2`](const@CF13_2).
+pub enum Cf13_2 {}
+
+impl crate::ColumnSpec for Cf13_2 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf13_2";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF13_3: crate::Column<Table, f64> = crate::Column::new("cf13_3");
+///
+/// Type: `f64`
+pub const CF13_3: crate::Column<Cf13_3> = crate::Column::new();
+
+/// Identifies the column [`CF13_3`](const@CF13_3).
+pub enum Cf13_3 {}
+
+impl crate::ColumnSpec for Cf13_3 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf13_3";
+}
 
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF13_4: crate::Column<Table, f64> = crate::Column::new("cf13_4");
+///
+/// Type: `f64`
+pub const CF13_4: crate::Column<Cf13_4> = crate::Column::new();
 
+/// Identifies the column [`CF13_4`](const@CF13_4).
+pub enum Cf13_4 {}
+
+impl crate::ColumnSpec for Cf13_4 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf13_4";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF13_5: crate::Column<Table, f64> = crate::Column::new("cf13_5");
+///
+/// Type: `f64`
+pub const CF13_5: crate::Column<Cf13_5> = crate::Column::new();
 
+/// Identifies the column [`CF13_5`](const@CF13_5).
+pub enum Cf13_5 {}
+
+impl crate::ColumnSpec for Cf13_5 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf13_5";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF13_6: crate::Column<Table, f64> = crate::Column::new("cf13_6");
+///
+/// Type: `f64`
+pub const CF13_6: crate::Column<Cf13_6> = crate::Column::new();
+
+/// Identifies the column [`CF13_6`](const@CF13_6).
+pub enum Cf13_6 {}
 
+impl crate::ColumnSpec for Cf13_6 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf13_6";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF13_7: crate::Column<Table, f64> = crate::Column::new("cf13_7");
+///
+/// Type: `f64`
+pub const CF13_7: crate::Column<Cf13_7> = crate::Column::new();
+
+/// Identifies the column [`CF13_7`](const@CF13_7).
+pub enum Cf13_7 {}
 
+impl crate::ColumnSpec for Cf13_7 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf13_7";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF13_8: crate::Column<Table, f64> = crate::Column::new("cf13_8");
+///
+/// Type: `f64`
+pub const CF13_8: crate::Column<Cf13_8> = crate::Column::new();
+
+/// Identifies the column [`CF13_8`](const@CF13_8).
+pub enum Cf13_8 {}
 
+impl crate::ColumnSpec for Cf13_8 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf13_8";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF13_9: crate::Column<Table, f64> = crate::Column::new("cf13_9");
+///
+/// Type: `f64`
+pub const CF13_9: crate::Column<Cf13_9> = crate::Column::new();
+
+/// Identifies the column [`CF13_9`](const@CF13_9).
+pub enum Cf13_9 {}
 
+impl crate::ColumnSpec for Cf13_9 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf13_9";
+}
+
 /// Completness fraction (N_RAVE / N_2MASS)
-pub const CF14_0: crate::Column<Table, f64> = crate::Column::new("cf14_0");
+///
+/// Type: `f64`
+pub const CF14_0: crate::Column<Cf14_0> = crate::Column::new();
+
+/// Identifies the column [`CF14_0`](const@CF14_0).
+pub enum Cf14_0 {}
+
+impl crate::ColumnSpec for Cf14_0 {
+    type Table = Table;
+    type Value = f64;
+    const NAME: &'static str = "cf14_0";
+}
 
 /// Hierarchical Equal-Area iso-Latitude Pixelisation value (N_side = 4096) (1)
-pub const HEALPIX32: crate::Column<Table, i32> = crate::Column::new("healpix32");
+///
+/// Type: `i32`
+pub const HEALPIX32: crate::Column<Healpix32> = crate::Column::new();
+
+/// Identifies the column [`HEALPIX32`](const@HEALPIX32).
+pub enum Healpix32 {}
+
+impl crate::ColumnSpec for Healpix32 {
+    type Table = Table;
+    type Value = i32;
+    const NAME: &'static str = "healpix32";
+}

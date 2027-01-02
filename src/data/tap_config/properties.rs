@@ -15,7 +15,29 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// The column `"key"`. (No further description available)
-pub const KEY: crate::Column<Table, String> = crate::Column::new("\"key\"");
+///
+/// Type: `String`
+pub const KEY: crate::Column<Key> = crate::Column::new();
+
+/// Identifies the column [`KEY`](const@KEY).
+pub enum Key {}
+
+impl crate::ColumnSpec for Key {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "\"key\"";
+}
 
 /// The column `"value"`. (No further description available)
-pub const VALUE: crate::Column<Table, String> = crate::Column::new("\"value\"");
+///
+/// Type: `String`
+pub const VALUE: crate::Column<Value> = crate::Column::new();
+
+/// Identifies the column [`VALUE`](const@VALUE).
+pub enum Value {}
+
+impl crate::ColumnSpec for Value {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "\"value\"";
+}

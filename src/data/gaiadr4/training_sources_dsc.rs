@@ -15,16 +15,71 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Boolean flag indicating if a source was used in the training and testing of DSC models using Gaia data and infrared photometry
-pub const MODE_GAIA_IR: crate::Column<Table, bool> = crate::Column::new("mode_gaia_ir");
+///
+/// Type: `bool`
+pub const MODE_GAIA_IR: crate::Column<ModeGaiaIr> = crate::Column::new();
+
+/// Identifies the column [`MODE_GAIA_IR`](const@MODE_GAIA_IR).
+pub enum ModeGaiaIr {}
+
+impl crate::ColumnSpec for ModeGaiaIr {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "mode_gaia_ir";
+}
 
 /// Boolean flag indicating if a source was used in the training and testing of DSC models using Gaia data only
-pub const MODE_GAIA_ONLY: crate::Column<Table, bool> = crate::Column::new("mode_gaia_only");
+///
+/// Type: `bool`
+pub const MODE_GAIA_ONLY: crate::Column<ModeGaiaOnly> = crate::Column::new();
+
+/// Identifies the column [`MODE_GAIA_ONLY`](const@MODE_GAIA_ONLY).
+pub enum ModeGaiaOnly {}
+
+impl crate::ColumnSpec for ModeGaiaOnly {
+    type Table = Table;
+    type Value = bool;
+    const NAME: &'static str = "mode_gaia_only";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier (unique within a particular Data Release)
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Class label
-pub const TRUE_CLASS: crate::Column<Table, String> = crate::Column::new("true_class");
+///
+/// Type: `String`
+pub const TRUE_CLASS: crate::Column<TrueClass> = crate::Column::new();
+
+/// Identifies the column [`TRUE_CLASS`](const@TRUE_CLASS).
+pub enum TrueClass {}
+
+impl crate::ColumnSpec for TrueClass {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "true_class";
+}

@@ -15,14 +15,57 @@ pub fn query() -> crate::Query<Table> {
 }
 
 /// Identifier of the catalogue where the source was found
-pub const CATALOGUE_ID: crate::Column<Table, i16> = crate::Column::new("catalogue_id");
+///
+/// Type: `i16`
+pub const CATALOGUE_ID: crate::Column<CatalogueId> = crate::Column::new();
+
+/// Identifies the column [`CATALOGUE_ID`](const@CATALOGUE_ID).
+pub enum CatalogueId {}
+
+impl crate::ColumnSpec for CatalogueId {
+    type Table = Table;
+    type Value = i16;
+    const NAME: &'static str = "catalogue_id";
+}
 
 /// Solution Identifier
-pub const SOLUTION_ID: crate::Column<Table, i64> = crate::Column::new("solution_id");
+///
+/// Type: `i64`
+pub const SOLUTION_ID: crate::Column<SolutionId> = crate::Column::new();
+
+/// Identifies the column [`SOLUTION_ID`](const@SOLUTION_ID).
+pub enum SolutionId {}
+
+impl crate::ColumnSpec for SolutionId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "solution_id";
+}
 
 /// Unique source identifier
-pub const SOURCE_ID: crate::Column<Table, i64> = crate::Column::new("source_id");
+///
+/// Type: `i64`
+pub const SOURCE_ID: crate::Column<SourceId> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_ID`](const@SOURCE_ID).
+pub enum SourceId {}
+
+impl crate::ColumnSpec for SourceId {
+    type Table = Table;
+    type Value = i64;
+    const NAME: &'static str = "source_id";
+}
 
 /// Name of the source in the catalogue corresponding to the catalogue identifier
-pub const SOURCE_NAME_IN_CATALOGUE: crate::Column<Table, String> =
-    crate::Column::new("source_name_in_catalogue");
+///
+/// Type: `String`
+pub const SOURCE_NAME_IN_CATALOGUE: crate::Column<SourceNameInCatalogue> = crate::Column::new();
+
+/// Identifies the column [`SOURCE_NAME_IN_CATALOGUE`](const@SOURCE_NAME_IN_CATALOGUE).
+pub enum SourceNameInCatalogue {}
+
+impl crate::ColumnSpec for SourceNameInCatalogue {
+    type Table = Table;
+    type Value = String;
+    const NAME: &'static str = "source_name_in_catalogue";
+}
