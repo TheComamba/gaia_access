@@ -34,8 +34,8 @@ Verify: `cargo test --all-features --doc` passes offline, and `cargo doc --all-f
 - Add a `# [0.3.0]` entry to [CHANGELOG.md](../CHANGELOG.md), in the style of the existing entries:
   - `BREAKING`: the redesigned API, with a before-and-after example, and the features per schema. For example,
     `gaiadr3_gaia_source` becomes `gaiadr3`.
-  - `Added`: Gaia DR4, typed values, more conditions, `fetch_batched`, `fetch_adql`, and `Client` with
-    `retry`.
+  - `Added`: Gaia DR4, typed values, more conditions, `fetch_batched`, `count`, `fetch_adql`, and
+    `Client` with `retry`.
   - `Fixed`: silently truncated results, precision of large integers, queries on boolean and array columns, null
     metadata, responses over 10 MB, and lost error messages.
 

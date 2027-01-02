@@ -1,6 +1,6 @@
 use std::{fmt, marker::PhantomData};
 
-use crate::{Batches, Client, Column, Condition, Error, Integer, Selection, Table};
+use crate::{Batches, Client, Column, Condition, Error, Integer, Required, Selection, Table};
 
 /// A query on the table `T`, returning the [selection](Selection) `S`.
 ///
@@ -140,6 +140,36 @@ impl<T: Table, S> Query<T, S> {
     pub fn top(mut self, rows: usize) -> Self {
         self.top = Some(rows);
         self
+    }
+
+    /// Asks the archive how many rows the query has, without downloading them.
+    ///
+    /// This is a shortcut for [`Client::count`] with default settings.
+    ///
+    /// ```no_run
+    /// # struct GaiaSource;
+    /// # impl gaia_access::Table for GaiaSource {
+    /// #     const NAME: &'static str = "gaiadr3.gaia_source";
+    /// # }
+    /// # use gaia_access::{Column, Query};
+    /// const RA: Column<GaiaSource, f64> = Column::new("ra");
+    ///
+    /// let count = Query::<GaiaSource>::new().filter(RA.lt(5.0)).count()?;
+    /// # Ok::<(), gaia_access::Error>(())
+    /// ```
+    pub fn count(&self) -> Result<u64, Error> {
+        Client::new().count(self)
+    }
+
+    /// A query for the number of rows that fulfil the conditions. It ignores `top`, which the archive would apply to
+    /// the single row of the result.
+    pub(crate) fn counting(&self) -> Query<T, Required<T, i64>> {
+        Query {
+            selection: Column::new("COUNT(*)").required(),
+            conditions: self.conditions.clone(),
+            top: None,
+            marker: PhantomData,
+        }
     }
 }
 

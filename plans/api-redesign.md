@@ -121,6 +121,8 @@ pub mod gaia_source {
 - `client.fetch_adql("…")` takes any ADQL and returns column names and untyped values. It covers joins, sky regions and
   aggregates until the builder does. It does not interpret the query, so 50,000 rows are always reported as
   truncated, even with `TOP 50000`.
+- `count()` returns the number of rows of a query, also of one without a selection. `.top(n)` limits it, so that it always
+  is the number of rows that `fetch_batched` returns. `SELECT TOP n COUNT(*)` would ignore `n`.
 - A timeout and an answer above the size limit are `Error::Http`. `HttpError::is_timeout()` and `is_too_large()` tell
   them apart, because repeating the request only helps with the former.
 - `client.retry(10, Duration::from_secs(20))` repeats each request while the archive answers HTTP 503 or 429, in all

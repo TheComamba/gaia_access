@@ -211,18 +211,56 @@ impl Client {
         Batches::new(self.clone(), query.clone(), key.name())
     }
 
+    /// Asks the archive how many rows the query has, without downloading them.
+    ///
+    /// This is the number of rows that [`fetch_batched`](Client::fetch_batched) returns, so it is at most the query's
+    /// [`top`](Query::top). It is not limited to 50,000. The query does not need a selection.
+    ///
+    /// ```no_run
+    /// # mod gaia_source {
+    /// #     use gaia_access::Column;
+    /// #     pub struct Table;
+    /// #     impl gaia_access::Table for Table {
+    /// #         const NAME: &'static str = "gaiadr3.gaia_source";
+    /// #     }
+    /// #     pub fn query() -> gaia_access::Query<Table> { gaia_access::Query::new() }
+    /// #     pub const PHOT_G_MEAN_MAG: Column<Table, f32> = Column::new("phot_g_mean_mag");
+    /// # }
+    /// use gaia_access::Client;
+    /// use gaia_source as gs;
+    ///
+    /// let query = gs::query().filter(gs::PHOT_G_MEAN_MAG.lt(11.0));
+    /// println!("{} bright stars", Client::new().count(&query)?);
+    /// # Ok::<(), gaia_access::Error>(())
+    /// ```
+    pub fn count<T: Table, S>(&self, query: &Query<T, S>) -> Result<u64, Error> {
+        let counting = query.counting();
+        let rows = self
+            .send(&counting.to_adql()?)?
+            .into_rows(&counting.selection)?;
+        let [count] = rows.as_slice() else {
+            return Err(Error::InvalidResponse(format!(
+                "expected a single number of rows, found {}",
+                rows.len()
+            )));
+        };
+        let count = u64::try_from(*count)
+            .map_err(|_| Error::InvalidResponse(format!("{count} is not a number of rows")))?;
+        Ok(query.top.map_or(count, |top| count.min(top as u64)))
+    }
+
     /// Sends a query written in ADQL. This is for everything that [`Query`] cannot express, such as joins, sky regions
-    /// and aggregates.
+    /// and aggregates. To count rows, there is [`count`](Client::count).
     ///
     /// ```no_run
     /// use gaia_access::{Client, UntypedValue};
     ///
     /// let result = Client::new().fetch_adql(
-    ///     "SELECT COUNT(*) AS stars FROM gaiadr3.gaia_source WHERE phot_g_mean_mag < 5",
+    ///     "SELECT MAX(parallax) AS largest FROM gaiadr3.gaia_source WHERE phot_g_mean_mag < 5",
     /// )?;
-    /// assert_eq!(result.columns, ["stars"]);
-    /// if let UntypedValue::Integer(stars) = result.rows[0][0] {
-    ///     println!("{stars} bright stars");
+    /// assert_eq!(result.columns, ["largest"]);
+    /// if let UntypedValue::Float(parallax) = result.rows[0][0] {
+    ///     println!("The closest bright star has a parallax of {parallax} mas");
     /// }
     /// # Ok::<(), gaia_access::Error>(())
     /// ```
@@ -663,6 +701,62 @@ body { background-color: white; color: black; }
             .client()
             .fetch(&query().select(TEXT));
         assert!(matches!(result, Err(Error::Truncated { .. })));
+    }
+
+    #[test]
+    fn counting_keeps_the_conditions_and_replaces_the_rest() {
+        let server = Server::start([174_390, 174_390].map(|count| Answer::longs([count])));
+        let client = server.client();
+        let query = query()
+            .filter(INT.eq(1).or(TEXT.is_null()))
+            .filter(LONG.gt(2));
+        assert_eq!(client.count(&query).unwrap(), 174_390);
+        assert_eq!(client.count(&query.select((LONG, TEXT))).unwrap(), 174_390);
+        for request in server.requests() {
+            assert_eq!(
+                request.adql(),
+                "SELECT COUNT(*) FROM test.table WHERE ((int = 1) OR (text IS NULL)) AND (long > 2)"
+            );
+        }
+    }
+
+    #[test]
+    fn a_count_is_limited_by_top() {
+        for (top, expected) in [(0, 0), (4, 4), (5, 5), (6, 5)] {
+            let server = Server::start([Answer::longs([5])]);
+            let count = server.client().count(&query().top(top));
+            assert_eq!(count.unwrap(), expected);
+            // The archive would apply TOP to the single row with the count.
+            let adql = "SELECT COUNT(*) FROM test.table";
+            assert_eq!(server.requests()[0].adql(), adql);
+        }
+    }
+
+    #[test]
+    fn impossible_counts_are_errors() {
+        for (answer, expected) in [
+            (
+                Answer::longs([]),
+                "expected a single number of rows, found 0",
+            ),
+            (
+                Answer::longs([1, 2]),
+                "expected a single number of rows, found 2",
+            ),
+            (Answer::longs([-1]), "-1 is not a number of rows"),
+            (
+                Answer::table(1, "[null]"),
+                "column COUNT(*): the value is null",
+            ),
+        ] {
+            let error = Server::start([answer])
+                .client()
+                .count(&query())
+                .unwrap_err();
+            assert!(error.to_string().contains(expected), "{error}");
+        }
+        let invalid = query().filter(DOUBLE.lt(f64::NAN)).count();
+        assert!(matches!(invalid, Err(Error::InvalidQuery(_))));
     }
 
     #[test]

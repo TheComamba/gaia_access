@@ -107,6 +107,7 @@ fn the_archive_returns_the_same_rows_in_batches_as_at_once() {
     assert!(count > 3, "{count}");
     assert!(found.iter().any(|(_, _, size)| size.is_none()));
     let mut expected = client.fetch(&query).unwrap();
+    assert_eq!(client.count(&query).unwrap(), found.len() as u64);
     found.sort();
     expected.sort();
     assert_eq!(found, expected);
