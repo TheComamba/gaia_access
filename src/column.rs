@@ -1,6 +1,6 @@
 use std::{fmt, marker::PhantomData};
 
-use crate::{Comparable, Condition, Ordered, Table, Value};
+use crate::{Comparable, Condition, Ordered, Row, Table, Value};
 
 /// What identifies a column: its table, its type and its name.
 ///
@@ -71,6 +71,13 @@ impl<C: ColumnSpec> Column<C> {
         Required {
             marker: PhantomData,
         }
+    }
+
+    /// A row that consists of this column with the given value, or null. It takes what [`Row::get`] returns.
+    ///
+    /// This is for [tests without the archive](Row#testing-without-the-archive).
+    pub fn with(self, value: Option<<C::Value as Value>::Borrowed<'_>>) -> Row<Self> {
+        Row::new(value.map(C::Value::from_borrowed))
     }
 
     /// The value is null, that is, missing.
@@ -172,6 +179,15 @@ impl<C: ColumnSpec> fmt::Debug for Column<C> {
 pub struct Required<C> {
     /// See the marker of [`Column`].
     marker: PhantomData<fn() -> C>,
+}
+
+impl<C: ColumnSpec> Required<C> {
+    /// A row that consists of this column with the given value. It takes what [`Row::get`] returns.
+    ///
+    /// This is for [tests without the archive](Row#testing-without-the-archive).
+    pub fn with(self, value: <C::Value as Value>::Borrowed<'_>) -> Row<Self> {
+        Row::new(C::Value::from_borrowed(value))
+    }
 }
 
 impl<C> Clone for Required<C> {

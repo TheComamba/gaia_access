@@ -3,7 +3,7 @@ use std::fmt::DebugStruct;
 use crate::{
     Column, ColumnSpec, Contains, Error, Required, Table, Value,
     response::Cell,
-    row::{Element, impl_contains},
+    row::{Element, impl_contains, impl_from_rows},
 };
 
 /// What a query selects from the table `T`: a column, a [required](Column::required) column, or a tuple of up to 16
@@ -143,6 +143,8 @@ macro_rules! impl_tuple {
             }
         }
 
+        impl_from_rows!($($name $index),*);
+
         $(impl_contains!($names $name $index);)*
     };
 }
@@ -236,6 +238,9 @@ mod tests {
                 $(assert_eq!(row.$index, $index);)*
                 // Reading by column finds the same values.
                 let row = row_of(&selection, row);
+                $(assert_eq!(row.get(Column::<Numbered<$index>>::new()), $index);)*
+                // So it does in a row that was put together.
+                let row = Row::from(($(Column::<Numbered<$index>>::new().required().with($index),)*));
                 $(assert_eq!(row.get(Column::<Numbered<$index>>::new()), $index);)*
             }};
         }

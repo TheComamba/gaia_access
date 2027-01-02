@@ -124,8 +124,10 @@ pub mod gaia_source {
 - `get` returns numbers and booleans by value, so they need no `*`. It lends text as `&str` and arrays as slices, so
   nothing is copied unless the user asks for it.
 - Tuples can be nested for long selections. `fetch` is only available after `select`.
-- Functions that take rows name their type: `Row<(Required<gs::Ra>, Column<gs::TeffGspphot>)>`. Only this crate can create
-  rows, so functions that should be tested without the archive better take a struct of the user.
+- Functions that take rows name their type: `Row<(Required<gs::Ra>, Column<gs::TeffGspphot>)>`.
+- Tests can build rows without the archive: `Row::from((gs::RA.required().with(1.0), gs::TEFF_GSPPHOT.with(None)))`.
+  Every value is named by its column, because a plain tuple of values would allow swapping `RA` and `DEC`. `with` takes
+  what `get` returns, and returns a row of this one column, so no further types are needed.
 
 ### Conditions
 

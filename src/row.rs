@@ -60,8 +60,48 @@ use crate::{Column, ColumnSpec, Required, Value, selection::sealed};
 /// }
 /// # }
 /// ```
+///
+/// # Testing without the archive
+///
+/// Code that takes rows can be tested with rows of invented values. `with` gives a column a value, and a tuple of rows
+/// converts into a row of the tuple:
+///
+/// ```
+/// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+/// # fn main() {
+/// use gaia_access::{Column, Required, Row};
+/// use gaia_source as gs;
+///
+/// type Star = (Required<gs::Designation>, Column<gs::TeffGspphot>);
+///
+/// fn is_hot(star: &Row<Star>) -> bool {
+///     star.get(gs::TEFF_GSPPHOT).is_some_and(|temperature| temperature > 10_000.0)
+/// }
+///
+/// let star = Row::from((
+///     gs::DESIGNATION.required().with("Gaia DR3 1"),
+///     gs::TEFF_GSPPHOT.with(Some(12_000.0)),
+/// ));
+/// assert!(is_hot(&star));
+/// # }
+/// ```
+///
+/// The columns must be in the same order as in the type of the row, and nested in the same way, with a `Row::from` for
+/// each inner tuple. Otherwise, it does not compile:
+///
+/// ```compile_fail,E0308
+/// # include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/doc_tables.rs"));
+/// # fn main() {
+/// # use gaia_access::{Required, Row};
+/// # use gaia_source as gs;
+/// fn position(star: &Row<(Required<gs::Ra>, Required<gs::Dec>)>) {}
+///
+/// let star = Row::from((gs::DEC.required().with(2.0), gs::RA.required().with(1.0)));
+/// position(&star);
+/// # }
+/// ```
 pub struct Row<S: sealed::Selection> {
-    values: S::Values,
+    pub(crate) values: S::Values,
 }
 
 impl<S: sealed::Selection> Row<S> {
@@ -198,6 +238,18 @@ macro_rules! impl_contains {
 }
 pub(crate) use impl_contains;
 
+/// Turns a tuple of rows into a row of the tuple.
+macro_rules! impl_from_rows {
+    ($($name:ident $index:tt),*) => {
+        impl<$($name: sealed::Selection),*> From<($(crate::Row<$name>,)*)> for crate::Row<($($name,)*)> {
+            fn from(rows: ($(crate::Row<$name>,)*)) -> Self {
+                crate::Row::new(($(rows.$index.values,)*))
+            }
+        }
+    };
+}
+pub(crate) use impl_from_rows;
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -275,6 +327,44 @@ mod tests {
         let cells = vec![Cell::Null, Cell::Integer(4)];
         assert_eq!(double(&row((LONG, INT.required()), cells)), 8);
         assert_eq!(double(&row(INT.required(), vec![Cell::Integer(5)])), 10);
+    }
+
+    #[test]
+    fn a_row_of_values_equals_a_decoded_one() {
+        let selection = ((INT, TEXT.required()), LONG, INTS.required(), TEXTS);
+        let texts = ["b".to_string()];
+        // The type is that of the selection, and the literals need no conversion.
+        let mut built = Row::from((
+            Row::from((INT.with(Some(1)), TEXT.required().with("a"))),
+            LONG.with(None),
+            INTS.required().with(&[1, 2]),
+            TEXTS.with(Some(&texts)),
+        ));
+        let debug = format!("{built:?}");
+        assert_eq!(built.get(INT), Some(1));
+        assert_eq!(built.get(TEXT), "a");
+        assert_eq!(built.get(LONG), None);
+        assert_eq!(built.get(INTS), [1, 2]);
+        assert_eq!(built.get(TEXTS), Some(texts.as_slice()));
+        built = row(
+            selection,
+            vec![
+                Cell::Integer(1),
+                Cell::Text("a".into()),
+                Cell::Null,
+                Cell::Array(vec![Cell::Integer(1), Cell::Integer(2)]),
+                Cell::Array(vec![Cell::Text("b".into())]),
+            ],
+        );
+        assert_eq!(format!("{built:?}"), debug);
+    }
+
+    #[test]
+    fn a_single_column_with_a_value_is_a_row() {
+        let float: Row<Required<Float>> = FLOAT.required().with(0.1);
+        assert_eq!(float.get(FLOAT), 0.1);
+        let boolean: Row<Column<Boolean>> = BOOLEAN.with(Some(true));
+        assert_eq!(boolean.get(BOOLEAN), Some(true));
     }
 
     #[test]

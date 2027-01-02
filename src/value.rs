@@ -19,6 +19,10 @@ pub trait Value: sealed::Value + Clone + Debug + 'static {
     /// Lends the value without copying text or arrays.
     #[doc(hidden)]
     fn borrow(&self) -> Self::Borrowed<'_>;
+
+    /// Copies what [`borrow`](Value::borrow) lends.
+    #[doc(hidden)]
+    fn from_borrowed(value: Self::Borrowed<'_>) -> Self;
 }
 
 /// A [`Value`] that conditions can compare for equality: everything except arrays.
@@ -78,6 +82,10 @@ macro_rules! impl_integer {
 
             fn borrow(&self) -> $type {
                 *self
+            }
+
+            fn from_borrowed(value: $type) -> Self {
+                value
             }
         }
 
@@ -147,6 +155,10 @@ macro_rules! impl_float {
             fn borrow(&self) -> $type {
                 *self
             }
+
+            fn from_borrowed(value: $type) -> Self {
+                value
+            }
         }
 
         impl Comparable for $type {
@@ -196,6 +208,10 @@ impl Value for bool {
     fn borrow(&self) -> bool {
         *self
     }
+
+    fn from_borrowed(value: bool) -> Self {
+        value
+    }
 }
 
 impl Comparable for bool {
@@ -221,6 +237,10 @@ impl Value for String {
 
     fn borrow(&self) -> &str {
         self
+    }
+
+    fn from_borrowed(value: &str) -> Self {
+        value.to_string()
     }
 }
 
@@ -254,6 +274,10 @@ impl<V: Value + sealed::Scalar> Value for Vec<V> {
 
     fn borrow(&self) -> &[V] {
         self
+    }
+
+    fn from_borrowed(value: &[V]) -> Self {
+        value.to_vec()
     }
 }
 
