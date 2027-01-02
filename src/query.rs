@@ -228,10 +228,7 @@ impl<T: Table, S: Selection<T>> Query<T, S> {
     /// }
     /// # Ok::<(), gaia_access::Error>(())
     /// ```
-    pub fn fetch_batched<V: Integer>(&self, key: Column<T, V>) -> Batches<T, S>
-    where
-        S: Clone,
-    {
+    pub fn fetch_batched<V: Integer>(&self, key: Column<T, V>) -> Batches<T, S> {
         Client::new().fetch_batched(self, key)
     }
 
@@ -401,6 +398,12 @@ mod tests {
             Query::new().select(selection).filter(magnitude.lt(5.0))
         }
         assert!(brightest(LONG, FLOAT).to_adql().is_ok());
+
+        // Every selection can be copied, so fetch_batched needs no further bound.
+        fn with_text() -> Query<TestTable, impl Selection<TestTable, Row = (i64, Option<String>)>> {
+            query().select((LONG.required(), TEXT)).top(0)
+        }
+        assert!(with_text().fetch_batched(LONG).next().is_none());
     }
 
     #[test]

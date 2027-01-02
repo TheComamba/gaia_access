@@ -203,7 +203,7 @@ impl Client {
     /// let query = Query::<GaiaSource>::new().select(RA);
     /// Client::new().fetch_batched(&query, RA);
     /// ```
-    pub fn fetch_batched<T: Table, S: Selection<T> + Clone, V: Integer>(
+    pub fn fetch_batched<T: Table, S: Selection<T>, V: Integer>(
         &self,
         query: &Query<T, S>,
         key: Column<T, V>,

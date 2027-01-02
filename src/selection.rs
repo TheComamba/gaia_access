@@ -9,7 +9,7 @@ use crate::{Column, Error, Required, Table, Value, response::Cell};
     message = "`{Self}` cannot be selected from the table `{T}`",
     note = "select a column of this table, or a tuple of up to 16 of them, which can be nested"
 )]
-pub trait Selection<T: Table>: sealed::Selection {
+pub trait Selection<T: Table>: sealed::Selection + Clone {
     /// The type of a row: `Option<V>` for a column of type `V`, `V` if it is required, and a tuple for a tuple.
     type Row;
 
@@ -70,6 +70,16 @@ impl<T: Table, V: Value> Selection<T> for Required<T, V> {
 pub(crate) struct Keyed<'a, T, S> {
     pub(crate) selection: &'a S,
     pub(crate) key: Column<T, i64>,
+}
+
+// A derived implementation would require the same trait of T and S.
+impl<T, S> Clone for Keyed<'_, T, S> {
+    fn clone(&self) -> Self {
+        Keyed {
+            selection: self.selection,
+            key: self.key,
+        }
+    }
 }
 
 impl<T: Table, S: sealed::Selection> sealed::Selection for Keyed<'_, T, S> {}
